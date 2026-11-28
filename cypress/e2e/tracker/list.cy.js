@@ -2,30 +2,6 @@ import utilities from "../utilities";
 
 describe('Scenario list', () => {
 
-    it('It loads the scenario list', () => {
-        cy.visit('/tracker/#/scenarios');
-
-        cy.get('#scenarios').within(() => {
-            cy.contains('#1 Black Barrow');
-        });
-
-        utilities.assertTableCount('scenarios', 113);
-    });
-
-    it('It shows the 2x sticker in the list', () => {
-        cy.visit('/tracker/#/scenarios');
-
-        cy.get('#scenarios img[src$="/img/scenarios/gh/1@2x.webp"]').should('exist');
-    });
-
-    it('It opens a scenario', () => {
-        cy.visit('/tracker/#/scenarios');
-
-        cy.get('td').contains('#1 Black Barrow').click({ scrollBehavior: 'center' });
-        cy.get('label').contains('Incomplete');
-        cy.get('label').contains('Complete');
-    });
-
     it('It filters on incomplete scenarios', () => {
         cy.visit('/tracker?states=1_c');
         cy.visit('/tracker/#/scenarios');
@@ -124,10 +100,15 @@ describe('Scenario list', () => {
         utilities.assertTableCount('scenarios', 113);
     });
 
-    it('It shows the monsters of a scenario', () => {
+    it('It opens a scenario with a 2x sticker in the list and shows its monsters', () => {
         cy.visit('/tracker/#/scenarios');
 
+        utilities.assertTableCount('scenarios', 113);
+        cy.get('#scenarios img[src$="/img/scenarios/gh/1@2x.webp"]').should('exist');
+
         cy.get('td').contains('#1 Black Barrow').click({ scrollBehavior: 'center' });
+        cy.get('label').contains('Incomplete');
+        cy.get('label').contains('Complete');
         cy.get('#scenario-monsters').should('contain', 'Monsters (3)');
         cy.get('#scenario-monsters li').should('not.exist');
 

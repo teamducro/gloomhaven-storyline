@@ -2,32 +2,12 @@ import utilities from "../utilities";
 
 describe('Abilities', () => {
 
-    it('It shows the ability card back on the character sheet', () => {
-        // Given
-        cy.visit('/tracker/#/characters');
-
-        // When
-        utilities.openCharacter('Cragheart');
-
-        // Then
-        cy.get('img[src*="/img/abilities/gh/CH/back."]').first()
-            .should('have.attr', 'src').and('match', /\/img\/abilities\/gh\/CH\/back\.webp$/);
-        cy.get('img[src*="/img/abilities/gh/CH/back."]').first()
-            .should($img => expect($img[0].naturalWidth).to.be.greaterThan(0));
-    });
-
-    it('It loads a characters abilities', () => {
+    it('It can add/remove abilities to/from the deck', () => {
         cy.visit('/tracker/#/characters');
 
         utilities.openAbilities();
 
         cy.get('h1').contains('Local Campaign Cragheart Abilities');
-    });
-
-    it('It can add/remove abilities to/from the deck', () => {
-        cy.visit('/tracker/#/characters');
-
-        utilities.openAbilities();
 
         cy.get('#deck-avalanche').should('not.exist');
 
@@ -38,6 +18,13 @@ describe('Abilities', () => {
         cy.get('#deck-avalanche').click();
 
         cy.get('#deck-avalanche').should('not.exist');
+
+        cy.get('button').contains('Manage').click();
+
+        cy.get('h2').contains('Manage abilities for each level');
+        cy.get('p').contains('Please level Cragheart first before managing abilities');
+        cy.get('.slot-2').should('not.exist');
+        utilities.closeModel();
     });
 
     it('It only offers Crimson Scales milestone cards once the milestone is achieved', () => {
@@ -134,7 +121,7 @@ describe('Abilities', () => {
 
     });
 
-    it('It shows three columns of cards on the wide side', () => {
+    it('It can collapse the grid', () => {
         cy.visit('/tracker/#/characters');
 
         utilities.openAbilities();
@@ -142,12 +129,6 @@ describe('Abilities', () => {
         cy.get('.available-header').next().should(($grid) => {
             expect(getComputedStyle($grid[0]).gridTemplateColumns.split(' ')).to.have.length(3);
         });
-    });
-
-    it('It can collapse the grid', () => {
-        cy.visit('/tracker/#/characters');
-
-        utilities.openAbilities();
 
         cy.get('.available-header .material-icons').contains('grid_view').should('not.exist');
         cy.get('.available-header .material-icons').contains('content_copy').click();
@@ -160,22 +141,14 @@ describe('Abilities', () => {
         cy.get('.deck-header .material-icons').contains('grid_view').should('not.exist');
     });
 
-    it('It can\'t manage abilities at level 1', () => {
-        cy.visit('/tracker/#/characters');
-
-        utilities.openAbilities();
-
-        cy.get('button').contains('Manage').click();
-
-        cy.get('h2').contains('Manage abilities for each level');
-        cy.get('p').contains('Please level Cragheart first before managing abilities');
-        cy.get('.slot-2').should('not.exist');
-    });
-
-    it('It can manage abilities at higher levels', () => {
+    it('It filters available abilities', () => {
         cy.visit('/tracker/#/characters');
 
         utilities.openCharacter();
+        cy.get('img[src*="/img/abilities/gh/CH/back."]').first()
+            .should('have.attr', 'src').and('match', /\/img\/abilities\/gh\/CH\/back\.webp$/);
+        cy.get('img[src*="/img/abilities/gh/CH/back."]').first()
+            .should($img => expect($img[0].naturalWidth).to.be.greaterThan(0));
         cy.get('input[aria-labelledby="level"]').clear({force: true}).type('2{enter}');
         utilities.openAbilities('Cragheart', false);
 
@@ -184,16 +157,6 @@ describe('Abilities', () => {
         cy.get('h2').contains('Manage abilities for each level');
         cy.get('p').contains('Select an ability card for each level, after choosing cards the available cards will be filtered accordingly');
         cy.get('.slot-2 .border-dashed').should('exist');
-    });
-
-    it('It filters available abilities', () => {
-        cy.visit('/tracker/#/characters');
-
-        utilities.openCharacter();
-        cy.get('input[aria-labelledby="level"]').clear({force: true}).type('2{enter}');
-        utilities.openAbilities('Cragheart', false);
-
-        cy.get('#open-manage-abilities').click();
 
         cy.get('#manage-available-explosive-punch').click();
         cy.get('.slot-2 .border-dashed').should('not.exist');

@@ -19,17 +19,6 @@ describe('Share', () => {
         cy.get('#items').contains('Boots of Striding');
     });
 
-    it('It shares the party sheet', () => {
-        utilities.visitShared('/tracker/#/shared/1/local/N4RozgjARAXKDGALAdgVwDboDQmVKOADvGpjmAC4gCWOFA2gLoC+OAhgOYDCASrKGzD0oAcV4BZKC3ZiekuCDYB3EBBzwA9mpDoQABlbhECRG3qqc2q5Zv6ce+47vOHLp672McAEwh7-ONTewFAA7NAwdmEATLBRoQDMcQ5hACzJWGEArBlhAGy5oaGFAByFAJy5JXpVEVElsZEpJUlNmSXpbVAlOV0lBX3FfWV9lV3lNeN1KeWNUeWt853zvfqGeABiGhoABABCbABOBCCE1HlZOIfRrqjmHu6PLizMQA/party');
-
-        cy.get('input[aria-labelledby="reputation"]').should('have.value', '20');
-        cy.get('input[aria-labelledby="donations"]').should('have.value', '1000');
-        cy.get('input#p-35').should('be.checked');
-        cy.get('input#p-65').should('be.checked');
-        cy.get('span').contains('064–070').prev().find('input').should('be.checked');
-        cy.get('#notes').should('have.value', 'Foo Bar');
-    });
-
     it('It shows an error message on invalid version', () => {
         let alerted = false;
         cy.on('window:alert', message => alerted = message);
@@ -81,7 +70,7 @@ describe('Share', () => {
             cy.reload();
         });
 
-        it('It asks before it replaces the campaign', () => {
+        it('It asks before it replaces the campaign with the shared party sheet', () => {
             // When a shared link is opened
             cy.visit('/tracker/#/shared/1/local/N4RozgjARAXKDGALAdgVwDboDQmVKOADvGpjmAC4gCWOFA2gLoC+OAhgOYDCASrKGzD0oAcV4BZKC3ZiekuCDYB3EBBzwA9mpDoQABlbhECRG3qqc2q5Zv6ce+47vOHLp672McAEwh7-ONTewFAA7NAwdmEATLBRoQDMcQ5hACzJWGEArBlhAGy5oaGFAByFAJy5JXpVEVElsZEpJUlNmSXpbVAlOV0lBX3FfWV9lV3lNeN1KeWNUeWt853zvfqGeABiGhoABABCbABOBCCE1HlZOIfRrqjmHu6PLizMQA/party');
 
@@ -91,6 +80,11 @@ describe('Share', () => {
             cy.get('[data-test="shared-replace"]').click();
             cy.url().should('include', '#/party');
             cy.get('#notes').should('have.value', 'Foo Bar');
+            cy.get('input[aria-labelledby="reputation"]').should('have.value', '20');
+            cy.get('input[aria-labelledby="donations"]').should('have.value', '1000');
+            cy.get('input#p-35').should('be.checked');
+            cy.get('input#p-65').should('be.checked');
+            cy.get('span').contains('064–070').prev().find('input').should('be.checked');
         });
 
         it('It keeps the campaign when cancelled', () => {

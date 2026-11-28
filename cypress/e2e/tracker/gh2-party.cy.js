@@ -6,17 +6,13 @@ describe('Party GH2', () => {
         utilities.switchGame('gh2');
     });
 
-    it('It loads the campaign sheet', () => {
+    it('It loads the campaign sheet and caps faction reputation at 12 until unlocked and adds C-57 at 13', () => {
         cy.visit('/tracker/#/party');
 
         ['Campaign sheet', 'Inspiration', 'Demons', 'Merchant\'s Guild', 'Military', 'Prosperity',
             'Imbuement', 'Sanctuary', 'City Event Decks', 'Road Event Decks', 'Unlocks', 'notes']
             .forEach(text => cy.contains(text));
         cy.contains('Shop modifier').should('not.exist');
-    });
-
-    it('It caps faction reputation at 12 until unlocked and adds C-57 at 13', () => {
-        cy.visit('/tracker/#/party');
 
         cy.get('input[aria-labelledby="demons"]').clear().type('15{enter}').should('have.value', '12');
         cy.get('input#unlock17').click();

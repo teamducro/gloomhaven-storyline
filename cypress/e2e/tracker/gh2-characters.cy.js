@@ -7,7 +7,7 @@ describe('Gloomhaven 2nd Edition characters', () => {
         utilities.switchGame('gh2');
     });
 
-    it('It only offers the gh2 starting classes', () => {
+    it('It only offers the gh2 starting classes and shows gh2 perks and masteries', () => {
         cy.visit('/tracker/#/characters');
         cy.get('.items-to-add-dropdown').click();
 
@@ -15,11 +15,7 @@ describe('Gloomhaven 2nd Edition characters', () => {
             .forEach(name => cy.get('li.add-character').contains(name));
         cy.get('li.add-character').should('not.contain', 'Brute');
         cy.get('li.add-character').should('not.contain', 'Scoundrel');
-    });
-
-    it('It shows gh2 perks and masteries', () => {
-        cy.visit('/tracker/#/characters');
-        utilities.openCharacter('Bruiser');
+        cy.get('li.add-character').contains('Bruiser').click();
 
         cy.contains('Each character gains advantage on their first attack');
         cy.contains('In 3 different scenarios, kill an enemy that you Pushed or Pulled that round');
@@ -53,18 +49,14 @@ describe('Gloomhaven 2nd Edition characters', () => {
         cy.get('.mdc-dialog__content ul.grid li').contains('1x');
     });
 
-    it('It shows gh2 ability cards', () => {
+    it('It shows gh2 ability cards and prices their enhancements with the GH2e table', () => {
         cy.visit('/tracker/#/characters');
         utilities.openAbilities('Bruiser');
 
         cy.get('img[src*="/img/abilities/gh2/BR2/trample"]').should('exist');
         // 10 level 1 + 3 level X, like Cragheart's 11 + 3 in abilities.cy.js
         utilities.assertCount('.ability-card.available', 13);
-    });
 
-    it('It prices gh2 enhancements with the GH2e table', () => {
-        cy.visit('/tracker/#/characters');
-        utilities.openAbilities('Bruiser');
         cy.get('#desktop-enable-enhancements').check();
         cy.get('#available-trample').closest('.ability-card').click();
         cy.get('.ability-modal').contains('button', 'Enhance').click();
@@ -73,6 +65,13 @@ describe('Gloomhaven 2nd Edition characters', () => {
         cy.get('.ability-modal').contains('Cost: 75 Gold');
         cy.get('#enhancement-type option[value="regenerate"]').should('not.exist');
         cy.get('.ability-modal option[value="persistent"]').should('not.exist');
+
+        cy.get('#enhancement-type').select('summon_attack');
+        cy.get('#enhancement-multi-target').check();
+        cy.get('.ability-modal').contains('Cost: 200 Gold');
+
+        cy.get('#enhancement-type').select('summon_move');
+        cy.get('#enhancement-multi-target').should('not.exist');
     });
 
     it('It only draws starting personal quests 1-11 at random', () => {
@@ -89,20 +88,6 @@ describe('Gloomhaven 2nd Edition characters', () => {
         });
     });
 
-    it('It doubles gh2 summon attack and range enhancements for multi-target summons', () => {
-        cy.visit('/tracker/#/characters');
-        utilities.openAbilities('Bruiser');
-        cy.get('#desktop-enable-enhancements').check();
-        cy.get('#available-trample').closest('.ability-card').click();
-        cy.get('.ability-modal').contains('button', 'Enhance').click();
-
-        cy.get('#enhancement-type').select('summon_attack');
-        cy.get('#enhancement-multi-target').check();
-        cy.get('.ability-modal').contains('Cost: 200 Gold');
-
-        cy.get('#enhancement-type').select('summon_move');
-        cy.get('#enhancement-multi-target').should('not.exist');
-    });
     it('It applies replaceCount and null cards in the gh2 deck', () => {
         cy.visit('/tracker/#/party');
         cy.get('#character-SS2').check({force: true});

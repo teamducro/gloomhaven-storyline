@@ -22,9 +22,22 @@ describe('Enhancements', () => {
         return cy.get('.ability-modal').contains('button', text);
     }
 
-    it('It shows the selected enhancement\'s icon, updating live as the type changes', () => {
+    it('It labels the enhancement options and shows the selected enhancement\'s icon, updating live as the type changes', () => {
         enableAndOpenAbility('available-avalanche');
         abilityModalButton('Enhance').click();
+
+        // ALL CAPS translation keys are title-cased, already-cased labels are left untouched
+        cy.get('.ability-modal').contains('label', 'Enhancement')
+            .find('option[value="poison"]').should('contain.text', 'Poison');
+        cy.get('.ability-modal').contains('label', 'Enhancement')
+            .find('option[value="wild_element"]').should('contain.text', 'Wild Element');
+
+        // Stat-boost enhancements (Appendix D: "Attack +1", "Summon HP +1") get a "+1" suffix;
+        // keyword ones (poison, wild element, above) don't.
+        cy.get('.ability-modal').contains('label', 'Enhancement')
+            .find('option[value="attack"]').should('contain.text', 'Attack +1');
+        cy.get('.ability-modal').contains('label', 'Enhancement')
+            .find('option[value="summon_hp"]').should('contain.text', 'Summon HP +1');
 
         cy.get('.ability-modal').contains('label', 'Enhancement')
             .find('img[src="/svg/icons/enhancements/attack.svg"]').should('exist');
@@ -42,23 +55,6 @@ describe('Enhancements', () => {
         cy.get('#enhancement-type').select('ice');
         cy.get('.ability-modal').contains('label', 'Enhancement')
             .find('img[src="/svg/icons/enhancements/ice.svg"]').should('exist');
-    });
-
-    it('It title-cases ALL CAPS translation keys but leaves already-cased labels untouched', () => {
-        enableAndOpenAbility('available-avalanche');
-        abilityModalButton('Enhance').click();
-
-        cy.get('.ability-modal').contains('label', 'Enhancement')
-            .find('option[value="poison"]').should('contain.text', 'Poison');
-        cy.get('.ability-modal').contains('label', 'Enhancement')
-            .find('option[value="wild_element"]').should('contain.text', 'Wild Element');
-
-        // Stat-boost enhancements (Appendix D: "Attack +1", "Summon HP +1") get a "+1" suffix;
-        // keyword ones (poison, wild element, above) don't.
-        cy.get('.ability-modal').contains('label', 'Enhancement')
-            .find('option[value="attack"]').should('contain.text', 'Attack +1');
-        cy.get('.ability-modal').contains('label', 'Enhancement')
-            .find('option[value="summon_hp"]').should('contain.text', 'Summon HP +1');
     });
 
     it('It can buy/add an enhancement, showing its icon and label in the list, and the repeat cost afterwards', () => {
@@ -151,6 +147,12 @@ describe('Enhancements', () => {
 
         // Lost/persistent multipliers are Frosthaven rules, so Gloomhaven doesn't offer them.
         cy.get('.ability-modal').contains('label', 'Ability property').should('not.exist');
+
+        // "heaving swing" is a Cragheart X card, stored as level 1.5: priced like level 1, no level penalty.
+        utilities.closeModel();
+        openAbilityByImage('heaving-swing');
+        abilityModalButton('Enhance').click();
+        cy.get('.ability-modal').contains('p', 'Cost: 50 Gold');
     });
 
     it('It applies the lost and persistent multipliers in Frosthaven', () => {
@@ -199,19 +201,6 @@ describe('Enhancements', () => {
         cy.get('.ability-modal').contains('label', 'Ability property').find('select').select('lost');
         // 50 * 0.5 = 25
         cy.get('.ability-modal').contains('p', 'Cost: 25 Gold');
-    });
-
-    it('It prices X cards (level 1.5) like level 1 abilities', () => {
-        cy.visit('/tracker/#/characters');
-        utilities.openAbilities();
-        cy.get('#desktop-enable-enhancements').check();
-
-        // "heaving swing" is a Cragheart X card, stored as level 1.5.
-        openAbilityByImage('heaving-swing');
-        abilityModalButton('Enhance').click();
-
-        // attack (50), no level penalty
-        cy.get('.ability-modal').contains('p', 'Cost: 50 Gold');
     });
 
     it('It hides enhancement stickers on collapsed (stacked) cards but shows them on extended cards', () => {
@@ -281,26 +270,6 @@ describe('Enhancements', () => {
         cy.get('.ability-modal').contains('p', 'Cost: 120 Gold');
     });
 
-    it('It persists the enhancements toggle and existing enhancements across a reload', () => {
-        enableAndOpenAbility('available-avalanche');
-        abilityModalButton('Enhance').click();
-        cy.get('#enhancement-type').select('poison');
-        abilityModalButton('Add').click();
-        utilities.closeModel();
-
-        cy.get('#desktop-enable-enhancements').uncheck();
-        cy.reload();
-
-        utilities.openAbilities('Cragheart', false);
-        cy.get('#desktop-enable-enhancements').should('not.be.checked');
-        cy.get('.ability-card .enhancement-sticker').should('not.exist');
-
-        // Re-enabling reveals the enhancement was never lost, only hidden while disabled.
-        cy.get('#desktop-enable-enhancements').check();
-        cy.get('#available-avalanche').closest('.ability-card').click();
-        cy.get('.ability-modal').contains('Poison');
-    });
-
     it('It divides the attack_hex enhancement cost by the number of existing hexes', () => {
         enableAndOpenAbility('available-avalanche');
         abilityModalButton('Enhance').click();
@@ -356,6 +325,18 @@ describe('Enhancements', () => {
         cy.get('#enhancement-type').select('target');
         cy.get('#enhancement-multi-target').should('not.exist');
         cy.get('.ability-modal').contains('p', 'Cost: 50 Gold');
+
+        // Summon enhancements aren't doubled for multi-target either
+        ['summon_move', 'summon_attack', 'summon_range', 'summon_hp'].forEach((type) => {
+            cy.get('#enhancement-type').select(type);
+            cy.get('#enhancement-multi-target').should('not.exist');
+        });
+
+        // Regenerate costs 50 gold, doubling for multi-target
+        cy.get('#enhancement-type').select('regenerate');
+        cy.get('.ability-modal').contains('p', 'Cost: 50 Gold');
+        cy.get('#enhancement-multi-target').check();
+        cy.get('.ability-modal').contains('p', 'Cost: 100 Gold');
     });
 
     it('It shows the enhanced-card-limit warning only for a new card once the prosperity limit is reached', () => {
@@ -515,6 +496,19 @@ describe('Enhancements', () => {
         utilities.openAbilities('Cragheart', false);
         cy.get('#desktop-enable-enhancements').should('be.checked');
         cy.get('.ability-card .enhancement-sticker').should('exist');
+
+        // The toggle persists across a reload as well
+        cy.get('#desktop-enable-enhancements').uncheck();
+        cy.reload();
+
+        utilities.openAbilities('Cragheart', false);
+        cy.get('#desktop-enable-enhancements').should('not.be.checked');
+        cy.get('.ability-card .enhancement-sticker').should('not.exist');
+
+        // Re-enabling reveals the enhancement was never lost, only hidden while disabled.
+        cy.get('#desktop-enable-enhancements').check();
+        cy.get('#available-avalanche').closest('.ability-card').click();
+        cy.get('.ability-modal').contains('Poison');
     });
 
     it('It deducts the cost from the character when buying, and only when they can afford it', () => {
@@ -580,27 +574,6 @@ describe('Enhancements', () => {
             })
             .trigger('pointerdown', {pointerId: 1})
             .trigger('pointerup', {pointerId: 1, clientX: 20, clientY: 30}));
-    });
-
-    it('It prices Regenerate at 50 gold, doubling for multi-target', () => {
-        enableAndOpenAbility('available-avalanche');
-        abilityModalButton('Enhance').click();
-
-        cy.get('#enhancement-type').select('regenerate');
-        cy.get('.ability-modal').contains('p', 'Cost: 50 Gold');
-
-        cy.get('#enhancement-multi-target').check();
-        cy.get('.ability-modal').contains('p', 'Cost: 100 Gold');
-    });
-
-    it('It does not double summon enhancements for multi-target', () => {
-        enableAndOpenAbility('available-avalanche');
-        abilityModalButton('Enhance').click();
-
-        ['summon_move', 'summon_attack', 'summon_range', 'summon_hp'].forEach((type) => {
-            cy.get('#enhancement-type').select(type);
-            cy.get('#enhancement-multi-target').should('not.exist');
-        });
     });
 
     it('It has no enhanced card limit in Frosthaven', () => {

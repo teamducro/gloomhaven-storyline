@@ -2,14 +2,9 @@ import utilities from "../utilities";
 
 describe('Campaigns', () => {
 
-    it('It loads campaigns', () => {
+    it('It shows a validation message on an incorrect campaign code and email', () => {
         cy.visit('/tracker/#/campaigns');
-
         cy.contains('Campaigns');
-    });
-
-    it('It shows a validation message on an incorrect campaign code', () => {
-        cy.visit('/tracker/#/campaigns');
 
         utilities.startServer();
         cy.intercept('POST', '**/login/story-code', {
@@ -26,6 +21,20 @@ describe('Campaigns', () => {
             });
             cy.contains('The provided code is incorrect.');
         });
+
+        cy.intercept('POST', '**/mail-login-link', {
+            statusCode: 422,
+            fixture: 'incorrect-email.json'
+        }).as('mailLoginLink');
+
+        cy.get('#request-login-link').within(() => {
+            cy.get('input[name=email]').type('test', {scrollBehavior: false});
+            cy.get('form').submit();
+            cy.wait('@mailLoginLink').should((interception) => {
+                expect(interception.request.body.email).eq('test');
+            });
+            cy.contains('The email must be a valid email address.');
+        });
     });
 
     it('It submits the campaign code from the url', () => {
@@ -39,26 +48,6 @@ describe('Campaigns', () => {
 
         cy.wait('@storyCode').should((interception) => {
             expect(interception.request.body.code).eq('654321');
-        });
-    });
-
-    it('It shows a validation message on an incorrect email', () => {
-        cy.visit('/tracker/#/campaigns');
-
-        utilities.startServer();
-        cy.intercept('POST', '**/mail-login-link', {
-            statusCode: 422,
-            fixture: 'incorrect-email.json'
-        }).as('mailLoginLink');
-
-        utilities.scrollTo('50%');
-        cy.get('#request-login-link').within(() => {
-            cy.get('input[name=email]').type('test', {scrollBehavior: false});
-            cy.get('form').submit();
-            cy.wait('@mailLoginLink').should((interception) => {
-                expect(interception.request.body.email).eq('test');
-            });
-            cy.contains('The email must be a valid email address.');
         });
     });
 
@@ -78,13 +67,6 @@ describe('Campaigns', () => {
         });
     });
 
-    it('It opens the purchase modal directly without owned campaigns', () => {
-        cy.visit('/tracker/#/campaigns');
-
-        cy.contains('#campaigns button.mdc-button--raised', 'Buy new shared campaign').click();
-        cy.get('.mdc-dialog--open').contains('You are purchasing a new shared campaign license');
-    });
-
     it('It redirects to the checkout url of the purchased games', () => {
         utilities.startServer();
         cy.intercept('POST', '**/checkout', {
@@ -93,6 +75,7 @@ describe('Campaigns', () => {
         cy.visit('/tracker/#/campaigns');
 
         cy.contains('#campaigns button.mdc-button--raised', 'Buy new shared campaign').click();
+        cy.get('.mdc-dialog--open').contains('You are purchasing a new shared campaign license');
         cy.get('.mdc-dialog--open').within(() => {
             cy.contains('label', 'Frosthaven').click();
             cy.contains('button', 'Purchase').click();
@@ -185,24 +168,13 @@ describe('Campaigns', () => {
         it('It removes a shared campaign that was deleted by its owner', () => {
             const shared = {...ownedStory, id: 8, name: 'Gone', is_shared: true, token: 'shared-token'};
             cy.intercept('GET', '**/stories/8', {statusCode: 404, body: {message: 'No query results for model [App\\Models\\Story] 8'}});
+            // Never played on this device, so there is no progress to offer to keep
+            cy.visit('/');
+            cy.window().then(win => win.localStorage.setItem('_8', JSON.stringify({})));
             visitWithStories({isPatron: false, stories: [shared]});
 
             cy.get('.toast').contains('"Gone" was deleted by its owner');
             cy.contains('li', 'Gone').should('not.exist');
-        });
-
-        it('It does not offer to keep a deleted shared campaign without progress', () => {
-            // Given a shared campaign that was never played on this device
-            const shared = {...ownedStory, id: 8, name: 'Gone', is_shared: true, token: 'shared-token'};
-            cy.intercept('GET', '**/stories/8', {statusCode: 404, body: {message: 'No query results for model [App\\Models\\Story] 8'}});
-            cy.visit('/');
-            cy.window().then(win => win.localStorage.setItem('_8', JSON.stringify({})));
-
-            // When its owner deleted it
-            visitWithStories({isPatron: false, stories: [shared]});
-
-            // Then only the toast shows
-            cy.get('.toast').contains('"Gone" was deleted by its owner');
             cy.get('.mdc-dialog--open').should('not.exist');
         });
 
