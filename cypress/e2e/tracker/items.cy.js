@@ -24,30 +24,20 @@ describe('Items', () => {
         cy.get('#items').contains('Circlet of Elements').should('not.exist');
     });
 
-    it('It can search items by name', () => {
+    it('It can search items by name, id and description', () => {
         cy.visit('/tracker/#/items');
 
         utilities.assertTableCount('items', 14);
 
         cy.get('[name="item-search"]').type('boots');
         utilities.assertTableCount('items', 1);
-    });
 
-    it('It can search items by id', () => {
-        cy.visit('/tracker/#/items');
-
-        utilities.assertTableCount('items', 14);
-
-        cy.get('[name="item-search"]').type('3');
+        // By id
+        cy.get('[name="item-search"]').clear().type('3');
         utilities.assertTableCount('items', 2);
-    });
 
-    it('It can search items by desc', () => {
-        cy.visit('/tracker/#/items');
-
-        utilities.assertTableCount('items', 14);
-
-        cy.get('[name="item-search"]').type('move');
+        // By description
+        cy.get('[name="item-search"]').clear().type('move');
         utilities.assertTableCount('items', 2);
     });
 
@@ -64,13 +54,6 @@ describe('Items', () => {
 
         cy.get('[alt="small-item"]').click();
         utilities.assertTableCount('items', 3);
-    });
-
-    it('It opens item modal', () => {
-        cy.visit('/tracker/#/items');
-
-        cy.get('#items tbody tr:first').click({ scrollBehavior: 'center' });
-        cy.get('.mdc-dialog').contains('Prosperity 1');
     });
 
     it('It removes an item from the game and restores it', () => {
@@ -173,15 +156,6 @@ describe('Items', () => {
         cy.get('#scenario-title h2').contains('#53 Crypt Basement');
     });
 
-    it('It shows item availability', () => {
-        // Campaign with Brute #001 Boots of Striding
-        utilities.visitShared('/tracker/#/shared/1/local/N4RozgjARAXKYBcQEsC+AacBOAbLeSamYAFsFAIYBOAxicgG4CmAJgMInUU0JNVj4MUOlx58AqgDsANgHsaAawFwoAIQBKsEBHRQ2ACS06oAZQDqR3QBUAkpdNt7AWStGMIEeQAsAIywsaLAAOLABaAHZAgCZQrywAMx9QnwAGAFYvUJYcJi8vRKjwih8fWDVNIRpkBABPfChoGG1dKPsAZnsvezT7PCbjcPsg+yx7CBSxxuaG1v7dCA65hq6liB7VvumIQdXh1dGlqInDqeMo2emoxcuVy-XLzbOdy73Lg+m24+13FhTMZBYwHcAAdkDoQFQ-lAqLIKCx6qcWu1Ot1evZnsZXsZ3sZxpMxhdcddcbdcfdcY95hj5lj5jiWl8zoioOd7Fc2aSWuSWpSWdSWbSWfSoJ83JgAK5A3QADzY0nFTGU5CmUIuUOuUNuUPuUM2UOeUNeUPeKVQlU4VG4vCosT8AWCYUiWBicUSyXSmWyuXyPkKxVKKjoTEUSqEAHNZNJ4TAoQCyhooLpqkwALZKhpiqDSJjMaSwYySCgppjxqji3iJqDAvhKerHADaIBSAF15rBGy2kTAO5hOyL203W1AVj3B7p1h2h31R32dpPdHsZ0ODvOGg3B0JxeK4zBh3bAiEItFYgkkqkMlkcnkCkUSpXpcDYKbUEA/items');
-
-        cy.get('#items').contains('1 / 2');
-        cy.get('#items tbody tr:first').click({ scrollBehavior: 'center' });
-        cy.get('.mdc-dialog').contains('Availability: 1 / 2');
-    });
-
     it('It can use items from other games', () => {
         cy.visit('/tracker/#/items');
         cy.get('.items-to-add-dropdown button').click();
@@ -221,6 +195,19 @@ describe('Items', () => {
         utilities.switchGame('fh');
 
         cy.visit('/tracker/#/items');
+
+        cy.window().then((win) => {
+            const item = (id) => win.app.items.firstWhere('id', 'fh-' + id);
+            expect(item(225)._slot).eq('One Hand');
+            expect(item(224)._source).eq('Scenario 60');
+            expect(item(39)._source).contains('Personal Quest 19');
+        });
+
+        cy.get('.items-to-add-dropdown button').click();
+        cy.get('#item-39').click();
+        utilities.closeModel();
+        cy.get('#items').contains('Abyss Axe');
+
         cy.get('.items-to-add-dropdown button').click();
         cy.get('#item-67').click();
         utilities.closeModel();
@@ -251,11 +238,14 @@ describe('Items', () => {
         cy.get('#items-bedges').contains('Boots of Striding').should('exist');
     });
 
-    it('It can remove items to characters', () => {
+    it('It shows item availability and can remove items to characters', () => {
         // Campaign with Brute #001 Boots of Striding
         utilities.visitShared('/tracker/#/shared/1/local/N4RozgjARAXKYBcQEsC+AacBOAbLeSamYAFsFAIYBOAxicgG4CmAJgMInUU0JNVj4MUOlx58AqgDsANgHsaAawFwoAIQBKsEBHRQ2ACS06oAZQDqR3QBUAkpdNt7AWStGMIEeQAsAIywsaLAAOLABaAHZAgCZQrywAMx9QnwAGAFYvUJYcJi8vRKjwih8fWDVNIRpkBABPfChoGG1dKPsAZnsvezT7PCbjcPsg+yx7CBSxxuaG1v7dCA65hq6liB7VvumIQdXh1dGlqInDqeMo2emoxcuVy-XLzbOdy73Lg+m24+13FhTMZBYwHcAAdkDoQFQ-lAqLIKCx6qcWu1Ot1evZnsZXsZ3sZxpMxhdcddcbdcfdcY95hj5lj5jiWl8zoioOd7Fc2aSWuSWpSWdSWbSWfSoJ83JgAK5A3QADzY0nFTGU5CmUIuUOuUNuUPuUM2UOeUNeUPeKVQlU4VG4vCosT8AWCYUiWBicUSyXSmWyuXyPkKxVKKjoTEUSqEAHNZNJ4TAoQCyhooLpqkwALZKhpiqDSJjMaSwYySCgppjxqji3iJqDAvhKerHADaIBSAF15rBGy2kTAO5hOyL203W1AVj3B7p1h2h31R32dpPdHsZ0ODvOGg3B0JxeK4zBh3bAiEItFYgkkqkMlkcnkCkUSpXpcDYKbUEA/items');
 
+        cy.get('#items').contains('1 / 2');
         cy.get('#items tbody tr:first').click({ scrollBehavior: 'center' });
+        cy.get('.mdc-dialog').contains('Availability: 1 / 2');
+        cy.get('.mdc-dialog').contains('Prosperity 1');
         cy.get('.mdc-button').contains('remove').click();
 
         utilities.closeModel();
@@ -282,19 +272,6 @@ describe('Items', () => {
     // TODO: it can buy items
     // TODO: it can sell items
 
-    it('It has the corrected Frosthaven item data', () => {
-        utilities.enableGame('fh');
-        utilities.switchGame('fh');
-        cy.visit('/tracker/#/items');
-
-        cy.window().then((win) => {
-            const item = (id) => win.app.items.firstWhere('id', 'fh-' + id);
-            expect(item(225)._slot).eq('One Hand');
-            expect(item(224)._source).eq('Scenario 60');
-            expect(item(39)._source).contains('Personal Quest 19');
-        });
-    });
-
     it('It rewards Armor of Empathy for FH scenario 60', () => {
         utilities.enableGame('fh');
         utilities.switchGame('fh');
@@ -303,17 +280,6 @@ describe('Items', () => {
         utilities.scenarios().then((scenarios) => {
             expect(scenarios.firstWhere('id', 60).rewardItems().values().all().map(Number)).to.include(224);
         });
-    });
-
-    it('It can mark the Abyss Axe design in Frosthaven', () => {
-        utilities.enableGame('fh');
-        utilities.switchGame('fh');
-        cy.visit('/tracker/#/items');
-
-        cy.get('.items-to-add-dropdown button').click();
-        cy.get('#item-39').click();
-        utilities.closeModel();
-        cy.get('#items').contains('Abyss Axe');
     });
 
     it('It shows a treasure text whose item reference doesn\'t exist', () => {
