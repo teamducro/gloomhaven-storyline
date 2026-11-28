@@ -360,7 +360,9 @@ if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
         logErrors: false,
         // Noise from in-app browsers, extensions and the browser's own service worker updates, not from our code.
         ignoreErrors: ['Java object is gone', 'runtime.sendMessage', 'Failed to update the ServiceWorker'],
-        denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//]
+        denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//],
+        // Offline requests are expected (offline-first, sync retries); online, a Network Error means the API is unreachable.
+        beforeSend: (event, hint) => navigator.onLine === false && hint.originalException?.message === 'Network Error' ? null : event,
     });
 }
 

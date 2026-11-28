@@ -7,7 +7,7 @@ export default {
             }
 
             this.store();
-            this.$bus.$emit('open-event-card', {id: type + '-' + id, game: this.appData.game});
+            this.$bus.$emit('open-event-card', {id: type + '-' + id, game: this.appData.game, viaDraw: true});
         },
     }
 }

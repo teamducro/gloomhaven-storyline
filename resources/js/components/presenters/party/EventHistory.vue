@@ -60,7 +60,11 @@ export default {
             this.sheet.eventHistory.push({card: this.key(card), choice, removed: false, date: new Date().toISOString()});
             this.$emit('change');
         },
-        removed(card) {
+        removed(card, choice) {
+            // Removed without resolving it: no entry of this draw to mark
+            if (!choice) {
+                return;
+            }
             const entry = [...this.sheet.eventHistory].reverse().find(entry => entry.card === this.key(card) && !entry.removed);
             if (entry) {
                 entry.removed = true;

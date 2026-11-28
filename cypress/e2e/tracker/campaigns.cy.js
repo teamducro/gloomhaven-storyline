@@ -125,25 +125,25 @@ describe('Campaigns', () => {
         cy.get('.mdc-dialog--open').contains('You are purchasing a new shared campaign license');
     });
 
+    const ownedStory = {id: 7, name: 'Doomed', data: {}, games: ['gh'], expires_at: '2099-01-01', hash: 'x'};
+
+    function visitWithStories({isPatron, stories, page = 'campaigns', campaignId = 'local'}) {
+        utilities.startServer();
+        // The state comes from local storage, the sync requests fail like when offline
+        cy.intercept('GET', '**/user', {statusCode: 500});
+        cy.intercept('GET', '**/stories', {statusCode: 500});
+        // Seed from the website page, a still running tracker from the previous test would overwrite the data
+        cy.visit('/');
+        cy.window().then((win) => {
+            win.localStorage.setItem('token', JSON.stringify('secret'));
+            win.localStorage.setItem('user', JSON.stringify({id: 1, name: 'Test', email: 'a@b.c', is_patron: isPatron}));
+            win.localStorage.setItem('stories', JSON.stringify(stories));
+            win.localStorage.setItem('campaignId', JSON.stringify(campaignId));
+        });
+        cy.visit('/tracker/#/' + page);
+    }
+
     describe('Deleting campaigns', () => {
-        const ownedStory = {id: 7, name: 'Doomed', data: {}, games: ['gh'], expires_at: '2099-01-01', hash: 'x'};
-
-        function visitWithStories({isPatron, stories, page = 'campaigns', campaignId = 'local'}) {
-            utilities.startServer();
-            // The state comes from local storage, the sync requests fail like when offline
-            cy.intercept('GET', '**/user', {statusCode: 500});
-            cy.intercept('GET', '**/stories', {statusCode: 500});
-            // Seed from the website page, a still running tracker from the previous test would overwrite the data
-            cy.visit('/');
-            cy.window().then((win) => {
-                win.localStorage.setItem('token', JSON.stringify('secret'));
-                win.localStorage.setItem('user', JSON.stringify({id: 1, name: 'Test', email: 'a@b.c', is_patron: isPatron}));
-                win.localStorage.setItem('stories', JSON.stringify(stories));
-                win.localStorage.setItem('campaignId', JSON.stringify(campaignId));
-            });
-            cy.visit('/tracker/#/' + page);
-        }
-
         it('It permanently deletes an owned campaign as a patron', () => {
             cy.intercept('DELETE', '**/stories/7', {statusCode: 204, body: ''}).as('deleteStory');
             visitWithStories({isPatron: true, stories: [ownedStory], page: 'settings', campaignId: '_7'});
@@ -258,6 +258,97 @@ describe('Campaigns', () => {
             cy.window().then(win => {
                 expect(JSON.parse(win.localStorage.getItem('stories'))).to.have.length(1);
             });
+        });
+    });
+
+    describe('Sharing and transferring', () => {
+        const readOnlyShared = {...ownedStory, id: 8, name: 'Borrowed', is_shared: true, read_only: true, token: 'shared-token'};
+
+        it('It shows the read-only warning instead of the transfer on a read-only campaign', () => {
+            // Given a read-only shared campaign next to an owned one
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+
+            visitWithStories({isPatron: false, stories: [ownedStory, readOnlyShared], campaignId: '_8'});
+            cy.contains('li', 'Borrowed');
+
+            // When its settings open
+            cy.window().then(win => win.location.hash = '#/settings');
+
+            // Then only the warning shows, without a crash
+            cy.get('#copy').contains('Transfer campaign data is not available in read only mode.');
+            cy.get('#copy button').should('not.exist');
+        });
+
+        it('It sets up the transfer again after visiting a read-only campaign', () => {
+            // Given the settings of an owned campaign next to a read-only one
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            visitWithStories({isPatron: false, stories: [ownedStory, readOnlyShared], campaignId: '_7'});
+            cy.contains('li', 'Borrowed');
+            cy.window().then(win => win.location.hash = '#/settings');
+            cy.get('#copy button').contains('Transfer');
+
+            // When the player switches to the read-only campaign and back
+            cy.window().then(win => win.app.$bus.$emit('campaign-selected', '_8'));
+            cy.get('#copy').contains('Transfer campaign data is not available in read only mode.');
+            cy.window().then(win => win.app.$bus.$emit('campaign-selected', '_7'));
+
+            // Then the target select works on the new element
+            cy.get('#copy .copy-switch .mdc-select__anchor').click();
+            cy.get('#copy .copy-switch').should('have.class', 'mdc-select--activated');
+        });
+
+        it('It does not request a campaign code for a shared campaign', () => {
+            // Given the selected campaign is shared with this player
+            let codeRequests = 0;
+            cy.intercept('POST', '**/story-code/*', (req) => {
+                codeRequests++;
+                req.reply({statusCode: 401, body: {message: 'Unauthenticated.'}});
+            });
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            visitWithStories({isPatron: false, stories: [readOnlyShared], campaignId: '_8'});
+            cy.contains('li', 'Borrowed');
+
+            // When the player shares it from the menu
+            // The drawer is closed; the campaign list has a Share link of its own
+            cy.get('.mdc-drawer').contains('a', 'Share').click({force: true});
+
+            // Then the modal explains only the owner can share it
+            cy.get('.mdc-dialog--open').contains("You are not the owner of this campaign, you can't share it with others.");
+            cy.then(() => expect(codeRequests).to.equal(0));
+        });
+
+        it('It closes the share modal with a toast when the campaign code fails', () => {
+            // Given the server refuses the code, as with an expired login
+            cy.intercept('POST', '**/story-code/7', {statusCode: 401, body: {message: 'Unauthenticated.'}}).as('code');
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            visitWithStories({isPatron: false, stories: [ownedStory], campaignId: '_7'});
+
+            // When the player shares the campaign
+            cy.contains('li', 'Doomed').contains('Share').click();
+
+            // Then a toast says so and the modal closes
+            cy.wait('@code');
+            cy.get('.toast').contains('Could not create a campaign code, try again later.');
+            cy.get('.mdc-dialog--open').should('not.exist');
+        });
+
+        it('It unticks read only again when saving it fails', () => {
+            // Given the share modal shows a code
+            const code = {code: 'ABC123', read_only: false, created_at: '2026-01-01T00:00:00Z', expires_at: '2099-01-01T00:00:00Z'};
+            cy.intercept('POST', '**/story-code/7', {body: {data: code}});
+            cy.intercept('PUT', '**/story-code/7', {statusCode: 500}).as('update');
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            visitWithStories({isPatron: false, stories: [ownedStory], campaignId: '_7'});
+            cy.contains('li', 'Doomed').contains('Share').click();
+            cy.get('.mdc-dialog--open').contains('ABC123');
+
+            // When read only is ticked and the server refuses it
+            cy.get('.mdc-dialog--open #read-only').check({force: true});
+            cy.wait('@update');
+
+            // Then a toast says so and the box is unticked again
+            cy.get('.toast').contains('Could not create a campaign code, try again later.');
+            cy.get('.mdc-dialog--open #read-only').should('not.be.checked');
         });
     });
 
