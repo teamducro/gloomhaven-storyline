@@ -110,7 +110,11 @@ export default {
 
             await this.$nextTick();
 
-            if (this.canTransfer) {
+            if (!this.canTransfer) {
+                // The v-if removed the select's element; a new one needs a new MDCSelect.
+                this.select?.destroy();
+                this.select = null;
+            } else {
                 this.$refs['campaign-switch'].applyData();
 
                 if (!this.select) {

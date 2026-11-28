@@ -279,6 +279,24 @@ describe('Campaigns', () => {
             cy.get('#copy button').should('not.exist');
         });
 
+        it('It sets up the transfer again after visiting a read-only campaign', () => {
+            // Given the settings of an owned campaign next to a read-only one
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            visitWithStories({isPatron: false, stories: [ownedStory, readOnlyShared], campaignId: '_7'});
+            cy.contains('li', 'Borrowed');
+            cy.window().then(win => win.location.hash = '#/settings');
+            cy.get('#copy button').contains('Transfer');
+
+            // When the player switches to the read-only campaign and back
+            cy.window().then(win => win.app.$bus.$emit('campaign-selected', '_8'));
+            cy.get('#copy').contains('Transfer campaign data is not available in read only mode.');
+            cy.window().then(win => win.app.$bus.$emit('campaign-selected', '_7'));
+
+            // Then the target select works on the new element
+            cy.get('#copy .copy-switch .mdc-select__anchor').click();
+            cy.get('#copy .copy-switch').should('have.class', 'mdc-select--activated');
+        });
+
         it('It does not request a campaign code for a shared campaign', () => {
             // Given the selected campaign is shared with this player
             let codeRequests = 0;

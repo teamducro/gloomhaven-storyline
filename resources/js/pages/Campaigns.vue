@@ -305,7 +305,11 @@ export default {
             document.getElementById("add-shared-campaign-container").scrollIntoView();
         },
         shareCurrentStory() {
-            this.$bus.$emit('open-share-campaign-code-modal', this.storyRepository.current());
+            if (app.campaignId === 'local') {
+                this.$bus.$emit('open-share-modal');
+            } else {
+                this.$bus.$emit('open-share-campaign-code-modal', this.storyRepository.current());
+            }
         }
     }
 }

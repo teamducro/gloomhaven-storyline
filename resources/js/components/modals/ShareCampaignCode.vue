@@ -59,6 +59,9 @@ export default {
     methods: {
         async open(story) {
             this.story = story;
+            this.code = null;
+            this.progress = null;
+            this.url = '';
             this.$refs['modal'].open();
 
             // Only the owner gets a code; the server refuses a shared campaign with a 401.
@@ -69,8 +72,7 @@ export default {
             try {
                 await this.fetchCode();
             } catch {
-                this.$refs['modal'].close();
-                this.$bus.$emit('toast', this.$t('share-campaign-code.failed'));
+                this.closeWithError();
                 return;
             }
 
@@ -93,9 +95,14 @@ export default {
             if (this.code) {
                 this.progress = this.code.expirationProgress();
                 if (this.progress.percentage === 0) {
-                    this.fetchCode();
+                    this.fetchCode().catch(this.closeWithError);
                 }
             }
+        },
+        closeWithError() {
+            this.clearTimer();
+            this.$refs['modal'].close();
+            this.$bus.$emit('toast', this.$t('share-campaign-code.failed'));
         },
         addCopyTippy() {
             if (this.copyTippy) {
