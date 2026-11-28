@@ -199,7 +199,7 @@ export default {
         "3": "Le code est valide pendant une semaine.",
         "4": "Une fois activé, les utilisateurs qui utilisent ce code ne pourront pas modifier l'histoire.",
         "not-allowed": "Vous n'êtes pas le propriétaire de cette campagne, vous ne pouvez pas la partager avec d'autres.",
-        "failed": "Could not create a campaign code, try again later."
+        "failed": "Impossible de créer un code de campagne, réessayez plus tard."
     },
     "Read only mode": "Mode lecture seule",
     "campaign page": {

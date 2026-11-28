@@ -199,7 +199,7 @@ export default {
         "3": "Il codice è valido per una settimana.",
         "4": "Quando abilitato, agli utenti che usano questo codice non sarà possibile modificare la storyline.",
         "not-allowed": "Non sei il proprietario di questa campagna, non puoi condividerla con altri.",
-        "failed": "Could not create a campaign code, try again later."
+        "failed": "Impossibile creare un codice campagna, riprova più tardi."
     },
     "Read only mode": "Modalità sola lettura",
     "campaign page": {

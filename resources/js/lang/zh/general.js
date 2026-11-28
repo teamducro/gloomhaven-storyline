@@ -199,7 +199,7 @@ export default {
         "3": "该代码的有效期为一周。",
         "4": "启用后，使用此代码的用户将无法编辑剧情。",
         "not-allowed": "你不是该战役的所有者，无法将其分享给他人。",
-        "failed": "Could not create a campaign code, try again later."
+        "failed": "无法创建战役代码，请稍后重试。"
     },
     "Read only mode": "只读模式",
     "campaign page": {

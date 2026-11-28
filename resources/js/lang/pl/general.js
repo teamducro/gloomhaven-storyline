@@ -199,7 +199,7 @@ export default {
         "3": "Kod jest ważny przez tydzień.",
         "4": "Gdy ta opcja jest włączona, użytkownicy korzystający z tego kodu nie będą mogli edytować fabuły.",
         "not-allowed": "Nie jesteś właścicielem tej kampanii, nie możesz udostępniać jej innym.",
-        "failed": "Could not create a campaign code, try again later."
+        "failed": "Nie udało się utworzyć kodu kampanii, spróbuj ponownie później."
     },
     "Read only mode": "Tryb tylko do odczytu",
     "campaign page": {

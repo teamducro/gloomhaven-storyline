@@ -199,7 +199,7 @@ export default {
         "3": "A kód egy hétig érvényes.",
         "4": "Ha engedélyezed, nem tudják módosítani a történetszálat azok akikkel megosztottad.",
         "not-allowed": "Ennek a kampánynak nem te vagy a tulajdonosa, nem tudod másokkal megosztani.",
-        "failed": "Could not create a campaign code, try again later."
+        "failed": "A kampány kód létrehozása sikertelen, próbáld újra később."
     },
     "Read only mode": "Csak olvasás mód",
     "campaign page": {

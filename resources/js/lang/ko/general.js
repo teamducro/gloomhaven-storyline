@@ -199,7 +199,7 @@ export default {
         "3": "이 코드는 일주일 동안 유효합니다.",
         "4": "활성화하면 이 코드를 사용하는 사용자는 스토리라인을 편집할 수 없습니다.",
         "not-allowed": "이 캠페인의 소유자가 아니므로 다른 사람과 공유할 수 없습니다.",
-        "failed": "Could not create a campaign code, try again later."
+        "failed": "캠페인 코드를 만들지 못했습니다. 나중에 다시 시도해 주세요."
     },
     "Read only mode": "읽기 전용 모드",
     "campaign page": {
