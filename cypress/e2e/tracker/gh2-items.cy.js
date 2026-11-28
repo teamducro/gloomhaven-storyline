@@ -15,6 +15,9 @@ describe('GH2 Items', () => {
         cy.get('#items').contains('Fated Verses');
         cy.get('#items').contains('Boots of Speed').should('not.exist');
         cy.contains('Shop modifier').should('not.exist');
+
+        cy.get('[name="item-search"]').type('116');
+        utilities.assertTableCount('items', 1);
     });
 
     it('It adds items when prosperity increases', () => {
@@ -41,12 +44,6 @@ describe('GH2 Items', () => {
         cy.get('.mdc-dialog .flip-card .inner').should('not.have.class', 'flipped');
         cy.get('.mdc-dialog').contains('button', 'flip').click();
         cy.get('.mdc-dialog .flip-card .inner').should('have.class', 'flipped');
-    });
-
-    it('It searches by id', () => {
-        cy.visit('/tracker/#/items');
-        cy.get('[name="item-search"]').type('116');
-        utilities.assertTableCount('items', 1);
     });
 
     it('It buys an item for a character', () => {
