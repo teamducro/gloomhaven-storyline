@@ -2,30 +2,19 @@ import utilities from "../utilities";
 
 describe('Map', () => {
 
-    it('It loads the map', () => {
+    it('It loads the map with a 2x Gloomhaven sticker at the same layout size and opens its scenario', () => {
+        // Given
         cy.visit('/tracker/#/map');
 
-        cy.get('#map #s1').should(($sticker) => {
-            expect($sticker).to.have.length(1);
-        });
-    });
-
-    it('It can open a scenario from the map', () => {
-        cy.visit('/tracker/#/map');
-
-        cy.get('#s1').click();
-
-        cy.get('#scenario-title').should(($el) => {
-            expect($el).to.have.length(1);
-        });
-    });
-
-    it('It renders the 2x Gloomhaven sticker at the same layout size', () => {
-        cy.visit('/tracker/#/map');
-
+        // Then
         cy.get('#map #s1').should('have.attr', 'src').and('match', /\/img\/scenarios\/gh\/1@2x\.webp$/);
         // The 1x sticker was 133px wide
         cy.get('#map #s1').should('have.prop', 'naturalWidth', 266).and('have.attr', 'width', '133');
+        cy.get('#map #s1').should('have.length', 1);
+
+        // When the sticker is clicked, its scenario opens
+        cy.get('#s1').click();
+        cy.get('#scenario-title').should('have.length', 1);
     });
 
     it('It renders the 2x Frosthaven sticker at the same layout size', () => {
