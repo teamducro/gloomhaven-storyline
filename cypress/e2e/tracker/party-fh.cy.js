@@ -2,26 +2,6 @@ import utilities from "../utilities";
 
 describe('Party FH', () => {
 
-    // Enable Frosthaven and switch to it
-    before(() => {
-        utilities.enableGame('fh');
-        utilities.switchGame('fh');
-    })
-
-    it('It loads the campaign sheet', () => {
-        cy.visit('/tracker/#/party');
-
-        cy.contains('Campaign sheet');
-        cy.contains('Morale');
-        cy.contains('Defense');
-        cy.contains('Town Guard Perks');
-        cy.contains('Prosperity');
-        cy.contains('Scenario level');
-        cy.contains('Summer Outpost Event Decks');
-        cy.contains('Summer Road Event Decks');
-        cy.contains('notes');
-    });
-
     describe('in read only mode', () => {
         beforeEach(() => {
             utilities.enableGame('fh');
@@ -86,16 +66,6 @@ describe('Party FH', () => {
 
         cy.get('@sync').should('have.been.calledOnce');
         cy.window().its('app.campaignData.campaign-fh.characterUnlocks.IF').should('eq', true);
-    });
-
-    it('It starts new campaigns with four soldiers', () => {
-        utilities.enableGame('fh');
-        utilities.switchGame('fh');
-
-        cy.visit('/tracker/#/party');
-
-        cy.get('#s-4').should('be.checked');
-        cy.get('#s-5').should('not.be.checked');
     });
 
     it('It shows the Ancient Coins requirement for upgrading the Tavern to level 3', () => {
@@ -201,12 +171,27 @@ describe('Party FH', () => {
         });
     });
 
-    it('It uses the same season for a calendar week in the grid and in the week modal', () => {
+    it('It shows the campaign sheet with four soldiers, and uses the same season for a calendar week in the grid and in the week modal', () => {
+        // Given a new Frosthaven campaign
         utilities.enableGame('fh');
         utilities.switchGame('fh');
 
         cy.visit('/tracker/#/party');
 
+        // Then the campaign sheet is shown with four soldiers
+        cy.contains('Campaign sheet');
+        cy.contains('Morale');
+        cy.contains('Defense');
+        cy.contains('Town Guard Perks');
+        cy.contains('Prosperity');
+        cy.contains('Scenario level');
+        cy.contains('Summer Outpost Event Decks');
+        cy.contains('Summer Road Event Decks');
+        cy.contains('notes');
+        cy.get('#s-4').should('be.checked');
+        cy.get('#s-5').should('not.be.checked');
+
+        // When / Then a week opens in the modal with the grid's season
         cy.get('.md\\:grid-cols-20 > div').eq(9).should('have.class', 'bg-orange-1000').click();
         cy.get('.mdc-dialog--open').contains('Week 10 Summer');
         utilities.closeModel();
