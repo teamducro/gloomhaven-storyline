@@ -198,7 +198,8 @@ export default {
         "2": "有效期限至",
         "3": "此代碼的有效期限為一週。",
         "4": "啟用後，使用此代碼的使用者將無法編輯劇情。",
-        "not-allowed": "你不是此戰役的擁有者，無法與他人分享。"
+        "not-allowed": "你不是此戰役的擁有者，無法與他人分享。",
+        "failed": "Could not create a campaign code, try again later."
     },
     "Read only mode": "唯讀模式",
     "campaign page": {

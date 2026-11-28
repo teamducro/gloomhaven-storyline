@@ -198,7 +198,8 @@ export default {
         "2": "Válido até",
         "3": "O código é válido durante uma semana.",
         "4": "Quando ativado, os utilizadores que utilizarem este código não poderão editar a história.",
-        "not-allowed": "Não és o proprietário desta campanha e não a podes partilhar com outras pessoas."
+        "not-allowed": "Não és o proprietário desta campanha e não a podes partilhar com outras pessoas.",
+        "failed": "Could not create a campaign code, try again later."
     },
     "Read only mode": "Modo só de leitura",
     "campaign page": {

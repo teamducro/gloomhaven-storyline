@@ -198,7 +198,8 @@ export default {
         "2": "Platné do",
         "3": "Kód je platný jeden týden.",
         "4": "Pokud je tato volba zapnutá, uživatelé používající tento kód nebudou moci upravovat příběh.",
-        "not-allowed": "Nejste vlastníkem této kampaně, nemůžete ji sdílet s ostatními."
+        "not-allowed": "Nejste vlastníkem této kampaně, nemůžete ji sdílet s ostatními.",
+        "failed": "Could not create a campaign code, try again later."
     },
     "Read only mode": "Režim pouze pro čtení",
     "campaign page": {

@@ -23,7 +23,7 @@
             {{ $t('transfer.warning.read-only') }}
         </alert>
 
-        <template v-if="hasMultipleStories && !appData.read_only">
+        <template v-if="canTransfer">
             <div class="mt-4 flex flex-col md:flex-row md:items-center w-full">
                 <div class="my-4 md:mr-4 md:my-0">
                     <campaign-switch ref="campaign-switch" :with-transparency="false"></campaign-switch>
@@ -92,6 +92,11 @@ export default {
             storyRepository: new StoryRepository,
         }
     },
+    computed: {
+        canTransfer() {
+            return this.hasMultipleStories && !this.appData.read_only;
+        },
+    },
     mounted() {
         this.setStories();
         this.$listen('campaigns-changed', this.setStories);
@@ -105,7 +110,7 @@ export default {
 
             await this.$nextTick();
 
-            if (this.hasMultipleStories) {
+            if (this.canTransfer) {
                 this.$refs['campaign-switch'].applyData();
 
                 if (!this.select) {

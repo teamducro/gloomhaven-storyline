@@ -60,7 +60,20 @@ export default {
         async open(story) {
             this.story = story;
             this.$refs['modal'].open();
-            await this.fetchCode();
+
+            // Only the owner gets a code; the server refuses a shared campaign with a 401.
+            if (story.is_shared) {
+                return;
+            }
+
+            try {
+                await this.fetchCode();
+            } catch {
+                this.$refs['modal'].close();
+                this.$bus.$emit('toast', this.$t('share-campaign-code.failed'));
+                return;
+            }
+
             this.setUrl();
             this.setTimer();
             this.addCopyTippy();
@@ -70,7 +83,11 @@ export default {
             this.updatePercentage();
         },
         async updateReadOnly(id, checked) {
-            this.code = await this.codeRepository.update(this.story, checked);
+            try {
+                this.code = await this.codeRepository.update(this.story, checked);
+            } catch {
+                this.$bus.$emit('toast', this.$t('share-campaign-code.failed'));
+            }
         },
         updatePercentage() {
             if (this.code) {
