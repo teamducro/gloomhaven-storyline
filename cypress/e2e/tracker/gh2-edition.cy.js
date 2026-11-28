@@ -3,7 +3,11 @@ import utilities from "../utilities";
 describe('Gloomhaven edition', () => {
 
     it('It replaces Gloomhaven with the 2nd edition in the game switch', () => {
+        cy.visit('/tracker/#/settings');
+        cy.get('#gloomhaven-edition').should('contain', 'Applies to this campaign (Local Campaign) only');
+
         utilities.chooseEdition('gh2');
+        cy.get('.toast').should('contain', 'Now showing Gloomhaven 2nd Edition');
 
         cy.window().its('app.game').should('eq', 'gh2');
         cy.get('#gh-enabled').should('be.disabled');
@@ -25,6 +29,7 @@ describe('Gloomhaven edition', () => {
 
         utilities.chooseEdition('gh2');
         cy.window().its('app.game').should('eq', 'fh');
+        cy.contains('Now showing').should('not.exist');
         cy.visit('/tracker/#/party');
         cy.get('#character-BR2').should('exist');
         cy.get('#character-BR').should('not.exist');
@@ -123,24 +128,6 @@ describe('Gloomhaven edition', () => {
         cy.get('.items-to-add-dropdown').click();
         cy.get('li.add-character a > span:last-child').each(span => expect(span.text().trim()).not.to.be.empty);
         cy.get('li.add-character').contains('Bruiser').should('exist');
-    });
-
-    it('It tells which campaign the edition applies to', () => {
-        cy.visit('/tracker/#/settings');
-        cy.get('#gloomhaven-edition').should('contain', 'Applies to this campaign (Local Campaign) only');
-    });
-
-    it('It announces the edition switch', () => {
-        utilities.chooseEdition('gh2');
-        cy.get('.toast').should('contain', 'Now showing Gloomhaven 2nd Edition');
-    });
-
-    it('It does not announce the edition in other games', () => {
-        utilities.enableGame('fh');
-        utilities.switchGame('fh');
-        utilities.chooseEdition('gh2');
-        cy.window().its('app.game').should('eq', 'fh');
-        cy.contains('Now showing').should('not.exist');
     });
 
     it('It lists a class of both editions once, named after the campaign edition', () => {
