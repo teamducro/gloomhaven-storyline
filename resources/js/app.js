@@ -358,10 +358,11 @@ if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
         dsn: import.meta.env.MIX_SENTRY_DSN,
         release: 'gloomhaven-storyline@' + __APP_VERSION__,
         logErrors: false,
-        // Noise from in-app browsers, extensions, the browser's own service worker updates and offline requests
-        // (the tracker is offline-first and sync retries), not from our code.
-        ignoreErrors: ['Java object is gone', 'runtime.sendMessage', 'Failed to update the ServiceWorker', 'Network Error'],
-        denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//]
+        // Noise from in-app browsers, extensions and the browser's own service worker updates, not from our code.
+        ignoreErrors: ['Java object is gone', 'runtime.sendMessage', 'Failed to update the ServiceWorker'],
+        denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//],
+        // Offline requests are expected (offline-first, sync retries); online, a Network Error means the API is unreachable.
+        beforeSend: (event, hint) => navigator.onLine === false && hint.originalException?.message === 'Network Error' ? null : event,
     });
 }
 

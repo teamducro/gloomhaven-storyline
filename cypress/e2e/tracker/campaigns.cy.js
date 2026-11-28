@@ -331,6 +331,25 @@ describe('Campaigns', () => {
             cy.get('.toast').contains('Could not create a campaign code, try again later.');
             cy.get('.mdc-dialog--open').should('not.exist');
         });
+
+        it('It unticks read only again when saving it fails', () => {
+            // Given the share modal shows a code
+            const code = {code: 'ABC123', read_only: false, created_at: '2026-01-01T00:00:00Z', expires_at: '2099-01-01T00:00:00Z'};
+            cy.intercept('POST', '**/story-code/7', {body: {data: code}});
+            cy.intercept('PUT', '**/story-code/7', {statusCode: 500}).as('update');
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            visitWithStories({isPatron: false, stories: [ownedStory], campaignId: '_7'});
+            cy.contains('li', 'Doomed').contains('Share').click();
+            cy.get('.mdc-dialog--open').contains('ABC123');
+
+            // When read only is ticked and the server refuses it
+            cy.get('.mdc-dialog--open #read-only').check({force: true});
+            cy.wait('@update');
+
+            // Then a toast says so and the box is unticked again
+            cy.get('.toast').contains('Could not create a campaign code, try again later.');
+            cy.get('.mdc-dialog--open #read-only').should('not.be.checked');
+        });
     });
 
     describe('Syncing campaigns', () => {

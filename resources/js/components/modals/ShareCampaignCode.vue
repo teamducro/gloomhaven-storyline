@@ -85,9 +85,12 @@ export default {
             this.updatePercentage();
         },
         async updateReadOnly(id, checked) {
+            // Set first, so reverting on failure changes the checkbox's prop and unticks it
+            this.code.read_only = checked;
             try {
                 this.code = await this.codeRepository.update(this.story, checked);
             } catch {
+                this.code.read_only = !checked;
                 this.$bus.$emit('toast', this.$t('share-campaign-code.failed'));
             }
         },
