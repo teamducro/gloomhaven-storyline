@@ -120,20 +120,22 @@ describe('Party', () => {
     });
 
     it('It checks city events', () => {
+        // Given city event 50 in the deck
         cy.visit('/tracker/#/party');
-
         utilities.scrollTo('40%');
         cy.get('#city-events').parent().click();
         cy.get('[name="city-events"]').type('50');
         cy.get('.mdc-deprecated-list-item__text span').contains('50').click();
         utilities.closeModel();
+
+        // When it is removed from its badge without resolving it
         cy.get('.bedge').contains('50').should('be.visible').click();
         cy.get('.mdc-dialog__title').contains('City Event #50').should('be.visible');
-        cy.get('.mdc-dialog__content img[alt="Remove #50"]').should('not.exist');
-        cy.get('.mdc-dialog__content button').contains('A').click();
-        cy.wait(700); // removing is ignored while the flip animation runs
         cy.get('.mdc-dialog__content button img[alt="Remove #50"]').click();
+
+        // Then it leaves the deck and the event history
         cy.get('.bedge').contains('50').should('not.exist');
+        cy.get('#event-history').should('not.exist');
     });
 
     it('It can roll back city events', () => {
@@ -156,15 +158,9 @@ describe('Party', () => {
 
         utilities.scrollTo('35%');
         cy.get('#city-events-bedges .bedge').contains('10').click();
-        cy.get('.mdc-dialog__content img[alt="Remove #10"]').should('not.exist');
-        cy.get('.mdc-dialog__content button').contains('A').click();
-        cy.wait(700); // removing is ignored while the flip animation runs
         cy.get('.mdc-dialog__content button img[alt="Remove #10"]').click();
         cy.get('#city-events-bedges .bedge').contains('10').should('not.exist');
         cy.get('#city-events-bedges .bedge').contains('15').click();
-        cy.get('.mdc-dialog__content img[alt="Remove #15"]').should('not.exist');
-        cy.get('.mdc-dialog__content button').contains('A').click();
-        cy.wait(700); // removing is ignored while the flip animation runs
         cy.get('.mdc-dialog__content button img[alt="Remove #15"]').click();
         cy.get('#city-events-bedges .bedge').contains('15').should('not.exist');
 
@@ -366,7 +362,6 @@ describe('Party', () => {
         cy.visit('/tracker/#/party');
         utilities.scrollTo('35%');
         cy.get('#city-events-bedges .bedge').contains('10').click();
-        cy.get('.mdc-dialog__content img[alt="Remove #10"]').should('not.exist');
         cy.get('.mdc-dialog__content button').contains('A').click();
         cy.wait(700); // removing is ignored while the flip animation runs
         cy.get('.mdc-dialog__content button img[alt="Remove #10"]').click();

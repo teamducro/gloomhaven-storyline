@@ -41,6 +41,11 @@
                             <span class="mdc-button__ripple"></span>
                             <span class="mdc-button__label">{{ outcome }}</span>
                         </button>
+                        <button v-if="!appData.read_only && !viaDraw" @click="remove"
+                                class="mdc-button origin-left transform scale-90 mdc-button--raised">
+                            <span class="mdc-button__ripple"></span>
+                            <img width="26" :src="baseUrl+'/img/icons/remove-card.png'" :alt="'Remove #' + card.id"/>
+                        </button>
                     </div>
                     <div v-if="choice" class="mt-4 flex justify-between">
                         <button v-if="fromHistory" @click="flipped = !flipped"
@@ -89,6 +94,7 @@ export default {
             blur: false,
             removed: false,
             fromHistory: false,
+            viaDraw: false,
             preloadImage: new PreloadImage(),
         }
     },
@@ -117,6 +123,7 @@ export default {
             this.flipped = false;
             this.removed = false;
             this.fromHistory = !!card.fromHistory;
+            this.viaDraw = !!card.viaDraw;
             this.$refs['modal'].open();
             this.preloadImage.handle(this.card.images[1]);
         },
@@ -132,9 +139,9 @@ export default {
             this.animating = false;
         },
         remove() {
-            if (!this.removed && !this.animating && !this.fromHistory && this.choice) {
+            if (!this.removed && !this.animating && !this.fromHistory && (this.choice || !this.viaDraw)) {
                 this.removed = true;
-                this.$bus.$emit('remove-card', this.card);
+                this.$bus.$emit('remove-card', this.card, this.choice);
                 this.close();
             }
         },
