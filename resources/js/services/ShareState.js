@@ -17,28 +17,24 @@ export default class ShareState {
         ];
     }
 
-    loadNewLink(version, id, compressed) {
-        // version incompatible
-        if (this.version < version) {
+    // The campaign of a shared link, or false when the link is incompatible
+    decodeLink(version, id, compressed) {
+        if (this.version < version || this.compatibleIds.includes(id) === false) {
             return false;
         }
 
-        // local storage id incompatible
-        if (this.compatibleIds.includes(id) === false) {
-            return false;
-        }
+        return this.decodeNewLink(compressed);
+    }
 
+    importLink(id, decoded) {
         app.switchLocal(id);
-        const decoded = this.decodeNewLink(compressed);
-
-        // decoding failed
-        if (!decoded) {
-            return false;
-        }
-
         store.set(id, decoded);
+    }
 
-        return true;
+    // A fresh boot stores default scenarios and achievements, those aren't progress worth asking about
+    hasProgress(id) {
+        return Object.entries(store.get(id) || {}).some(([key, value]) => value !== null
+            && (/^(sheet|campaign-|character-|building-)/.test(key) || value.state === 'complete'));
     }
 
     loadOldLink() {
@@ -94,6 +90,11 @@ export default class ShareState {
         return `${this.url()}#/shared/${this.version}/${id}/${this.encode()}/${path}/${game}`;
     }
 
+    // Route of a pasted share link, e.g. '/shared/1/local/<data>/story/gh'
+    sharedPath(link) {
+        return link?.trim().match(/#(\/shared\/\d+\/[^/]+\/[^/]+.*)$/)?.[1] || null;
+    }
+
     encodeMap() {
         return {
             '"state":': '±st',
@@ -137,18 +138,24 @@ export default class ShareState {
         return compressed;
     }
 
+    // False for a truncated or corrupt link.
     decodeNewLink(compressed) {
-        let decompressed = LZString.decompressFromEncodedURIComponent(compressed)
-        collect(this.encodeMap()).each((search, replace) => {
-            const regEx = new RegExp(search, 'g');
-            decompressed = decompressed.replace(regEx, replace);
-        });
+        try {
+            let decompressed = LZString.decompressFromEncodedURIComponent(compressed);
+            if (!decompressed) {
+                return false;
+            }
 
-        if (decompressed) {
-            return JSON.parse(decompressed);
+            collect(this.encodeMap()).each((search, replace) => {
+                const regEx = new RegExp(search, 'g');
+                decompressed = decompressed.replace(regEx, replace);
+            });
+
+            const decoded = JSON.parse(decompressed);
+            return decoded && typeof decoded === 'object' && !Array.isArray(decoded) ? decoded : false;
+        } catch {
+            return false;
         }
-
-        return false;
     }
 
     decodeOldLink() {
