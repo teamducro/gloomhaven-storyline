@@ -69,22 +69,6 @@ describe('Seeker of Xorn bonus content', () => {
         cy.get('#scenarios').contains('#SoX1').should('be.visible');
     });
 
-    it('It adds City Event SoX1 to the deck when the Seeker of Xorn personal quest is chosen', () => {
-        // Given the pack is enabled
-        utilities.enableGame('sox');
-
-        // When the Seeker of Xorn personal quest is chosen
-        chooseSeekerOfXorn();
-
-        // Then City Event SoX1 is in the city deck, and opens as a credited card
-        cy.visit('/tracker/#/party');
-        cy.contains('#city-events-bedges .bedge', /^\s*SoX1\s*$/).click();
-        cy.get('h2').contains('City Event #SoX1');
-        cy.get('img[alt="City Event #SoX1"]').should('be.visible');
-        cy.contains('a', 'Fan-made bonus content by Morthai')
-            .should('have.attr', 'href', 'https://boardgamegeek.com/thread/2220121/seeker-xorn-bonus-content');
-    });
-
     it('It hides used bonus content when disabled, and restores it when enabled again', () => {
         // Given the pack was enabled, SoX1 shuffled in and the crypt completed
         utilities.enableGame('sox');
@@ -136,10 +120,21 @@ describe('Seeker of Xorn bonus content', () => {
         cy.contains('#party-achievements', 'Nobles’ Crypt');
     });
 
-    it('It unlocks the first bonus crypt with its party achievement and completes it', () => {
+    it('It adds City Event SoX1 when the personal quest is chosen, and unlocks the first bonus crypt with its party achievement and completes it', () => {
         // Given the pack is enabled and the Seeker of Xorn personal quest is chosen
         utilities.enableGame('sox');
         chooseSeekerOfXorn();
+
+        // Then City Event SoX1 is in the city deck, and opens as a credited card
+        cy.visit('/tracker/#/party');
+        cy.contains('#city-events-bedges .bedge', /^\s*SoX1\s*$/).click();
+        cy.get('h2').contains('City Event #SoX1');
+        cy.get('img[alt="City Event #SoX1"]').should('be.visible');
+        cy.contains('a', 'Fan-made bonus content by Morthai')
+            .should('have.attr', 'href', 'https://boardgamegeek.com/thread/2220121/seeker-xorn-bonus-content');
+        utilities.closeModel();
+
+        // And the first bonus crypt is a scenario that is not unlocked yet
         cy.visit('/tracker/#/scenarios');
         cy.get('#scenarios').contains('#SoX1').should('be.visible');
         cy.get('#scenarios').contains('Nobles’ Crypt').should('not.exist');
