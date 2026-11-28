@@ -2,16 +2,17 @@ import utilities from "../utilities";
 
 describe('Info', () => {
 
-    it('It loads the info page', () => {
+    it('It loads the info page with a github link and a decoded email', () => {
+        // Given
         cy.visit('/tracker/#/info');
 
+        // When / Then
         cy.get('#info').within(() => {
             cy.contains('Play Gloomhaven with a storyline tracker');
+            cy.get('.mdc-button').first().parent('a').should(($button) => {
+                expect($button).attr('href', 'https://github.com/teamducro/gloomhaven-storyline');
+            });
         });
-    });
-
-    it('It decode the email', () => {
-        cy.visit('/tracker/#/info');
 
         utilities.scrollTo('600');
         cy.get('#info').within(() => {
@@ -21,16 +22,6 @@ describe('Info', () => {
                 .should(($link) => {
                     expect($link).attr('href', 'mailto:support@gloomhaven-storyline.com');
                 });
-        });
-    });
-
-    it('It has a github link', () => {
-        cy.visit('/tracker/#/info');
-
-        cy.get('#info').within(() => {
-            cy.get('.mdc-button').first().parent('a').should(($button) => {
-                expect($button).attr('href', 'https://github.com/teamducro/gloomhaven-storyline');
-            });
         });
     });
 
