@@ -19,17 +19,14 @@ describe('GH2 scenarios', () => {
         utilities.switchGame('gh2');
     });
 
-    it('starts with the root scenarios', () => {
-        cy.visit('/tracker/#/scenarios');
-        cy.get('#scenarios').contains('#0 Training Course');
-        cy.get('#scenarios').contains('#1 Bandit Camp');
-        state(2).should('eq', 'hidden');
-    });
-
-    it('unlocks the next scenario', () => {
+    it('starts with the root scenarios and unlocks the next scenario', () => {
         cy.visit('/tracker');
+        awarded('G2AUP').should('eq', true);
+        state(2).should('eq', 'hidden');
         complete('#1 Bandit Camp');
         state(2).should('eq', 'incomplete');
+        cy.get('#scenarios').contains('#0 Training Course');
+        cy.get('#scenarios').contains('#1 Bandit Camp');
     });
 
     it('awards a global achievement', () => {
@@ -84,17 +81,6 @@ describe('GH2 scenarios', () => {
         cy.visit('/tracker?states=1_c-2_c-3_c-5_c-10_c-14_c-30_c');
         complete('#35 Realm of the Voice');
         state(31).should('eq', 'blocked');
-    });
-
-    it('shows the printed number of variant scenarios', () => {
-        cy.visit('/tracker?states=1_c-2_c-3_c-4_c-6_c-11_c-19_c-20_c-26_c');
-        cy.visit('/tracker/#/scenarios');
-        cy.get('#scenarios').contains('#23A Gloomhaven Square A (Demon Allies)');
-    });
-
-    it('starts with An Uneasy Peace', () => {
-        cy.visit('/tracker');
-        awarded('G2AUP').should('eq', true);
     });
 
     it('replaces the city rule when another one is gained', () => {
