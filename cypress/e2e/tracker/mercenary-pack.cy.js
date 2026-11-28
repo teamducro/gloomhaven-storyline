@@ -6,28 +6,9 @@ describe('Mercenary Pack', () => {
         utilities.enableGame('mp');
     });
 
-    it('It completes a Mercenary Pack solo scenario and unlocks its reward item', () => {
-        // Unlock Anaphi so her name (not just her icon) shows up in the add-character dropdown.
-        cy.visit('/tracker/#/party');
-        utilities.scrollTo('100%', true);
-        cy.get('#character-AN').click();
-
-        // Adding her to the party also satisfies the solo scenario's unlock check.
-        cy.visit('/tracker/#/characters');
-        utilities.openCharacter('Anaphi');
-        utilities.scrollTo('60%');
-
-        cy.get('span').contains('A Harrowing Deal').click();
-        cy.get('#scenario-content label').contains('Complete').click();
-        utilities.closeModel();
-
-        // The reward item is merged into the current game's item pool and unlocked automatically.
-        cy.visit('/tracker/#/items');
-        cy.get('#items').contains('Ribbon of Friendship');
-    });
-
-    it('It shows the other Mercenary Pack characters\' solo scenario reward items in the items list', () => {
+    it('It shows the Mercenary Pack characters\' solo scenario reward items in the items list', () => {
         const characters = [
+            {code: 'AN', name: 'Anaphi', scenario: 'A Harrowing Deal', items: ['Ribbon of Friendship']},
             {code: 'SA', name: 'Satha', scenario: 'Horns in the Night', items: ['Crest of Frosthaven']},
             {code: 'CA', name: 'Cassandra', scenario: 'Escape from Corruption', items: ['Basin of Prophecy A', 'Basin of Prophecy B']},
             {code: 'HA', name: 'Hail', scenario: 'Major Annoyance', items: ['No Nonsense Boots']},
@@ -109,15 +90,14 @@ describe('Mercenary Pack', () => {
 
 describe('Mercenary Pack default', () => {
 
-    it('It is off by default, listed under the smaller expansions', () => {
+    it('It is off by default, and on when the campaign plays a Mercenary Pack class', () => {
+        // Given the default settings
         cy.visit('/tracker/#/settings');
         cy.contains('h2', 'Smaller expansions');
         cy.get('#packs-enabled #mp-enabled').should('not.be.checked');
         cy.get('#packs-enabled #cq-enabled').should('not.be.checked');
-    });
 
-    it('It is on by default when the campaign plays a Mercenary Pack class', () => {
-        cy.visit('/tracker/#/settings');
+        // When the campaign plays a Mercenary Pack class
         cy.window().then((win) => {
             const data = JSON.parse(win.localStorage.getItem(win.app.campaignId)) || {};
             data['character-mp-test'] = {uuid: 'mp-test', id: 'AN'};
@@ -125,6 +105,7 @@ describe('Mercenary Pack default', () => {
         });
         cy.reload();
 
+        // Then
         cy.get('#mp-enabled').should('be.checked');
     });
 });
