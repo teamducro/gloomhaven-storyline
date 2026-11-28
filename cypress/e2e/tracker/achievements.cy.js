@@ -44,6 +44,15 @@ describe('Achievements', () => {
             let a = achievements.firstWhere('id', 'PTVC');
             expect(a.awarded).false;
         });
+    });
+
+    it('It regains a lost achievement when a scenario is undone', () => {
+        cy.visit('/tracker/?groups=CR_GCRM&states=1_c-2_c-3_c-4_i-7_c-8_c-9_b-13_i-14_c-16_c-18_i-20_c-24_c-25_i-28_r-30_c-32_c-33_i-40_r-42_c');
+
+        utilities.achievements().then((achievements) => {
+            let a = achievements.firstWhere('id', 'PTVC');
+            expect(a.awarded).false;
+        });
 
         utilities.incompleteScenario(42);
 

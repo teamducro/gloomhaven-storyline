@@ -103,6 +103,7 @@ describe('Scenario list', () => {
     it('It opens a scenario with a 2x sticker in the list and shows its monsters', () => {
         cy.visit('/tracker/#/scenarios');
 
+        utilities.assertTableCount('scenarios', 113);
         cy.get('#scenarios img[src$="/img/scenarios/gh/1@2x.webp"]').should('exist');
 
         cy.get('td').contains('#1 Black Barrow').click({ scrollBehavior: 'center' });
