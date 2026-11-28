@@ -41,7 +41,10 @@
                             <span class="mdc-button__ripple"></span>
                             <span class="mdc-button__label">{{ outcome }}</span>
                         </button>
-                        <button v-if="!appData.read_only && !viaDraw" @click="remove"
+                    </div>
+                    <!-- own row: GH2e cards have up to 4 outcomes, and remove is not one of them -->
+                    <div v-if="!choice && !appData.read_only && !viaDraw" class="mt-2 flex justify-end">
+                        <button @click="remove"
                                 class="mdc-button origin-left transform scale-90 mdc-button--raised">
                             <span class="mdc-button__ripple"></span>
                             <img width="26" :src="baseUrl+'/img/icons/remove-card.png'" :alt="'Remove #' + card.id"/>
