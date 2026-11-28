@@ -199,6 +199,7 @@ export default {
     "Download": "Download",
     "share-campaign-code": {
         "not-allowed": "You are not the owner of this campaign, you can't share it with others.",
+        "failed": "Could not create a campaign code, try again later.",
         "1": "Share the following campaign code with your party members to enable progress sync across all your devices!",
         "2": "Valid until",
         "3": "The code is valid for one week.",
