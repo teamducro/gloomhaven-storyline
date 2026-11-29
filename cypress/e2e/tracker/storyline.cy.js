@@ -502,6 +502,7 @@ describe('Storyline', () => {
         cy.visit('/tracker/#/story');
         utilities.completeScenario(1);
         cy.get('.mdc-dialog--open').should('not.exist');
+        cy.window().then((win) => cy.spy(win.app.$bus, '$emit').as('emit'));
 
         // When switching to Frosthaven without a reload and completing scenario 113
         utilities.switchGame('fh', false);
@@ -509,7 +510,7 @@ describe('Storyline', () => {
 
         // Then it's complete, without an error or a lookup of the rope as an achievement
         utilities.isNodeComplete(113);
-        cy.contains('Something went wrong').should('not.exist');
+        cy.get('@emit').should('not.have.been.calledWith', 'toast', 'Something went wrong, please refresh and try again.');
     });
 
 });
