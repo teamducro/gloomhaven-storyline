@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "获得30金币和队伍成就：“投机者”。将城市事件84加入牌库"
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "“Scroll of Haste”（道具 159）"
     },
@@ -306,7 +309,7 @@ export default {
         "name": "获得5金币"
     },
     "jotl-8": {
-        "name": "承受3点伤害，并获得{POISON,"
+        "name": "承受3点伤害，并获得{POISON}"
     },
     "jotl-9": {
         "name": "获得5金币"
@@ -423,7 +426,7 @@ export default {
         "name": "“Woven Plate Armor”（道具 23）"
     },
     "cs-30": {
-        "name": "“Boneclad Shawl（道具 25）"
+        "name": "“Boneclad Shawl”（道具 25）"
     },
     "cs-31": {
         "name": "“Drakes Blood”（道具 59）"
@@ -441,7 +444,7 @@ export default {
         "name": "“Curseblood Blade”（道具 36）"
     },
     "cs-36": {
-        "name": "10经验，并获得{INVSIBLE}"
+        "name": "10经验，并获得{INVISIBLE}"
     },
     "cs-37": {
         "name": "“Draining Greaves”（道具 15）"

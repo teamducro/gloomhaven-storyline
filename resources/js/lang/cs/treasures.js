@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "Získáváš 30 zlaťáků a úspěch družiny „Opportunists“. Přidej do balíčku městskou událost 84."
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "„Scroll of Haste“ (předmět 159)"
     },
@@ -306,7 +309,7 @@ export default {
         "name": "Získáváš 5 zlaťáků."
     },
     "jotl-8": {
-        "name": "Utrpíš 3 zranění, získáš {POISON,"
+        "name": "Utrpíš 3 zranění, získáš {POISON}"
     },
     "jotl-9": {
         "name": "Získáváš 5 zlaťáků."
@@ -441,7 +444,7 @@ export default {
         "name": "„Curseblood Blade“ (předmět 36)"
     },
     "cs-36": {
-        "name": "Získáváš 10 zkušeností a {INVSIBLE}."
+        "name": "Získáváš 10 zkušeností a {INVISIBLE}."
     },
     "cs-37": {
         "name": "„Draining Greaves“ (předmět 15)"

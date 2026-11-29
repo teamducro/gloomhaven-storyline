@@ -272,8 +272,8 @@ export default {
     "fc-91": {
         "name": "Gain 30 gold and Party Achievement: “Opportunists” Add City Event 84 to the deck",
     },
-    "fc-93": {
-        "name": "Gain “Scroll of Haste” (Item 159)",
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
     },
     "fc-93": {
         "name": "“Scroll of Haste” (Item 159)",
@@ -309,7 +309,7 @@ export default {
         "name": "Gain 5 gold"
     },
     "jotl-8": {
-        "name": "Suffer 3 damage, gain {POISON,"
+        "name": "Suffer 3 damage, gain {POISON}"
     },
     "jotl-9": {
         "name": "Gain 5 gold"
@@ -426,7 +426,7 @@ export default {
         "name": "“Woven Plate Armor” (Item 23)"
     },
     "cs-30": {
-        "name": "“Boneclad Shawl (Item 25)"
+        "name": "“Boneclad Shawl” (Item 25)"
     },
     "cs-31": {
         "name": "“Drake's Blood” (Item 59)"
@@ -444,7 +444,7 @@ export default {
         "name": "“Curseblood Blade” (Item 36)"
     },
     "cs-36": {
-        "name": "10 experience, gain {INVSIBLE}"
+        "name": "10 experience, gain {INVISIBLE}"
     },
     "cs-37": {
         "name": "“Draining Greaves” (Item 15)"

@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Verstecktes Geschwür"
+        "name": "Verstecktes Geschwür",
+        "rewards": [
+            "Je 20 Erfahrung"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "Spukkammer",
         "rewards": [
-            "Erhaltet je 1 ✔"
+            "Erhaltet je 2 ✔"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "Die Todesmeile",
         "rewards": [
             "Erhaltet insgesamt 3 {LUMBER}",
-            "Erhaltet insgesamt 3 {METAL}",
+            "Erhaltet insgesamt 3 {HIDE}",
             "Erhaltet den Gegenstandsplan “Sammellinsen” (Gegenstand 67)"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "Schneesturminsel",
         "rewards": [
-            "Erhaltet je 10 Gold",
+            "Erhaltet je 10 Erfahrung",
             "Erhaltet insgesamt 2 {METAL}"
         ]
     },
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "je 10 Erfahrung",
-            "+1 Wohlstand"
+            "je 10 Erfahrung"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Persönliche Quest „Protect and Serve“",
         "rewards": [
-            "“Blazing Boots” (Gegenstand 90)",
             "+1 Ansehen"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Persönliche Quest „Protect and Serve“",
         "rewards": [
             "Schaltet Umschlag {BM} frei",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Persönliche Quest „Natural Selection“",
         "rewards": [
             "Schaltet Umschlag {LU} frei"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (Gegenstand 41)"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Persönliche Quest „Brutal Enforcer“"
     },
     "cs-RM2": {

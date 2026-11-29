@@ -100,8 +100,10 @@ export default class ScenarioRepository {
             || scenario.achievements_from_treasures.has(id)
             || this.scenarioCompletedService.hasHandler(scenario);
 
-        this.processAchievementsFromTreasures(scenario, id, checked);
-        this.scenarioCompletedService.complete(scenario, checked);
+        // Only a treasure that grants an achievement can meet a completion rule (FC 107's treasure 90)
+        if (this.processAchievementsFromTreasures(scenario, id, checked)) {
+            this.scenarioCompletedService.complete(scenario, checked);
+        }
 
         if (reloadScenarios) {
             this.scenarioValidator.validate();

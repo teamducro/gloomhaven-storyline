@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Hidden Tumor"
+        "name": "Hidden Tumor",
+        "rewards": [
+            "Po 20 pkt. doświadczenia dla każdego"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "Nawiedzona krypta",
         "rewards": [
-            "Po 1 ✔ dla każdego"
+            "Po 2 ✔ dla każdego"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "Martwa mila",
         "rewards": [
             "Otrzymujecie wspólnie 3 {LUMBER}",
-            "Otrzymujecie wspólnie 3 {METAL}",
+            "Otrzymujecie wspólnie 3 {HIDE}",
             "Schemat „Converging Lenses” (przedmiot 67)"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "Wyspa Zamieci",
         "rewards": [
-            "Po 10 szt. złota dla każdego",
+            "Po 10 pkt. doświadczenia dla każdego",
             "Otrzymujecie wspólnie 2 {METAL}"
         ]
     },
@@ -2216,12 +2219,12 @@ export default {
             [
                 "Otrzymujecie wspólnie 10 szt. złota",
                 "Otrzymujecie wspólnie 2 {LUMBER}",
-                "“Trójgraniasty Kapelusz” 195"
+                "“Trójgraniasty Kapelusz” (przedmiot 195)"
             ],
             [
                 "Otrzymujecie wspólnie 10 szt. złota",
                 "Otrzymujecie wspólnie 2 {LUMBER}",
-                "“Trójgraniasty Kapelusz” 195",
+                "“Trójgraniasty Kapelusz” (przedmiot 195)",
                 "+1 do dobrobytu"
             ]
         ]
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "Po 10 pkt. doświadczenia dla każdego",
-            "+1 do dobrobytu"
+            "Po 10 pkt. doświadczenia dla każdego"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Cel życiowy „Protect and Serve”",
         "rewards": [
-            "„Blazing Boots” (przedmiot 90)",
             "+1 do reputacji"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Cel życiowy „Protect and Serve”",
         "rewards": [
             "Otwórz kopertę {BM}",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Cel życiowy „Natural Selection”",
         "rewards": [
             "Otwórz kopertę {LU}"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "„Spirit Libation” (przedmiot 41)"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Cel życiowy „Brutal Enforcer”"
     },
     "cs-RM2": {

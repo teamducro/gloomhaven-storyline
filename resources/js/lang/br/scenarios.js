@@ -223,7 +223,7 @@ export default {
         "name": "Muralhas de Gloomhaven A",
         "rewards": [
             "30 moedas de ouro para cada personagem",
-            "5 de reputação",
+            "-5 de reputação",
             "-2 de prosperidade",
             "Adicionem o Evento de Cidade 79 ao baralho"
         ],
@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Hidden Tumor"
+        "name": "Hidden Tumor",
+        "rewards": [
+            "20 pontos de experiência para cada personagem"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "Ganhe 1 ✔ para cada personagem"
+            "Ganhe 2 ✔ para cada personagem"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "Ganhe 3 {LUMBER} coletivos",
-            "Ganhe 3 {METAL} coletivos",
+            "Ganhe 3 {HIDE} coletivos",
             "Ganhe o projeto de “Converging Lenses” (Item 67)"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "Ganhe 10 moedas de ouro para cada personagem",
+            "Ganhe 10 pontos de experiência para cada personagem",
             "Ganhe 2 {METAL} coletivos"
         ]
     },
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 pontos de experiência para cada personagem",
-            "+1 de prosperidade"
+            "10 pontos de experiência para cada personagem"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Missão pessoal “Protect and Serve”",
         "rewards": [
-            "“Blazing Boots” (Item 90)",
             "+1 de reputação"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Missão pessoal “Protect and Serve”",
         "rewards": [
             "Desbloqueiem o envelope {BM}",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Missão pessoal “Natural Selection”",
         "rewards": [
             "Desbloqueiem o envelope {LU}"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (Item 41)"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Missão pessoal “Brutal Enforcer”"
     },
     "cs-RM2": {

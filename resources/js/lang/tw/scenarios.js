@@ -223,7 +223,7 @@ export default {
         "name": "幽港堡壘 A",
         "rewards": [
             "每人 30 金幣",
-            "5 聲望",
+            "-5 聲望",
             "-2 繁榮度",
             "將城市事件 79 加入牌堆"
         ],
@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "隱密腫塊"
+        "name": "隱密腫塊",
+        "rewards": [
+            "每人 20 經驗值"
+        ]
     },
     "jotl-9": {
         "name": "爆裂進化",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "每人獲得 1 ✔"
+            "每人獲得 2 ✔"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "全隊獲得 3 {LUMBER}",
-            "全隊獲得 3 {METAL}",
+            "全隊獲得 3 {HIDE}",
             "獲得「Converging Lenses」設計圖（道具 67）"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "每人獲得 10 金幣",
+            "每人獲得 10 經驗值",
             "全隊獲得 2 {METAL}"
         ]
     },
@@ -2216,12 +2219,12 @@ export default {
             [
                 "全隊獲得 10 金幣",
                 "全隊獲得 2 {LUMBER}",
-                "獲得「Tri-Corner Hat」 195"
+                "獲得「Tri-Corner Hat」（道具 195）"
             ],
             [
                 "全隊獲得 10 金幣",
                 "全隊獲得 2 {LUMBER}",
-                "獲得「Tri-Corner Hat」 195",
+                "獲得「Tri-Corner Hat」（道具 195）",
                 "獲得 1 繁榮度"
             ]
         ]
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "每人 10 經驗值",
-            "+1 繁榮度"
+            "每人 10 經驗值"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "「Protect and Serve」個人任務",
         "rewards": [
-            "「Blazing Boots」（道具 90）",
             "+1 聲望"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "「Protect and Serve」個人任務",
         "rewards": [
             "解鎖信封 {BM}",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "「Natural Selection」個人任務",
         "rewards": [
             "解鎖信封 {LU}"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "「Spirit Libation」（道具 41）"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "「Brutal Enforcer」個人任務"
     },
     "cs-RM2": {

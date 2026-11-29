@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "Ottieni 30 monete d'oro e il Traguardo di Gruppo: “Opportuniste”. Aggiungi l'Evento di Città 84 al mazzo"
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "“Scroll of Haste” (Oggetto 159)"
     },
@@ -306,7 +309,7 @@ export default {
         "name": "Ottieni 5 monete d'oro"
     },
     "jotl-8": {
-        "name": "Subisci 3 danni, ottieni {POISON,"
+        "name": "Subisci 3 danni, ottieni {POISON}"
     },
     "jotl-9": {
         "name": "Ottieni 5 monete d'oro"
@@ -441,7 +444,7 @@ export default {
         "name": "“Curseblood Blade” (Oggetto 36)"
     },
     "cs-36": {
-        "name": "10 punti esperienza, ottieni {INVSIBLE}"
+        "name": "10 punti esperienza, ottieni {INVISIBLE}"
     },
     "cs-37": {
         "name": "“Draining Greaves” (Oggetto 15)"

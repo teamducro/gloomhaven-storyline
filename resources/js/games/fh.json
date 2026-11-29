@@ -608,6 +608,7 @@
                 49
             ],
             "links_to": [
+                21,
                 32
             ],
             "linked_from": [
@@ -788,7 +789,7 @@
                 9
             ],
             "rewards": [
-                "Gain 1 ✔ each"
+                "Gain 2 ✔ each"
             ],
             "loot": {
                 "coins": 10,
@@ -1715,7 +1716,7 @@
             ],
             "rewards": [
                 "Gain 3 collective {LUMBER}",
-                "Gain 3 collective {METAL}",
+                "Gain 3 collective {HIDE}",
                 "Gain “Converging Lenses” (Item 67) blueprint"
             ],
             "loot": {
@@ -2224,7 +2225,7 @@
                 40
             ],
             "rewards": [
-                "Gain 10 gold each",
+                "Gain 10 experience each",
                 "Gain 2 collective {METAL}"
             ],
             "loot": {
@@ -5816,12 +5817,12 @@
                 [
                     "Gain 10 collective gold",
                     "Gain 2 collective {LUMBER}",
-                    "Gain “Tri-Corner Hat” 195"
+                    "Gain “Tri-Corner Hat” (Item 195)"
                 ],
                 [
                     "Gain 10 collective gold",
                     "Gain 2 collective {LUMBER}",
-                    "Gain “Tri-Corner Hat” 195",
+                    "Gain “Tri-Corner Hat” (Item 195)",
                     "Gain 1 prosperity"
                 ]
             ],

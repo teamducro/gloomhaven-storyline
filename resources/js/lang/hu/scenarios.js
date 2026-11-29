@@ -223,7 +223,7 @@ export default {
         "name": "Városfal A",
         "rewards": [
             "30 arany mindenkinek",
-            "5 hírnév",
+            "-5 hírnév",
             "-2 Városfejlettség",
             "Adjátok a 79-es Városi eseményt a paklihoz"
         ],
@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Hidden Tumor"
+        "name": "Hidden Tumor",
+        "rewards": [
+            "20 tapasztalati pont mindenkinek"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "1 ✔ mindenkinek"
+            "2 ✔ mindenkinek"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "Szerezzetek 3 közös {LUMBER} erőforrást",
-            "Szerezzetek 3 közös {METAL} erőforrást",
+            "Szerezzetek 3 közös {HIDE} erőforrást",
             "Szerezd meg: „Converging Lenses” Tervrajz (Felszerelés 67)"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "10 arany mindenkinek",
+            "10 tapasztalati pont mindenkinek",
             "Szerezzetek 2 közös {METAL} erőforrást"
         ]
     },
@@ -2216,12 +2219,12 @@ export default {
             [
                 "10 arany közösen",
                 "Szerezzetek 2 közös {LUMBER} erőforrást",
-                "Szerezd meg: „Tri-Corner Hat” 195"
+                "Szerezd meg: „Tri-Corner Hat” (Felszerelés 195)"
             ],
             [
                 "10 arany közösen",
                 "Szerezzetek 2 közös {LUMBER} erőforrást",
-                "Szerezd meg: „Tri-Corner Hat” 195",
+                "Szerezd meg: „Tri-Corner Hat” (Felszerelés 195)",
                 "+1 Városfejlettség"
             ]
         ]
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 tapasztalati pont mindenkinek",
-            "+1 Városfejlettség"
+            "10 tapasztalati pont mindenkinek"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "„Protect and Serve” életcél",
         "rewards": [
-            "„Blazing Boots” (Felszerelés 90)",
             "+1 hírnév"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "„Protect and Serve” életcél",
         "rewards": [
             "Old fel a {BM} borítékot",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "„Natural Selection” életcél",
         "rewards": [
             "Old fel a {LU} borítékot"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "„Spirit Libation” (Felszerelés 41)"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "„Brutal Enforcer” életcél"
     },
     "cs-RM2": {

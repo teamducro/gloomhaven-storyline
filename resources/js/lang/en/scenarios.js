@@ -223,7 +223,7 @@ export default {
         "name": "Gloomhaven Battlements A",
         "rewards": [
             "30 gold each",
-            "5 reputation",
+            "-5 reputation",
             "-2 prosperity",
             "Add City Event 79 to the deck"
         ],
@@ -1066,6 +1066,9 @@ export default {
     },
     "jotl-8": {
         "name": "Hidden Tumor",
+        "rewards": [
+            "20 experience each"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "Gain 1 ✔ each"
+            "Gain 2 ✔ each"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "Gain 3 collective {LUMBER}",
-            "Gain 3 collective {METAL}",
+            "Gain 3 collective {HIDE}",
             "Gain “Converging Lenses” (Item 67) blueprint"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "Gain 10 gold each",
+            "Gain 10 experience each",
             "Gain 2 collective {METAL}"
         ]
     },
@@ -2216,12 +2219,12 @@ export default {
             [
                 "Gain 10 collective gold",
                 "Gain 2 collective {LUMBER}",
-                "Gain “Tri-Corner Hat” 195"
+                "Gain “Tri-Corner Hat” (Item 195)"
             ],
             [
                 "Gain 10 collective gold",
                 "Gain 2 collective {LUMBER}",
-                "Gain “Tri-Corner Hat” 195",
+                "Gain “Tri-Corner Hat” (Item 195)",
                 "Gain 1 prosperity"
             ]
         ]
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 experience each",
-            "+1 prosperity"
+            "10 experience each"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "“Protect and Serve” personal quest",
         "rewards": [
-            "“Blazing Boots” (Item 90)",
             "+1 reputation"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "“Protect and Serve” personal quest",
         "rewards": [
             "Unlock Envelope {BM}",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "“Natural Selection” personal quest",
         "rewards": [
             "Unlock Envelope {LU}"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (Item 41)"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "“Brutal Enforcer” personal quest",
     },
     "cs-RM2": {

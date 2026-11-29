@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "Ganha 30 moedas de ouro e a conquista do grupo “Opportunists”. Adiciona o Evento de Cidade 84 ao baralho"
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "“Scroll of Haste” (Item 159)"
     },
@@ -306,7 +309,7 @@ export default {
         "name": "Ganha 5 moedas de ouro"
     },
     "jotl-8": {
-        "name": "Sofre 3 de dano, recebe {POISON,"
+        "name": "Sofre 3 de dano, recebe {POISON}"
     },
     "jotl-9": {
         "name": "Ganha 5 moedas de ouro"
@@ -441,7 +444,7 @@ export default {
         "name": "“Curseblood Blade” (Item 36)"
     },
     "cs-36": {
-        "name": "10 de experiência, recebe {INVSIBLE}"
+        "name": "10 de experiência, recebe {INVISIBLE}"
     },
     "cs-37": {
         "name": "“Draining Greaves” (Item 15)"

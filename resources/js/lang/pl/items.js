@@ -973,7 +973,7 @@ export default {
     },
     "jotl-28": {
         "name": "Zapchlona Derka",
-        "source": "Nagroda w {SCENARIO 8}\nNagroda w {SCENARIO 12}",
+        "source": "Nagroda w {SCENARIO 11}\nNagroda w {SCENARIO 12}",
         "desc": "Na potrzeby wyboru celu przez wrogów uznaje się, że twoja inicjatywa wynosi 99.",
         "faq": "Przedmiot nie zmienia faktycznie inicjatywy postaci, więc nie wpływa na inicjatywę jej przywołańców. Zmienia jedynie sposób, w jaki potwory traktują postać podczas wyboru celu."
     },

@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "Szerezz 30 aranyat és csapateredményt: „Opportunists”. Add a 84-es városi eseményt a pakliba"
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "„Scroll of Haste” (Felszerelés 159)"
     },
@@ -306,7 +309,7 @@ export default {
         "name": "Szerezz 5 aranyat"
     },
     "jotl-8": {
-        "name": "Szenvedj el 3 sebzést, kapd meg a {POISON,"
+        "name": "Szenvedj el 3 sebzést, kapd meg a {POISON}"
     },
     "jotl-9": {
         "name": "Szerezz 5 aranyat"
@@ -423,7 +426,7 @@ export default {
         "name": "„Woven Plate Armor” (Felszerelés 23)"
     },
     "cs-30": {
-        "name": "“Boneclad Shawl (Felszerelés 25)"
+        "name": "“Boneclad Shawl” (Felszerelés 25)"
     },
     "cs-31": {
         "name": "„Drake's Blood” (Felszerelés 59)"
@@ -441,7 +444,7 @@ export default {
         "name": "„Curseblood Blade” (Felszerelés 36)"
     },
     "cs-36": {
-        "name": "10 tapasztalati pont, kapd meg a {INVSIBLE} állapotot"
+        "name": "10 tapasztalati pont, kapd meg a {INVISIBLE} állapotot"
     },
     "cs-37": {
         "name": "„Draining Greaves” (Felszerelés 15)"

@@ -223,7 +223,7 @@ export default {
         "name": "幽暗港城垛 A",
         "rewards": [
             "每人获得30金币",
-            "声望+5",
+            "声望-5",
             "繁荣-2",
             "将城市事件79加入牌库"
         ],
@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Hidden Tumor"
+        "name": "Hidden Tumor",
+        "rewards": [
+            "每人获得20经验"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "幽魂墓室",
         "rewards": [
-            "每人获得1 ✔"
+            "每人获得2 ✔"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "死亡一英里",
         "rewards": [
             "共同获得3个{LUMBER}",
-            "共同获得3个{METAL}",
+            "共同获得3个{HIDE}",
             "获得“会聚透镜”设计图（道具 67）"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "暴雪孤岛",
         "rewards": [
-            "每人获得10金币",
+            "每人获得10经验",
             "共同获得2个{METAL}"
         ]
     },
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "每人获得10经验",
-            "繁荣+1"
+            "每人获得10经验"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "“Protect and Serve”个人任务",
         "rewards": [
-            "“Blazing Boots”（道具 90）",
             "声望+1"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "“Protect and Serve”个人任务",
         "rewards": [
             "解锁信封{BM}",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "“Natural Selection”个人任务",
         "rewards": [
             "解锁信封{LU}"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation”（道具 41）"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "“Brutal Enforcer”个人任务"
     },
     "cs-RM2": {

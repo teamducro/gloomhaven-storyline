@@ -67,8 +67,7 @@
                 2
             ],
             "rewards": [
-                "10 experience each",
-                "+1 prosperity"
+                "10 experience each"
             ],
             "monsters": [
                 "giant-viper",
@@ -380,7 +379,6 @@
                 9
             ],
             "rewards": [
-                "“Remote Beetle” (Item 88)",
                 "15 experience each"
             ],
             "monsters": [
@@ -404,9 +402,6 @@
             ],
             "linked_from": [
                 12
-            ],
-            "treasures": [
-                34
             ],
             "rewards": [
                 "15 gold each",
@@ -434,7 +429,7 @@
                 15
             ],
             "treasures": [
-                6
+                34
             ],
             "rewards": [
                 "10 gold each",
@@ -467,6 +462,7 @@
                 10
             ],
             "treasures": [
+                6,
                 19,
                 43
             ],
@@ -977,7 +973,6 @@
                 34
             ],
             "rewards": [
-                "“Blazing Boots” (Item 90)",
                 "+1 reputation"
             ],
             "cards": [
@@ -994,7 +989,7 @@
         {
             "id": 34,
             "game": "cs",
-            "name": "Great Oak Escape",
+            "name": "Great Oak Rescue",
             "coordinates": {},
             "pages": [
                 "cs/1/49",
@@ -1124,7 +1119,7 @@
         {
             "id": 38,
             "game": "cs",
-            "name": "Alters of Confusion",
+            "name": "Altars of Confusion",
             "coordinates": {},
             "pages": [
                 "cs/1/53",
@@ -1837,7 +1832,7 @@
         {
             "id": 65,
             "game": "cs",
-            "name": "Glowing Crystals",
+            "name": "Beyond the Grave",
             "coordinates": {},
             "is_side": true,
             "solo": "SP",
@@ -1928,6 +1923,7 @@
             "name": "Hive Guardian",
             "coordinates": {},
             "is_side": true,
+            "solo": "AA",
             "pages": [
                 "cs/3/9",
                 "cs/3/10"
@@ -2023,6 +2019,7 @@
             "name": "Magnum Opus",
             "coordinates": {},
             "is_side": true,
+            "solo": "QA",
             "pages": [
                 "cs/3/23",
                 "cs/3/24"
@@ -2041,7 +2038,7 @@
         {
             "id": "RM1",
             "game": "cs",
-            "name": "Mind your Manners",
+            "name": "Mind Your Manners",
             "coordinates": {},
             "is_side": true,
             "pages": [
@@ -2049,6 +2046,9 @@
                 "cs/3/30"
             ],
             "requirements": "“Brutal Enforcer” personal quest",
+            "links_to": [
+                "RM2"
+            ],
             "chapter_id": 14,
             "monsters": [
                 "bandit-archer",
@@ -2061,14 +2061,16 @@
         {
             "id": "RM2",
             "game": "cs",
-            "name": "Sinking Kingdom",
+            "name": "Sinking Kingpin",
             "coordinates": {},
-            "is_side": true,
             "pages": [
                 "cs/3/31",
                 "cs/3/32"
             ],
             "requirements": "“Brutal Enforcer” personal quest",
+            "linked_from": [
+                "RM1"
+            ],
             "chapter_id": 14,
             "rewards": [
                 "“Brutal Enforcer” quest complete",
@@ -2095,6 +2097,9 @@
                 "cs/3/34"
             ],
             "requirements": "“Apex Predator” personal quest",
+            "links_to": [
+                "RM4"
+            ],
             "chapter_id": 14,
             "monsters": [
                 "giant-viper",
@@ -2109,12 +2114,14 @@
             "game": "cs",
             "name": "Terrorscale Lair",
             "coordinates": {},
-            "is_side": true,
             "pages": [
                 "cs/3/35",
                 "cs/3/36"
             ],
             "requirements": "“Apex Predator” personal quest",
+            "linked_from": [
+                "RM3"
+            ],
             "chapter_id": 14,
             "rewards": [
                 "“Apex Predator” quest complete",
@@ -2178,6 +2185,7 @@
             "name": "The Fall of Shadow's Respite",
             "coordinates": {},
             "is_side": true,
+            "solo": "RM",
             "pages": [
                 "cs/3/40",
                 "cs/3/41"
@@ -2362,6 +2370,7 @@
             "id": "PCSAM",
             "name": "Accomplished Mercenaries",
             "type": "Party",
+            "is_manual": true,
             "game": "cs"
         }
     ],
@@ -8362,7 +8371,7 @@
             "achievement": "GCRM"
         },
         "enhancementAchievements": [
-            "GTPE"
+            "PCSAM"
         ],
         "goldConversion": [
             2,

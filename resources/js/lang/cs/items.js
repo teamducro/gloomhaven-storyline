@@ -973,7 +973,7 @@ export default {
     },
     "jotl-28": {
         "name": "Flea-Bitten Shawl",
-        "source": "Odměna ze {SCENARIO 8}\nOdměna ze {SCENARIO 12}",
+        "source": "Odměna ze {SCENARIO 11}\nOdměna ze {SCENARIO 12}",
         "desc": "Pro účely zaměřování nepřátel se považuješ za hrdinu s iniciativou 99.",
         "faq": "Předmět ve skutečnosti nemění iniciativu hrdiny, takže neovlivňuje iniciativu jeho pomocníků. Mění pouze to, jak se k hrdinovi chovají nestvůry při určování zaměření."
     },

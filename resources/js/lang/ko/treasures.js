@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "금화 30개와 파티 달성 과제 “Opportunists” 획득. 도시 이벤트 84번을 덱에 추가"
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "“Scroll of Haste” (아이템 159)"
     },
@@ -306,7 +309,7 @@ export default {
         "name": "금화 5개 획득"
     },
     "jotl-8": {
-        "name": "피해 3점을 입고 {POISON, 획득"
+        "name": "피해 3점을 입고 {POISON} 획득"
     },
     "jotl-9": {
         "name": "금화 5개 획득"
@@ -441,7 +444,7 @@ export default {
         "name": "“Curseblood Blade” (아이템 36)"
     },
     "cs-36": {
-        "name": "경험치 10, {INVSIBLE} 획득"
+        "name": "경험치 10, {INVISIBLE} 획득"
     },
     "cs-37": {
         "name": "“Draining Greaves” (아이템 15)"

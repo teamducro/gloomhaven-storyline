@@ -223,7 +223,7 @@ export default {
         "name": "글룸헤이븐 흉벽 A",
         "rewards": [
             "각자 금화 30개",
-            "평판 5",
+            "평판 -5",
             "번영도 -2",
             "도시 이벤트 79 카드를 덱에 추가"
         ],
@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "숨겨진 종양"
+        "name": "숨겨진 종양",
+        "rewards": [
+            "각자 경험치 20"
+        ]
     },
     "jotl-9": {
         "name": "폭발적인 진화",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "귀기 어린 금고",
         "rewards": [
-            "각자 ✔ 1 획득"
+            "각자 ✔ 2 획득"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "죽음의 회차선",
         "rewards": [
             "공동으로 {LUMBER} 3개 획득",
-            "공동으로 {METAL} 3개 획득",
+            "공동으로 {HIDE} 3개 획득",
             "“볼록 렌즈” (아이템 67) 설계도 획득"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "눈보라의 섬",
         "rewards": [
-            "각자 금화 10개 획득",
+            "각자 경험치 10 획득",
             "공동으로 {METAL} 2개 획득"
         ]
     },
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "각자 경험치 10",
-            "번영도 +1"
+            "각자 경험치 10"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "“Protect and Serve” 개인 퀘스트",
         "rewards": [
-            "“Blazing Boots” (아이템 90)",
             "평판 +1"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "“Protect and Serve” 개인 퀘스트",
         "rewards": [
             "봉투 {BM} 해금",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "“Natural Selection” 개인 퀘스트",
         "rewards": [
             "봉투 {LU} 해금"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (아이템 41)"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "“Brutal Enforcer” 개인 퀘스트"
     },
     "cs-RM2": {

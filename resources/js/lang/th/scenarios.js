@@ -223,7 +223,7 @@ export default {
         "name": "เชิงเทินกลูมฮาเวน A",
         "rewards": [
             "ทอง 30 ต่อคน",
-            "ชื่อเสียง 5",
+            "ชื่อเสียง -5",
             "ความมั่งคั่ง -2",
             "เพิ่มเหตุการณ์เมือง 79 ลงในสำรับ"
         ],
@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "ปรสิตที่หลบซ่อน"
+        "name": "ปรสิตที่หลบซ่อน",
+        "rewards": [
+            "ประสบการณ์ 20 ต่อคน"
+        ]
     },
     "jotl-9": {
         "name": "วิวัฒนาการระเบิด",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "ได้รับ ✔ 1 ต่อคน"
+            "ได้รับ ✔ 2 ต่อคน"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "ได้รับ {LUMBER} รวม 3",
-            "ได้รับ {METAL} รวม 3",
+            "ได้รับ {HIDE} รวม 3",
             "ได้รับพิมพ์เขียว “เลนส์รวมแสง” (ไอเท็ม 67)"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "ได้รับทอง 10 ต่อคน",
+            "ได้รับประสบการณ์ 10 ต่อคน",
             "ได้รับ {METAL} รวม 2"
         ]
     },
@@ -2216,12 +2219,12 @@ export default {
             [
                 "ได้รับทองรวม 10",
                 "ได้รับ {LUMBER} รวม 2",
-                "ได้รับ “หมวกสามมุม” 195"
+                "ได้รับ “หมวกสามมุม” (ไอเท็ม 195)"
             ],
             [
                 "ได้รับทองรวม 10",
                 "ได้รับ {LUMBER} รวม 2",
-                "ได้รับ “หมวกสามมุม” 195",
+                "ได้รับ “หมวกสามมุม” (ไอเท็ม 195)",
                 "ได้รับความมั่งคั่ง 1"
             ]
         ]
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "ประสบการณ์ 10 ต่อคน",
-            "ความมั่งคั่ง +1"
+            "ประสบการณ์ 10 ต่อคน"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "เป้าหมายส่วนตัว “Protect and Serve”",
         "rewards": [
-            "“Blazing Boots” (ไอเท็ม 90)",
             "ชื่อเสียง +1"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "เป้าหมายส่วนตัว “Protect and Serve”",
         "rewards": [
             "ปลดล็อกซอง {BM}",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "เป้าหมายส่วนตัว “Natural Selection”",
         "rewards": [
             "ปลดล็อกซอง {LU}"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (ไอเท็ม 41)"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "เป้าหมายส่วนตัว “Brutal Enforcer”"
     },
     "cs-RM2": {

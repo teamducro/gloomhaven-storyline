@@ -223,7 +223,7 @@ export default {
         "name": "Бойницы Мрачной гавани А",
         "rewards": [
             "Все получают по 30 золотых",
-            "5 к репутации",
+            "-5 к репутации",
             "-2 к процветанию",
             "Добавьте в колоду «Город» карту события 79"
         ],
@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Скрытая опухоль"
+        "name": "Скрытая опухоль",
+        "rewards": [
+            "Все получают по 20 очков опыта"
+        ]
     },
     "jotl-9": {
         "name": "Бурное развитие",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "Все получают по 1 ✔"
+            "Все получают по 2 ✔"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "Получите 3 {LUMBER} в общий запас",
-            "Получите 3 {METAL} в общий запас",
+            "Получите 3 {HIDE} в общий запас",
             "Получите чертёж «Converging Lenses» (Предмет 67)"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "Все получают по 10 золотых",
+            "Все получают по 10 очков опыта",
             "Получите 2 {METAL} в общий запас"
         ]
     },
@@ -2216,12 +2219,12 @@ export default {
             [
                 "Суммарно 10 золотых",
                 "Получите 2 {LUMBER} в общий запас",
-                "Получите «Tri-Corner Hat» 195"
+                "Получите «Tri-Corner Hat» (Предмет 195)"
             ],
             [
                 "Суммарно 10 золотых",
                 "Получите 2 {LUMBER} в общий запас",
-                "Получите «Tri-Corner Hat» 195",
+                "Получите «Tri-Corner Hat» (Предмет 195)",
                 "+1 к процветанию"
             ]
         ]
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "Все получают по 10 очков опыта",
-            "+1 к процветанию"
+            "Все получают по 10 очков опыта"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Личное задание «Protect and Serve»",
         "rewards": [
-            "«Blazing Boots» (Предмет 90)",
             "+1 к репутации"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Личное задание «Protect and Serve»",
         "rewards": [
             "Откройте конверт {BM}",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Личное задание «Natural Selection»",
         "rewards": [
             "Откройте конверт {LU}"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "«Spirit Libation» (Предмет 41)"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Личное задание «Brutal Enforcer»"
     },
     "cs-RM2": {

@@ -223,7 +223,7 @@ export default {
         "name": "Almenas de Gloomhaven A",
         "rewards": [
             "30 de oro para cada personaje",
-            "5 de reputación",
+            "-5 de reputación",
             "-2 de prosperidad",
             "Añade el evento de Ciudad 79 al mazo"
         ],
@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Tumor oculto"
+        "name": "Tumor oculto",
+        "rewards": [
+            "20 XP para cada personaje"
+        ]
     },
     "jotl-9": {
         "name": "Evolución explosiva",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "La cámara encantada",
         "rewards": [
-            "Obtén 1 ✔ para cada personaje"
+            "Obtén 2 ✔ para cada personaje"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "La Lengua Muerta",
         "rewards": [
             "Añade 3 {LUMBER} a los recursos colectivos",
-            "Añade 3 {METAL} a los recursos colectivos",
+            "Añade 3 {HIDE} a los recursos colectivos",
             "Obtén el diseño de “Gafas de convergencia” (Objeto 67)"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "La isla de las Ventiscas",
         "rewards": [
-            "Obtén 10 de oro para cada personaje",
+            "Obtén 10 XP para cada personaje",
             "Añade 2 {METAL} a los recursos colectivos"
         ]
     },
@@ -2216,12 +2219,12 @@ export default {
             [
                 "Obtén 10 de oro colectivo",
                 "Añade 2 {LUMBER} a los recursos colectivos",
-                "Obtén “Tricornio” 195"
+                "Obtén “Tricornio” (Objeto 195)"
             ],
             [
                 "Obtén 10 de oro colectivo",
                 "Añade 2 {LUMBER} a los recursos colectivos",
-                "Obtén “Tricornio” 195",
+                "Obtén “Tricornio” (Objeto 195)",
                 "Obtén 1 de prosperidad"
             ]
         ]
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 XP para cada personaje",
-            "+1 de prosperidad"
+            "10 XP para cada personaje"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Misión personal “Protect and Serve”",
         "rewards": [
-            "“Blazing Boots” (Objeto 90)",
             "+1 de reputación"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Misión personal “Protect and Serve”",
         "rewards": [
             "Desbloquea el sobre {BM}",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Misión personal “Natural Selection”",
         "rewards": [
             "Desbloquea el sobre {LU}"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (Objeto 41)"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Misión personal “Brutal Enforcer”"
     },
     "cs-RM2": {
