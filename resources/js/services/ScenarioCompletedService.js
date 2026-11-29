@@ -47,6 +47,11 @@ class ScenarioCompletedService {
                         this.scenarioRepository.choose(scenario, 112);
                     }
                 }, () => {
+                    // Treasure 90 ends 107 with its own conclusion (section 75), so undoing 107 takes that piece back
+                    if (!scenario.isComplete() && scenario.isTreasureUnlocked(90)) {
+                        scenario.unlockTreasure(90, false);
+                        this.scenarioRepository.processAchievementsFromTreasures(scenario, 90, false);
+                    }
                     // Hide scenario 112 when undoing
                     if (this.achievementRepository.find('GPOA').count < 3) {
                         this.findScenariosWithChosenScenario(112).each((s) => {
