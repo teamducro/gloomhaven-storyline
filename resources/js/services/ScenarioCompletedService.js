@@ -1,18 +1,23 @@
 import ScenarioRepository from "../repositories/ScenarioRepository";
 import AchievementRepository from "../repositories/AchievementRepository";
 import CompletionConfig from "../models/CompletionConfig";
+import {Game} from "../models/Game";
+
+// Forgotten Circles: GPOA x3 reveals 112, GPA x2 reveals 114.
+const fcHandlers = {
+    106: 'unlock_112',
+    107: 'unlock_112',
+
+    110: 'unlock_114',
+    111: 'unlock_114',
+    112: 'unlock_114',
+    113: 'unlock_114'
+};
 
 class ScenarioCompletedService {
-    constructor() {
-        this.scenarios = ['fh', 'gh2'].includes(app.game) ? {} : {
-            106: 'unlock_112',
-            107: 'unlock_112',
-
-            110: 'unlock_114',
-            111: 'unlock_114',
-            112: 'unlock_114',
-            113: 'unlock_114'
-        }
+    // Read per call: the repositories caching this service outlive a game switch
+    get scenarios() {
+        return [Game.gh, Game.fc].includes(app.game) ? fcHandlers : {};
     }
 
     hasHandler(scenario) {
