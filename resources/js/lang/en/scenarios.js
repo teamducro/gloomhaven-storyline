@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Add City Event SoX3 to the deck",
-            "Choose only one of the following: “Frigid Blade” (Item 077), “Wand of Frost” (Item 083) or “Wave Crest” (Item 111)"
+            [
+                "Add City Event SoX3 to the deck",
+                "“Frigid Blade” (Item 077)"
+            ],
+            [
+                "Add City Event SoX3 to the deck",
+                "“Wand of Frost” (Item 083)"
+            ],
+            [
+                "Add City Event SoX3 to the deck",
+                "“Wave Crest” (Item 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "Choose to gain one of the following sets: “Telescopic Lens” (Item 059) and “Ancient Drill” (Item 112), OR “Curious Gear” (Item 125) and “Remote Spider” (Item 126)"
+            [
+                "“Telescopic Lens” (Item 059)"
+            ],
+            [
+                "“Telescopic Lens” (Item 059)",
+                "“Ancient Drill” (Item 112)"
+            ],
+            [
+                "“Curious Gear” (Item 125)",
+                "“Remote Spider” (Item 126)"
+            ],
+            [
+                "“Ancient Drill” (Item 112)"
+            ],
+            [
+                "“Curious Gear” (Item 125)"
+            ],
+            [
+                "“Remote Spider” (Item 126)"
+            ]
         ],
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 gold each",
-                "5 experience each"
+                "5 experience each",
+                "“Rift Device” (Item 162)"
             ],
             [
                 "25 collective gold",
@@ -2865,15 +2895,14 @@ export default {
             [
                 "“Ingenious Inventor” quest complete",
                 "Open envelope {QA}",
-                "“Steam Piston Hammer” design (Item QA02)",
-                "“Spider Climb Gloves” design (Item QA03)"
+                "Add “Steam Piston Hammer” and “Spider Climb Gloves” to the random item design deck"
             ],
             [
                 "“Ingenious Inventor” quest complete",
                 "Open envelope {QA}",
-                "Gain one of the following: “Steam Piston Hammer” (Item QA02) OR “Spider Climb Gloves” (Item QA03)",
-                "Add a copy of the chosen item to the city's available supply",
-                "Add the other item to the random item design deck"
+                "Gain “Steam Piston Hammer” (Item QA02)",
+                "Add a copy of it to the city's available supply",
+                "Add “Spider Climb Gloves” to the random item design deck"
             ],
             [
                 "“Ingenious Inventor” quest complete",
@@ -2882,6 +2911,13 @@ export default {
                 "“Spider Climb Gloves” (Item QA03)",
                 "Add copies to the city's available supply"
             ],
+            [
+                "“Ingenious Inventor” quest complete",
+                "Open envelope {QA}",
+                "Gain “Spider Climb Gloves” (Item QA03)",
+                "Add a copy of it to the city's available supply",
+                "Add “Steam Piston Hammer” to the random item design deck"
+            ]
         ]
     },
     "cs-QA2": {

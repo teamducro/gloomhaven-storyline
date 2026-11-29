@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "将城市事件SoX3加入牌库",
-            "从以下道具中只选择一件：“寒冰之刃”（道具 077）、“Wand of Frost”（道具 083）或“波峰项链”（道具 111）"
+            [
+                "将城市事件SoX3加入牌库",
+                "“寒冰之刃”（道具 077）"
+            ],
+            [
+                "将城市事件SoX3加入牌库",
+                "“Wand of Frost”（道具 083）"
+            ],
+            [
+                "将城市事件SoX3加入牌库",
+                "“波峰项链”（道具 111）"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "选择获得以下其中一组：“望远镜”（道具 059）和“远古钻头”（道具 112），或“怪异齿轮”（道具 125）和“Remote Spider”（道具 126）"
+            [
+                "“望远镜”（道具 059）"
+            ],
+            [
+                "“望远镜”（道具 059）",
+                "“远古钻头”（道具 112）"
+            ],
+            [
+                "“怪异齿轮”（道具 125）",
+                "“Remote Spider”（道具 126）"
+            ],
+            [
+                "“远古钻头”（道具 112）"
+            ],
+            [
+                "“怪异齿轮”（道具 125）"
+            ],
+            [
+                "“Remote Spider”（道具 126）"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "每人获得10金币",
-                "每人获得5经验"
+                "每人获得5经验",
+                "“Rift Device”（道具 162）"
             ],
             [
                 "共同获得25金币",
@@ -2865,15 +2895,14 @@ export default {
             [
                 "“Ingenious Inventor”任务完成",
                 "打开信封{QA}",
-                "“Steam Piston Hammer”设计图（道具 QA02）",
-                "“Spider Climb Gloves”设计图（道具 QA03）"
+                "将“Steam Piston Hammer”和“Spider Climb Gloves”加入随机道具设计图牌库"
             ],
             [
                 "“Ingenious Inventor”任务完成",
                 "打开信封{QA}",
-                "获得以下其中一件：“Steam Piston Hammer”（道具 QA02）或“Spider Climb Gloves”（道具 QA03）",
-                "将所选道具的一份副本加入城市的可用库存",
-                "将另一件道具加入随机道具设计图牌库"
+                "获得“Steam Piston Hammer”（道具 QA02）",
+                "将其一份副本加入城市的可用库存",
+                "将“Spider Climb Gloves”加入随机道具设计图牌库"
             ],
             [
                 "“Ingenious Inventor”任务完成",
@@ -2881,6 +2910,13 @@ export default {
                 "“Steam Piston Hammer”（道具 QA02）",
                 "“Spider Climb Gloves”（道具 QA03）",
                 "将副本加入城市的可用库存"
+            ],
+            [
+                "“Ingenious Inventor”任务完成",
+                "打开信封{QA}",
+                "获得“Spider Climb Gloves”（道具 QA03）",
+                "将其一份副本加入城市的可用库存",
+                "将“Steam Piston Hammer”加入随机道具设计图牌库"
             ]
         ]
     },

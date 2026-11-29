@@ -185,6 +185,9 @@ export default {
     "gh-PO": {
         "name": "Oportunistas"
     },
+    "gh-PAS": {
+        "name": "La caja Fuerte"
+    },
     "gh-GKIP": {
         "name": "El conocimiento es poder"
     },

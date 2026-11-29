@@ -1958,15 +1958,14 @@
                 [
                     "“Ingenious Inventor” quest complete",
                     "Open envelope {QA}",
-                    "“Steam Piston Hammer” design (Item QA02)",
-                    "“Spider Climb Gloves” design (Item QA03)"
+                    "Add “Steam Piston Hammer” and “Spider Climb Gloves” to the random item design deck"
                 ],
                 [
                     "“Ingenious Inventor” quest complete",
                     "Open envelope {QA}",
-                    "Gain one of the following: “Steam Piston Hammer” (Item QA02) OR “Spider Climb Gloves” (Item QA03)",
-                    "Add a copy of the chosen item to the city's available supply",
-                    "Add the other item to the random item design deck"
+                    "Gain “Steam Piston Hammer” (Item QA02)",
+                    "Add a copy of it to the city's available supply",
+                    "Add “Spider Climb Gloves” to the random item design deck"
                 ],
                 [
                     "“Ingenious Inventor” quest complete",
@@ -1974,6 +1973,13 @@
                     "“Steam Piston Hammer” (Item QA02)",
                     "“Spider Climb Gloves” (Item QA03)",
                     "Add copies to the city's available supply"
+                ],
+                [
+                    "“Ingenious Inventor” quest complete",
+                    "Open envelope {QA}",
+                    "Gain “Spider Climb Gloves” (Item QA03)",
+                    "Add a copy of it to the city's available supply",
+                    "Add “Steam Piston Hammer” to the random item design deck"
                 ]
             ],
             "prompt": "capstoneTest",

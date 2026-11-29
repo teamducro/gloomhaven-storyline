@@ -19,10 +19,14 @@ export default {
         "text": "Ihr habt die Flammen gelöscht und die Eindringlinge beseitigt. Wie viele Aufzeichnungen konntet ihr retten?"
     },
     "shiftingGears": {
-        "1": "Alle Gegner sind getötet.",
-        "2": "???",
+        "1": "Alle Gegner sind getötet: “Teleskoplinse”",
+        "2": "???: “Teleskoplinse” und “Alter Bohrer”",
+        "3": "???: “Zahnrad” und “Mechanische Spinne”",
+        "4": "Alle Gegner sind getötet: “Alter Bohrer”",
+        "5": "Alle Gegner sind getötet: “Zahnrad”",
+        "6": "Alle Gegner sind getötet: “Mechanische Spinne”",
         "title": "Bastians Werkstatt",
-        "text": "Habt ihr es geschafft, alle Gegner zu töten?"
+        "text": "Habt ihr es geschafft, alle Gegner zu töten? Wählt den Gegenstand, den ihr erhaltet."
     },
     "searchPiecesOfAnArtifact": {
         "1": "Alle Gegner sind getötet.",
@@ -63,10 +67,18 @@ export default {
     },
     "capstoneTest": {
         "1": "Ein benannter Gegner ist getötet",
-        "2": "Zwei benannte Gegner sind getötet",
+        "2": "Zwei benannte Gegner sind getötet: behaltet “Steam Piston Hammer”",
         "3": "Drei benannte Gegner sind getötet",
+        "4": "Zwei benannte Gegner sind getötet: behaltet “Spider Climb Gloves”",
         "title": "Testet euren Power Modulator",
         "text": "Wie viele benannte Gegner konntet ihr töten, bevor ihr erschöpft wart?"
+    },
+    "floodedCrypt": {
+        "1": "“Frostklinge”",
+        "2": "“Stab der Kälte”",
+        "3": "“Gischtkrone”",
+        "title": "Flooded Crypt",
+        "text": "Wählt nur einen der folgenden Gegenstände."
     },
     "unseenPlight": {
         "1": "Den Guttermaw getötet und Guttermaw's Bounty erhalten",

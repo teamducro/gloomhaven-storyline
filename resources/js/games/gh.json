@@ -2746,6 +2746,7 @@
             "game": "gh",
             "requires_event": "C-SoX1",
             "name": "Flooded Crypt",
+            "prompt": "floodedCrypt",
             "is_side": true,
             "pages": [
                 "gh/SoX2"
@@ -2764,8 +2765,18 @@
                 "Q-510-Seeker of Xorn"
             ],
             "rewards": [
-                "Add City Event SoX3 to the deck",
-                "Choose only one of the following: “Frigid Blade” (Item 077), “Wand of Frost” (Item 083) or “Wave Crest” (Item 111)"
+                [
+                    "Add City Event SoX3 to the deck",
+                    "“Frigid Blade” (Item 077)"
+                ],
+                [
+                    "Add City Event SoX3 to the deck",
+                    "“Wand of Frost” (Item 083)"
+                ],
+                [
+                    "Add City Event SoX3 to the deck",
+                    "“Wave Crest” (Item 111)"
+                ]
             ]
         },
         {
@@ -4621,6 +4632,11 @@
             "treasures": [
                 91
             ],
+            "achievements_from_treasures": {
+                "91": [
+                    "PO"
+                ]
+            },
             "achievements_awarded": [
                 "GTTP"
             ],
@@ -4789,6 +4805,11 @@
             "treasures": [
                 95
             ],
+            "achievements_from_treasures": {
+                "95": [
+                    "PAS"
+                ]
+            },
             "achievements_awarded": [
                 "GKIP"
             ],
@@ -4863,10 +4884,35 @@
                 [],
                 [
                     "GPOA"
-                ]
+                ],
+                [
+                    "GPOA"
+                ],
+                [],
+                [],
+                []
             ],
             "rewards": [
-                "Choose to gain one of the following sets: “Telescopic Lens” (Item 059) and “Ancient Drill” (Item 112), OR “Curious Gear” (Item 125) and “Remote Spider” (Item 126)"
+                [
+                    "“Telescopic Lens” (Item 059)"
+                ],
+                [
+                    "“Telescopic Lens” (Item 059)",
+                    "“Ancient Drill” (Item 112)"
+                ],
+                [
+                    "“Curious Gear” (Item 125)",
+                    "“Remote Spider” (Item 126)"
+                ],
+                [
+                    "“Ancient Drill” (Item 112)"
+                ],
+                [
+                    "“Curious Gear” (Item 125)"
+                ],
+                [
+                    "“Remote Spider” (Item 126)"
+                ]
             ],
             "prompt": "shiftingGears",
             "monsters": [
@@ -5659,7 +5705,8 @@
             "rewards": [
                 [
                     "10 gold each",
-                    "5 experience each"
+                    "5 experience each",
+                    "“Rift Device” (Item 162)"
                 ],
                 [
                     "25 collective gold",
@@ -6529,6 +6576,12 @@
             "type": "Party",
             "game": "gh",
             "is_manual": true
+        },
+        {
+            "id": "PAS",
+            "name": "A Strongbox",
+            "type": "Party",
+            "game": "gh"
         },
         {
             "id": "GKIP",

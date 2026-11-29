@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Ajoutez l'évènement de ville SoX3 au paquet",
-            "Choisissez un seul des objets suivants : « Lame Glacée » (Objet 077), « Baguette de Glace » (Objet 083) ou « Crête des Vagues » (Objet 111)"
+            [
+                "Ajoutez l'évènement de ville SoX3 au paquet",
+                "« Lame Glacée » (Objet 077)"
+            ],
+            [
+                "Ajoutez l'évènement de ville SoX3 au paquet",
+                "« Baguette de Glace » (Objet 083)"
+            ],
+            [
+                "Ajoutez l'évènement de ville SoX3 au paquet",
+                "« Crête des Vagues » (Objet 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Engrenages Perturbants",
         "rewards": [
-            "Choisissez de gagner l'un des ensembles suivants : « Longue-vue Télescopique » (Objet 059) et « Ancienne Chignole » (Objet 112), OU « Rouage Curieux » (Objet 125) et « Araignée Mécanique » (Objet 126)"
+            [
+                "« Longue-vue Télescopique » (Objet 059)"
+            ],
+            [
+                "« Longue-vue Télescopique » (Objet 059)",
+                "« Ancienne Chignole » (Objet 112)"
+            ],
+            [
+                "« Rouage Curieux » (Objet 125)",
+                "« Araignée Mécanique » (Objet 126)"
+            ],
+            [
+                "« Ancienne Chignole » (Objet 112)"
+            ],
+            [
+                "« Rouage Curieux » (Objet 125)"
+            ],
+            [
+                "« Araignée Mécanique » (Objet 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 pièces d'or chacun",
-                "5 XP chacun"
+                "5 XP chacun",
+                "« Créateur de failles » (Objet 162)"
             ],
             [
                 "25 pièces d'or collectives",
@@ -2865,15 +2895,14 @@ export default {
             [
                 "Quête personnelle « Ingenious Inventor » accomplie",
                 "Ouvrez l'enveloppe {QA}",
-                "Modèle d'objet « Steam Piston Hammer » (Objet QA02)",
-                "Modèle d'objet « Spider Climb Gloves » (Objet QA03)"
+                "Ajoutez « Steam Piston Hammer » et « Spider Climb Gloves » au paquet de plans d'objets aléatoires"
             ],
             [
                 "Quête personnelle « Ingenious Inventor » accomplie",
                 "Ouvrez l'enveloppe {QA}",
-                "Gagnez l'un des objets suivants : « Steam Piston Hammer » (Objet QA02) OU « Spider Climb Gloves » (Objet QA03)",
-                "Ajoutez une copie de l'objet choisi à l'approvisionnement disponible de la ville",
-                "Ajoutez l'autre objet au paquet de plans d'objets aléatoires"
+                "Gagnez « Steam Piston Hammer » (Objet QA02)",
+                "Ajoutez-en une copie à l'approvisionnement disponible de la ville",
+                "Ajoutez « Spider Climb Gloves » au paquet de plans d'objets aléatoires"
             ],
             [
                 "Quête personnelle « Ingenious Inventor » accomplie",
@@ -2881,6 +2910,13 @@ export default {
                 "« Steam Piston Hammer » (Objet QA02)",
                 "« Spider Climb Gloves » (Objet QA03)",
                 "Ajoutez des copies à l'approvisionnement disponible de la ville"
+            ],
+            [
+                "Quête personnelle « Ingenious Inventor » accomplie",
+                "Ouvrez l'enveloppe {QA}",
+                "Gagnez « Spider Climb Gloves » (Objet QA03)",
+                "Ajoutez-en une copie à l'approvisionnement disponible de la ville",
+                "Ajoutez « Steam Piston Hammer » au paquet de plans d'objets aléatoires"
             ]
         ]
     },

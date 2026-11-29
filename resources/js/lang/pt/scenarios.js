@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Adiciona o Evento de Cidade SoX3 ao baralho",
-            "Escolhe apenas um dos seguintes: “Lâmina Gélida” (Item 077), “Varinha de Gelo” (Item 083) ou “Crista da Onda” (Item 111)"
+            [
+                "Adiciona o Evento de Cidade SoX3 ao baralho",
+                "“Lâmina Gélida” (Item 077)"
+            ],
+            [
+                "Adiciona o Evento de Cidade SoX3 ao baralho",
+                "“Varinha de Gelo” (Item 083)"
+            ],
+            [
+                "Adiciona o Evento de Cidade SoX3 ao baralho",
+                "“Crista da Onda” (Item 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "Escolhe ganhar um dos seguintes conjuntos: “Lente Telescópica” (Item 059) e “Broca Ancestral” (Item 112), OU “Engrenagem Curiosa” (Item 125) e “Aranha Remota” (Item 126)"
+            [
+                "“Lente Telescópica” (Item 059)"
+            ],
+            [
+                "“Lente Telescópica” (Item 059)",
+                "“Broca Ancestral” (Item 112)"
+            ],
+            [
+                "“Engrenagem Curiosa” (Item 125)",
+                "“Aranha Remota” (Item 126)"
+            ],
+            [
+                "“Broca Ancestral” (Item 112)"
+            ],
+            [
+                "“Engrenagem Curiosa” (Item 125)"
+            ],
+            [
+                "“Aranha Remota” (Item 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 moedas de ouro para cada personagem",
-                "5 pontos de experiência para cada personagem"
+                "5 pontos de experiência para cada personagem",
+                "“Rift Device” (Item 162)"
             ],
             [
                 "25 moedas de ouro coletivas",
@@ -2865,15 +2895,14 @@ export default {
             [
                 "Missão “Ingenious Inventor” concluída",
                 "Abre o envelope {QA}",
-                "Tipo “Steam Piston Hammer” (Item QA02)",
-                "Tipo “Spider Climb Gloves” (Item QA03)"
+                "Adiciona “Steam Piston Hammer” e “Spider Climb Gloves” ao baralho de tipos de item aleatórios"
             ],
             [
                 "Missão “Ingenious Inventor” concluída",
                 "Abre o envelope {QA}",
-                "Ganha um dos seguintes: “Steam Piston Hammer” (Item QA02) OU “Spider Climb Gloves” (Item QA03)",
-                "Adiciona uma cópia do item escolhido ao suprimento disponível da cidade",
-                "Adiciona o outro item ao baralho de tipos de item aleatórios"
+                "Ganha “Steam Piston Hammer” (Item QA02)",
+                "Adiciona uma cópia dele ao suprimento disponível da cidade",
+                "Adiciona “Spider Climb Gloves” ao baralho de tipos de item aleatórios"
             ],
             [
                 "Missão “Ingenious Inventor” concluída",
@@ -2881,6 +2910,13 @@ export default {
                 "“Steam Piston Hammer” (Item QA02)",
                 "“Spider Climb Gloves” (Item QA03)",
                 "Adiciona cópias ao suprimento disponível da cidade"
+            ],
+            [
+                "Missão “Ingenious Inventor” concluída",
+                "Abre o envelope {QA}",
+                "Ganha “Spider Climb Gloves” (Item QA03)",
+                "Adiciona uma cópia dele ao suprimento disponível da cidade",
+                "Adiciona “Steam Piston Hammer” ao baralho de tipos de item aleatórios"
             ]
         ]
     },

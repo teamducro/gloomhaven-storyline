@@ -86,4 +86,24 @@ describe('Crimson Scales scenarios', () => {
         // Then RM2 is unlocked
         utilities.scenarios().then((scenarios) => expect(scenarios.firstWhere('id', 'RM2').state).eq('incomplete'));
     });
+
+    it('It unlocks only the item kept after two kills in Capstone Test', () => {
+        // Given add-on scenario QA1 is unlocked
+        cy.window().then((win) => {
+            const campaignData = JSON.parse(win.localStorage.getItem(win.app.campaignId));
+            campaignData['scenario-cs-QA1'] = {state: 'incomplete'};
+            win.localStorage.setItem(win.app.campaignId, JSON.stringify(campaignData));
+        });
+        cy.reload();
+
+        // When it is completed with two kills, keeping the Spider Climb Gloves
+        cy.visit('/tracker/#/scenarios');
+        cy.get('td').contains('Capstone Test').click({scrollBehavior: 'center'});
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label').contains('keep “Spider Climb Gloves”').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').click();
+
+        // Then only the gloves are unlocked
+        cy.window().its('app.campaignData.sheet-cs.itemDesigns').should('deep.eq', {qa03: true});
+    });
 });

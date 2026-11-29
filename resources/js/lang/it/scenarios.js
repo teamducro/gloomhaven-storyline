@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Aggiungi l'Evento di Città SoX3 al mazzo",
-            "Scegli solo uno tra i seguenti: “Lama del Ghiaccio” (Oggetto 077), “Bacchetta del Gelo” (Oggetto 083) o “Monile dell'Onda” (Oggetto 111)"
+            [
+                "Aggiungi l'Evento di Città SoX3 al mazzo",
+                "“Lama del Ghiaccio” (Oggetto 077)"
+            ],
+            [
+                "Aggiungi l'Evento di Città SoX3 al mazzo",
+                "“Bacchetta del Gelo” (Oggetto 083)"
+            ],
+            [
+                "Aggiungi l'Evento di Città SoX3 al mazzo",
+                "“Monile dell'Onda” (Oggetto 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "Scegli di ottenere uno dei seguenti set: “Lenti Telescopiche” (Oggetto 059) e “Trivella Antica” (Oggetto 112), OPPURE “Ingranaggio Curioso” (Oggetto 125) e “Ragno Meccanico” (Oggetto 126)"
+            [
+                "“Lenti Telescopiche” (Oggetto 059)"
+            ],
+            [
+                "“Lenti Telescopiche” (Oggetto 059)",
+                "“Trivella Antica” (Oggetto 112)"
+            ],
+            [
+                "“Ingranaggio Curioso” (Oggetto 125)",
+                "“Ragno Meccanico” (Oggetto 126)"
+            ],
+            [
+                "“Trivella Antica” (Oggetto 112)"
+            ],
+            [
+                "“Ingranaggio Curioso” (Oggetto 125)"
+            ],
+            [
+                "“Ragno Meccanico” (Oggetto 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 monete d'oro ciascuno",
-                "5 punti esperienza ciascuno"
+                "5 punti esperienza ciascuno",
+                "“Rift Device” (Oggetto 162)"
             ],
             [
                 "25 monete d'oro collettive",
@@ -2865,15 +2895,14 @@ export default {
             [
                 "Missione “Ingenious Inventor” completata",
                 "Apri la busta {QA}",
-                "Modello di “Steam Piston Hammer” (Oggetto QA02)",
-                "Modello di “Spider Climb Gloves” (Oggetto QA03)"
+                "Aggiungi “Steam Piston Hammer” e “Spider Climb Gloves” al mazzo dei modelli di oggetto casuale"
             ],
             [
                 "Missione “Ingenious Inventor” completata",
                 "Apri la busta {QA}",
-                "Ottieni uno dei seguenti: “Steam Piston Hammer” (Oggetto QA02) OPPURE “Spider Climb Gloves” (Oggetto QA03)",
-                "Aggiungi una copia dell'oggetto scelto alla riserva disponibile della città",
-                "Aggiungi l'altro oggetto al mazzo dei modelli di oggetto casuale"
+                "Ottieni “Steam Piston Hammer” (Oggetto QA02)",
+                "Aggiungi una sua copia alla riserva disponibile della città",
+                "Aggiungi “Spider Climb Gloves” al mazzo dei modelli di oggetto casuale"
             ],
             [
                 "Missione “Ingenious Inventor” completata",
@@ -2881,6 +2910,13 @@ export default {
                 "“Steam Piston Hammer” (Oggetto QA02)",
                 "“Spider Climb Gloves” (Oggetto QA03)",
                 "Aggiungi delle copie alla riserva disponibile della città"
+            ],
+            [
+                "Missione “Ingenious Inventor” completata",
+                "Apri la busta {QA}",
+                "Ottieni “Spider Climb Gloves” (Oggetto QA03)",
+                "Aggiungi una sua copia alla riserva disponibile della città",
+                "Aggiungi “Steam Piston Hammer” al mazzo dei modelli di oggetto casuale"
             ]
         ]
     },
