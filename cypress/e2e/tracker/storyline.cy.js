@@ -513,4 +513,43 @@ describe('Storyline', () => {
         cy.get('@emit').should('not.have.been.calledWith', 'toast', 'Something went wrong, please refresh and try again.');
     });
 
+    it('It takes the piece of the artifact back when Forgotten Circles scenario 107 is undone', () => {
+        // Given 100 and 106 gave two pieces, and treasure 90 completed 107 with the third (section 75), revealing 112
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData({
+            'scenario-fc-96': {state: 'complete'},
+            'scenario-fc-97': {state: 'complete'},
+            'scenario-fc-100': {state: 'complete', promptChoice: 2, choice: '106,107'},
+            'scenario-fc-106': {state: 'incomplete'},
+            'scenario-fc-107': {state: 'incomplete'},
+            'achievement-GKIP': {awarded: true, count: 2, lost: false},
+            'achievement-GKIP2': {awarded: true, count: 1, lost: false},
+            'achievement-GPOA': {awarded: true, count: 1, lost: false},
+        });
+        cy.visit('/tracker/#/story');
+        utilities.openScenario(106);
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label').contains('Found more pieces').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').click();
+        utilities.closeModel();
+        utilities.completeScenario(107);
+        utilities.openScenario(107);
+        cy.get('#treasure-90').click({force: true});
+        cy.get('#treasure-78').click({force: true});
+        utilities.closeModel();
+        utilities.isNodeIncomplete(112);
+
+        // When 107 is undone
+        utilities.incompleteScenario(107);
+
+        // Then its piece is gone with treasure 90, the other treasure stays, and 112 is hidden, also after a normal completion
+        cy.window().its('app').should((app) => {
+            expect(app.achievements.firstWhere('id', 'GPOA').count).eq(2);
+            expect(app.scenarios.firstWhere('id', 107).unlockedTreasures).deep.eq([78]);
+        });
+        utilities.isNodeHidden(112);
+        utilities.completeScenario(107);
+        utilities.isNodeHidden(112);
+    });
 });
