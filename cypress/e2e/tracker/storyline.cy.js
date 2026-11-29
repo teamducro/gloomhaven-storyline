@@ -1,5 +1,14 @@
 import utilities from "../utilities";
 
+// Adds to the local campaign and reloads it
+function addCampaignData(data) {
+    cy.window().then((win) => {
+        const campaign = JSON.parse(win.localStorage.getItem('local') || '{}');
+        win.localStorage.setItem('local', JSON.stringify({...campaign, ...data}));
+    });
+    cy.reload();
+}
+
 describe('Storyline', () => {
 
     it('It switches between landscape and portrait', () => {
@@ -484,4 +493,23 @@ describe('Storyline', () => {
             expect(scenarios.firstWhere('id', 4).region_ids).to.include(7);
         });
     });
+
+    // Switching game keeps the app, and the repositories it built, alive
+    it('It applies no Forgotten Circles unlock to Frosthaven scenario 113 after switching from Gloomhaven', () => {
+        // Given a Gloomhaven session that completed a scenario, with Frosthaven side scenarios 110 (needs the rope) and 113 unlocked
+        utilities.enableGame('fh');
+        addCampaignData({'scenario-fh-110': {state: 'incomplete'}, 'scenario-fh-113': {state: 'incomplete'}});
+        cy.visit('/tracker/#/story');
+        utilities.completeScenario(1);
+        cy.get('.mdc-dialog--open').should('not.exist');
+
+        // When switching to Frosthaven without a reload and completing scenario 113
+        utilities.switchGame('fh', false);
+        utilities.completeScenario(113);
+
+        // Then it's complete, without an error or a lookup of the rope as an achievement
+        utilities.isNodeComplete(113);
+        cy.contains('Something went wrong').should('not.exist');
+    });
+
 });
