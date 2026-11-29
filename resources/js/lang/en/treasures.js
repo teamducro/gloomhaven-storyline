@@ -498,16 +498,16 @@ export default {
         "name": "Gain a random item blueprint."
     },
     "fh-4": {
-        "name": "Gain Eventide Scepter 200."
+        "name": "Gain “Eventide Scepter” (Item 200)."
     },
     "fh-5": {
-        "name": "Gain Severed Claw 204."
+        "name": "Gain “Severed Claw” (Item 204)."
     },
     "fh-6": {
-        "name": "Gain Opulent Shoes 199."
+        "name": "Gain “Opulent Shoes” (Item 199)."
     },
     "fh-7": {
-        "name": "Gain Data Drive 227."
+        "name": "Gain “Data Drive” (Item 227)."
     },
     "fh-8": {
         "name": "Gain three loot cards."
@@ -525,7 +525,7 @@ export default {
         "name": "You find the remains of Camilla and her paintings of a majestic horned creature. Gain “Brummix” campaign sticker and add s 99.1 to the campaign calendar in three weeks."
     },
     "fh-13": {
-        "name": "Gain Fishhook 207."
+        "name": "Gain “Fishhook” (Item 207)."
     },
     "fh-14": {
         "name": "Gain a random item blueprint."
@@ -534,7 +534,7 @@ export default {
         "name": "Unlock a random side scenario."
     },
     "fh-16": {
-        "name": "Gain Decanter of Mists 183."
+        "name": "Gain “Decanter of Mists” (Item 183)."
     },
     "fh-17": {
         "name": "Gain 3 Lumber."
@@ -549,10 +549,10 @@ export default {
         "name": "Gain four loot cards."
     },
     "fh-21": {
-        "name": "Gain Detonator blueprint 064."
+        "name": "Gain “Detonator” (Item 064) blueprint."
     },
     "fh-22": {
-        "name": "Gain Scaled Armor blueprint 068."
+        "name": "Gain “Scaled Armor” (Item 068) blueprint."
     },
     "fh-23": {
         "name": "Unlock a random side scenario."
@@ -564,7 +564,7 @@ export default {
         "name": "Gain 1 Corpsecap and 1 Flamefruit."
     },
     "fh-26": {
-        "name": "Gain Lightning Rod 223."
+        "name": "Gain “Lightning Rod” (Item 223)."
     },
     "fh-27": {
         "name": "Gain two loot cards and {POISON}."
@@ -579,7 +579,7 @@ export default {
         "name": "Gain four loot cards."
     },
     "fh-31": {
-        "name": "Gain Balanced Scales blueprint 078."
+        "name": "Gain “Balanced Scales” (Item 078) blueprint."
     },
     "fh-32": {
         "name": "Gain three loot cards."
@@ -591,10 +591,10 @@ export default {
         "name": "Gain 1 ✔."
     },
     "fh-35": {
-        "name": "Gain Extendable Pole 228."
+        "name": "Gain “Extendable Pole” (Item 228)."
     },
     "fh-36": {
-        "name": "Gain Black Box 222."
+        "name": "Gain “Black Box” (Item 222)."
     },
     "fh-37": {
         "name": "Gain three loot cards."
@@ -606,13 +606,13 @@ export default {
         "name": "Unlock a random side scenario."
     },
     "fh-40": {
-        "name": "Gain Chaos Cannon blueprint 077."
+        "name": "Gain “Chaos Cannon” (Item 077) blueprint."
     },
     "fh-41": {
-        "name": "Gain Algox Carving 225."
+        "name": "Gain “Algox Carving” (Item 225)."
     },
     "fh-42": {
-        "name": "Gain Giant Sword 206."
+        "name": "Gain “Giant Sword” (Item 206)."
     },
     "fh-43": {
         "name": "Gain four loot cards."
@@ -633,7 +633,7 @@ export default {
         "name": "Gain three loot cards."
     },
     "fh-49": {
-        "name": "Gain Bone Boots blueprint 071"
+        "name": "Gain “Bone Boots” (Item 071) blueprint."
     },
     "fh-50": {
         "name": "Gain Cured Leather Armor 017."
@@ -642,16 +642,16 @@ export default {
         "name": "Read 78.1."
     },
     "fh-52": {
-        "name": "Gain Titan Nail 208."
+        "name": "Gain “Titan Nail” (Item 208)."
     },
     "fh-53": {
-        "name": "Gain Eye of the Storm 239."
+        "name": "Gain “Eye of the Storm” (Item 239)."
     },
     "fh-54": {
         "name": "Treasure chest? There was no treasure chest there. Maybe you should slow down on the drink."
     },
     "fh-55": {
-        "name": "Gain Harpoon 205."
+        "name": "Gain “Harpoon” (Item 205)."
     },
     "fh-56": {
         "name": "Gain a random item blueprint."
@@ -663,7 +663,7 @@ export default {
         "name": "Gain a random item blueprint."
     },
     "fh-59": {
-        "name": "Gain Pain Simulacrum blueprint 081."
+        "name": "Gain “Pain Simulacrum” (Item 081) blueprint."
     },
     "fh-60": {
         "name": "Gain three loot cards."
@@ -696,13 +696,13 @@ export default {
         "name": "Gain Mechanical Cube blueprint 082 when you find the other half of this blueprint."
     },
     "fh-70": {
-        "name": "Gain Horn of Command blueprint 076."
+        "name": "Gain “Horn of Command” (Item 076) blueprint."
     },
     "fh-71": {
         "name": "Gain four loot cards."
     },
     "fh-72": {
-        "name": "Gain Living Stone blueprint 080."
+        "name": "Gain “Living Stone” (Item 080) blueprint."
     },
     "fh-73": {
         "name": "Gain a random item blueprint."
@@ -720,7 +720,7 @@ export default {
         "name": "Gain three loot cards."
     },
     "fh-78": {
-        "name": "Gain Opulent Shoes 199."
+        "name": "Gain “Opulent Shoes” (Item 199)."
     },
     "fh-79": {
         "name": "Gain 10 Experience."
@@ -729,16 +729,16 @@ export default {
         "name": "Gain 15 Experience."
     },
     "fh-81": {
-        "name": "Gain Unfettered Arm 226."
+        "name": "Gain “Unfettered Arm” (Item 226)."
     },
     "fh-82": {
-        "name": "Gain Oak Staff blueprint 072."
+        "name": "Gain “Oak Staff” (Item 072) blueprint."
     },
     "fh-83": {
-        "name": "Gain Tri-Corner Hat 195."
+        "name": "Gain “Tri-Corner Hat” (Item 195)."
     },
     "fh-84": {
-        "name": "Gain Ice Shiv 221."
+        "name": "Gain “Ice Shiv” (Item 221)."
     },
     "fh-85": {
         "name": "Gain 10 money."

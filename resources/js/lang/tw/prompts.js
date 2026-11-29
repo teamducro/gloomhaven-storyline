@@ -19,10 +19,14 @@ export default {
         "text": "你們撲滅了火焰並清除了闖入者。你們成功保住了多少份紀錄？"
     },
     "shiftingGears": {
-        "1": "所有敵人都已被殺死。",
-        "2": "???",
+        "1": "所有敵人都已被殺死：「Telescopic Lens」",
+        "2": "???：「Telescopic Lens」和「Ancient Drill」",
+        "3": "???：「Curious Gear」和「Remote Spider」",
+        "4": "所有敵人都已被殺死：「Ancient Drill」",
+        "5": "所有敵人都已被殺死：「Curious Gear」",
+        "6": "所有敵人都已被殺死：「Remote Spider」",
         "title": "巴斯提安的工坊",
-        "text": "你們是否成功殺死了所有敵人？"
+        "text": "你們是否成功殺死了所有敵人？請選擇你們獲得的道具。"
     },
     "searchPiecesOfAnArtifact": {
         "1": "所有敵人都已被殺死。",
@@ -63,10 +67,18 @@ export default {
     },
     "capstoneTest": {
         "1": "殺死了一名具名敵人",
-        "2": "殺死了兩名具名敵人",
+        "2": "殺死了兩名具名敵人：保留「Steam Piston Hammer」",
         "3": "殺死了三名具名敵人",
+        "4": "殺死了兩名具名敵人：保留「Spider Climb Gloves」",
         "title": "測試你的 Power Modulator",
         "text": "你在筋疲力盡之前成功殺死了多少名具名敵人？"
+    },
+    "floodedCrypt": {
+        "1": "「Frigid Blade」",
+        "2": "「Wand of Frost」",
+        "3": "「Wave Crest」",
+        "title": "Flooded Crypt",
+        "text": "請只選擇以下其中一個道具。"
     },
     "unseenPlight": {
         "1": "殺死了 Guttermaw，獲得「Guttermaw's Bounty」",

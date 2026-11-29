@@ -19,10 +19,14 @@ export default {
         "text": "Ugasiliście płomienie i pozbyliście się intruzów. Ile zapisków udało się wam uratować?"
     },
     "shiftingGears": {
-        "1": "Wszyscy przeciwnicy zostali zabici.",
-        "2": "???",
+        "1": "Wszyscy przeciwnicy zostali zabici: „Monokular Teleskopowy”",
+        "2": "???: „Monokular Teleskopowy” i „Pradawne Wiertło”",
+        "3": "???: „Osobliwa Zębatka” i „Mechaniczny Pająk”",
+        "4": "Wszyscy przeciwnicy zostali zabici: „Pradawne Wiertło”",
+        "5": "Wszyscy przeciwnicy zostali zabici: „Osobliwa Zębatka”",
+        "6": "Wszyscy przeciwnicy zostali zabici: „Mechaniczny Pająk”",
         "title": "Warsztat Bastiana",
-        "text": "Czy udało wam się zabić wszystkich przeciwników?"
+        "text": "Czy udało wam się zabić wszystkich przeciwników? Wybierzcie przedmiot, który zdobywacie."
     },
     "searchPiecesOfAnArtifact": {
         "1": "Wszyscy przeciwnicy zostali zabici.",
@@ -63,10 +67,18 @@ export default {
     },
     "capstoneTest": {
         "1": "Zabito jednego przeciwnika z imienia",
-        "2": "Zabito dwóch przeciwników z imienia",
+        "2": "Zabito dwóch przeciwników z imienia: zachowajcie „Steam Piston Hammer”",
         "3": "Zabito trzech przeciwników z imienia",
+        "4": "Zabito dwóch przeciwników z imienia: zachowajcie „Spider Climb Gloves”",
         "title": "Wypróbuj swój Power Modulator",
         "text": "Ilu przeciwników z imienia udało wam się zabić, zanim opadliście z sił?"
+    },
+    "floodedCrypt": {
+        "1": "„Ostrze Chłodu”",
+        "2": "„Różdżka Chłodu”",
+        "3": "„Kolia Fal”",
+        "title": "Flooded Crypt",
+        "text": "Wybierzcie tylko jeden z poniższych przedmiotów."
     },
     "unseenPlight": {
         "1": "Guttermaw zabity, zdobyto „Guttermaw's Bounty”",

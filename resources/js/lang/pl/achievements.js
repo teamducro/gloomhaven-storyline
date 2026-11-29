@@ -185,6 +185,9 @@ export default {
     "gh-PO": {
         "name": "Oportuniści"
     },
+    "gh-PAS": {
+        "name": "Skrytka"
+    },
     "gh-GKIP": {
         "name": "Wiedza to potęga"
     },

@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Añade el evento de Ciudad SoX3 al mazo",
-            "Elige solo uno de los siguientes: “Espada Gélida” (Objeto 077), “Varita de Escarcha” (Objeto 083) o “Collar de las Mareas” (Objeto 111)"
+            [
+                "Añade el evento de Ciudad SoX3 al mazo",
+                "“Espada Gélida” (Objeto 077)"
+            ],
+            [
+                "Añade el evento de Ciudad SoX3 al mazo",
+                "“Varita de Escarcha” (Objeto 083)"
+            ],
+            [
+                "Añade el evento de Ciudad SoX3 al mazo",
+                "“Collar de las Mareas” (Objeto 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Los engranajes del tiempo",
         "rewards": [
-            "El grupo elige uno de los siguientes conjuntos: “Gafas telescópicas” (Objeto 059) y “Berbiquí antiguo” (Objeto 112), O BIEN “Engranaje enigmático” (Objeto 125) y “Araña mecánica” (Objeto 126)"
+            [
+                "“Gafas Telescópicas” (Objeto 059)"
+            ],
+            [
+                "“Gafas Telescópicas” (Objeto 059)",
+                "“Berbiquí Antiguo” (Objeto 112)"
+            ],
+            [
+                "“Engranaje Enigmático” (Objeto 125)",
+                "“Araña Mecánica” (Objeto 126)"
+            ],
+            [
+                "“Berbiquí Antiguo” (Objeto 112)"
+            ],
+            [
+                "“Engranaje Enigmático” (Objeto 125)"
+            ],
+            [
+                "“Araña Mecánica” (Objeto 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 de oro para cada personaje",
-                "5 XP para cada personaje"
+                "5 XP para cada personaje",
+                "“Dispositivo de apertura de fisuras” (Objeto 162)"
             ],
             [
                 "25 de oro colectivo",
@@ -2865,15 +2895,14 @@ export default {
             [
                 "Misión “Ingenious Inventor” completada",
                 "Abre el sobre {QA}",
-                "Diseño “Steam Piston Hammer” (Objeto QA02)",
-                "Diseño “Spider Climb Gloves” (Objeto QA03)"
+                "Añade “Steam Piston Hammer” y “Spider Climb Gloves” al mazo de diseños de objeto aleatorio"
             ],
             [
                 "Misión “Ingenious Inventor” completada",
                 "Abre el sobre {QA}",
-                "Obtén uno de los siguientes: “Steam Piston Hammer” (Objeto QA02) O “Spider Climb Gloves” (Objeto QA03)",
-                "Añade una copia del objeto elegido a las existencias disponibles de la ciudad",
-                "Añade el otro objeto al mazo de diseños de objeto aleatorio"
+                "Obtén “Steam Piston Hammer” (Objeto QA02)",
+                "Añade una copia a las existencias disponibles de la ciudad",
+                "Añade “Spider Climb Gloves” al mazo de diseños de objeto aleatorio"
             ],
             [
                 "Misión “Ingenious Inventor” completada",
@@ -2881,6 +2910,13 @@ export default {
                 "“Steam Piston Hammer” (Objeto QA02)",
                 "“Spider Climb Gloves” (Objeto QA03)",
                 "Añade copias a las existencias disponibles de la ciudad"
+            ],
+            [
+                "Misión “Ingenious Inventor” completada",
+                "Abre el sobre {QA}",
+                "Obtén “Spider Climb Gloves” (Objeto QA03)",
+                "Añade una copia a las existencias disponibles de la ciudad",
+                "Añade “Steam Piston Hammer” al mazo de diseños de objeto aleatorio"
             ]
         ]
     },

@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Přidejte městskou událost SoX3 do balíčku",
-            "Vyberte pouze jeden z následujících: „Frigid Blade“ (předmět 077), „Wand of Frost“ (předmět 083) nebo „Wave Crest“ (předmět 111)"
+            [
+                "Přidejte městskou událost SoX3 do balíčku",
+                "„Frigid Blade“ (předmět 077)"
+            ],
+            [
+                "Přidejte městskou událost SoX3 do balíčku",
+                "„Wand of Frost“ (předmět 083)"
+            ],
+            [
+                "Přidejte městskou událost SoX3 do balíčku",
+                "„Wave Crest“ (předmět 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "Vyberte si jednu z následujících sad: „Telescopic Lens“ (předmět 059) a „Ancient Drill“ (předmět 112), NEBO „Curious Gear“ (předmět 125) a „Remote Spider“ (předmět 126)"
+            [
+                "„Telescopic Lens“ (předmět 059)"
+            ],
+            [
+                "„Telescopic Lens“ (předmět 059)",
+                "„Ancient Drill“ (předmět 112)"
+            ],
+            [
+                "„Curious Gear“ (předmět 125)",
+                "„Remote Spider“ (předmět 126)"
+            ],
+            [
+                "„Ancient Drill“ (předmět 112)"
+            ],
+            [
+                "„Curious Gear“ (předmět 125)"
+            ],
+            [
+                "„Remote Spider“ (předmět 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 zlaťáků každý",
-                "5 zkušeností každý"
+                "5 zkušeností každý",
+                "„Rift Device“ (předmět 162)"
             ],
             [
                 "25 zlaťáků společně",
@@ -2865,15 +2895,14 @@ export default {
             [
                 "Úkol „Ingenious Inventor“ splněn",
                 "Otevřete obálku {QA}",
-                "Nákres „Steam Piston Hammer“ (předmět QA02)",
-                "Nákres „Spider Climb Gloves“ (předmět QA03)"
+                "Přidejte „Steam Piston Hammer“ a „Spider Climb Gloves“ do balíčku náhodných nákresů předmětů"
             ],
             [
                 "Úkol „Ingenious Inventor“ splněn",
                 "Otevřete obálku {QA}",
-                "Získejte jedno z následujícího: „Steam Piston Hammer“ (předmět QA02) NEBO „Spider Climb Gloves“ (předmět QA03)",
-                "Přidejte kopii vybraného předmětu do dostupných zásob města",
-                "Přidejte druhý předmět do balíčku náhodných nákresů předmětů"
+                "Získejte „Steam Piston Hammer“ (předmět QA02)",
+                "Přidejte jeho kopii do dostupných zásob města",
+                "Přidejte „Spider Climb Gloves“ do balíčku náhodných nákresů předmětů"
             ],
             [
                 "Úkol „Ingenious Inventor“ splněn",
@@ -2881,6 +2910,13 @@ export default {
                 "„Steam Piston Hammer“ (předmět QA02)",
                 "„Spider Climb Gloves“ (předmět QA03)",
                 "Přidejte kopie do dostupných zásob města"
+            ],
+            [
+                "Úkol „Ingenious Inventor“ splněn",
+                "Otevřete obálku {QA}",
+                "Získejte „Spider Climb Gloves“ (předmět QA03)",
+                "Přidejte jeho kopii do dostupných zásob města",
+                "Přidejte „Steam Piston Hammer“ do balíčku náhodných nákresů předmětů"
             ]
         ]
     },

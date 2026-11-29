@@ -1622,10 +1622,17 @@
             "name": "Ancient Cistern",
             "chapter_id": 7,
             "links_to": [
-                54
+                45
             ],
             "linked_from": [
                 37
+            ],
+            "required_by": [
+                {
+                    "complete": [
+                        "G2ITD"
+                    ]
+                }
             ],
             "treasures": [
                 47
@@ -1750,6 +1757,14 @@
                 40,
                 43
             ],
+            "required_by": [
+                {
+                    "complete": [
+                        40,
+                        43
+                    ]
+                }
+            ],
             "treasures": [
                 8
             ],
@@ -1787,6 +1802,7 @@
                 48
             ],
             "linked_from": [
+                41,
                 44
             ],
             "treasures": [
@@ -1820,6 +1836,13 @@
             ],
             "linked_from": [
                 45
+            ],
+            "required_by": [
+                {
+                    "complete": [
+                        "G2ITD"
+                    ]
+                }
             ],
             "treasures": [
                 6
@@ -1923,6 +1946,9 @@
             "linked_from": [
                 48
             ],
+            "links_to": [
+                54
+            ],
             "treasures": [
                 39
             ],
@@ -1955,6 +1981,9 @@
             "linked_from": [
                 46
             ],
+            "links_to": [
+                54
+            ],
             "treasures": [
                 27,
                 45
@@ -1985,6 +2014,9 @@
             "chapter_id": 8,
             "linked_from": [
                 49
+            ],
+            "links_to": [
+                54
             ],
             "treasures": [
                 73
@@ -2043,7 +2075,18 @@
                 55
             ],
             "linked_from": [
-                41
+                50,
+                51,
+                52
+            ],
+            "required_by": [
+                {
+                    "complete": [
+                        50,
+                        51,
+                        52
+                    ]
+                }
             ],
             "treasures": [
                 3
@@ -2751,7 +2794,7 @@
             "chapter_id": 104,
             "treasures": [
                 23,
-                40,
+                41,
                 79
             ],
             "rewards": [

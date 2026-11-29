@@ -30,4 +30,24 @@ describe('FH scenarios', () => {
         utilities.closeModel();
         state(103).should('eq', 'complete');
     });
+
+    it('unlocks the item of a looted treasure and keeps it when the treasure is unticked', () => {
+        // Given The Lurker Problem is complete
+        cy.window().then((win) => {
+            const campaignData = JSON.parse(win.localStorage.getItem(win.app.campaignId) || '{}');
+            campaignData['scenario-fh-78'] = {state: 'complete'};
+            win.localStorage.setItem(win.app.campaignId, JSON.stringify(campaignData));
+        });
+        cy.reload();
+        cy.visit('/tracker/#/scenarios');
+        cy.get('td').contains('#78 The Lurker Problem').click({scrollBehavior: 'center'});
+
+        // When treasure 13 is looted
+        cy.get('#treasure-13').click();
+
+        // Then the Fishhook is unlocked, and stays unlocked when the treasure is unticked
+        cy.window().its('app.campaignData.campaign-fh.itemDesigns').should('deep.include', {207: true});
+        cy.get('#treasure-13').click();
+        cy.window().its('app.campaignData.campaign-fh.itemDesigns').should('deep.include', {207: true});
+    });
 });

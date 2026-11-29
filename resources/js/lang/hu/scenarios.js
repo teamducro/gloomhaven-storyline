@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Add a SoX3 városi eseményt a pakliba",
-            "Csak az egyiket válaszd: „Frigid Blade” (Felszerelés 077), „Wand of Frost” (Felszerelés 083) vagy „Wave Crest” (Felszerelés 111)"
+            [
+                "Add a SoX3 városi eseményt a pakliba",
+                "„Frigid Blade” (Felszerelés 077)"
+            ],
+            [
+                "Add a SoX3 városi eseményt a pakliba",
+                "„Wand of Frost” (Felszerelés 083)"
+            ],
+            [
+                "Add a SoX3 városi eseményt a pakliba",
+                "„Wave Crest” (Felszerelés 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "Válaszd az alábbi készletek egyikét: „Telescopic Lens” (Felszerelés 059) és „Ancient Drill” (Felszerelés 112), VAGY „Curious Gear” (Felszerelés 125) és „Remote Spider” (Felszerelés 126)"
+            [
+                "„Telescopic Lens” (Felszerelés 059)"
+            ],
+            [
+                "„Telescopic Lens” (Felszerelés 059)",
+                "„Ancient Drill” (Felszerelés 112)"
+            ],
+            [
+                "„Curious Gear” (Felszerelés 125)",
+                "„Remote Spider” (Felszerelés 126)"
+            ],
+            [
+                "„Ancient Drill” (Felszerelés 112)"
+            ],
+            [
+                "„Curious Gear” (Felszerelés 125)"
+            ],
+            [
+                "„Remote Spider” (Felszerelés 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 arany mindenkinek",
-                "5 tapasztalati pont mindenkinek"
+                "5 tapasztalati pont mindenkinek",
+                "„Rift Device” (Felszerelés 162)"
             ],
             [
                 "25 arany közösen",
@@ -2865,15 +2895,14 @@ export default {
             [
                 "„Ingenious Inventor” életcél teljesítve",
                 "Nyisd ki az alábbi borítékot: {QA}",
-                "„Steam Piston Hammer” Tervrajz (Felszerelés QA02)",
-                "„Spider Climb Gloves” Tervrajz (Felszerelés QA03)"
+                "Add hozzá a véletlenszerű felszerelés-tervrajzok pakliához: „Steam Piston Hammer” és „Spider Climb Gloves”"
             ],
             [
                 "„Ingenious Inventor” életcél teljesítve",
                 "Nyisd ki az alábbi borítékot: {QA}",
-                "Szerezd meg az alábbiak egyikét: „Steam Piston Hammer” (Felszerelés QA02) VAGY „Spider Climb Gloves” (Felszerelés QA03)",
-                "Add hozzá a választott felszerelés egy másolatát a város elérhető készletéhez",
-                "Add hozzá a másik felszerelést a véletlenszerű felszerelés-tervrajzok pakliához"
+                "Szerezd meg: „Steam Piston Hammer” (Felszerelés QA02)",
+                "Add hozzá egy másolatát a város elérhető készletéhez",
+                "Add hozzá a véletlenszerű felszerelés-tervrajzok pakliához: „Spider Climb Gloves”"
             ],
             [
                 "„Ingenious Inventor” életcél teljesítve",
@@ -2881,6 +2910,13 @@ export default {
                 "„Steam Piston Hammer” (Felszerelés QA02)",
                 "„Spider Climb Gloves” (Felszerelés QA03)",
                 "Add hozzá a másolatokat a város elérhető készletéhez"
+            ],
+            [
+                "„Ingenious Inventor” életcél teljesítve",
+                "Nyisd ki az alábbi borítékot: {QA}",
+                "Szerezd meg: „Spider Climb Gloves” (Felszerelés QA03)",
+                "Add hozzá egy másolatát a város elérhető készletéhez",
+                "Add hozzá a véletlenszerű felszerelés-tervrajzok pakliához: „Steam Piston Hammer”"
             ]
         ]
     },

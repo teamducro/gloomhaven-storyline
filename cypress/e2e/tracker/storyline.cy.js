@@ -567,6 +567,7 @@ describe('Storyline', () => {
         'achievement-GKIP2': {awarded: true, count: 1, lost: false},
     };
     const gpa = () => utilities.achievements().then((achievements) => achievements.firstWhere('id', 'GPA').count);
+    const gpoa = () => utilities.achievements().then((achievements) => achievements.firstWhere('id', 'GPOA').count);
 
     it('It keeps Forgotten Circles scenario 114 while two "A Peril Averted" remain after an undo', () => {
         // Given 110 gave the first "A Peril Averted", 113 the second, revealing 114, and 111's escape the third
@@ -659,5 +660,62 @@ describe('Storyline', () => {
             expect(app.achievements.firstWhere('id', 'GPOA').count).eq(2);
         });
         utilities.isNodeHidden(114);
+    });
+
+    it('It unlocks only the item chosen at the end of Forgotten Circles scenario 100', () => {
+        // Given Forgotten Circles scenario 100 is unlocked
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData({
+            'scenario-fc-96': {state: 'complete'},
+            'scenario-fc-97': {state: 'complete'},
+            'scenario-fc-100': {state: 'incomplete'},
+        });
+        cy.visit('/tracker/#/story');
+        const completeWith = (option) => {
+            utilities.openScenario(100);
+            cy.get('#scenario-content label').contains('Complete').click();
+            cy.get('label').contains(option).click();
+            cy.get('.mdc-dialog--open button').contains('Choose').click();
+            utilities.closeModel();
+        };
+
+        // When all enemies are killed and the Curious Gear is chosen
+        completeWith('All enemies are killed: “Curious Gear”');
+
+        // Then only its design is unlocked
+        const designs = (expected) => cy.window().its('app.campaignData.sheet.itemDesigns').should((designs) => {
+            expect([59, 112, 125, 126].filter(id => designs[id])).deep.eq(expected);
+        });
+        designs([125]);
+
+        // And after the secret library with the second set, both its items are unlocked and 106 and 107 are revealed
+        utilities.incompleteScenario(100);
+        completeWith('???: “Curious Gear” and “Remote Spider”');
+        designs([125, 126]);
+        utilities.isNodeRequired(106);
+        gpoa().should('eq', 1);
+    });
+
+    it('It gains the party achievements of Forgotten Circles treasures 91 and 95', () => {
+        // Given Forgotten Circles scenarios 96 and 99 are complete
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData(fcChain);
+        cy.visit('/tracker/#/story');
+
+        // When treasure 91 of 96 and treasure 95 of 99 are looted
+        utilities.openScenario(96);
+        cy.get('#treasure-91').click({force: true});
+        utilities.closeModel();
+        utilities.openScenario(99);
+        cy.get('#treasure-95').click({force: true});
+        utilities.closeModel();
+
+        // Then "Opportunists" and "A Strongbox" are gained
+        utilities.achievements().then((achievements) => {
+            expect(achievements.firstWhere('id', 'PO').awarded).eq(true);
+            expect(achievements.firstWhere('id', 'PAS').awarded).eq(true);
+        });
     });
 });

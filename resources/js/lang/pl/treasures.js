@@ -273,7 +273,7 @@ export default {
         "name": "Otrzymujesz 30 szt. złota oraz osiągnięcie drużynowe: „Oportuniści”. Dodajesz do talii zdarzenie miejskie 84."
     },
     "fc-92": {
-        "name": "Gain “Halberd” (Item 068)",
+        "name": "Otrzymujesz „Halabarda” (przedmiot 068).",
     },
     "fc-93": {
         "name": "Otrzymujesz „Zwój Pośpiechu” (przedmiot 159)."
@@ -636,7 +636,7 @@ export default {
         "name": "Otrzymujesz schemat „Bone Boots” (przedmiot 071)."
     },
     "fh-50": {
-        "name": "Otrzymujesz „Zbroja z Garbowanej Skóry” (przedmiot 017)."
+        "name": "Otrzymujesz Zbroja z Garbowanej Skóry 017."
     },
     "fh-51": {
         "name": "Przeczytaj 78.1."
@@ -672,7 +672,7 @@ export default {
         "name": "Odblokuj losowy scenariusz poboczny."
     },
     "fh-62": {
-        "name": "Otrzymujesz schemat „Mechanical Cube” (przedmiot 082), gdy znajdziesz drugą połowę tego schematu."
+        "name": "Otrzymujesz schemat Mechanical Cube 082, gdy znajdziesz drugą połowę tego schematu."
     },
     "fh-63": {
         "name": "Otrzymujesz pięć kart łupów."
@@ -693,7 +693,7 @@ export default {
         "name": "Otrzymujecie wspólnie 4 metalu."
     },
     "fh-69": {
-        "name": "Otrzymujesz schemat „Mechanical Cube” (przedmiot 082), gdy znajdziesz drugą połowę tego schematu."
+        "name": "Otrzymujesz schemat Mechanical Cube 082, gdy znajdziesz drugą połowę tego schematu."
     },
     "fh-70": {
         "name": "Otrzymujesz schemat „Horn of Command” (przedmiot 076)."

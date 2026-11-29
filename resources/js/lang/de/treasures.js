@@ -273,7 +273,7 @@ export default {
         "name": "Erhalte 30 Gold und den Gruppenerfolg “Opportunisten”. Füge dem Deck Stadt-Ereignis 84 hinzu"
     },
     "fc-92": {
-        "name": "Gain “Halberd” (Item 068)",
+        "name": "Erhalte “Hellebarde” (Gegenstand 068)",
     },
     "fc-93": {
         "name": "Erhalte “Schrift der Eile” (Gegenstand 159)"
@@ -498,16 +498,16 @@ export default {
         "name": "Erhaltet einen zufälligen Gegenstandsplan."
     },
     "fh-4": {
-        "name": "Erhalte “Zepter des Abends” 200."
+        "name": "Erhalte “Zepter des Abends” (Gegenstand 200)."
     },
     "fh-5": {
-        "name": "Erhalte “Abgetrennte Schere” 204."
+        "name": "Erhalte “Abgetrennte Schere” (Gegenstand 204)."
     },
     "fh-6": {
-        "name": "Erhalte “Prächtige Schuhe” 199."
+        "name": "Erhalte “Prächtige Schuhe” (Gegenstand 199)."
     },
     "fh-7": {
-        "name": "Erhalte “Datenspeicher” 227."
+        "name": "Erhalte “Datenspeicher” (Gegenstand 227)."
     },
     "fh-8": {
         "name": "Erhalte drei Beutekarten."
@@ -525,7 +525,7 @@ export default {
         "name": "Ihr findet die Überreste von Camilla und ihre Gemälde eines majestätischen, gehörnten Wesens. Erhaltet den Kampagnenaufkleber “Brummix” und fügt s 99.1 in drei Wochen zum Kampagnenkalender hinzu."
     },
     "fh-13": {
-        "name": "Erhalte “Angelhaken” 207."
+        "name": "Erhalte “Angelhaken” (Gegenstand 207)."
     },
     "fh-14": {
         "name": "Erhaltet einen zufälligen Gegenstandsplan."
@@ -534,7 +534,7 @@ export default {
         "name": "Schaltet ein zufälliges Nebenszenario frei."
     },
     "fh-16": {
-        "name": "Erhalte “Nebeldekanter” 183."
+        "name": "Erhalte “Nebeldekanter” (Gegenstand 183)."
     },
     "fh-17": {
         "name": "Erhalte 3 Holz."
@@ -549,10 +549,10 @@ export default {
         "name": "Erhalte vier Beutekarten."
     },
     "fh-21": {
-        "name": "Erhaltet den Gegenstandsplan “Zünder” 064."
+        "name": "Erhaltet den Gegenstandsplan “Zünder” (Gegenstand 064)."
     },
     "fh-22": {
-        "name": "Erhaltet den Gegenstandsplan “Schuppenrüstung” 068."
+        "name": "Erhaltet den Gegenstandsplan “Schuppenrüstung” (Gegenstand 068)."
     },
     "fh-23": {
         "name": "Schaltet ein zufälliges Nebenszenario frei."
@@ -564,7 +564,7 @@ export default {
         "name": "Erhalte 1 Leichling und 1 Flammfrucht."
     },
     "fh-26": {
-        "name": "Erhalte “Blitzableiter” 223."
+        "name": "Erhalte “Blitzableiter” (Gegenstand 223)."
     },
     "fh-27": {
         "name": "Erhalte zwei Beutekarten und {POISON}."
@@ -579,7 +579,7 @@ export default {
         "name": "Erhalte vier Beutekarten."
     },
     "fh-31": {
-        "name": "Erhaltet den Gegenstandsplan “Geeichte Waage” 078."
+        "name": "Erhaltet den Gegenstandsplan “Geeichte Waage” (Gegenstand 078)."
     },
     "fh-32": {
         "name": "Erhalte drei Beutekarten."
@@ -591,10 +591,10 @@ export default {
         "name": "Erhalte 1 ✔."
     },
     "fh-35": {
-        "name": "Erhalte “Teleskopstab” 228."
+        "name": "Erhalte “Teleskopstab” (Gegenstand 228)."
     },
     "fh-36": {
-        "name": "Erhalte “Schwarze Kiste” 222."
+        "name": "Erhalte “Schwarze Kiste” (Gegenstand 222)."
     },
     "fh-37": {
         "name": "Erhalte drei Beutekarten."
@@ -606,13 +606,13 @@ export default {
         "name": "Schaltet ein zufälliges Nebenszenario frei."
     },
     "fh-40": {
-        "name": "Erhaltet den Gegenstandsplan “Chaoskanone” 077."
+        "name": "Erhaltet den Gegenstandsplan “Chaoskanone” (Gegenstand 077)."
     },
     "fh-41": {
-        "name": "Erhalte “Algox-Schnitzerei” 225."
+        "name": "Erhalte “Algox-Schnitzerei” (Gegenstand 225)."
     },
     "fh-42": {
-        "name": "Erhalte “Riesenschwert” 206."
+        "name": "Erhalte “Riesenschwert” (Gegenstand 206)."
     },
     "fh-43": {
         "name": "Erhalte vier Beutekarten."
@@ -633,7 +633,7 @@ export default {
         "name": "Erhalte drei Beutekarten."
     },
     "fh-49": {
-        "name": "Erhaltet den Gegenstandsplan “Knochenstiefel” 071"
+        "name": "Erhaltet den Gegenstandsplan “Knochenstiefel” (Gegenstand 071)"
     },
     "fh-50": {
         "name": "Erhalte “Hartlederrüstung” 017."
@@ -642,16 +642,16 @@ export default {
         "name": "Lest s 78.1."
     },
     "fh-52": {
-        "name": "Erhalte “Titandorn” 208."
+        "name": "Erhalte “Titandorn” (Gegenstand 208)."
     },
     "fh-53": {
-        "name": "Erhalte “Sturmvortex” 239."
+        "name": "Erhalte “Sturmvortex” (Gegenstand 239)."
     },
     "fh-54": {
         "name": "Schatztruhe? Dort war gar keine Schatztruhe. Vielleicht solltest du etwas langsamer trinken."
     },
     "fh-55": {
-        "name": "Erhalte “Harpune” 205."
+        "name": "Erhalte “Harpune” (Gegenstand 205)."
     },
     "fh-56": {
         "name": "Erhaltet einen zufälligen Gegenstandsplan."
@@ -663,7 +663,7 @@ export default {
         "name": "Erhaltet einen zufälligen Gegenstandsplan."
     },
     "fh-59": {
-        "name": "Erhaltet den Gegenstandsplan “Schmerzpuppe” 081."
+        "name": "Erhaltet den Gegenstandsplan “Schmerzpuppe” (Gegenstand 081)."
     },
     "fh-60": {
         "name": "Erhalte drei Beutekarten."
@@ -696,13 +696,13 @@ export default {
         "name": "Erhaltet den Gegenstandsplan “Mechanikwürfel” 082, sobald ihr die andere Hälfte dieses Plans findet."
     },
     "fh-70": {
-        "name": "Erhaltet den Gegenstandsplan “Befehlshorn” 076."
+        "name": "Erhaltet den Gegenstandsplan “Befehlshorn” (Gegenstand 076)."
     },
     "fh-71": {
         "name": "Erhalte vier Beutekarten."
     },
     "fh-72": {
-        "name": "Erhaltet den Gegenstandsplan “Lebender Stein” 080."
+        "name": "Erhaltet den Gegenstandsplan “Lebender Stein” (Gegenstand 080)."
     },
     "fh-73": {
         "name": "Erhaltet einen zufälligen Gegenstandsplan."
@@ -720,7 +720,7 @@ export default {
         "name": "Erhalte drei Beutekarten."
     },
     "fh-78": {
-        "name": "Erhalte “Prächtige Schuhe” 199."
+        "name": "Erhalte “Prächtige Schuhe” (Gegenstand 199)."
     },
     "fh-79": {
         "name": "Erhalte 10 Erfahrung."
@@ -729,16 +729,16 @@ export default {
         "name": "Erhalte 15 Erfahrung."
     },
     "fh-81": {
-        "name": "Erhalte “Entfesselten-Arm” 226."
+        "name": "Erhalte “Entfesselten-Arm” (Gegenstand 226)."
     },
     "fh-82": {
-        "name": "Erhaltet den Gegenstandsplan “Eichenstab” 072."
+        "name": "Erhaltet den Gegenstandsplan “Eichenstab” (Gegenstand 072)."
     },
     "fh-83": {
-        "name": "Erhalte “Dreispitz” 195."
+        "name": "Erhalte “Dreispitz” (Gegenstand 195)."
     },
     "fh-84": {
-        "name": "Erhalte “Eisklinge” 221."
+        "name": "Erhalte “Eisklinge” (Gegenstand 221)."
     },
     "fh-85": {
         "name": "Erhalte 10 Gold."

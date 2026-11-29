@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Fügt Stadt-Ereignis SoX3 dem Deck hinzu",
-            "Wählt nur einen der folgenden: “Frostklinge” (Gegenstand 077), “Stab der Kälte” (Gegenstand 083) oder “Gischtkrone” (Gegenstand 111)"
+            [
+                "Fügt Stadt-Ereignis SoX3 dem Deck hinzu",
+                "“Frostklinge” (Gegenstand 077)"
+            ],
+            [
+                "Fügt Stadt-Ereignis SoX3 dem Deck hinzu",
+                "“Stab der Kälte” (Gegenstand 083)"
+            ],
+            [
+                "Fügt Stadt-Ereignis SoX3 dem Deck hinzu",
+                "“Gischtkrone” (Gegenstand 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Getrieberaum",
         "rewards": [
-            "Wählt eines der folgenden Sets: “Teleskoplinse” (Gegenstand 59) und “Alter Bohrer” (Gegenstand 112), ODER “Zahnrad” (Gegenstand 125) und “Mechanische Spinne” (Gegenstand 126)"
+            [
+                "“Teleskoplinse” (Gegenstand 059)"
+            ],
+            [
+                "“Teleskoplinse” (Gegenstand 059)",
+                "“Alter Bohrer” (Gegenstand 112)"
+            ],
+            [
+                "“Zahnrad” (Gegenstand 125)",
+                "“Mechanische Spinne” (Gegenstand 126)"
+            ],
+            [
+                "“Alter Bohrer” (Gegenstand 112)"
+            ],
+            [
+                "“Zahnrad” (Gegenstand 125)"
+            ],
+            [
+                "“Mechanische Spinne” (Gegenstand 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "je 10 Gold",
-                "je 5 Erfahrung"
+                "je 5 Erfahrung",
+                "“Riss-Apparat” (Gegenstand 162)"
             ],
             [
                 "25 gemeinsames Gold",
@@ -2865,15 +2895,14 @@ export default {
             [
                 "Quest “Ingenious Inventor” abgeschlossen",
                 "Öffnet Umschlag {QA}",
-                "“Steam Piston Hammer”-Plan (Gegenstand QA02)",
-                "“Spider Climb Gloves”-Plan (Gegenstand QA03)"
+                "Fügt “Steam Piston Hammer” und “Spider Climb Gloves” dem Deck der zufälligen Gegenstandspläne hinzu"
             ],
             [
                 "Quest “Ingenious Inventor” abgeschlossen",
                 "Öffnet Umschlag {QA}",
-                "Erhaltet einen der folgenden: “Steam Piston Hammer” (Gegenstand QA02) ODER “Spider Climb Gloves” (Gegenstand QA03)",
-                "Fügt dem verfügbaren Vorrat der Stadt eine Kopie des gewählten Gegenstands hinzu",
-                "Fügt den anderen Gegenstand dem Deck der zufälligen Gegenstandspläne hinzu"
+                "Erhaltet “Steam Piston Hammer” (Gegenstand QA02)",
+                "Fügt dem verfügbaren Vorrat der Stadt eine Kopie davon hinzu",
+                "Fügt “Spider Climb Gloves” dem Deck der zufälligen Gegenstandspläne hinzu"
             ],
             [
                 "Quest “Ingenious Inventor” abgeschlossen",
@@ -2881,6 +2910,13 @@ export default {
                 "“Steam Piston Hammer” (Gegenstand QA02)",
                 "“Spider Climb Gloves” (Gegenstand QA03)",
                 "Fügt dem verfügbaren Vorrat der Stadt Kopien hinzu"
+            ],
+            [
+                "Quest “Ingenious Inventor” abgeschlossen",
+                "Öffnet Umschlag {QA}",
+                "Erhaltet “Spider Climb Gloves” (Gegenstand QA03)",
+                "Fügt dem verfügbaren Vorrat der Stadt eine Kopie davon hinzu",
+                "Fügt “Steam Piston Hammer” dem Deck der zufälligen Gegenstandspläne hinzu"
             ]
         ]
     },

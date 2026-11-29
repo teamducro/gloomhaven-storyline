@@ -273,7 +273,7 @@ export default {
         "name": "Szerezz 30 aranyat és csapateredményt: „Opportunists”. Add a 84-es városi eseményt a pakliba"
     },
     "fc-92": {
-        "name": "Gain “Halberd” (Item 068)",
+        "name": "„Halberd” (Felszerelés 068)",
     },
     "fc-93": {
         "name": "„Scroll of Haste” (Felszerelés 159)"
@@ -498,16 +498,16 @@ export default {
         "name": "Szerezz egy véletlenszerű felszerelés tervrajzot."
     },
     "fh-4": {
-        "name": "Szerezd meg: Eventide Scepter 200"
+        "name": "Szerezd meg: „Eventide Scepter” (Felszerelés 200)"
     },
     "fh-5": {
-        "name": "Szerezd meg: Severed Claw 204"
+        "name": "Szerezd meg: „Severed Claw” (Felszerelés 204)"
     },
     "fh-6": {
-        "name": "Szerezd meg: Opulent Shoes 199"
+        "name": "Szerezd meg: „Opulent Shoes” (Felszerelés 199)"
     },
     "fh-7": {
-        "name": "Szerezd meg: Data Drive 227"
+        "name": "Szerezd meg: „Data Drive” (Felszerelés 227)"
     },
     "fh-8": {
         "name": "Szerezz három zsákmánylapot."
@@ -525,7 +525,7 @@ export default {
         "name": "Megtaláljátok Camilla maradványait és a csodás szarvas lényről festett képeit. Szerezd meg a „Brummix” kampánymatricát, és add hozzá a 99.1 szakaszt a kampánynaptárhoz három hét múlva."
     },
     "fh-13": {
-        "name": "Szerezd meg: Fishhook 207"
+        "name": "Szerezd meg: „Fishhook” (Felszerelés 207)"
     },
     "fh-14": {
         "name": "Szerezz egy véletlenszerű felszerelés tervrajzot."
@@ -534,7 +534,7 @@ export default {
         "name": "Old fel egy véletlenszerű mellékküldetést."
     },
     "fh-16": {
-        "name": "Szerezd meg: Decanter of Mists 183"
+        "name": "Szerezd meg: „Decanter of Mists” (Felszerelés 183)"
     },
     "fh-17": {
         "name": "Szerezz 3 fát."
@@ -549,10 +549,10 @@ export default {
         "name": "Szerezz négy zsákmánylapot."
     },
     "fh-21": {
-        "name": "Szerezd meg: Detonator blueprint 064"
+        "name": "Szerezd meg: „Detonator” (Felszerelés 064) tervrajz"
     },
     "fh-22": {
-        "name": "Szerezd meg: Scaled Armor blueprint 068"
+        "name": "Szerezd meg: „Scaled Armor” (Felszerelés 068) tervrajz"
     },
     "fh-23": {
         "name": "Old fel egy véletlenszerű mellékküldetést."
@@ -564,7 +564,7 @@ export default {
         "name": "Szerezz 1 Corpsecapet és 1 Flamefruitot."
     },
     "fh-26": {
-        "name": "Szerezd meg: Lightning Rod 223"
+        "name": "Szerezd meg: „Lightning Rod” (Felszerelés 223)"
     },
     "fh-27": {
         "name": "Szerezz két zsákmánylapot és kapd meg a {POISON} állapotot."
@@ -579,7 +579,7 @@ export default {
         "name": "Szerezz négy zsákmánylapot."
     },
     "fh-31": {
-        "name": "Szerezd meg: Balanced Scales blueprint 078"
+        "name": "Szerezd meg: „Balanced Scales” (Felszerelés 078) tervrajz"
     },
     "fh-32": {
         "name": "Szerezz három zsákmánylapot."
@@ -591,10 +591,10 @@ export default {
         "name": "Szerezz 1 ✔."
     },
     "fh-35": {
-        "name": "Szerezd meg: Extendable Pole 228"
+        "name": "Szerezd meg: „Extendable Pole” (Felszerelés 228)"
     },
     "fh-36": {
-        "name": "Szerezd meg: Black Box 222"
+        "name": "Szerezd meg: „Black Box” (Felszerelés 222)"
     },
     "fh-37": {
         "name": "Szerezz három zsákmánylapot."
@@ -606,13 +606,13 @@ export default {
         "name": "Old fel egy véletlenszerű mellékküldetést."
     },
     "fh-40": {
-        "name": "Szerezd meg: Chaos Cannon blueprint 077"
+        "name": "Szerezd meg: „Chaos Cannon” (Felszerelés 077) tervrajz"
     },
     "fh-41": {
-        "name": "Szerezd meg: Algox Carving 225"
+        "name": "Szerezd meg: „Algox Carving” (Felszerelés 225)"
     },
     "fh-42": {
-        "name": "Szerezd meg: Giant Sword 206"
+        "name": "Szerezd meg: „Giant Sword” (Felszerelés 206)"
     },
     "fh-43": {
         "name": "Szerezz négy zsákmánylapot."
@@ -633,7 +633,7 @@ export default {
         "name": "Szerezz három zsákmánylapot."
     },
     "fh-49": {
-        "name": "Szerezd meg: Bone Boots tervrajz 071"
+        "name": "Szerezd meg: „Bone Boots” (Felszerelés 071) tervrajz"
     },
     "fh-50": {
         "name": "Szerezd meg: Cured Leather Armor 017"
@@ -642,16 +642,16 @@ export default {
         "name": "Olvasd el: 78.1."
     },
     "fh-52": {
-        "name": "Szerezd meg: Titan Nail 208"
+        "name": "Szerezd meg: „Titan Nail” (Felszerelés 208)"
     },
     "fh-53": {
-        "name": "Szerezd meg: Eye of the Storm 239"
+        "name": "Szerezd meg: „Eye of the Storm” (Felszerelés 239)"
     },
     "fh-54": {
         "name": "Kincsesláda? Nem volt ott semmilyen kincsesláda. Talán lassíthatnál az ivással."
     },
     "fh-55": {
-        "name": "Szerezd meg: Harpoon 205"
+        "name": "Szerezd meg: „Harpoon” (Felszerelés 205)"
     },
     "fh-56": {
         "name": "Szerezz egy véletlenszerű felszerelés tervrajzot."
@@ -663,7 +663,7 @@ export default {
         "name": "Szerezz egy véletlenszerű felszerelés tervrajzot."
     },
     "fh-59": {
-        "name": "Szerezd meg: Pain Simulacrum blueprint 081"
+        "name": "Szerezd meg: „Pain Simulacrum” (Felszerelés 081) tervrajz"
     },
     "fh-60": {
         "name": "Szerezz három zsákmánylapot."
@@ -696,13 +696,13 @@ export default {
         "name": "Szerezd meg a Mechanical Cube 082 tervrajzot, amikor megtaláljátok e tervrajz másik felét."
     },
     "fh-70": {
-        "name": "Szerezd meg: Horn of Command blueprint 076"
+        "name": "Szerezd meg: „Horn of Command” (Felszerelés 076) tervrajz"
     },
     "fh-71": {
         "name": "Szerezz négy zsákmánylapot."
     },
     "fh-72": {
-        "name": "Szerezd meg: Living Stone blueprint 080"
+        "name": "Szerezd meg: „Living Stone” (Felszerelés 080) tervrajz"
     },
     "fh-73": {
         "name": "Szerezz egy véletlenszerű felszerelés tervrajzot."
@@ -720,7 +720,7 @@ export default {
         "name": "Szerezz három zsákmánylapot."
     },
     "fh-78": {
-        "name": "Szerezd meg: Opulent Shoes 199"
+        "name": "Szerezd meg: „Opulent Shoes” (Felszerelés 199)"
     },
     "fh-79": {
         "name": "Szerezz 10 tapasztalati pontot."
@@ -729,16 +729,16 @@ export default {
         "name": "Szerezz 15 tapasztalati pontot."
     },
     "fh-81": {
-        "name": "Szerezd meg: Unfettered Arm 226"
+        "name": "Szerezd meg: „Unfettered Arm” (Felszerelés 226)"
     },
     "fh-82": {
-        "name": "Szerezd meg: Oak Staff blueprint 072"
+        "name": "Szerezd meg: „Oak Staff” (Felszerelés 072) tervrajz"
     },
     "fh-83": {
-        "name": "Szerezd meg: Tri-Corner Hat 195."
+        "name": "Szerezd meg: „Tri-Corner Hat” (Felszerelés 195)."
     },
     "fh-84": {
-        "name": "Szerezd meg: Ice Shiv 221"
+        "name": "Szerezd meg: „Ice Shiv” (Felszerelés 221)"
     },
     "fh-85": {
         "name": "Szerezz 10 aranyat."

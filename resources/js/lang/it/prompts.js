@@ -19,10 +19,14 @@ export default {
         "text": "Avete spento le fiamme e sbarazzato il luogo degli intrusi. Quanti registri siete riusciti a salvare?"
     },
     "shiftingGears": {
-        "1": "Tutti i nemici sono stati uccisi.",
-        "2": "???",
+        "1": "Tutti i nemici sono stati uccisi: “Lenti Telescopiche”",
+        "2": "???: “Lenti Telescopiche” e “Trivella Antica”",
+        "3": "???: “Ingranaggio Curioso” e “Ragno Meccanico”",
+        "4": "Tutti i nemici sono stati uccisi: “Trivella Antica”",
+        "5": "Tutti i nemici sono stati uccisi: “Ingranaggio Curioso”",
+        "6": "Tutti i nemici sono stati uccisi: “Ragno Meccanico”",
         "title": "L'officina di Bastian",
-        "text": "Siete riusciti a uccidere tutti i nemici?"
+        "text": "Siete riusciti a uccidere tutti i nemici? Scegliete l'oggetto che ottenete."
     },
     "searchPiecesOfAnArtifact": {
         "1": "Tutti i nemici sono stati uccisi.",
@@ -63,10 +67,18 @@ export default {
     },
     "capstoneTest": {
         "1": "Un nemico con nome è stato ucciso",
-        "2": "Due nemici con nome sono stati uccisi",
+        "2": "Due nemici con nome sono stati uccisi: tenete “Steam Piston Hammer”",
         "3": "Tre nemici con nome sono stati uccisi",
+        "4": "Due nemici con nome sono stati uccisi: tenete “Spider Climb Gloves”",
         "title": "Metti alla prova il tuo Power Modulator",
         "text": "Quanti Nemici con Nome siete riusciti a uccidere prima di diventare sfiniti?"
+    },
+    "floodedCrypt": {
+        "1": "“Lama del Ghiaccio”",
+        "2": "“Bacchetta del Gelo”",
+        "3": "“Monile dell'Onda”",
+        "title": "Flooded Crypt",
+        "text": "Scegliete uno solo dei seguenti oggetti."
     },
     "unseenPlight": {
         "1": "Avete ucciso il Guttermaw, ottenendo Guttermaw's Bounty",

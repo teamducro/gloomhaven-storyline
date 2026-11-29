@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Dodaj zdarzenie miejskie SoX3 do talii",
-            "Wybierz tylko jeden z następujących przedmiotów: „Ostrze Chłodu” (przedmiot 077), „Różdżka Chłodu” (przedmiot 083) lub „Kolia Fal” (przedmiot 111)"
+            [
+                "Dodaj zdarzenie miejskie SoX3 do talii",
+                "„Ostrze Chłodu” (przedmiot 077)"
+            ],
+            [
+                "Dodaj zdarzenie miejskie SoX3 do talii",
+                "„Różdżka Chłodu” (przedmiot 083)"
+            ],
+            [
+                "Dodaj zdarzenie miejskie SoX3 do talii",
+                "„Kolia Fal” (przedmiot 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Ruchome tryby",
         "rewards": [
-            "Wybierz jeden z poniższych zestawów: „Monokular Teleskopowy” (przedmiot 059) i „Pradawne Wiertło” (przedmiot 112) ALBO „Osobliwa Zębatka” (przedmiot 125) i „Mechaniczny Pająk” (przedmiot 126)"
+            [
+                "„Monokular Teleskopowy” (przedmiot 059)"
+            ],
+            [
+                "„Monokular Teleskopowy” (przedmiot 059)",
+                "„Pradawne Wiertło” (przedmiot 112)"
+            ],
+            [
+                "„Osobliwa Zębatka” (przedmiot 125)",
+                "„Mechaniczny Pająk” (przedmiot 126)"
+            ],
+            [
+                "„Pradawne Wiertło” (przedmiot 112)"
+            ],
+            [
+                "„Osobliwa Zębatka” (przedmiot 125)"
+            ],
+            [
+                "„Mechaniczny Pająk” (przedmiot 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "Po 10 szt. złota dla każdego",
-                "Po 5 pkt. doświadczenia dla każdego"
+                "Po 5 pkt. doświadczenia dla każdego",
+                "„Urządzenie Szczelinowe” (przedmiot 162)"
             ],
             [
                 "25 szt. złota do podziału",
@@ -2865,15 +2895,14 @@ export default {
             [
                 "Zadanie „Ingenious Inventor” wykonane",
                 "Otwórzcie kopertę {QA}",
-                "Schemat „Steam Piston Hammer” (przedmiot QA02)",
-                "Schemat „Spider Climb Gloves” (przedmiot QA03)"
+                "Dodaj „Steam Piston Hammer” i „Spider Climb Gloves” do talii losowych schematów przedmiotów"
             ],
             [
                 "Zadanie „Ingenious Inventor” wykonane",
                 "Otwórzcie kopertę {QA}",
-                "Zdobądź jeden z poniższych: „Steam Piston Hammer” (przedmiot QA02) LUB „Spider Climb Gloves” (przedmiot QA03)",
-                "Dodaj kopię wybranego przedmiotu do dostępnych zasobów miasta",
-                "Dodaj drugi przedmiot do talii losowych schematów przedmiotów"
+                "Zdobądź „Steam Piston Hammer” (przedmiot QA02)",
+                "Dodaj jego kopię do dostępnych zasobów miasta",
+                "Dodaj „Spider Climb Gloves” do talii losowych schematów przedmiotów"
             ],
             [
                 "Zadanie „Ingenious Inventor” wykonane",
@@ -2881,6 +2910,13 @@ export default {
                 "„Steam Piston Hammer” (przedmiot QA02)",
                 "„Spider Climb Gloves” (przedmiot QA03)",
                 "Dodaj kopie do dostępnych zasobów miasta"
+            ],
+            [
+                "Zadanie „Ingenious Inventor” wykonane",
+                "Otwórzcie kopertę {QA}",
+                "Zdobądź „Spider Climb Gloves” (przedmiot QA03)",
+                "Dodaj jego kopię do dostępnych zasobów miasta",
+                "Dodaj „Steam Piston Hammer” do talii losowych schematów przedmiotów"
             ]
         ]
     },
