@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "ได้รับทอง 30 และความสำเร็จของกลุ่ม “ผู้ฉวยโอกาส” เพิ่มเหตุการณ์เมือง 84 ลงในสำรับ"
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "“ม้วนความเร็ว” (ไอเท็ม 159)"
     },
@@ -306,7 +309,7 @@ export default {
         "name": "ได้รับทอง 5"
     },
     "jotl-8": {
-        "name": "รับความเสียหาย 3 ได้รับ {POISON,"
+        "name": "รับความเสียหาย 3 ได้รับ {POISON}"
     },
     "jotl-9": {
         "name": "ได้รับทอง 5"
@@ -423,7 +426,7 @@ export default {
         "name": "“Woven Plate Armor” (ไอเท็ม 23)"
     },
     "cs-30": {
-        "name": "“Boneclad Shawl (ไอเท็ม 25)"
+        "name": "“Boneclad Shawl” (ไอเท็ม 25)"
     },
     "cs-31": {
         "name": "“Drakes Blood” (ไอเท็ม 59)"
@@ -441,7 +444,7 @@ export default {
         "name": "“Curseblood Blade” (ไอเท็ม 36)"
     },
     "cs-36": {
-        "name": "ประสบการณ์ 10 ได้รับ {INVSIBLE}"
+        "name": "ประสบการณ์ 10 ได้รับ {INVISIBLE}"
     },
     "cs-37": {
         "name": "“Draining Greaves” (ไอเท็ม 15)"

@@ -973,7 +973,7 @@ export default {
     },
     "jotl-28": {
         "name": "Schäbiges Schultertuch",
-        "source": "Belohnung von {SCENARIO 8}\nBelohnung von {SCENARIO 12}",
+        "source": "Belohnung von {SCENARIO 11}\nBelohnung von {SCENARIO 12}",
         "desc": "Für die Berechnung des Gegnerfokus ist dein Initiative-Wert 99.",
         "faq": "Der Gegenstand verändert die Initiative eines Charakters nicht wirklich, hat also keinen Einfluss auf die Initiative seiner Beschwörung. Es ändert nur, wie Monster den Charakter während der Fokusbewertung behandeln."
     },

@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "Erhalte 30 Gold und den Gruppenerfolg “Opportunisten”. Füge dem Deck Stadt-Ereignis 84 hinzu"
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "Erhalte “Schrift der Eile” (Gegenstand 159)"
     },
@@ -306,7 +309,7 @@ export default {
         "name": "Erhalte 5 Gold"
     },
     "jotl-8": {
-        "name": "Erleide 3 Schaden, erhalte {POISON,"
+        "name": "Erleide 3 Schaden, erhalte {POISON}"
     },
     "jotl-9": {
         "name": "Erhalte 5 Gold"
@@ -441,7 +444,7 @@ export default {
         "name": "“Curseblood Blade” (Gegenstand 36)"
     },
     "cs-36": {
-        "name": "10 Erfahrung, erhalte {INVSIBLE}"
+        "name": "10 Erfahrung, erhalte {INVISIBLE}"
     },
     "cs-37": {
         "name": "“Draining Greaves” (Gegenstand 15)"

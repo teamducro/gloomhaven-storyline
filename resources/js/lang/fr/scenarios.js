@@ -223,7 +223,7 @@ export default {
         "name": "Les Remparts de Havrenuit A",
         "rewards": [
             "30 pièces d'or chacun",
-            "5 réputation",
+            "-5 réputation",
             "-2 prospérité",
             "Ajoutez l'évènement de ville 79 au paquet"
         ],
@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "La Tumeur Cachée"
+        "name": "La Tumeur Cachée",
+        "rewards": [
+            "20 XP chacun"
+        ]
     },
     "jotl-9": {
         "name": "Évolution explosive",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "Le Caveau Hanté",
         "rewards": [
-            "Gagnez 1 ✔ chacun"
+            "Gagnez 2 ✔ chacun"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "Le Passage Inachevé",
         "rewards": [
             "Gagnez 3 {LUMBER} collectifs",
-            "Gagnez 3 {METAL} collectifs",
+            "Gagnez 3 {HIDE} collectifs",
             "Gagnez le plan de « Lentilles Convergentes » (Objet 67)"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "L'Île de Tous les Blizzards",
         "rewards": [
-            "Gagnez 10 pièces d'or chacun",
+            "Gagnez 10 XP chacun",
             "Gagnez 2 {METAL} collectifs"
         ]
     },
@@ -2216,12 +2219,12 @@ export default {
             [
                 "Gagnez 10 pièces d'or collectives",
                 "Gagnez 2 {LUMBER} collectifs",
-                "Gagnez « Tricorne » 195"
+                "Gagnez « Tricorne » (Objet 195)"
             ],
             [
                 "Gagnez 10 pièces d'or collectives",
                 "Gagnez 2 {LUMBER} collectifs",
-                "Gagnez « Tricorne » 195",
+                "Gagnez « Tricorne » (Objet 195)",
                 "Gagnez 1 prospérité"
             ]
         ]
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 XP chacun",
-            "+1 prospérité"
+            "10 XP chacun"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Quête Personnelle « Protect and Serve »",
         "rewards": [
-            "“Blazing Boots” (Objet 90)",
             "+1 réputation"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Quête Personnelle « Protect and Serve »",
         "rewards": [
             "Débloquez l'enveloppe {BM}",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Quête Personnelle « Natural Selection »",
         "rewards": [
             "Débloquez l'enveloppe {LU}"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (Objet 41)"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Quête Personnelle « Brutal Enforcer »"
     },
     "cs-RM2": {

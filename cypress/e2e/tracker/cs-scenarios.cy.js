@@ -52,4 +52,38 @@ describe('Crimson Scales scenarios', () => {
         cy.get('.mdc-dialog--open').contains('Blood of the Oozes');
         cy.get('#scenario-content').contains('Reward').should('not.exist');
     });
+
+    it('It enables enhancements with the "Accomplished Mercenaries" party achievement', () => {
+        // Given a Crimson Scales campaign without enhancements
+        cy.window().its('app.campaignData').should((data) => expect(data['sheet-cs']?.enhancementsEnabled).not.eq(true));
+
+        // When "Accomplished Mercenaries" is added on the Achievements page
+        cy.visit('/tracker/#/achievements');
+        cy.get('button').contains('add').click();
+        cy.get('input[name=achievement-to-add]').type('accomplished');
+        cy.get('li').contains('Accomplished Mercenaries').click();
+
+        // Then enhancements are enabled
+        cy.window().its('app.campaignData').its('sheet-cs').its('enhancementsEnabled').should('eq', true);
+    });
+
+    it('It unlocks Sinking Kingpin when Mind Your Manners is completed', () => {
+        // Given add-on scenario RM1 is unlocked
+        cy.window().then((win) => {
+            const campaignData = JSON.parse(win.localStorage.getItem(win.app.campaignId));
+            campaignData['scenario-cs-RM1'] = {state: 'incomplete'};
+            win.localStorage.setItem(win.app.campaignId, JSON.stringify(campaignData));
+        });
+        cy.reload();
+        utilities.scenarios().then((scenarios) => expect(scenarios.firstWhere('id', 'RM2').state).eq('hidden'));
+
+        // When it is completed
+        cy.visit('/tracker/#/scenarios');
+        cy.get('td').contains('Mind Your Manners').click({scrollBehavior: 'center'});
+        cy.get('#scenario-content label').contains('Complete').click();
+        utilities.closeModel();
+
+        // Then RM2 is unlocked
+        utilities.scenarios().then((scenarios) => expect(scenarios.firstWhere('id', 'RM2').state).eq('incomplete'));
+    });
 });

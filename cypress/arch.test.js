@@ -301,3 +301,12 @@ test('every scenario reward has an English translation of the same shape', () =>
 
     assert.deepEqual(broken, [], 'add the rewards to lang/en/scenarios.js, or remove them from the game JSON');
 });
+
+// ItemTextParser only unlocks an item written as “Name” (Item N); a bare number after the name unlocks nothing.
+test('every item reward names its item in the format the parser reads', () => {
+    const broken = Object.values(games).flatMap(data => data.scenarios)
+        .filter(scenario => /[”»」] \d{2,3}\b/.test(JSON.stringify(scenario.rewards || [])))
+        .map(scenario => `${scenario.game}-${scenario.id}`);
+
+    assert.deepEqual(broken, [], 'write the item as “Name” (Item N)');
+});

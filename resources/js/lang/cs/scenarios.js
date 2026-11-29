@@ -223,7 +223,7 @@ export default {
         "name": "Gloomhaven Battlements A",
         "rewards": [
             "30 zlaťáků každý",
-            "5 reputace",
+            "-5 reputace",
             "-2 blahobyt",
             "Přidejte městskou událost 79 do balíčku"
         ],
@@ -1065,7 +1065,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Hidden Tumor"
+        "name": "Hidden Tumor",
+        "rewards": [
+            "20 zkušeností každý"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1313,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "Každý získá 1 ✔"
+            "Každý získá 2 ✔"
         ]
     },
     "fh-18": {
@@ -1452,7 +1455,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "Získejte společně 3 {LUMBER}",
-            "Získejte společně 3 {METAL}",
+            "Získejte společně 3 {HIDE}",
             "Získejte nákres „Converging Lenses“ (předmět 67)"
         ]
     },
@@ -1531,7 +1534,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "Každý získá 10 zlaťáků",
+            "Každý získá 10 zkušeností",
             "Získejte společně 2 {METAL}"
         ]
     },
@@ -2216,12 +2219,12 @@ export default {
             [
                 "Získejte společně 10 zlaťáků",
                 "Získejte společně 2 {LUMBER}",
-                "Získejte „Třírohý klobouk“ 195"
+                "Získejte „Třírohý klobouk“ (předmět 195)"
             ],
             [
                 "Získejte společně 10 zlaťáků",
                 "Získejte společně 2 {LUMBER}",
-                "Získejte „Třírohý klobouk“ 195",
+                "Získejte „Třírohý klobouk“ (předmět 195)",
                 "+1 blahobyt"
             ]
         ]
@@ -2424,8 +2427,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 zkušeností každý",
-            "+1 blahobyt"
+            "10 zkušeností každý"
         ]
     },
     "cs-4": {
@@ -2612,12 +2614,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Velký úkol „Protect and Serve“",
         "rewards": [
-            "„Blazing Boots“ (předmět 90)",
             "+1 reputace"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Velký úkol „Protect and Serve“",
         "rewards": [
             "Odemkněte obálku {BM}",
@@ -2645,7 +2646,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Velký úkol „Natural Selection“",
         "rewards": [
             "Odemkněte obálku {LU}"
@@ -2826,7 +2827,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "„Spirit Libation“ (předmět 41)"
         ]
@@ -2900,7 +2901,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Velký úkol „Brutal Enforcer“"
     },
     "cs-RM2": {

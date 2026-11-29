@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "Получите 30 золотых и достижение отряда «Авантюристы». Добавьте в колоду событие «Город» 84"
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "«Свиток проворства» (Предмет 159)"
     },
@@ -306,7 +309,7 @@ export default {
         "name": "Получите 5 золотых"
     },
     "jotl-8": {
-        "name": "Получите 3 урона и состояние {POISON,"
+        "name": "Получите 3 урона и состояние {POISON}"
     },
     "jotl-9": {
         "name": "Получите 5 золотых"
@@ -423,7 +426,7 @@ export default {
         "name": "«Woven Plate Armor» (Предмет 23)"
     },
     "cs-30": {
-        "name": "«Boneclad Shawl (Предмет 25)"
+        "name": "«Boneclad Shawl» (Предмет 25)"
     },
     "cs-31": {
         "name": "«Drake's Blood» (Предмет 59)"
@@ -441,7 +444,7 @@ export default {
         "name": "«Curseblood Blade» (Предмет 36)"
     },
     "cs-36": {
-        "name": "10 очков опыта, получите {INVSIBLE}"
+        "name": "10 очков опыта, получите {INVISIBLE}"
     },
     "cs-37": {
         "name": "«Draining Greaves» (Предмет 15)"

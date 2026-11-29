@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "獲得 30 金幣與隊伍成就：「Opportunists」將城市事件 84 加入牌堆"
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "「加速卷軸」（道具 159）"
     },
@@ -306,7 +309,7 @@ export default {
         "name": "獲得 5 金幣"
     },
     "jotl-8": {
-        "name": "承受 3 點傷害，獲得 {POISON,"
+        "name": "承受 3 點傷害，獲得 {POISON}"
     },
     "jotl-9": {
         "name": "獲得 5 金幣"
@@ -441,7 +444,7 @@ export default {
         "name": "「Curseblood Blade」（道具 36）"
     },
     "cs-36": {
-        "name": "10 經驗值，獲得 {INVSIBLE}"
+        "name": "10 經驗值，獲得 {INVISIBLE}"
     },
     "cs-37": {
         "name": "「Draining Greaves」（道具 15）"

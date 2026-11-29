@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "Otrzymujesz 30 szt. złota oraz osiągnięcie drużynowe: „Oportuniści”. Dodajesz do talii zdarzenie miejskie 84."
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "Otrzymujesz „Zwój Pośpiechu” (przedmiot 159)."
     },
@@ -306,7 +309,7 @@ export default {
         "name": "Otrzymujesz 5 szt. złota"
     },
     "jotl-8": {
-        "name": "Otrzymujesz 3 obrażenia i {POISON,"
+        "name": "Otrzymujesz 3 obrażenia i {POISON}"
     },
     "jotl-9": {
         "name": "Otrzymujesz 5 szt. złota"
@@ -441,7 +444,7 @@ export default {
         "name": "„Curseblood Blade” (przedmiot 36)"
     },
     "cs-36": {
-        "name": "10 pkt. doświadczenia, otrzymujesz {INVSIBLE}"
+        "name": "10 pkt. doświadczenia, otrzymujesz {INVISIBLE}"
     },
     "cs-37": {
         "name": "„Draining Greaves” (przedmiot 15)"

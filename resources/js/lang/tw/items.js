@@ -973,7 +973,7 @@ export default {
     },
     "jotl-28": {
         "name": "跳蚤斗篷",
-        "source": "{SCENARIO 8} 的獎勵\n{SCENARIO 12} 的獎勵",
+        "source": "{SCENARIO 11} 的獎勵\n{SCENARIO 12} 的獎勵",
         "desc": "當敵人以你為目標，你被視為擁有 99 的時序值。",
         "faq": "此道具並不會真正改變角色的時序值，因此不影響其召喚物的時序值。它只會改變怪物在評估目標時對待該角色的方式。"
     },

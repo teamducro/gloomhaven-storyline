@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "Obtén 30 de oro y el logro de grupo “Oportunistas”. Añade el evento de Fisura 84 al mazo."
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "Obtén “Pergamino de premura” (Objeto 159)."
     },
@@ -306,7 +309,7 @@ export default {
         "name": "Obtén 5 de oro"
     },
     "jotl-8": {
-        "name": "Sufre 3 de daño, obtén VENENO,"
+        "name": "Sufre 3 de daño, obtén VENENO {POISON}"
     },
     "jotl-9": {
         "name": "Obtén 5 de oro"
@@ -441,7 +444,7 @@ export default {
         "name": "“Curseblood Blade” (Objeto 36)"
     },
     "cs-36": {
-        "name": "10 XP, obtén INVISIBILIDAD {INVSIBLE}"
+        "name": "10 XP, obtén INVISIBILIDAD {INVISIBLE}"
     },
     "cs-37": {
         "name": "“Draining Greaves” (Objeto 15)"

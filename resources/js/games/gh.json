@@ -1743,7 +1743,7 @@
             ],
             "rewards": [
                 "30 gold each",
-                "5 reputation",
+                "-5 reputation",
                 "-2 prosperity",
                 "Add City Event 79 to the deck"
             ],
@@ -5578,7 +5578,8 @@
                 105
             ],
             "treasures": [
-                82
+                82,
+                92
             ],
             "achievements_awarded_by_choice": [
                 [
@@ -5654,9 +5655,6 @@
                     "GPA"
                 ],
                 []
-            ],
-            "treasures": [
-                25
             ],
             "rewards": [
                 [

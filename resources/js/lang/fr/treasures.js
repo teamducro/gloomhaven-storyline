@@ -272,6 +272,9 @@ export default {
     "fc-91": {
         "name": "30 pièces d'or et Haut-Fait de compagnie : « Opportunistes ». Ajoutez l'Évènement de Ville 84 au paquet"
     },
+    "fc-92": {
+        "name": "Gain “Halberd” (Item 068)",
+    },
     "fc-93": {
         "name": "« Parchemin de Hâte » (Objet 159)"
     },
@@ -306,7 +309,7 @@ export default {
         "name": "5 pièces d'or"
     },
     "jotl-8": {
-        "name": "Subissez 3 dégâts, gagnez EMPOISONNEMENT"
+        "name": "Subissez 3 dégâts, gagnez EMPOISONNEMENT {POISON}"
     },
     "jotl-9": {
         "name": "5 pièces d'or"
@@ -441,7 +444,7 @@ export default {
         "name": "« Curseblood Blade » (Objet 36)"
     },
     "cs-36": {
-        "name": "10 XP, gagnez {INVSIBLE}"
+        "name": "10 XP, gagnez {INVISIBLE}"
     },
     "cs-37": {
         "name": "« Draining Greaves » (Objet 15)"
