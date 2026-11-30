@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Criptograma encontrado (Mira la página 121 del libro de escenarios)"
     },
+    "gh-SoX1-A": {
+        "name": "Obtén 10 de oro",
+    },
+    "gh-SoX1-B": {
+        "name": "Obtén “Túnica de Sacrificio” (Objeto 102)",
+    },
     "fc-76": {
         "name": "Sufre 3 de daño y {WOUND}, obtén 10 de oro."
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Desbloquea el escenario en solitario de {DR} “Una visión de lo inevitable” (consulta la página 25 del libro principal)"
     },
     "fc-87": {
-        "name": "Sufre 2 de daño, obtén MALDICIÓN y 15 de oro"
+        "name": "Sufre 2 de daño, obtén {CURSE} y 15 de oro"
     },
     "fc-88": {
         "name": "Obtén 1 ✓."
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "“Bottled Moonlight” (Objeto 18)"
+    },
+    "cs-AA1-01": {
+        "name": "50 de oro colectivo",
+    },
+    "cs-AA2-02": {
+        "name": "“Polvo de Mal de Ojo” (Objeto gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots” (Objeto RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge” (Objeto RM01)",
     },
     "fh-1": {
         "name": "Obtén cuatro cartas de botín."
@@ -903,7 +921,7 @@ export default {
         "name": "Obtén 1 ✔"
     },
     "gh2-54": {
-        "name": "Obtén 15 de oro y “Anillo de Acero” (Objeto 102)"
+        "name": "Obtén “Anillo de Acero” (Objeto 102), o 15 de oro si un personaje lo trajo al escenario"
     },
     "gh2-55": {
         "name": "Obtén 20 XP"

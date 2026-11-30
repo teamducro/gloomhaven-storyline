@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "找到密码文书（详见剧本书第 121 页）"
     },
+    "gh-SoX1-A": {
+        "name": "获得10金币",
+    },
+    "gh-SoX1-B": {
+        "name": "获得“献祭长袍”（道具 102）",
+    },
     "fc-76": {
         "name": "承受3点伤害，获得{WOUND}和10金币"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "解锁占卜师 {DR} 单人剧本“Forecast of the Inevitable”（见主书第25页）"
     },
     "fc-87": {
-        "name": "承受2点伤害，获得诅咒和15金币"
+        "name": "承受2点伤害，获得{CURSE}和15金币"
     },
     "fc-88": {
         "name": "获得1 ✓"
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "“Bottled Moonlight”（道具 18）"
+    },
+    "cs-AA1-01": {
+        "name": "共同获得50金币",
+    },
+    "cs-AA2-02": {
+        "name": "“厄运粉”（道具 gh-62）",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots”（道具 RM02）",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge”（道具 RM01）",
     },
     "fh-1": {
         "name": "获得四张拾取卡牌。"
@@ -903,7 +921,7 @@ export default {
         "name": "获得1 ✔"
     },
     "gh2-54": {
-        "name": "获得15金币和“钢质戒指”（道具 102）"
+        "name": "获得“钢质戒指”（道具 102）；若有角色已带入此场景，则改为获得15金币"
     },
     "gh2-55": {
         "name": "获得20经验"

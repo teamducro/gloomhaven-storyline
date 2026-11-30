@@ -2872,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Velký úkol „At All Costs“",
         "rewards": [
+            "Úkol „At All Costs“ splněn",
+            "Otevřete obálku {AA}",
             "„Rockspine Bulwark“ (předmět AA01)"
         ]
     },
@@ -2879,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Velký úkol „The Weight of failure“",
         "rewards": [
+            "Úkol „The Weight of failure“ splněn",
+            "Otevřete obálku {AA}",
             "„Ghostshimmer Honey“ (předmět AA02)"
         ]
     },
@@ -3211,7 +3215,8 @@ export default {
                 "Přidejte městskou událost C-55 do balíčku",
                 "Přidejte událost na cestách R-37 do balíčku",
                 "Přidejte událost na cestách R-38 do balíčku",
-                "Otevřete obálku „Obchodní cech“"
+                "Otevřete obálku „Obchodní cech“",
+                "Obchodní cech: Odemčena reputace nad 12"
             ],
             [
                 "+1 blahobyt",
@@ -3222,7 +3227,8 @@ export default {
                 "Přidejte městskou událost C-53 do balíčku",
                 "Přidejte městskou událost C-56 do balíčku",
                 "Přidejte událost na cestách R-38 do balíčku",
-                "Otevřete obálku „Armáda“"
+                "Otevřete obálku „Armáda“",
+                "Armáda: Odemčena reputace nad 12"
             ]
         ]
     },
@@ -3272,7 +3278,7 @@ export default {
                 "20 zkušeností každý",
                 "2 ✔ každý",
                 "-1 reputace u Armády",
-                "Přidejte městskou událost C-38 do balíčku",
+                "Přidejte městskou událost C-39 do balíčku",
                 "Přidejte událost na cestách R-32 do balíčku"
             ],
             [
@@ -3280,7 +3286,7 @@ export default {
                 "20 zkušeností každý",
                 "2 ✔ každý",
                 "-1 reputace u Armády",
-                "Přidejte městskou událost C-38 do balíčku",
+                "Přidejte městskou událost C-39 do balíčku",
                 "Přidejte událost na cestách R-32 do balíčku"
             ],
             [
@@ -3443,7 +3449,8 @@ export default {
             "1 ✔ každý",
             "Získejte „Scepter of Xorn“ (předmět 147)",
             "Přidejte událost na cestách R-39 do balíčku",
-            "Přidejte městskou událost C-66 do balíčku"
+            "Přidejte městskou událost C-66 do balíčku",
+            "Velký úkol 05 splněn"
         ]
     },
     "gh2-59": {
@@ -3725,7 +3732,8 @@ export default {
             "Přidejte městskou událost C-55 do balíčku",
             "Přidejte městskou událost C-56 do balíčku",
             "Přidejte událost na cestách R-36 do balíčku",
-            "Otevřete obálku „Démoni“"
+            "Otevřete obálku „Démoni“",
+            "Démoni: Odemčena reputace nad 12"
         ]
     },
     "gh2-102": {

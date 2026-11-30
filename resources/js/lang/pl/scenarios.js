@@ -2872,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Cel życiowy „At All Costs”",
         "rewards": [
+            "Zadanie „At All Costs” wykonane",
+            "Otwórzcie kopertę {AA}",
             "„Rockspine Bulwark” (przedmiot AA01)"
         ]
     },
@@ -2879,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Cel życiowy „The Weight of Failure”",
         "rewards": [
+            "Zadanie „The Weight of failure” wykonane",
+            "Otwórzcie kopertę {AA}",
             "„Ghostshimmer Honey” (przedmiot AA02)"
         ]
     },
@@ -3211,7 +3215,8 @@ export default {
                 "Dodaj zdarzenie miejskie C-55 do talii",
                 "Dodaj zdarzenie na szlaku R-37 do talii",
                 "Dodaj zdarzenie na szlaku R-38 do talii",
-                "Otwórz kopertę „Gildia Kupiecka”"
+                "Otwórz kopertę „Gildia Kupiecka”",
+                "Gildia Kupiecka: Odblokowano reputację powyżej 12"
             ],
             [
                 "+1 do dobrobytu",
@@ -3222,7 +3227,8 @@ export default {
                 "Dodaj zdarzenie miejskie C-53 do talii",
                 "Dodaj zdarzenie miejskie C-56 do talii",
                 "Dodaj zdarzenie na szlaku R-38 do talii",
-                "Otwórz kopertę „Wojsko”"
+                "Otwórz kopertę „Wojsko”",
+                "Wojsko: Odblokowano reputację powyżej 12"
             ]
         ]
     },
@@ -3272,7 +3278,7 @@ export default {
                 "Po 20 pkt. doświadczenia dla każdego",
                 "Po 2 ✔ dla każdego",
                 "-1 do reputacji Wojska",
-                "Dodaj zdarzenie miejskie C-38 do talii",
+                "Dodaj zdarzenie miejskie C-39 do talii",
                 "Dodaj zdarzenie na szlaku R-32 do talii"
             ],
             [
@@ -3280,7 +3286,7 @@ export default {
                 "Po 20 pkt. doświadczenia dla każdego",
                 "Po 2 ✔ dla każdego",
                 "-1 do reputacji Wojska",
-                "Dodaj zdarzenie miejskie C-38 do talii",
+                "Dodaj zdarzenie miejskie C-39 do talii",
                 "Dodaj zdarzenie na szlaku R-32 do talii"
             ],
             [
@@ -3443,7 +3449,8 @@ export default {
             "Po 1 ✔ dla każdego",
             "Otrzymujesz „Scepter of Xorn” (przedmiot 147)",
             "Dodaj zdarzenie na szlaku R-39 do talii",
-            "Dodaj zdarzenie miejskie C-66 do talii"
+            "Dodaj zdarzenie miejskie C-66 do talii",
+            "Cel życiowy 05 ukończony"
         ]
     },
     "gh2-59": {
@@ -3725,7 +3732,8 @@ export default {
             "Dodaj zdarzenie miejskie C-55 do talii",
             "Dodaj zdarzenie miejskie C-56 do talii",
             "Dodaj zdarzenie na szlaku R-36 do talii",
-            "Otwórz kopertę „Demony”"
+            "Otwórz kopertę „Demony”",
+            "Demony: Odblokowano reputację powyżej 12"
         ]
     },
     "gh2-102": {

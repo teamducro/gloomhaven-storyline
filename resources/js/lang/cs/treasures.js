@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Nalezen kryptogram (viz kniha příběhů, strana 121)"
     },
+    "gh-SoX1-A": {
+        "name": "Získáváš 10 zlaťáků.",
+    },
+    "gh-SoX1-B": {
+        "name": "Získáváš „Sacrificial Robes“ (předmět 102).",
+    },
     "fc-76": {
         "name": "Utrpíš 3 zranění, získáš {WOUND} a 10 zlaťáků."
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Zpřístupni sólový scénář Věštkyně {DR} „Forecast of the Inevitable“ (viz strana 25 hlavní knihy)."
     },
     "fc-87": {
-        "name": "Utrpíš 2 zranění, získáš Prokletí a 15 zlaťáků."
+        "name": "Utrpíš 2 zranění, získáš {CURSE} a 15 zlaťáků."
     },
     "fc-88": {
         "name": "Získáváš 1 ✓."
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "„Bottled Moonlight“ (předmět 18)"
+    },
+    "cs-AA1-01": {
+        "name": "50 zlaťáků společně",
+    },
+    "cs-AA2-02": {
+        "name": "„Doom Powder“ (předmět gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "„Grisly Boots“ (předmět RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "„Serrated Edge“ (předmět RM01)",
     },
     "fh-1": {
         "name": "Získáváš čtyři karty kořisti."
@@ -903,7 +921,7 @@ export default {
         "name": "Získáváš 1 ✔."
     },
     "gh2-54": {
-        "name": "Získáváš 15 zlaťáků a „Steel Ring“ (předmět 102)."
+        "name": "Získáváš „Steel Ring“ (předmět 102), nebo 15 zlaťáků, pokud ho některá postava přinesla do scénáře."
     },
     "gh2-55": {
         "name": "Získáváš 20 zkušeností."

@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Kriptogramot találtatok (lásd a küldetéskönyv 121. oldalát)"
     },
+    "gh-SoX1-A": {
+        "name": "Szerezz 10 aranyat",
+    },
+    "gh-SoX1-B": {
+        "name": "Szerezd meg: „Sacrificial Robes” (Felszerelés 102)",
+    },
     "fc-76": {
         "name": "Szenvedj el 3 sebzést, kapd meg a {WOUND} állapotot, és szerezz 10 aranyat"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Old fel a Látnok {DR} szóló küldetést: „Forecast of the Inevitable” (lásd a fő könyv 25. oldalát)"
     },
     "fc-87": {
-        "name": "Szenvedj el 2 sebzést, kapd meg az ÁTOK állapotot, és szerezz 15 aranyat"
+        "name": "Szenvedj el 2 sebzést, kapd meg {CURSE}, és szerezz 15 aranyat"
     },
     "fc-88": {
         "name": "Szerezz 1 ✓"
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "„Bottled Moonlight” (Felszerelés 18)"
+    },
+    "cs-AA1-01": {
+        "name": "50 arany közösen",
+    },
+    "cs-AA2-02": {
+        "name": "„Doom Powder” (Felszerelés gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "„Grisly Boots” (Felszerelés RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "„Serrated Edge” (Felszerelés RM01)",
     },
     "fh-1": {
         "name": "Szerezz négy zsákmánylapot."
@@ -903,7 +921,7 @@ export default {
         "name": "Szerezz 1 ✔"
     },
     "gh2-54": {
-        "name": "Szerezz 15 aranyat és „Steel Ring” (Felszerelés 102)"
+        "name": "Szerezd meg: „Steel Ring” (Felszerelés 102), vagy 15 aranyat, ha egy karakter magával hozta a forgatókönyvbe"
     },
     "gh2-55": {
         "name": "Szerezz 20 tapasztalati pontot"

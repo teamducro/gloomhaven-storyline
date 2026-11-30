@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Crittogramma trovato (vedi libro degli scenari, pagina 121)"
     },
+    "gh-SoX1-A": {
+        "name": "Ottieni 10 monete d'oro",
+    },
+    "gh-SoX1-B": {
+        "name": "Ottieni “Vesti Sacrificali” (Oggetto 102)",
+    },
     "fc-76": {
         "name": "Subisci 3 danni, ottieni {WOUND} e 10 monete d'oro"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Sblocca lo Scenario in Solitario del Diviner {DR} “Forecast of the Inevitable” (vedi pagina 25 del libro principale)"
     },
     "fc-87": {
-        "name": "Subisci 2 danni, ottieni Maledizione e 15 monete d'oro"
+        "name": "Subisci 2 danni, ottieni {CURSE} e 15 monete d'oro"
     },
     "fc-88": {
         "name": "Ottieni 1 ✓"
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "“Bottled Moonlight” (Oggetto 18)"
+    },
+    "cs-AA1-01": {
+        "name": "50 monete d'oro collettive",
+    },
+    "cs-AA2-02": {
+        "name": "“Polvere del Destino” (Oggetto gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots” (Oggetto RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge” (Oggetto RM01)",
     },
     "fh-1": {
         "name": "Ottieni quattro carte bottino."
@@ -903,7 +921,7 @@ export default {
         "name": "Ottieni 1 ✔"
     },
     "gh2-54": {
-        "name": "Ottieni 15 monete d'oro e “Anello d'Acciaio” (Oggetto 102)"
+        "name": "Ottieni “Anello d'Acciaio” (Oggetto 102), o 15 monete d'oro se un personaggio l'ha portato nello scenario"
     },
     "gh2-55": {
         "name": "Ottieni 20 punti esperienza"

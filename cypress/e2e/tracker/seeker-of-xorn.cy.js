@@ -150,6 +150,11 @@ describe('Seeker of Xorn bonus content', () => {
         cy.get('td').contains('#SoX1 Nobles’ Crypt').click({scrollBehavior: 'center'});
         cy.get('#scenario-content label').contains('Complete').click();
         cy.contains('Add City Event SoX2 to the deck');
+
+        // And looting treasure B unlocks the Sacrificial Robes
+        cy.get('#treasure-SoX1-B').parent().click();
+        cy.get('#scenario-content').contains('Gain “Sacrificial Robes” (Item 102)');
+        storedSheet().its('itemDesigns.102').should('equal', true);
         utilities.closeModel();
 
         cy.get('#scenarios').contains('#SoX2 Flooded Crypt').should('not.exist');

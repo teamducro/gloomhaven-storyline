@@ -67,7 +67,7 @@ describe('Crimson Scales scenarios', () => {
         cy.window().its('app.campaignData').its('sheet-cs').its('enhancementsEnabled').should('eq', true);
     });
 
-    it('It unlocks Sinking Kingpin when Mind Your Manners is completed', () => {
+    it('It unlocks Sinking Kingpin and the treasure item of Mind Your Manners', () => {
         // Given add-on scenario RM1 is unlocked
         cy.window().then((win) => {
             const campaignData = JSON.parse(win.localStorage.getItem(win.app.campaignId));
@@ -85,6 +85,14 @@ describe('Crimson Scales scenarios', () => {
 
         // Then RM2 is unlocked
         utilities.scenarios().then((scenarios) => expect(scenarios.firstWhere('id', 'RM2').state).eq('incomplete'));
+
+        // When its treasure is looted
+        cy.get('td').contains('Mind Your Manners').click({scrollBehavior: 'center'});
+        cy.get('#treasure-RM1-01').parent().click();
+
+        // Then the treasure shows the Grisly Boots and unlocks their design
+        cy.get('#scenario-content').contains('“Grisly Boots” (Item RM02)');
+        cy.window().its('app.campaignData.sheet-cs.itemDesigns').should('deep.eq', {rm02: true});
     });
 
     it('It unlocks only the item kept after two kills in Capstone Test', () => {

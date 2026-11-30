@@ -50,6 +50,7 @@ describe('ConQuests personal quests', () => {
         selectQuest('ConQuests 01 Conquer Your Demons');
 
         cy.contains('Kill two Earth Demons spawned this way.');
+        cy.contains('Kill two Chaos Demons spawned this way.').should('not.exist');
         cy.contains(reward).should('not.exist');
 
         for (let part = 0; part < 6; part++) {
@@ -137,6 +138,32 @@ describe('ConQuests personal quests', () => {
         selectQuest('ConQuests 04 A Dramatic Conclusion');
 
         cy.get('#pq-0-9').should('exist');
+    });
+
+    it('It adds the chaos demons to Conquer Your Demons in Frosthaven', () => {
+        // Given a Frosthaven character holds Conquer Your Demons
+        utilities.enableGame('cq');
+        utilities.enableGame('fh');
+        utilities.switchGame('fh');
+        openCharacterWithProsperity('campaign-fh', prosperity5.fh, 'Blinkblade');
+        selectQuest('ConQuests 01 Conquer Your Demons');
+
+        // When the six elemental demon goals are met
+        for (let part = 0; part < 6; part++) {
+            cy.get(`#pq-${part}-0`).click();
+            cy.get(`#pq-${part}-1`).click();
+        }
+
+        // Then the quest still needs two chaos demons
+        cy.contains('Kill two Chaos Demons spawned this way.');
+        cy.contains(reward).should('not.exist');
+
+        // When they are killed too
+        cy.get('#pq-6-0').click();
+        cy.get('#pq-6-1').click();
+
+        // Then the quest is complete
+        cy.contains(reward);
     });
 
     it('It offers the cards in Gloomhaven 2nd Edition', () => {

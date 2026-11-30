@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Criptograma encontrado (Veja a página 121 do livro de cenários)"
     },
+    "gh-SoX1-A": {
+        "name": "Ganhe 10 moedas de ouro",
+    },
+    "gh-SoX1-B": {
+        "name": "Ganhe a “Mantos Sacrificiais” (Item 102)",
+    },
     "fc-76": {
         "name": "Sofra 3 de dano, receba {WOUND} e 10 moedas de ouro"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Desbloqueie o cenário solo da Vidente {DR}, “Forecast of the Inevitable” (veja a página 25 do livro principal)"
     },
     "fc-87": {
-        "name": "Sofra 2 de dano, receba MALDIÇÃO e 15 moedas de ouro"
+        "name": "Sofra 2 de dano, receba {CURSE} e 15 moedas de ouro"
     },
     "fc-88": {
         "name": "Ganhe 1 ✓"
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "“Bottled Moonlight” (Item 18)"
+    },
+    "cs-AA1-01": {
+        "name": "50 moedas de ouro coletivas",
+    },
+    "cs-AA2-02": {
+        "name": "“Pó da Perdição” (Item gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots” (Item RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge” (Item RM01)",
     },
     "fh-1": {
         "name": "Ganhe quatro cartas de saque."
@@ -903,7 +921,7 @@ export default {
         "name": "Ganhe 1 ✔"
     },
     "gh2-54": {
-        "name": "Ganhe 15 moedas de ouro e o “Anel de Aço” (Item 102)"
+        "name": "Ganhe o “Anel de Aço” (Item 102), ou 15 moedas de ouro se um personagem o trouxe para o cenário"
     },
     "gh2-55": {
         "name": "Ganhe 20 de experiência"

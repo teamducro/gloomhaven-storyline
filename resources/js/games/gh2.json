@@ -1057,7 +1057,8 @@
                     "Add city event C-55 to the deck",
                     "Add road event R-37 to the deck",
                     "Add road event R-38 to the deck",
-                    "Open envelope “Merchant's Guild”"
+                    "Open envelope “Merchant's Guild”",
+                    "Merchant's Guild: Reputation above 12 unlocked"
                 ],
                 [
                     "+1 prosperity",
@@ -1068,7 +1069,8 @@
                     "Add city event C-53 to the deck",
                     "Add city event C-56 to the deck",
                     "Add road event R-38 to the deck",
-                    "Open envelope “Military”"
+                    "Open envelope “Military”",
+                    "Military: Reputation above 12 unlocked"
                 ]
             ],
             "has_boss": true,
@@ -1319,7 +1321,7 @@
                     "20 experience each",
                     "2 ✔ each",
                     "-1 Military reputation",
-                    "Add city event C-38 to the deck",
+                    "Add city event C-39 to the deck",
                     "Add road event R-32 to the deck"
                 ],
                 [
@@ -1327,7 +1329,7 @@
                     "20 experience each",
                     "2 ✔ each",
                     "-1 Military reputation",
-                    "Add city event C-38 to the deck",
+                    "Add city event C-39 to the deck",
                     "Add road event R-32 to the deck"
                 ],
                 [
@@ -2208,7 +2210,8 @@
                 "1 ✔ each",
                 "Gain “Scepter of Xorn” (Item 147)",
                 "Add road event R-39 to the deck",
-                "Add city event C-66 to the deck"
+                "Add city event C-66 to the deck",
+                "Personal quest 05 complete"
             ],
             "coordinates": {
                 "name": "D8",
@@ -3251,7 +3254,8 @@
                 "Add city event C-55 to the deck",
                 "Add city event C-56 to the deck",
                 "Add road event R-36 to the deck",
-                "Open envelope “Demons”"
+                "Open envelope “Demons”",
+                "Demons: Reputation above 12 unlocked"
             ],
             "has_boss": true,
             "coordinates": {

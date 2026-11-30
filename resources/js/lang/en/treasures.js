@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Cryptogram Found (See scenario book page 121)",
     },
+    "gh-SoX1-A": {
+        "name": "Gain 10 gold",
+    },
+    "gh-SoX1-B": {
+        "name": "Gain “Sacrificial Robes” (Item 102)",
+    },
     "fc-76": {
         "name": "Suffer 3 damage, gain {WOUND} and 10 gold",
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Unlock Diviner {DR} Solo Scenario “Forecast of the Inevitable” (see page 25 of the main book)",
     },
     "fc-87": {
-        "name": "Suffer 2 damage, gain CURSE and 15 gold",
+        "name": "Suffer 2 damage, gain {CURSE} and 15 gold",
     },
     "fc-88": {
         "name": "Gain 1 ✓",
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "“Bottled Moonlight” (Item 18)"
+    },
+    "cs-AA1-01": {
+        "name": "50 collective gold",
+    },
+    "cs-AA2-02": {
+        "name": "“Doom Powder” (Item gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots” (Item RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge” (Item RM01)",
     },
     "fh-1": {
         "name": "Gain four loot cards."
@@ -903,7 +921,7 @@ export default {
         "name": "Gain 1 ✔"
     },
     "gh2-54": {
-        "name": "Gain 15 gold and “Steel Ring” (Item 102)"
+        "name": "Gain “Steel Ring” (Item 102), or 15 gold if a character brought it into the scenario"
     },
     "gh2-55": {
         "name": "Gain 20 experience"
