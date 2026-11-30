@@ -125,6 +125,13 @@ class ChoiceService {
                 });
 
             case 'bloodyWar':
+                return new PromptConfig(scenario, {
+                    options: 3,
+                    callback: (value) => {
+                        this.setChoice(scenario, value);
+                    }
+                });
+
             case 'capstoneTest':
                 // Two kills keep one of the two items: option 2 the hammer, option 4 the gloves
                 return new PromptConfig(scenario, {

@@ -697,6 +697,30 @@ describe('Storyline', () => {
         gpoa().should('eq', 1);
     });
 
+    it('It offers the three sides of Forgotten Circles scenario 108', () => {
+        // Given Forgotten Circles scenario 108 is unlocked
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData(fcChain);
+        cy.visit('/tracker/#/story');
+
+        // When it is completed
+        utilities.openScenario(108);
+        cy.get('#scenario-content label').contains('Complete').click();
+
+        // Then the prompt lists its own three sides
+        cy.get('.mdc-dialog--open input[name="choose"]').should('have.length', 3)
+            .parents('.mdc-dialog--open').find('label').should((labels) => {
+                expect([...labels].map(label => label.innerText.trim()).filter(Boolean))
+                    .deep.eq(['A: Assist the Valraths', 'B: Assist the Humans', 'C: Fight both sides']);
+            });
+
+        // And fighting both sides gains "Angels of Death"
+        cy.get('label').contains('C: Fight both sides').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').click();
+        utilities.achievements().then((achievements) => expect(achievements.firstWhere('id', 'PAD').awarded).eq(true));
+    });
+
     it('It gains the party achievements of Forgotten Circles treasures 91 and 95', () => {
         // Given Forgotten Circles scenarios 96 and 99 are complete
         utilities.enableGame('fc');
