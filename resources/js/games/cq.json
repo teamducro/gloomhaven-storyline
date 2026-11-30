@@ -59,6 +59,18 @@
                         0,
                         0
                     ]
+                },
+                {
+                    "type": "checkbox",
+                    "name": "Kill two Chaos Demons spawned this way.",
+                    "value": [
+                        0,
+                        0
+                    ],
+                    "games": [
+                        "gh2",
+                        "fh"
+                    ]
                 }
             ]
         },

@@ -2872,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Quête Personnelle « At All Costs »",
         "rewards": [
+            "Quête personnelle «At All Costs» accomplie",
+            "Ouvrez l'enveloppe {AA}",
             "« Rockspine Bulwark » (Objet AA01)"
         ]
     },
@@ -2879,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Quête Personnelle « The Weight of Failure »",
         "rewards": [
+            "Quête personnelle «The Weight of failure» accomplie",
+            "Ouvrez l'enveloppe {AA}",
             "« Ghostshimmer Honey » (Objet AA02)"
         ]
     },
@@ -3211,7 +3215,8 @@ export default {
                 "Ajoutez l'évènement de ville C-55 au paquet",
                 "Ajoutez l'évènement de route R-37 au paquet",
                 "Ajoutez l'évènement de route R-38 au paquet",
-                "Ouvrez l'enveloppe « Guilde des Marchands »"
+                "Ouvrez l'enveloppe « Guilde des Marchands »",
+                "La Guilde des Marchands: Réputation supérieure à 12 débloquée"
             ],
             [
                 "+1 prospérité",
@@ -3222,7 +3227,8 @@ export default {
                 "Ajoutez l'évènement de ville C-53 au paquet",
                 "Ajoutez l'évènement de ville C-56 au paquet",
                 "Ajoutez l'évènement de route R-38 au paquet",
-                "Ouvrez l'enveloppe « Militaires »"
+                "Ouvrez l'enveloppe « Militaires »",
+                "Militaires: Réputation supérieure à 12 débloquée"
             ]
         ]
     },
@@ -3272,7 +3278,7 @@ export default {
                 "20 XP chacun",
                 "2 ✔ chacun",
                 "-1 réputation Militaire",
-                "Ajoutez l'évènement de ville C-38 au paquet",
+                "Ajoutez l'évènement de ville C-39 au paquet",
                 "Ajoutez l'évènement de route R-32 au paquet"
             ],
             [
@@ -3280,7 +3286,7 @@ export default {
                 "20 XP chacun",
                 "2 ✔ chacun",
                 "-1 réputation Militaire",
-                "Ajoutez l'évènement de ville C-38 au paquet",
+                "Ajoutez l'évènement de ville C-39 au paquet",
                 "Ajoutez l'évènement de route R-32 au paquet"
             ],
             [
@@ -3443,7 +3449,8 @@ export default {
             "1 ✔ chacun",
             "Gagnez « Scepter of Xorn » (Objet 147)",
             "Ajoutez l'évènement de route R-39 au paquet",
-            "Ajoutez l'évènement de ville C-66 au paquet"
+            "Ajoutez l'évènement de ville C-66 au paquet",
+            "Quête personnelle 05 accomplie"
         ]
     },
     "gh2-59": {
@@ -3725,7 +3732,8 @@ export default {
             "Ajoutez l'évènement de ville C-55 au paquet",
             "Ajoutez l'évènement de ville C-56 au paquet",
             "Ajoutez l'évènement de route R-36 au paquet",
-            "Ouvrez l'enveloppe « Démons »"
+            "Ouvrez l'enveloppe « Démons »",
+            "Démons: Réputation supérieure à 12 débloquée"
         ]
     },
     "gh2-102": {

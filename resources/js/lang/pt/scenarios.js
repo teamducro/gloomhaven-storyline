@@ -2872,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Missão pessoal “At All Costs”",
         "rewards": [
+            "Missão “At All Costs” concluída",
+            "Abre o envelope {AA}",
             "“Rockspine Bulwark” (Item AA01)"
         ]
     },
@@ -2879,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Missão pessoal “The Weight of Failure”",
         "rewards": [
+            "Missão “The Weight of failure” concluída",
+            "Abre o envelope {AA}",
             "“Ghostshimmer Honey” (Item AA02)"
         ]
     },
@@ -3211,7 +3215,8 @@ export default {
                 "Adiciona o Evento de Cidade C-55 ao baralho",
                 "Adiciona o Evento de Estrada R-37 ao baralho",
                 "Adiciona o Evento de Estrada R-38 ao baralho",
-                "Abre o envelope “Guilda Mercantil”"
+                "Abre o envelope “Guilda Mercantil”",
+                "Guilda Mercantil: Reputação acima de 12 desbloqueada"
             ],
             [
                 "+1 de prosperidade",
@@ -3222,7 +3227,8 @@ export default {
                 "Adiciona o Evento de Cidade C-53 ao baralho",
                 "Adiciona o Evento de Cidade C-56 ao baralho",
                 "Adiciona o Evento de Estrada R-38 ao baralho",
-                "Abre o envelope “Militar”"
+                "Abre o envelope “Militar”",
+                "Militar: Reputação acima de 12 desbloqueada"
             ]
         ]
     },
@@ -3272,7 +3278,7 @@ export default {
                 "20 pontos de experiência para cada personagem",
                 "2 ✔ para cada personagem",
                 "-1 de reputação com os Militares",
-                "Adiciona o Evento de Cidade C-38 ao baralho",
+                "Adiciona o Evento de Cidade C-39 ao baralho",
                 "Adiciona o Evento de Estrada R-32 ao baralho"
             ],
             [
@@ -3280,7 +3286,7 @@ export default {
                 "20 pontos de experiência para cada personagem",
                 "2 ✔ para cada personagem",
                 "-1 de reputação com os Militares",
-                "Adiciona o Evento de Cidade C-38 ao baralho",
+                "Adiciona o Evento de Cidade C-39 ao baralho",
                 "Adiciona o Evento de Estrada R-32 ao baralho"
             ],
             [
@@ -3443,7 +3449,8 @@ export default {
             "1 ✔ para cada personagem",
             "Ganha “Scepter of Xorn” (Item 147)",
             "Adiciona o Evento de Estrada R-39 ao baralho",
-            "Adiciona o Evento de Cidade C-66 ao baralho"
+            "Adiciona o Evento de Cidade C-66 ao baralho",
+            "Missão pessoal 05 concluída"
         ]
     },
     "gh2-59": {
@@ -3725,7 +3732,8 @@ export default {
             "Adiciona o Evento de Cidade C-55 ao baralho",
             "Adiciona o Evento de Cidade C-56 ao baralho",
             "Adiciona o Evento de Estrada R-36 ao baralho",
-            "Abre o envelope “Demónios”"
+            "Abre o envelope “Demónios”",
+            "Demónios: Reputação acima de 12 desbloqueada"
         ]
     },
     "gh2-102": {

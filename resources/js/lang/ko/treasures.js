@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "암호문 발견 (시나리오 책자 121쪽 참조)"
     },
+    "gh-SoX1-A": {
+        "name": "금화 10개 획득",
+    },
+    "gh-SoX1-B": {
+        "name": "“희생의 로브” (아이템 102) 획득",
+    },
     "fc-76": {
         "name": "피해 3점을 입고 {WOUND}와 금화 10개 획득"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "점술가 {DR} 개인 시나리오 “Forecast of the Inevitable” 해제 (본 책자 25쪽 참조)"
     },
     "fc-87": {
-        "name": "피해 2점을 입고 저주(CURSE)와 금화 15개 획득"
+        "name": "피해 2점을 입고 {CURSE}와 금화 15개 획득"
     },
     "fc-88": {
         "name": "✓ 1 획득"
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "“Bottled Moonlight” (아이템 18)"
+    },
+    "cs-AA1-01": {
+        "name": "공동으로 금화 50개",
+    },
+    "cs-AA2-02": {
+        "name": "“파멸의 가루” (아이템 gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots” (아이템 RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge” (아이템 RM01)",
     },
     "fh-1": {
         "name": "노획 카드 4장 획득."
@@ -903,7 +921,7 @@ export default {
         "name": "✔ 1 획득"
     },
     "gh2-54": {
-        "name": "금화 15개와 “강철 반지” (아이템 102) 획득"
+        "name": "“강철 반지” (아이템 102) 획득. 캐릭터가 이미 시나리오에 가져왔다면 대신 금화 15개 획득"
     },
     "gh2-55": {
         "name": "경험치 20 획득"

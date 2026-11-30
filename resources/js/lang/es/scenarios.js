@@ -2872,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Misión personal “At All Costs”",
         "rewards": [
+            "Misión “At All Costs” completada",
+            "Abre el sobre {AA}",
             "“Rockspine Bulwark” (Objeto AA01)"
         ]
     },
@@ -2879,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Misión personal “The Weight of Failure”",
         "rewards": [
+            "Misión “The Weight of failure” completada",
+            "Abre el sobre {AA}",
             "“Ghostshimmer Honey” (Objeto AA02)"
         ]
     },
@@ -3211,7 +3215,8 @@ export default {
                 "Añade el evento de Ciudad C-55 al mazo",
                 "Añade el evento de Camino R-37 al mazo",
                 "Añade el evento de Camino R-38 al mazo",
-                "Abre el sobre “Gremio de Mercaderes”"
+                "Abre el sobre “Gremio de Mercaderes”",
+                "Gremio de Mercaderes: Reputación superior a 12 desbloqueada"
             ],
             [
                 "+1 de prosperidad",
@@ -3222,7 +3227,8 @@ export default {
                 "Añade el evento de Ciudad C-53 al mazo",
                 "Añade el evento de Ciudad C-56 al mazo",
                 "Añade el evento de Camino R-38 al mazo",
-                "Abre el sobre “Militares”"
+                "Abre el sobre “Militares”",
+                "Militares: Reputación superior a 12 desbloqueada"
             ]
         ]
     },
@@ -3272,7 +3278,7 @@ export default {
                 "20 XP para cada personaje",
                 "2 ✔ para cada personaje",
                 "-1 de reputación de los Militares",
-                "Añade el evento de Ciudad C-38 al mazo",
+                "Añade el evento de Ciudad C-39 al mazo",
                 "Añade el evento de Camino R-32 al mazo"
             ],
             [
@@ -3280,7 +3286,7 @@ export default {
                 "20 XP para cada personaje",
                 "2 ✔ para cada personaje",
                 "-1 de reputación de los Militares",
-                "Añade el evento de Ciudad C-38 al mazo",
+                "Añade el evento de Ciudad C-39 al mazo",
                 "Añade el evento de Camino R-32 al mazo"
             ],
             [
@@ -3443,7 +3449,8 @@ export default {
             "1 ✔ para cada personaje",
             "Obtén “Scepter of Xorn” (Objeto 147)",
             "Añade el evento de Camino R-39 al mazo",
-            "Añade el evento de Ciudad C-66 al mazo"
+            "Añade el evento de Ciudad C-66 al mazo",
+            "Misión personal 05 completada"
         ]
     },
     "gh2-59": {
@@ -3725,7 +3732,8 @@ export default {
             "Añade el evento de Ciudad C-55 al mazo",
             "Añade el evento de Ciudad C-56 al mazo",
             "Añade el evento de Camino R-36 al mazo",
-            "Abre el sobre “Demonios”"
+            "Abre el sobre “Demonios”",
+            "Demonios: Reputación superior a 12 desbloqueada"
         ]
     },
     "gh2-102": {

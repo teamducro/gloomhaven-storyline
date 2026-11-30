@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Criptograma encontrado (Vê a página 121 do livro de cenários)"
     },
+    "gh-SoX1-A": {
+        "name": "Ganha 10 moedas de ouro",
+    },
+    "gh-SoX1-B": {
+        "name": "Ganha a “Mantos Sacrificiais” (Item 102)",
+    },
     "fc-76": {
         "name": "Sofre 3 de dano, recebe {WOUND} e 10 moedas de ouro"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Desbloqueia o cenário solo do Diviner {DR}, “Forecast of the Inevitable” (vê a página 25 do livro principal)"
     },
     "fc-87": {
-        "name": "Sofre 2 de dano, recebe MALDIÇÃO e 15 moedas de ouro"
+        "name": "Sofre 2 de dano, recebe {CURSE} e 15 moedas de ouro"
     },
     "fc-88": {
         "name": "Ganha 1 ✓"
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "“Bottled Moonlight” (Item 18)"
+    },
+    "cs-AA1-01": {
+        "name": "50 moedas de ouro coletivas",
+    },
+    "cs-AA2-02": {
+        "name": "“Pó da Perdição” (Item gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots” (Item RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge” (Item RM01)",
     },
     "fh-1": {
         "name": "Ganha quatro cartas de saque."
@@ -903,7 +921,7 @@ export default {
         "name": "Ganha 1 ✔"
     },
     "gh2-54": {
-        "name": "Ganha 15 moedas de ouro e o “Anel de Aço” (Item 102)"
+        "name": "Ganha o “Anel de Aço” (Item 102), ou 15 moedas de ouro se uma personagem o trouxe para o cenário"
     },
     "gh2-55": {
         "name": "Ganha 20 de experiência"

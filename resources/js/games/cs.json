@@ -1884,6 +1884,8 @@
             "requirements": "“At All Costs” personal quest",
             "chapter_id": 12,
             "rewards": [
+                "“At All Costs” quest complete",
+                "Open envelope {AA}",
                 "“Rockspine Bulwark” (Item AA01)"
             ],
             "monsters": [
@@ -1893,6 +1895,9 @@
                 "hound",
                 "wind-demon",
                 "the-gilded-one"
+            ],
+            "treasures": [
+                "AA1-01"
             ]
         },
         {
@@ -1908,6 +1913,8 @@
             "requirements": "“The Weight of Failure” personal quest",
             "chapter_id": 12,
             "rewards": [
+                "“The Weight of Failure” quest complete",
+                "Open envelope {AA}",
                 "“Ghostshimmer Honey” (Item AA02)"
             ],
             "monsters": [
@@ -1915,6 +1922,9 @@
                 "ravenous-gharial",
                 "black-imp",
                 "the-echo"
+            ],
+            "treasures": [
+                "AA2-02"
             ]
         },
         {
@@ -2062,6 +2072,9 @@
                 "inox-archer",
                 "inox-guard",
                 "living-wall"
+            ],
+            "treasures": [
+                "RM1-01"
             ]
         },
         {
@@ -2113,6 +2126,9 @@
                 "cave-bear",
                 "hound",
                 "gnashing-drake"
+            ],
+            "treasures": [
+                "RM3-02"
             ]
         },
         {

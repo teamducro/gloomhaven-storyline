@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Kryptogramm gefunden (Siehe Szenariobuch auf Seite 121)"
     },
+    "gh-SoX1-A": {
+        "name": "Erhalte 10 Gold",
+    },
+    "gh-SoX1-B": {
+        "name": "Erhalte “Opferrobe” (Gegenstand 102)",
+    },
     "fc-76": {
         "name": "Erleide 3 Schaden und erhalte {WOUND} und 10 Gold"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Schalte {DR} Solo-Szenario “Ausblick auf das Unausweichliche” frei (s.Seite 25)"
     },
     "fc-87": {
-        "name": "Erleide 2 Schaden, erhalte FLUCH und 15 Gold"
+        "name": "Erleide 2 Schaden, erhalte {CURSE} und 15 Gold"
     },
     "fc-88": {
         "name": "Erhalte 1 ✓"
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "“Bottled Moonlight” (Gegenstand 18)"
+    },
+    "cs-AA1-01": {
+        "name": "50 gemeinsames Gold",
+    },
+    "cs-AA2-02": {
+        "name": "“Schicksalspulver” (Gegenstand gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots” (Gegenstand RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge” (Gegenstand RM01)",
     },
     "fh-1": {
         "name": "Erhalte vier Beutekarten."
@@ -903,7 +921,7 @@ export default {
         "name": "Erhalte 1 ✔"
     },
     "gh2-54": {
-        "name": "Erhalte 15 Gold und “Stahlring” (Gegenstand 102)"
+        "name": "Erhalte “Stahlring” (Gegenstand 102) oder 15 Gold, falls ein Charakter ihn ins Szenario mitgebracht hat"
     },
     "gh2-55": {
         "name": "Erhalte 20 Erfahrung"

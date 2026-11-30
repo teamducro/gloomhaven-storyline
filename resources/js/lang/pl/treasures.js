@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Znaleziono Kryptogram (Patrz Księga Scenariuszy strona 121)."
     },
+    "gh-SoX1-A": {
+        "name": "Otrzymujesz 10 szt. złota.",
+    },
+    "gh-SoX1-B": {
+        "name": "Otrzymujesz „Szata Ofiarna” (przedmiot 102).",
+    },
     "fc-76": {
         "name": "Otrzymujesz 3 punkty obrażeń, {WOUND} oraz 10 szt. złota."
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Odblokuj {DR} solowy scenariusz „Zapowiedź nieuniknionego” (patrz strona 25 głównej instrukcji)."
     },
     "fc-87": {
-        "name": "Otrzymujesz 2 punkty obrażeń, KLĄTWĘ oraz 15 szt. złota."
+        "name": "Otrzymujesz 2 punkty obrażeń, {CURSE} oraz 15 szt. złota."
     },
     "fc-88": {
         "name": "Otrzymujesz 1 ✓."
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "„Bottled Moonlight” (przedmiot 18)"
+    },
+    "cs-AA1-01": {
+        "name": "50 szt. złota wspólnie",
+    },
+    "cs-AA2-02": {
+        "name": "„Proch Zguby” (przedmiot gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "„Grisly Boots” (przedmiot RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "„Serrated Edge” (przedmiot RM01)",
     },
     "fh-1": {
         "name": "Otrzymujesz cztery karty łupów."
@@ -903,7 +921,7 @@ export default {
         "name": "Otrzymujesz 1 ✔"
     },
     "gh2-54": {
-        "name": "Otrzymujesz 15 szt. złota oraz „Stalowy Pierścień” (przedmiot 102)"
+        "name": "Otrzymujesz „Stalowy Pierścień” (przedmiot 102) lub 15 szt. złota, jeśli postać przyniosła go do scenariusza"
     },
     "gh2-55": {
         "name": "Otrzymujesz 20 pkt. doświadczenia"

@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Cryptogramme trouvé (voir livre de scénarios page 121)"
     },
+    "gh-SoX1-A": {
+        "name": "10 pièces d'or",
+    },
+    "gh-SoX1-B": {
+        "name": "“Robes Sacrificielles” (Objet 102)",
+    },
     "fc-76": {
         "name": "Subissez 3 dégâts, gagnez {WOUND} et 10 pièces d'or"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Débloquez le scénario solo de la Devineresse {DR} « Forecast of the Inevitable » (voir page 25 du livre principal)"
     },
     "fc-87": {
-        "name": "Subissez 2 dégâts, gagnez MALÉDICTION et 15 pièces d'or"
+        "name": "Subissez 2 dégâts, gagnez {CURSE} et 15 pièces d'or"
     },
     "fc-88": {
         "name": "1 ✓"
@@ -487,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "« Bottled Moonlight » (Objet 18)"
+    },
+    "cs-AA1-01": {
+        "name": "50 pièces d'or collectives",
+    },
+    "cs-AA2-02": {
+        "name": "«Poudre du Chaos» (Objet gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "«Grisly Boots» (Objet RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "«Serrated Edge» (Objet RM01)",
     },
     "fh-1": {
         "name": "Gagnez quatre cartes Butin."
@@ -903,7 +921,7 @@ export default {
         "name": "1 ✔"
     },
     "gh2-54": {
-        "name": "15 pièces d'or et « Anneau d'Acier » (Objet 102)"
+        "name": "« Anneau d'Acier » (Objet 102), ou 15 pièces d'or si un personnage l'a apporté dans le scénario"
     },
     "gh2-55": {
         "name": "20 XP"

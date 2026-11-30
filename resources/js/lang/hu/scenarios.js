@@ -2872,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "„At All Costs” életcél",
         "rewards": [
+            "„At All Costs” életcél teljesítve",
+            "Nyisd ki az alábbi borítékot: {AA}",
             "„Rockspine Bulwark” (Felszerelés AA01)"
         ]
     },
@@ -2879,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "„The Weight of Failure” életcél",
         "rewards": [
+            "„The Weight of failure” életcél teljesítve",
+            "Nyisd ki az alábbi borítékot: {AA}",
             "„Ghostshimmer Honey” (Felszerelés AA02)"
         ]
     },
@@ -3211,7 +3215,8 @@ export default {
                 "Add a C-55 városi eseményt a pakliba",
                 "Add az R-37 úti eseményt a pakliba",
                 "Add az R-38 úti eseményt a pakliba",
-                "Nyisd ki a „Merchant's Guild” borítékot"
+                "Nyisd ki a „Merchant's Guild” borítékot",
+                "Kereskedők Céhe: A 12 feletti hírnév feloldva"
             ],
             [
                 "+1 Városfejlettség",
@@ -3222,7 +3227,8 @@ export default {
                 "Add a C-53 városi eseményt a pakliba",
                 "Add a C-56 városi eseményt a pakliba",
                 "Add az R-38 úti eseményt a pakliba",
-                "Nyisd ki a „Military” borítékot"
+                "Nyisd ki a „Military” borítékot",
+                "Katonaság: A 12 feletti hírnév feloldva"
             ]
         ]
     },
@@ -3272,7 +3278,7 @@ export default {
                 "20 tapasztalati pont mindenkinek",
                 "2 ✔ mindenkinek",
                 "-1 Katonai hírnév",
-                "Add a C-38 városi eseményt a pakliba",
+                "Add a C-39 városi eseményt a pakliba",
                 "Add az R-32 úti eseményt a pakliba"
             ],
             [
@@ -3280,7 +3286,7 @@ export default {
                 "20 tapasztalati pont mindenkinek",
                 "2 ✔ mindenkinek",
                 "-1 Katonai hírnév",
-                "Add a C-38 városi eseményt a pakliba",
+                "Add a C-39 városi eseményt a pakliba",
                 "Add az R-32 úti eseményt a pakliba"
             ],
             [
@@ -3443,7 +3449,8 @@ export default {
             "1 ✔ mindenkinek",
             "Szerezd meg: „Scepter of Xorn” (Felszerelés 147)",
             "Add az R-39 úti eseményt a pakliba",
-            "Add a C-66 városi eseményt a pakliba"
+            "Add a C-66 városi eseményt a pakliba",
+            "A(z) 05. életcél teljesítve"
         ]
     },
     "gh2-59": {
@@ -3725,7 +3732,8 @@ export default {
             "Add a C-55 városi eseményt a pakliba",
             "Add a C-56 városi eseményt a pakliba",
             "Add az R-36 úti eseményt a pakliba",
-            "Nyisd ki a „Demons” borítékot"
+            "Nyisd ki a „Demons” borítékot",
+            "Démonok: A 12 feletti hírnév feloldva"
         ]
     },
     "gh2-102": {

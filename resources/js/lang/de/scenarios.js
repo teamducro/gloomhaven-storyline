@@ -2872,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Persönliche Quest „At All Costs“",
         "rewards": [
+            "Quest “At All Costs” abgeschlossen",
+            "Öffnet Umschlag {AA}",
             "“Rockspine Bulwark” (Gegenstand AA01)"
         ]
     },
@@ -2879,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Persönliche Quest „The Weight of Failure“",
         "rewards": [
+            "Quest “The Weight of failure” abgeschlossen",
+            "Öffnet Umschlag {AA}",
             "“Ghostshimmer Honey” (Gegenstand AA02)"
         ]
     },
@@ -3211,7 +3215,8 @@ export default {
                 "Fügt Stadt-Ereignis C-55 dem Deck hinzu",
                 "Fügt Weg-Ereignis R-37 dem Deck hinzu",
                 "Fügt Weg-Ereignis R-38 dem Deck hinzu",
-                "Öffnet Umschlag “Kaufmannsgilde”"
+                "Öffnet Umschlag “Kaufmannsgilde”",
+                "Kaufmannsgilde: Ansehen über 12 freigeschaltet"
             ],
             [
                 "+1 Wohlstand",
@@ -3222,7 +3227,8 @@ export default {
                 "Fügt Stadt-Ereignis C-53 dem Deck hinzu",
                 "Fügt Stadt-Ereignis C-56 dem Deck hinzu",
                 "Fügt Weg-Ereignis R-38 dem Deck hinzu",
-                "Öffnet Umschlag “Militär”"
+                "Öffnet Umschlag “Militär”",
+                "Militär: Ansehen über 12 freigeschaltet"
             ]
         ]
     },
@@ -3272,7 +3278,7 @@ export default {
                 "je 20 Erfahrung",
                 "je 2 ✔",
                 "-1 Militär-Ansehen",
-                "Fügt Stadt-Ereignis C-38 dem Deck hinzu",
+                "Fügt Stadt-Ereignis C-39 dem Deck hinzu",
                 "Fügt Weg-Ereignis R-32 dem Deck hinzu"
             ],
             [
@@ -3280,7 +3286,7 @@ export default {
                 "je 20 Erfahrung",
                 "je 2 ✔",
                 "-1 Militär-Ansehen",
-                "Fügt Stadt-Ereignis C-38 dem Deck hinzu",
+                "Fügt Stadt-Ereignis C-39 dem Deck hinzu",
                 "Fügt Weg-Ereignis R-32 dem Deck hinzu"
             ],
             [
@@ -3443,7 +3449,8 @@ export default {
             "je 1 ✔",
             "Erhaltet “Scepter of Xorn” (Gegenstand 147)",
             "Fügt Weg-Ereignis R-39 dem Deck hinzu",
-            "Fügt Stadt-Ereignis C-66 dem Deck hinzu"
+            "Fügt Stadt-Ereignis C-66 dem Deck hinzu",
+            "Persönliche Quest 05 abgeschlossen"
         ]
     },
     "gh2-59": {
@@ -3725,7 +3732,8 @@ export default {
             "Fügt Stadt-Ereignis C-55 dem Deck hinzu",
             "Fügt Stadt-Ereignis C-56 dem Deck hinzu",
             "Fügt Weg-Ereignis R-36 dem Deck hinzu",
-            "Öffnet Umschlag “Dämonen”"
+            "Öffnet Umschlag “Dämonen”",
+            "Dämonen: Ansehen über 12 freigeschaltet"
         ]
     },
     "gh2-102": {

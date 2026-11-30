@@ -774,7 +774,8 @@ export default {
             "Zabij dwa Demony Mrozu przywołane w ten sposób.",
             "Zabij dwa Demony Nocy przywołane w ten sposób.",
             "Zabij dwa Demony Słońca przywołane w ten sposób.",
-            "Zabij dwa Demony Wiatru przywołane w ten sposób."
+            "Zabij dwa Demony Wiatru przywołane w ten sposób.",
+            "Zabij dwa Demony Chaosu przywołane w ten sposób."
         ]
     },
     "cq-cq02": {

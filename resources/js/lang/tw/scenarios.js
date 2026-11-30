@@ -2872,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "「At All Costs」個人任務",
         "rewards": [
+            "「At All Costs」任務完成",
+            "開啟信封 {AA}",
             "「Rockspine Bulwark」（道具 AA01）"
         ]
     },
@@ -2879,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "「The Weight of failure」個人任務",
         "rewards": [
+            "「The Weight of failure」任務完成",
+            "開啟信封 {AA}",
             "「Ghostshimmer Honey」（道具 AA02）"
         ]
     },
@@ -3211,7 +3215,8 @@ export default {
                 "將城市事件 C-55 加入牌堆",
                 "將道路事件 R-37 加入牌堆",
                 "將道路事件 R-38 加入牌堆",
-                "開啟信封「Merchant's Guild」"
+                "開啟信封「Merchant's Guild」",
+                "商人公會: 已解鎖聲望 12 以上"
             ],
             [
                 "+1 繁榮度",
@@ -3222,7 +3227,8 @@ export default {
                 "將城市事件 C-53 加入牌堆",
                 "將城市事件 C-56 加入牌堆",
                 "將道路事件 R-38 加入牌堆",
-                "開啟信封「Military」"
+                "開啟信封「Military」",
+                "軍方: 已解鎖聲望 12 以上"
             ]
         ]
     },
@@ -3272,7 +3278,7 @@ export default {
                 "每人 20 經驗值",
                 "每人 2 ✔",
                 "-1 軍方聲望",
-                "將城市事件 C-38 加入牌堆",
+                "將城市事件 C-39 加入牌堆",
                 "將道路事件 R-32 加入牌堆"
             ],
             [
@@ -3280,7 +3286,7 @@ export default {
                 "每人 20 經驗值",
                 "每人 2 ✔",
                 "-1 軍方聲望",
-                "將城市事件 C-38 加入牌堆",
+                "將城市事件 C-39 加入牌堆",
                 "將道路事件 R-32 加入牌堆"
             ],
             [
@@ -3443,7 +3449,8 @@ export default {
             "每人 1 ✔",
             "獲得「Scepter of Xorn」（道具 147）",
             "將道路事件 R-39 加入牌堆",
-            "將城市事件 C-66 加入牌堆"
+            "將城市事件 C-66 加入牌堆",
+            "個人任務 05 完成"
         ]
     },
     "gh2-59": {
@@ -3725,7 +3732,8 @@ export default {
             "將城市事件 C-55 加入牌堆",
             "將城市事件 C-56 加入牌堆",
             "將道路事件 R-36 加入牌堆",
-            "開啟信封「Demons」"
+            "開啟信封「Demons」",
+            "惡魔: 已解鎖聲望 12 以上"
         ]
     },
     "gh2-102": {

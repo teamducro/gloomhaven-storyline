@@ -2872,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "“At All Costs” personal quest",
         "rewards": [
+            "“At All Costs” quest complete",
+            "Open envelope {AA}",
             "“Rockspine Bulwark” (Item AA01)"
         ]
     },
@@ -2879,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "“The Weight of Failure” personal quest",
         "rewards": [
+            "“The Weight of failure” quest complete",
+            "Open envelope {AA}",
             "“Ghostshimmer Honey” (Item AA02)"
         ]
     },
@@ -3211,7 +3215,8 @@ export default {
                 "Add city event C-55 to the deck",
                 "Add road event R-37 to the deck",
                 "Add road event R-38 to the deck",
-                "Open envelope “Merchant's Guild”"
+                "Open envelope “Merchant's Guild”",
+                "Merchant's Guild: Reputation above 12 unlocked"
             ],
             [
                 "+1 prosperity",
@@ -3222,7 +3227,8 @@ export default {
                 "Add city event C-53 to the deck",
                 "Add city event C-56 to the deck",
                 "Add road event R-38 to the deck",
-                "Open envelope “Military”"
+                "Open envelope “Military”",
+                "Military: Reputation above 12 unlocked"
             ]
         ]
     },
@@ -3272,7 +3278,7 @@ export default {
                 "20 experience each",
                 "2 ✔ each",
                 "-1 Military reputation",
-                "Add city event C-38 to the deck",
+                "Add city event C-39 to the deck",
                 "Add road event R-32 to the deck"
             ],
             [
@@ -3280,7 +3286,7 @@ export default {
                 "20 experience each",
                 "2 ✔ each",
                 "-1 Military reputation",
-                "Add city event C-38 to the deck",
+                "Add city event C-39 to the deck",
                 "Add road event R-32 to the deck"
             ],
             [
@@ -3443,7 +3449,8 @@ export default {
             "1 ✔ each",
             "Gain “Scepter of Xorn” (Item 147)",
             "Add road event R-39 to the deck",
-            "Add city event C-66 to the deck"
+            "Add city event C-66 to the deck",
+            "Personal quest 05 complete"
         ]
     },
     "gh2-59": {
@@ -3725,7 +3732,8 @@ export default {
             "Add city event C-55 to the deck",
             "Add city event C-56 to the deck",
             "Add road event R-36 to the deck",
-            "Open envelope “Demons”"
+            "Open envelope “Demons”",
+            "Demons: Reputation above 12 unlocked"
         ]
     },
     "gh2-102": {
