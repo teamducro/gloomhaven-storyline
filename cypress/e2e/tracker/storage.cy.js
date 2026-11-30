@@ -290,17 +290,13 @@ describe('Storage', () => {
             cy.get('@consoleError').should('be.calledWithMatch', Cypress.sinon.match.has('message', 'Boot failure'));
         }
 
-        it('It reports the start-up error and tells the user', () => {
-            // Given / When, Then the error is logged (asserted in the visit)
-            visitWithFailingValidation();
-
-            // And the user is told
-            cy.get('.toast').contains('This campaign could not be loaded completely. See Settings to restore it.');
-        });
-
-        it('It still switches game after a failed start-up', () => {
+        it('It tells the user about the start-up error and still switches game', () => {
             // Given
+            // (the start-up error is logged, asserted in the visit)
             visitWithFailingValidation((win) => win.localStorage.setItem('gamesEnabled', JSON.stringify({fh: true})));
+
+            // Then the user is told
+            cy.get('.toast').contains('This campaign could not be loaded completely. See Settings to restore it.');
 
             // When
             cy.get('button').contains('menu').click();

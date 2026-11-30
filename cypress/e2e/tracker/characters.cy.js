@@ -2,7 +2,7 @@ import utilities from "../utilities";
 
 describe('Character', () => {
 
-    it('It loads the character sheet', () => {
+    it('It can have one character in a party at the time', () => {
         cy.visit('/tracker/#/characters');
 
         cy.get('input[name="name"]').should('have.value', 'Brute');
@@ -12,21 +12,10 @@ describe('Character', () => {
         cy.contains('Battle Goals');
         cy.contains('Additional notes');
         cy.contains('Retire');
-    });
-
-    it('It can add a character', () => {
-        cy.visit('/tracker/#/characters');
 
         utilities.openCharacter();
 
         cy.contains('Ignore negative scenario effects');
-    });
-
-    it('It can have one character in a party at the time', () => {
-        cy.visit('/tracker/#/characters');
-
-        utilities.openCharacter();
-
         cy.get('.items-to-add-dropdown').click();
         cy.get('li.add-character').contains('Cragheart').contains('Cragheart').parent().should('have.class', 'grayscale');
     });
@@ -101,16 +90,20 @@ describe('Character', () => {
         });
     });
 
-    it('It archives an abandoned character in a cloud campaign', () => {
+    it('It can edit and remove an archived character', () => {
+        // Given a cloud campaign with an abandoned Cragheart
         const story = {id: 1, name: 'Synced', data: {}, expires_at: '2099-01-01'};
-        cy.intercept('PUT', '**/stories/1', (req) => req.reply(story));
+        let lastPayload = null;
+        cy.intercept('PUT', '**/stories/1', (req) => {
+            lastPayload = JSON.parse(req.body.data);
+            req.reply(story);
+        });
         cy.visit('/tracker/#/characters');
         cy.window().then((win) => {
             win.localStorage.setItem('campaignId', JSON.stringify('_1'));
             win.localStorage.setItem('stories', JSON.stringify([story]));
         });
         cy.reload();
-
         utilities.openCharacter();
         cy.get('button').contains('Abandon').click();
         cy.get('.mdc-dialog--open').contains('It\'s archived, so you can restore or remove it later.');
@@ -125,21 +118,6 @@ describe('Character', () => {
             expect(sheet.city['46']).not.to.eq(true);
         });
         cy.get('button').contains('Restore').should('exist');
-    });
-
-    it('It can edit and remove an archived character', () => {
-        // Given a cloud campaign with an abandoned Cragheart
-        const story = {id: 1, name: 'Synced', data: {}, expires_at: '2099-01-01'};
-        cy.intercept('PUT', '**/stories/1', (req) => req.reply(story));
-        cy.visit('/tracker/#/characters');
-        cy.window().then((win) => {
-            win.localStorage.setItem('campaignId', JSON.stringify('_1'));
-            win.localStorage.setItem('stories', JSON.stringify([story]));
-        });
-        cy.reload();
-        utilities.openCharacter();
-        cy.get('button').contains('Abandon').click();
-        cy.get('#abandon-character').click();
 
         cy.window().then((win) => {
             const uuid = Object.keys(win.app.campaignData.sheet.archivedCharacters)[0];
@@ -159,6 +137,10 @@ describe('Character', () => {
             cy.window().its('app.campaignData').should((campaignData) => {
                 expect(campaignData[`character-${uuid}`]).to.eq(null);
                 expect(campaignData.sheet.archivedCharacters).to.deep.eq({});
+            });
+            // The server deletes a key only when it is sent as null
+            cy.wrap(null).should(() => {
+                expect(lastPayload['character-' + uuid]).to.eq(null);
             });
         });
     });
@@ -190,23 +172,16 @@ describe('Character', () => {
         });
     });
 
-    it('It adds the class events when a class is unlocked', () => {
-        cy.visit('/tracker/#/party');
-        utilities.scrollTo('100%', true);
-        cy.get('#character-SK').click();
-
-        cy.window().then((win) => {
-            const sheet = win.app.campaignData.sheet;
-            expect(sheet.city).to.have.property('31', true);
-            expect(sheet.road).to.have.property('31', true);
-        });
-    });
-
     it('It lets the class events be removed and added by hand', () => {
         // Given an unlocked class added its city event 31
         cy.visit('/tracker/#/party');
         utilities.scrollTo('100%', true);
         cy.get('#character-SK').click();
+        cy.window().then((win) => {
+            const sheet = win.app.campaignData.sheet;
+            expect(sheet.city).to.have.property('31', true);
+            expect(sheet.road).to.have.property('31', true);
+        });
         cy.get('#city-events-bedges .bedge').contains(/^\s*31\s*$/).should('be.visible');
 
         // When it is removed by hand
@@ -268,15 +243,6 @@ describe('Character', () => {
 
         cy.get('input[name="name"]').should('have.value', 'Satha');
         cy.get('#character-art').should('not.exist');
-    });
-
-    it('It can change the character name', () => {
-        cy.visit('/tracker/#/characters');
-
-        utilities.openCharacter();
-
-        cy.get('input[name="name"]').clear().type("Test").blur();
-        cy.get('li').contains('Test').should('be.visible');
     });
 
     it('It can change level, xp and gold', () => {
@@ -375,6 +341,10 @@ describe('Character', () => {
         cy.get(`input[name="personal-quests"]`).should('not.exist');
         cy.contains('Complete three Crypt scenarios.');
 
+        cy.get('img[alt="Seeker of Xorn"]').click();
+        cy.get('h2').contains('Personal Quest #510');
+        utilities.closeModel();
+
         cy.get('#pq-0-0').click();
         cy.get('button').contains('Remove #510');
         cy.get('p').contains('Unlocked').should('not.exist');
@@ -466,19 +436,6 @@ describe('Character', () => {
         cy.get(`input[name="personal-quests"]`).should('not.exist');
     });
 
-    it('It opens personal quest card', () => {
-        cy.visit('/tracker/#/characters');
-
-        utilities.openCharacter();
-        utilities.scrollTo('60%');
-
-        cy.get(`input[name="personal-quests"]`).click({scrollBehavior: false});
-        cy.get('li').contains('#510 Seeker of Xorn').click({scrollBehavior: false});
-
-        cy.get('img[alt="Seeker of Xorn"]').click({scrollBehavior: false});
-        cy.get('h2').contains('Personal Quest #510');
-    });
-
     it('It can track retirements', () => {
         cy.visit('/tracker/#/characters');
 
@@ -510,7 +467,8 @@ describe('Character', () => {
         cy.visit('/tracker/#/characters');
         utilities.openCharacter();
 
-        cy.get('input[name="name"]').clear().type("Test");
+        cy.get('input[name="name"]').clear().type("Test").blur();
+        cy.get('li').contains('Test').should('be.visible');
         cy.get('input[aria-labelledby="level"]').clear({force: true}).type('2{enter}');
         cy.get('input[aria-labelledby="xp"]').clear({force: true}).type('50{enter}');
         cy.get('input[aria-labelledby="gold"]').clear({force: true}).type('50{enter}');
@@ -545,7 +503,14 @@ describe('Character', () => {
         cy.visit('/tracker/#/characters');
         utilities.openCharacter();
 
+        // Reordering is only offered with a mouse.
+        cy.window().then((win) => win.app.hasMouse = true);
+        const sortableDisabled = (disabled) => cy.get('#desktop-character-menu ul.space-y-6')
+            .should(($list) => expect(!!$list[0].__draggable_component__._sortable.option('disabled')).to.eq(disabled));
+        sortableDisabled(false);
+
         utilities.setReadOnly().then(() => {
+            sortableDisabled(true);
             cy.get('input[name="name"]').should('be.disabled');
             cy.get('input[aria-labelledby="level"]').should('be.disabled');
             cy.get('input[aria-labelledby="xp"]').should('be.disabled');
@@ -556,54 +521,6 @@ describe('Character', () => {
             cy.get('input[aria-labelledby="personal-quests"]').should('be.disabled');
             cy.get('input[aria-labelledby="retirements"]').should('be.disabled');
             cy.get('.items-to-add-dropdown').should('not.exist');
-        });
-    });
-
-    it('It cant reorder characters in read only mode', () => {
-        cy.visit('/tracker/#/characters');
-        utilities.openCharacter();
-
-        // Reordering is only offered with a mouse.
-        cy.window().then((win) => win.app.hasMouse = true);
-        const sortableDisabled = (disabled) => cy.get('#desktop-character-menu ul.space-y-6')
-            .should(($list) => expect(!!$list[0].__draggable_component__._sortable.option('disabled')).to.eq(disabled));
-
-        sortableDisabled(false);
-        utilities.setReadOnly().then(() => sortableDisabled(true));
-    });
-
-    it('removes a character by sending its key as null so the server deletes it', () => {
-        const story = {id: 1, name: 'Synced', data: {}, expires_at: '2099-01-01'};
-        let lastPayload = null;
-        cy.intercept('PUT', '**/stories/1', (req) => {
-            lastPayload = JSON.parse(req.body.data);
-            req.reply(story);
-        });
-
-        // Seed a cloud campaign (not shared, so nothing is fetched at boot) and reload into it.
-        cy.visit('/tracker/#/characters');
-        cy.window().then((win) => {
-            win.localStorage.setItem('campaignId', JSON.stringify('_1'));
-            win.localStorage.setItem('stories', JSON.stringify([story]));
-        });
-        cy.reload();
-
-        utilities.openCharacter();
-
-        cy.window().then((win) => {
-            const uuid = Object.keys(win.app.campaignData).find(key => key.startsWith('character-'));
-
-            // Not a local campaign, so "Retire" archives instead of removing outright.
-            cy.get('button').contains('Retire').click();
-            cy.get('.mdc-dialog.mdc-dialog--open button').contains('Retire').click();
-
-            // Now archived, "Remove" permanently deletes.
-            cy.get('button').contains('Remove').click();
-            cy.get('.mdc-dialog.mdc-dialog--open button').contains('Remove').click();
-
-            cy.wrap(null).should(() => {
-                expect(lastPayload).to.have.property(uuid, null);
-            });
         });
     });
 

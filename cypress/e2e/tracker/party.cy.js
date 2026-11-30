@@ -2,7 +2,7 @@ import utilities from "../utilities";
 
 describe('Party', () => {
 
-    it('It loads the party sheet', () => {
+    it('It has a reputation counter', () => {
         cy.visit('/tracker/#/party');
 
         cy.contains('Party sheet');
@@ -15,40 +15,27 @@ describe('Party', () => {
         cy.contains('Road Event Decks');
         cy.contains('notes');
         cy.contains('Unlocks');
-    });
-
-    it('It has a reputation counter', () => {
-        cy.visit('/tracker/#/party');
 
         cy.get('input[aria-labelledby="reputation"]').clear().type('3{enter}');
         cy.contains('-1 Gold');
-        cy.get('input[aria-labelledby="reputation"]').clear().type('20{enter}');
-        cy.contains('-5 Gold');
-    });
-
-    it('It can roll back reputation counter', () => {
-        cy.visit('/tracker/#/party');
-
-        cy.get('input[aria-labelledby="reputation"]').clear().type('3{enter}');
         cy.get('h2').contains('Reputation').next().click(); // rollback
         cy.get('input[aria-labelledby="reputation"]').should('have.value', '0');
+        cy.get('input[aria-labelledby="reputation"]').clear().type('3{enter}');
+        cy.get('input[aria-labelledby="reputation"]').clear().type('20{enter}');
+        cy.contains('-5 Gold');
     });
 
     it('It has a donations counter', () => {
         cy.visit('/tracker/#/party');
 
+        cy.get('input[aria-labelledby="donations"]').clear().type('3{enter}');
+        cy.get('h2').contains('Sanctuary').next().click(); // rollback
+        cy.get('input[aria-labelledby="donations"]').should('have.value', '0');
+
         cy.get('input[aria-labelledby="donations"]').clear().type('100{enter}');
         cy.contains('1 gained prosperity');
         cy.get('input[aria-labelledby="donations"]').type('0{enter}');
         cy.contains('13 gained prosperity');
-    });
-
-    it('It can roll back donations counter', () => {
-        cy.visit('/tracker/#/party');
-
-        cy.get('input[aria-labelledby="donations"]').clear().type('3{enter}');
-        cy.get('h2').contains('Sanctuary').next().click(); // rollback
-        cy.get('input[aria-labelledby="donations"]').should('have.value', '0');
     });
 
     it('It has prosperity checkboxes', () => {
@@ -62,6 +49,13 @@ describe('Party', () => {
         cy.get('input#p-4').should('be.checked');
 
         cy.get('span').contains('015–021').prev().find('input').should('be.checked');
+
+        cy.get('h2').contains('Prosperity').next().click(); // rollback
+        cy.get('input#p-2').should('not.be.checked');
+        cy.get('input#p-3').should('not.be.checked');
+        cy.get('input#p-4').should('not.be.checked');
+        cy.get('input#p-5').should('not.be.checked');
+        cy.get('span').contains('015–021').prev().find('input').should('not.be.checked');
     });
 
     it('It moves hand-ticked donation prosperity of older campaigns to the donation boxes', () => {
@@ -105,18 +99,6 @@ describe('Party', () => {
         cy.get('input#p-5').should('be.checked').and('be.disabled');
         cy.get('input#p-6').should('be.checked').and('not.be.disabled');
         cy.get('input#p-7').should('not.be.checked');
-    });
-
-    it('It can roll back prosperity checkboxes', () => {
-        cy.visit('/tracker/#/party');
-
-        cy.get('input#p-5').click();
-        cy.get('h2').contains('Prosperity').next().click(); // rollback
-        cy.get('input#p-2').should('not.be.checked');
-        cy.get('input#p-3').should('not.be.checked');
-        cy.get('input#p-4').should('not.be.checked');
-        cy.get('input#p-5').should('not.be.checked');
-        cy.get('span').contains('015–021').prev().find('input').should('not.be.checked');
     });
 
     it('It checks city events', () => {
@@ -375,38 +357,23 @@ describe('Party', () => {
         cy.get('#event-history').contains('Event history (1)').should('be.visible');
     });
 
-    it('It unlocked solo scenario after character is unlocked', () => {
-        cy.visit('/tracker/#/party');
-        utilities.scrollTo('100%', true);
-
-        cy.get('#character-SK').click();
-        cy.visit('/tracker/#/scenarios');
-
-        utilities.scrollTo('100%', true);
-        cy.get('#scenarios').contains('Caravan Escort').should('be.visible');
-    });
-
-    it('It syncs once per class unlock', () => {
-        cy.visit('/tracker/#/party');
-        utilities.scrollTo('100%', true);
-        cy.window().then((win) => cy.spy(win.app.storySyncer.constructor.prototype, 'store').as('sync'));
-
-        cy.get('#character-SK').click();
-
-        cy.get('@sync').should('have.been.calledOnce');
-        cy.window().its('app.campaignData.sheet.characterUnlocks.SK').should('eq', true);
-    });
-
-    it('It shows lock tooltip on locked party characters and updates after unlock', () => {
+    it('It shows lock tooltip on locked party characters, syncs once per class unlock and unlocks its solo scenario', () => {
         cy.visit('/tracker/#/party');
         utilities.scrollTo('100%', true);
 
         cy.get('#character-SK').should('have.attr', 'title', 'Locked');
         cy.get('label[for="character-SK"]').should('have.attr', 'title', 'Locked');
+        cy.window().then((win) => cy.spy(win.app.storySyncer.constructor.prototype, 'store').as('sync'));
 
         cy.get('#character-SK').click();
+        cy.get('@sync').should('have.been.calledOnce');
+        cy.window().its('app.campaignData.sheet.characterUnlocks.SK').should('eq', true);
         cy.get('#character-SK').should('not.have.attr', 'title', 'Locked');
         cy.get('label[for="character-SK"]').should('not.have.attr', 'title', 'Locked');
+
+        cy.visit('/tracker/#/scenarios');
+        utilities.scrollTo('100%', true);
+        cy.get('#scenarios').contains('Caravan Escort').should('be.visible');
     });
 
     it('It updates character tooltips when switching games', () => {

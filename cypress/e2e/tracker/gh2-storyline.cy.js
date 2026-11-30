@@ -8,7 +8,7 @@ describe('Storyline GH2', () => {
         utilities.switchGame('gh2');
     })
 
-    it('It loads the gh2 storyline', () => {
+    it('It loads the gh2 storyline, completes a scenario and shows the edge', () => {
         cy.visit('/tracker');
 
         cy.get('#storyline').should('have.class', 'storyline-gh2');
@@ -17,10 +17,6 @@ describe('Storyline GH2', () => {
         utilities.isNodeHidden(2);
         cy.get('#edge1-2').should('have.css', 'display', 'none');
         cy.get('#node201').should('not.exist');
-    });
-
-    it('It completes a gh2 scenario and shows the edge', () => {
-        cy.visit('/tracker');
 
         utilities.completeScenario(1);
         utilities.isNodeIncomplete(2);

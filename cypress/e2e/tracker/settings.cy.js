@@ -2,16 +2,6 @@ import utilities from "../utilities";
 
 describe('Settings', () => {
 
-    it('It loads the settings page', () => {
-        cy.visit('/tracker/#/settings');
-
-        cy.contains('Transfer campaign data');
-        cy.contains('Snapshots');
-        cy.contains('Translations');
-        cy.contains('Font');
-        cy.contains('Danger zone!');
-    });
-
     it('It keeps Gloomhaven disabled in another game', () => {
         utilities.enableGame('fh');
         utilities.switchGame('fh');
@@ -114,9 +104,14 @@ describe('Settings', () => {
         cy.get('@consoleError').should('not.have.been.called');
     });
 
-    it('It applies the chosen font, also after a reload', () => {
-        // Given
+    it('It loads the settings page and applies the chosen font, also after a reload', () => {
+        // Given the settings page
         cy.visit('/tracker/#/settings');
+        cy.contains('Transfer campaign data');
+        cy.contains('Snapshots');
+        cy.contains('Translations');
+        cy.contains('Font');
+        cy.contains('Danger zone!');
 
         // When
         cy.get('.font-switch .mdc-select__anchor').click();

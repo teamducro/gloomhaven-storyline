@@ -7,6 +7,7 @@ import ScenarioCompletedService from "../services/ScenarioCompletedService";
 import Helpers from "../services/Helpers";
 import SheetRepository from "./SheetRepository";
 import idIndex from "../services/idIndex";
+import {Requirement} from "../models/Requirement";
 
 export default class AchievementRepository {
 
@@ -173,7 +174,8 @@ export default class AchievementRepository {
         let achievements = collect();
 
         scenario.required_by.each((condition) => {
-            let complete = condition.complete || [];
+            // Conditions also hold scenario ids and tokens (rope, boat), which aren't achievements
+            const complete = (condition.complete || []).filter(id => typeof id === 'string' && !Requirement.check(id));
             this.findMany(complete)
                 .filter(achievement => achievement.is_manual && achievement.unlocks_side_scenario && achievement.manual_awarded === isAwarded)
                 .each(achievement => achievements.push(achievement));

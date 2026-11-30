@@ -177,7 +177,7 @@ class Scenario {
             return;
         }
 
-        this.unlockedTreasures.splice(this.unlockedTreasures.indexOf(id));
+        this.unlockedTreasures.splice(this.unlockedTreasures.indexOf(id), 1);
         this.store();
     }
 

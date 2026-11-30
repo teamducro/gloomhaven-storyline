@@ -182,16 +182,21 @@ export default {
         cy.get('#' + game + '-edition').should('be.checked');
     },
 
-    switchGame(game) {
+    // Without a reload, instances cached before the switch stay alive, as for a player
+    switchGame(game, reload = true) {
         cy.window().then((win) => {
             // Choosing the gh2 edition already switches to it
             if (win.app.game === game) {
                 return;
             }
-            cy.get('button').contains('menu').click();
+            cy.contains('button', /^\s*menu\s*$/).click();
             cy.get('.game-switch .mdc-select__anchor').click();
             cy.get('.' + game).click();
-            cy.reload();
+            if (reload) {
+                cy.reload();
+            } else {
+                cy.window().its('app.game').should('eq', game);
+            }
         });
     },
 

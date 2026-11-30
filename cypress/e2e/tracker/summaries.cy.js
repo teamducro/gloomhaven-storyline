@@ -2,14 +2,13 @@ import utilities from "../utilities";
 
 describe('Story summaries', () => {
 
-    it('It asks to complete a scenario when no story has started', () => {
+    it('It shows the summary of every started story arc and opens their scenarios', () => {
+        // Given no story has started
         cy.visit('/tracker/#/summaries');
-
         cy.get('#summaries').contains('Complete a scenario to start your story.');
         cy.get('#summaries .arc').should('not.exist');
-    });
 
-    it('It shows the summary of every started story arc and opens their scenarios', () => {
+        // When a scenario is completed
         cy.visit('/tracker');
         utilities.completeScenario(1);
 

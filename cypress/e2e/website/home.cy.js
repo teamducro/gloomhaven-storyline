@@ -16,10 +16,6 @@ describe('Home', () => {
             cy.contains('The all in one campaign tracker');
             cy.contains('Contribute');
         });
-    });
-
-    it('It opens the storyline app', () => {
-        cy.visit('/');
 
         cy.get('a').contains('Open storyline').click({ scrollBehavior: 'center' });
         cy.url().should('include', '/tracker')
