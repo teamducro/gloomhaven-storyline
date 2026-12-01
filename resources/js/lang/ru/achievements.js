@@ -185,6 +185,9 @@ export default {
     "gh-PO": {
         "name": "Авантюристы"
     },
+    "gh-PAS": {
+        "name": "Сундук"
+    },
     "gh-GKIP": {
         "name": "Знание - сила"
     },

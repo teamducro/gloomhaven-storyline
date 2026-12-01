@@ -185,6 +185,9 @@ export default {
     "gh-PO": {
         "name": "Opportunists",
     },
+    "gh-PAS": {
+        "name": "A Strongbox"
+    },
     "gh-GKIP": {
         "name": "Knowledge is Power",
     },

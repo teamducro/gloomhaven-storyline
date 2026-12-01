@@ -301,3 +301,32 @@ test('every scenario reward has an English translation of the same shape', () =>
 
     assert.deepEqual(broken, [], 'add the rewards to lang/en/scenarios.js, or remove them from the game JSON');
 });
+
+// ItemTextParser only unlocks an item written as “Name” (Item N); a bare number after the name unlocks nothing.
+test('every item reward names its item in the format the parser reads', () => {
+    const broken = Object.values(games).flatMap(data => data.scenarios)
+        .filter(scenario => /[”»」] \d{2,3}\b/.test(JSON.stringify(scenario.rewards || [])))
+        .map(scenario => `${scenario.game}-${scenario.id}`);
+
+    assert.deepEqual(broken, [], 'write the item as “Name” (Item N)');
+});
+
+// Looting a treasure unlocks the items its text names in the current locale, so every locale names the same items as English.
+// Mirrors ItemTextParser; ids longer than an item id are prose the pattern happens to match ("page 25 of the main book").
+test('every treasure names the same items in every locale', () => {
+    const pattern = /[“„«「][^“”»」()（）]+[”“»」][^“”„«»「」()（）]*[(（][\p{L}\p{M}]+ (?:[a-z]+-)?[\w ]+[)）]/gu;
+    const items = text => (String(text ?? '').match(pattern) || [])
+        .map(item => item.match(/[(（][\p{L}\p{M}]+ ((?:[a-z]+-)?[\w ]+)[)）]$/u)[1])
+        .filter(id => id.length <= 8)
+        .map(id => isNaN(id) ? id : String(parseInt(id)))
+        .sort().join(',');
+    const english = messages('en').treasures;
+    const broken = fs.readdirSync(lang).filter(locale => locale !== 'en').flatMap(locale => {
+        const treasures = messages(locale).treasures;
+        return Object.keys(english)
+            .filter(key => items(english[key].name) !== items(treasures[key]?.name))
+            .map(key => `${locale} ${key}: ${items(treasures[key]?.name) || '-'} instead of ${items(english[key].name) || '-'}`);
+    });
+
+    assert.deepEqual(broken, [], 'write the item as “Name” (Item N) in every locale, or in none');
+});

@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "找到密码文书（详见剧本书第 121 页）"
     },
+    "gh-SoX1-A": {
+        "name": "获得10金币",
+    },
+    "gh-SoX1-B": {
+        "name": "获得“献祭长袍”（道具 102）",
+    },
     "fc-76": {
         "name": "承受3点伤害，获得{WOUND}和10金币"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "解锁占卜师 {DR} 单人剧本“Forecast of the Inevitable”（见主书第25页）"
     },
     "fc-87": {
-        "name": "承受2点伤害，获得诅咒和15金币"
+        "name": "承受2点伤害，获得{CURSE}和15金币"
     },
     "fc-88": {
         "name": "获得1 ✓"
@@ -271,6 +277,9 @@ export default {
     },
     "fc-91": {
         "name": "获得30金币和队伍成就：“投机者”。将城市事件84加入牌库"
+    },
+    "fc-92": {
+        "name": "“戟”（道具 068）",
     },
     "fc-93": {
         "name": "“Scroll of Haste”（道具 159）"
@@ -306,7 +315,7 @@ export default {
         "name": "获得5金币"
     },
     "jotl-8": {
-        "name": "承受3点伤害，并获得{POISON,"
+        "name": "承受3点伤害，并获得{POISON}"
     },
     "jotl-9": {
         "name": "获得5金币"
@@ -423,7 +432,7 @@ export default {
         "name": "“Woven Plate Armor”（道具 23）"
     },
     "cs-30": {
-        "name": "“Boneclad Shawl（道具 25）"
+        "name": "“Boneclad Shawl”（道具 25）"
     },
     "cs-31": {
         "name": "“Drakes Blood”（道具 59）"
@@ -441,7 +450,7 @@ export default {
         "name": "“Curseblood Blade”（道具 36）"
     },
     "cs-36": {
-        "name": "10经验，并获得{INVSIBLE}"
+        "name": "10经验，并获得{INVISIBLE}"
     },
     "cs-37": {
         "name": "“Draining Greaves”（道具 15）"
@@ -484,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "“Bottled Moonlight”（道具 18）"
+    },
+    "cs-AA1-01": {
+        "name": "共同获得50金币",
+    },
+    "cs-AA2-02": {
+        "name": "“厄运粉”（道具 gh-62）",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots”（道具 RM02）",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge”（道具 RM01）",
     },
     "fh-1": {
         "name": "获得四张拾取卡牌。"
@@ -633,7 +654,7 @@ export default {
         "name": "获得“白骨靴”设计图（道具 071）"
     },
     "fh-50": {
-        "name": "获得“熟化皮革护甲”（道具 017）。"
+        "name": "获得熟化皮革护甲 017。"
     },
     "fh-51": {
         "name": "阅读78.1。"
@@ -669,7 +690,7 @@ export default {
         "name": "解锁一个随机支线剧本。"
     },
     "fh-62": {
-        "name": "找到这张设计图的另一半时，获得“机械立方体”设计图（道具 082）。"
+        "name": "找到这张设计图的另一半时，获得机械立方体设计图 082。"
     },
     "fh-63": {
         "name": "获得五张拾取卡牌。"
@@ -690,7 +711,7 @@ export default {
         "name": "获得4金属。"
     },
     "fh-69": {
-        "name": "找到这张设计图的另一半时，获得“机械立方体”设计图（道具 082）。"
+        "name": "找到这张设计图的另一半时，获得机械立方体设计图 082。"
     },
     "fh-70": {
         "name": "获得“律令号角”设计图（道具 076）"
@@ -900,7 +921,7 @@ export default {
         "name": "获得1 ✔"
     },
     "gh2-54": {
-        "name": "获得15金币和“钢质戒指”（道具 102）"
+        "name": "获得“钢质戒指”（道具 102）；若有角色已带入此场景，则改为获得15金币"
     },
     "gh2-55": {
         "name": "获得20经验"

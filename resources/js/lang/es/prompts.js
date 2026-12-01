@@ -19,10 +19,14 @@ export default {
         "text": "Apagasteis las llamas y eliminasteis a los intrusos. ¿Cuántos registros pudisteis salvar?"
     },
     "shiftingGears": {
-        "1": "Todos los enemigos son asesinados.",
-        "2": "???",
+        "1": "Todos los enemigos son asesinados: “Gafas Telescópicas”",
+        "2": "???: “Gafas Telescópicas” y “Berbiquí Antiguo”",
+        "3": "???: “Engranaje Enigmático” y “Araña Mecánica”",
+        "4": "Todos los enemigos son asesinados: “Berbiquí Antiguo”",
+        "5": "Todos los enemigos son asesinados: “Engranaje Enigmático”",
+        "6": "Todos los enemigos son asesinados: “Araña Mecánica”",
         "title": "Taller de Bastian",
-        "text": "¿Conseguisteis matar a todos los enemigos?"
+        "text": "¿Conseguisteis matar a todos los enemigos? Elegid el objeto que obtenéis."
     },
     "searchPiecesOfAnArtifact": {
         "1": "Todos los enemigos son asesinados.",
@@ -63,10 +67,18 @@ export default {
     },
     "capstoneTest": {
         "1": "Un enemigo con nombre es asesinado",
-        "2": "Dos enemigos con nombre son asesinados",
+        "2": "Dos enemigos con nombre son asesinados: quedaos con “Steam Piston Hammer”",
         "3": "Tres enemigos con nombre son asesinados",
+        "4": "Dos enemigos con nombre son asesinados: quedaos con “Spider Climb Gloves”",
         "title": "Probad vuestro modulador de potencia",
         "text": "¿Cuántos enemigos con nombre pudisteis matar antes de agotaros?"
+    },
+    "floodedCrypt": {
+        "1": "“Espada Gélida”",
+        "2": "“Varita de Escarcha”",
+        "3": "“Collar de las Mareas”",
+        "title": "Flooded Crypt",
+        "text": "Elegid solo uno de los siguientes objetos."
     },
     "unseenPlight": {
         "1": "Habéis matado a Guttermaw, reclamando su recompensa.",

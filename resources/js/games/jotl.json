@@ -238,6 +238,9 @@
             "treasures": [
                 4
             ],
+            "rewards": [
+                "20 experience each"
+            ],
             "monsters": [
                 "blood-tumor",
                 "chaos-demon",
@@ -1135,7 +1138,7 @@
             "count": 1,
             "cost": 10,
             "slot": "Body",
-            "source": "Reward from Scenario #8\nReward from Scenario #12",
+            "source": "Reward from Scenario #11\nReward from Scenario #12",
             "desc": "You are considered to have an initiative of 99 for the purpose of enemy focusing.",
             "faq": "The item does not actually change a character's initiative so it doesn't affect their summons' initiative. It only changes how monster's treat the character during focus evaluation."
         },
@@ -2989,7 +2992,7 @@
         "itemDesigns": {
             "ranges": [
                 [
-                    26,
+                    27,
                     36
                 ]
             ],

@@ -19,10 +19,14 @@ export default {
         "text": "你们扑灭了大火并清除了闯入者。你们成功保住了多少份记录？"
     },
     "shiftingGears": {
-        "1": "所有敌人都被消灭。",
-        "2": "???",
+        "1": "所有敌人都被消灭：“望远镜”",
+        "2": "???：“望远镜”和“远古钻头”",
+        "3": "???：“怪异齿轮”和“Remote Spider”",
+        "4": "所有敌人都被消灭：“远古钻头”",
+        "5": "所有敌人都被消灭：“怪异齿轮”",
+        "6": "所有敌人都被消灭：“Remote Spider”",
         "title": "巴斯蒂安的工坊",
-        "text": "你们是否成功消灭了所有敌人？"
+        "text": "你们是否成功消灭了所有敌人？请选择你们获得的道具。"
     },
     "searchPiecesOfAnArtifact": {
         "1": "所有敌人都被消灭。",
@@ -63,10 +67,18 @@ export default {
     },
     "capstoneTest": {
         "1": "消灭了一个有名字的敌人",
-        "2": "消灭了两个有名字的敌人",
+        "2": "消灭了两个有名字的敌人：保留“Steam Piston Hammer”",
         "3": "消灭了三个有名字的敌人",
+        "4": "消灭了两个有名字的敌人：保留“Spider Climb Gloves”",
         "title": "测试你的“Power Modulator”",
         "text": "在筋疲力尽之前，你们成功消灭了多少个有名字的敌人？"
+    },
+    "floodedCrypt": {
+        "1": "“寒冰之刃”",
+        "2": "“Wand of Frost”",
+        "3": "“波峰项链”",
+        "title": "Flooded Crypt",
+        "text": "请只选择以下其中一件道具。"
     },
     "unseenPlight": {
         "1": "杀死了沟喉兽，获得“Guttermaw's Bounty”",

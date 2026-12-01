@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Znaleziono Kryptogram (Patrz Księga Scenariuszy strona 121)."
     },
+    "gh-SoX1-A": {
+        "name": "Otrzymujesz 10 szt. złota.",
+    },
+    "gh-SoX1-B": {
+        "name": "Otrzymujesz „Szata Ofiarna” (przedmiot 102).",
+    },
     "fc-76": {
         "name": "Otrzymujesz 3 punkty obrażeń, {WOUND} oraz 10 szt. złota."
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Odblokuj {DR} solowy scenariusz „Zapowiedź nieuniknionego” (patrz strona 25 głównej instrukcji)."
     },
     "fc-87": {
-        "name": "Otrzymujesz 2 punkty obrażeń, KLĄTWĘ oraz 15 szt. złota."
+        "name": "Otrzymujesz 2 punkty obrażeń, {CURSE} oraz 15 szt. złota."
     },
     "fc-88": {
         "name": "Otrzymujesz 1 ✓."
@@ -271,6 +277,9 @@ export default {
     },
     "fc-91": {
         "name": "Otrzymujesz 30 szt. złota oraz osiągnięcie drużynowe: „Oportuniści”. Dodajesz do talii zdarzenie miejskie 84."
+    },
+    "fc-92": {
+        "name": "Otrzymujesz „Halabarda” (przedmiot 068).",
     },
     "fc-93": {
         "name": "Otrzymujesz „Zwój Pośpiechu” (przedmiot 159)."
@@ -306,7 +315,7 @@ export default {
         "name": "Otrzymujesz 5 szt. złota"
     },
     "jotl-8": {
-        "name": "Otrzymujesz 3 obrażenia i {POISON,"
+        "name": "Otrzymujesz 3 obrażenia i {POISON}"
     },
     "jotl-9": {
         "name": "Otrzymujesz 5 szt. złota"
@@ -441,7 +450,7 @@ export default {
         "name": "„Curseblood Blade” (przedmiot 36)"
     },
     "cs-36": {
-        "name": "10 pkt. doświadczenia, otrzymujesz {INVSIBLE}"
+        "name": "10 pkt. doświadczenia, otrzymujesz {INVISIBLE}"
     },
     "cs-37": {
         "name": "„Draining Greaves” (przedmiot 15)"
@@ -484,6 +493,18 @@ export default {
     },
     "cs-50": {
         "name": "„Bottled Moonlight” (przedmiot 18)"
+    },
+    "cs-AA1-01": {
+        "name": "50 szt. złota wspólnie",
+    },
+    "cs-AA2-02": {
+        "name": "„Proch Zguby” (przedmiot gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "„Grisly Boots” (przedmiot RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "„Serrated Edge” (przedmiot RM01)",
     },
     "fh-1": {
         "name": "Otrzymujesz cztery karty łupów."
@@ -633,7 +654,7 @@ export default {
         "name": "Otrzymujesz schemat „Bone Boots” (przedmiot 071)."
     },
     "fh-50": {
-        "name": "Otrzymujesz „Zbroja z Garbowanej Skóry” (przedmiot 017)."
+        "name": "Otrzymujesz Zbroja z Garbowanej Skóry 017."
     },
     "fh-51": {
         "name": "Przeczytaj 78.1."
@@ -669,7 +690,7 @@ export default {
         "name": "Odblokuj losowy scenariusz poboczny."
     },
     "fh-62": {
-        "name": "Otrzymujesz schemat „Mechanical Cube” (przedmiot 082), gdy znajdziesz drugą połowę tego schematu."
+        "name": "Otrzymujesz schemat Mechanical Cube 082, gdy znajdziesz drugą połowę tego schematu."
     },
     "fh-63": {
         "name": "Otrzymujesz pięć kart łupów."
@@ -690,7 +711,7 @@ export default {
         "name": "Otrzymujecie wspólnie 4 metalu."
     },
     "fh-69": {
-        "name": "Otrzymujesz schemat „Mechanical Cube” (przedmiot 082), gdy znajdziesz drugą połowę tego schematu."
+        "name": "Otrzymujesz schemat Mechanical Cube 082, gdy znajdziesz drugą połowę tego schematu."
     },
     "fh-70": {
         "name": "Otrzymujesz schemat „Horn of Command” (przedmiot 076)."
@@ -900,7 +921,7 @@ export default {
         "name": "Otrzymujesz 1 ✔"
     },
     "gh2-54": {
-        "name": "Otrzymujesz 15 szt. złota oraz „Stalowy Pierścień” (przedmiot 102)"
+        "name": "Otrzymujesz „Stalowy Pierścień” (przedmiot 102) lub 15 szt. złota, jeśli postać przyniosła go do scenariusza"
     },
     "gh2-55": {
         "name": "Otrzymujesz 20 pkt. doświadczenia"

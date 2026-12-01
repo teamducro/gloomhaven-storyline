@@ -223,7 +223,7 @@ export default {
         "name": "Gloomhaven Battlements A",
         "rewards": [
             "30 zlaťáků každý",
-            "5 reputace",
+            "-5 reputace",
             "-2 blahobyt",
             "Přidejte městskou událost 79 do balíčku"
         ],
@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Přidejte městskou událost SoX3 do balíčku",
-            "Vyberte pouze jeden z následujících: „Frigid Blade“ (předmět 077), „Wand of Frost“ (předmět 083) nebo „Wave Crest“ (předmět 111)"
+            [
+                "Přidejte městskou událost SoX3 do balíčku",
+                "„Frigid Blade“ (předmět 077)"
+            ],
+            [
+                "Přidejte městskou událost SoX3 do balíčku",
+                "„Wand of Frost“ (předmět 083)"
+            ],
+            [
+                "Přidejte městskou událost SoX3 do balíčku",
+                "„Wave Crest“ (předmět 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "Vyberte si jednu z následujících sad: „Telescopic Lens“ (předmět 059) a „Ancient Drill“ (předmět 112), NEBO „Curious Gear“ (předmět 125) a „Remote Spider“ (předmět 126)"
+            [
+                "„Telescopic Lens“ (předmět 059)"
+            ],
+            [
+                "„Telescopic Lens“ (předmět 059)",
+                "„Ancient Drill“ (předmět 112)"
+            ],
+            [
+                "„Curious Gear“ (předmět 125)",
+                "„Remote Spider“ (předmět 126)"
+            ],
+            [
+                "„Ancient Drill“ (předmět 112)"
+            ],
+            [
+                "„Curious Gear“ (předmět 125)"
+            ],
+            [
+                "„Remote Spider“ (předmět 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 zlaťáků každý",
-                "5 zkušeností každý"
+                "5 zkušeností každý",
+                "„Rift Device“ (předmět 162)"
             ],
             [
                 "25 zlaťáků společně",
@@ -1065,7 +1095,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Hidden Tumor"
+        "name": "Hidden Tumor",
+        "rewards": [
+            "20 zkušeností každý"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "Každý získá 1 ✔"
+            "Každý získá 2 ✔"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "Získejte společně 3 {LUMBER}",
-            "Získejte společně 3 {METAL}",
+            "Získejte společně 3 {HIDE}",
             "Získejte nákres „Converging Lenses“ (předmět 67)"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "Každý získá 10 zlaťáků",
+            "Každý získá 10 zkušeností",
             "Získejte společně 2 {METAL}"
         ]
     },
@@ -2216,12 +2249,12 @@ export default {
             [
                 "Získejte společně 10 zlaťáků",
                 "Získejte společně 2 {LUMBER}",
-                "Získejte „Třírohý klobouk“ 195"
+                "Získejte „Třírohý klobouk“ (předmět 195)"
             ],
             [
                 "Získejte společně 10 zlaťáků",
                 "Získejte společně 2 {LUMBER}",
-                "Získejte „Třírohý klobouk“ 195",
+                "Získejte „Třírohý klobouk“ (předmět 195)",
                 "+1 blahobyt"
             ]
         ]
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 zkušeností každý",
-            "+1 blahobyt"
+            "10 zkušeností každý"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Velký úkol „Protect and Serve“",
         "rewards": [
-            "„Blazing Boots“ (předmět 90)",
             "+1 reputace"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Velký úkol „Protect and Serve“",
         "rewards": [
             "Odemkněte obálku {BM}",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Velký úkol „Natural Selection“",
         "rewards": [
             "Odemkněte obálku {LU}"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "„Spirit Libation“ (předmět 41)"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Velký úkol „At All Costs“",
         "rewards": [
+            "Úkol „At All Costs“ splněn",
+            "Otevřete obálku {AA}",
             "„Rockspine Bulwark“ (předmět AA01)"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Velký úkol „The Weight of failure“",
         "rewards": [
+            "Úkol „The Weight of failure“ splněn",
+            "Otevřete obálku {AA}",
             "„Ghostshimmer Honey“ (předmět AA02)"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "Úkol „Ingenious Inventor“ splněn",
                 "Otevřete obálku {QA}",
-                "Nákres „Steam Piston Hammer“ (předmět QA02)",
-                "Nákres „Spider Climb Gloves“ (předmět QA03)"
+                "Přidejte „Steam Piston Hammer“ a „Spider Climb Gloves“ do balíčku náhodných nákresů předmětů"
             ],
             [
                 "Úkol „Ingenious Inventor“ splněn",
                 "Otevřete obálku {QA}",
-                "Získejte jedno z následujícího: „Steam Piston Hammer“ (předmět QA02) NEBO „Spider Climb Gloves“ (předmět QA03)",
-                "Přidejte kopii vybraného předmětu do dostupných zásob města",
-                "Přidejte druhý předmět do balíčku náhodných nákresů předmětů"
+                "Získejte „Steam Piston Hammer“ (předmět QA02)",
+                "Přidejte jeho kopii do dostupných zásob města",
+                "Přidejte „Spider Climb Gloves“ do balíčku náhodných nákresů předmětů"
             ],
             [
                 "Úkol „Ingenious Inventor“ splněn",
@@ -2880,6 +2914,13 @@ export default {
                 "„Steam Piston Hammer“ (předmět QA02)",
                 "„Spider Climb Gloves“ (předmět QA03)",
                 "Přidejte kopie do dostupných zásob města"
+            ],
+            [
+                "Úkol „Ingenious Inventor“ splněn",
+                "Otevřete obálku {QA}",
+                "Získejte „Spider Climb Gloves“ (předmět QA03)",
+                "Přidejte jeho kopii do dostupných zásob města",
+                "Přidejte „Steam Piston Hammer“ do balíčku náhodných nákresů předmětů"
             ]
         ]
     },
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Velký úkol „Brutal Enforcer“"
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "Přidejte městskou událost C-55 do balíčku",
                 "Přidejte událost na cestách R-37 do balíčku",
                 "Přidejte událost na cestách R-38 do balíčku",
-                "Otevřete obálku „Obchodní cech“"
+                "Otevřete obálku „Obchodní cech“",
+                "Obchodní cech: Odemčena reputace nad 12"
             ],
             [
                 "+1 blahobyt",
@@ -3185,7 +3227,8 @@ export default {
                 "Přidejte městskou událost C-53 do balíčku",
                 "Přidejte městskou událost C-56 do balíčku",
                 "Přidejte událost na cestách R-38 do balíčku",
-                "Otevřete obálku „Armáda“"
+                "Otevřete obálku „Armáda“",
+                "Armáda: Odemčena reputace nad 12"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "20 zkušeností každý",
                 "2 ✔ každý",
                 "-1 reputace u Armády",
-                "Přidejte městskou událost C-38 do balíčku",
+                "Přidejte městskou událost C-39 do balíčku",
                 "Přidejte událost na cestách R-32 do balíčku"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "20 zkušeností každý",
                 "2 ✔ každý",
                 "-1 reputace u Armády",
-                "Přidejte městskou událost C-38 do balíčku",
+                "Přidejte městskou událost C-39 do balíčku",
                 "Přidejte událost na cestách R-32 do balíčku"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "1 ✔ každý",
             "Získejte „Scepter of Xorn“ (předmět 147)",
             "Přidejte událost na cestách R-39 do balíčku",
-            "Přidejte městskou událost C-66 do balíčku"
+            "Přidejte městskou událost C-66 do balíčku",
+            "Velký úkol 05 splněn"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "Přidejte městskou událost C-55 do balíčku",
             "Přidejte městskou událost C-56 do balíčku",
             "Přidejte událost na cestách R-36 do balíčku",
-            "Otevřete obálku „Démoni“"
+            "Otevřete obálku „Démoni“",
+            "Démoni: Odemčena reputace nad 12"
         ]
     },
     "gh2-102": {

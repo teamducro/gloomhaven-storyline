@@ -223,7 +223,7 @@ export default {
         "name": "Bationi di Gloomhaven A",
         "rewards": [
             "30 monete d'oro ciascuno",
-            "5 reputazione",
+            "-5 reputazione",
             "-2 prosperità",
             "Aggiungi l'Evento di Città 79 al mazzo"
         ],
@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Aggiungi l'Evento di Città SoX3 al mazzo",
-            "Scegli solo uno tra i seguenti: “Lama del Ghiaccio” (Oggetto 077), “Bacchetta del Gelo” (Oggetto 083) o “Monile dell'Onda” (Oggetto 111)"
+            [
+                "Aggiungi l'Evento di Città SoX3 al mazzo",
+                "“Lama del Ghiaccio” (Oggetto 077)"
+            ],
+            [
+                "Aggiungi l'Evento di Città SoX3 al mazzo",
+                "“Bacchetta del Gelo” (Oggetto 083)"
+            ],
+            [
+                "Aggiungi l'Evento di Città SoX3 al mazzo",
+                "“Monile dell'Onda” (Oggetto 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "Scegli di ottenere uno dei seguenti set: “Lenti Telescopiche” (Oggetto 059) e “Trivella Antica” (Oggetto 112), OPPURE “Ingranaggio Curioso” (Oggetto 125) e “Ragno Meccanico” (Oggetto 126)"
+            [
+                "“Lenti Telescopiche” (Oggetto 059)"
+            ],
+            [
+                "“Lenti Telescopiche” (Oggetto 059)",
+                "“Trivella Antica” (Oggetto 112)"
+            ],
+            [
+                "“Ingranaggio Curioso” (Oggetto 125)",
+                "“Ragno Meccanico” (Oggetto 126)"
+            ],
+            [
+                "“Trivella Antica” (Oggetto 112)"
+            ],
+            [
+                "“Ingranaggio Curioso” (Oggetto 125)"
+            ],
+            [
+                "“Ragno Meccanico” (Oggetto 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 monete d'oro ciascuno",
-                "5 punti esperienza ciascuno"
+                "5 punti esperienza ciascuno",
+                "“Rift Device” (Oggetto 162)"
             ],
             [
                 "25 monete d'oro collettive",
@@ -1065,7 +1095,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Hidden Tumor"
+        "name": "Hidden Tumor",
+        "rewards": [
+            "20 punti esperienza ciascuno"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "Ottieni 1 ✔ ciascuno"
+            "Ottieni 2 ✔ ciascuno"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "Ottieni 3 {LUMBER} collettivi",
-            "Ottieni 3 {METAL} collettivi",
+            "Ottieni 3 {HIDE} collettivi",
             "Ottieni il modello di oggetto “Converging Lenses” (Oggetto 67)"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "Ottieni 10 monete d'oro ciascuno",
+            "Ottieni 10 punti esperienza ciascuno",
             "Ottieni 2 {METAL} collettivi"
         ]
     },
@@ -2216,12 +2249,12 @@ export default {
             [
                 "Ottieni 10 monete d'oro collettive",
                 "Ottieni 2 {LUMBER} collettivi",
-                "Ottieni “Tricorno” 195"
+                "Ottieni “Tricorno” (Oggetto 195)"
             ],
             [
                 "Ottieni 10 monete d'oro collettive",
                 "Ottieni 2 {LUMBER} collettivi",
-                "Ottieni “Tricorno” 195",
+                "Ottieni “Tricorno” (Oggetto 195)",
                 "Ottieni 1 prosperità"
             ]
         ]
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 punti esperienza ciascuno",
-            "+1 prosperità"
+            "10 punti esperienza ciascuno"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Missione Personale “Protect and Serve”",
         "rewards": [
-            "Ottieni “Blazing Boots” (Oggetto 90)",
             "+1 reputazione"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Missione Personale “Protect and Serve”",
         "rewards": [
             "Sblocca la busta {BM}",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Missione Personale “Natural Selection”",
         "rewards": [
             "Sblocca la busta {LU}"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "Ottieni “Spirit Libation” (Oggetto 41)"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Missione Personale “At All Costs”",
         "rewards": [
+            "Missione “At All Costs” completata",
+            "Apri la busta {AA}",
             "“Rockspine Bulwark” (Oggetto AA01)"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Missione Personale “The Weight of failure”",
         "rewards": [
+            "Missione “The Weight of failure” completata",
+            "Apri la busta {AA}",
             "“Ghostshimmer Honey” (Oggetto AA02)"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "Missione “Ingenious Inventor” completata",
                 "Apri la busta {QA}",
-                "Modello di “Steam Piston Hammer” (Oggetto QA02)",
-                "Modello di “Spider Climb Gloves” (Oggetto QA03)"
+                "Aggiungi “Steam Piston Hammer” e “Spider Climb Gloves” al mazzo dei modelli di oggetto casuale"
             ],
             [
                 "Missione “Ingenious Inventor” completata",
                 "Apri la busta {QA}",
-                "Ottieni uno dei seguenti: “Steam Piston Hammer” (Oggetto QA02) OPPURE “Spider Climb Gloves” (Oggetto QA03)",
-                "Aggiungi una copia dell'oggetto scelto alla riserva disponibile della città",
-                "Aggiungi l'altro oggetto al mazzo dei modelli di oggetto casuale"
+                "Ottieni “Steam Piston Hammer” (Oggetto QA02)",
+                "Aggiungi una sua copia alla riserva disponibile della città",
+                "Aggiungi “Spider Climb Gloves” al mazzo dei modelli di oggetto casuale"
             ],
             [
                 "Missione “Ingenious Inventor” completata",
@@ -2880,6 +2914,13 @@ export default {
                 "“Steam Piston Hammer” (Oggetto QA02)",
                 "“Spider Climb Gloves” (Oggetto QA03)",
                 "Aggiungi delle copie alla riserva disponibile della città"
+            ],
+            [
+                "Missione “Ingenious Inventor” completata",
+                "Apri la busta {QA}",
+                "Ottieni “Spider Climb Gloves” (Oggetto QA03)",
+                "Aggiungi una sua copia alla riserva disponibile della città",
+                "Aggiungi “Steam Piston Hammer” al mazzo dei modelli di oggetto casuale"
             ]
         ]
     },
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Missione Personale “Brutal Enforcer”"
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "Aggiungi l'evento di città C-55 al mazzo",
                 "Aggiungi l'evento di strada R-37 al mazzo",
                 "Aggiungi l'evento di strada R-38 al mazzo",
-                "Apri la busta “Gilda dei Mercanti”"
+                "Apri la busta “Gilda dei Mercanti”",
+                "Gilda dei Mercanti: Reputazione oltre 12 sbloccata"
             ],
             [
                 "+1 prosperità",
@@ -3185,7 +3227,8 @@ export default {
                 "Aggiungi l'evento di città C-53 al mazzo",
                 "Aggiungi l'evento di città C-56 al mazzo",
                 "Aggiungi l'evento di strada R-38 al mazzo",
-                "Apri la busta “Militari”"
+                "Apri la busta “Militari”",
+                "Militari: Reputazione oltre 12 sbloccata"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "20 punti esperienza ciascuno",
                 "2 ✔ ciascuno",
                 "-1 reputazione Militari",
-                "Aggiungi l'evento di città C-38 al mazzo",
+                "Aggiungi l'evento di città C-39 al mazzo",
                 "Aggiungi l'evento di strada R-32 al mazzo"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "20 punti esperienza ciascuno",
                 "2 ✔ ciascuno",
                 "-1 reputazione Militari",
-                "Aggiungi l'evento di città C-38 al mazzo",
+                "Aggiungi l'evento di città C-39 al mazzo",
                 "Aggiungi l'evento di strada R-32 al mazzo"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "1 ✔ ciascuno",
             "Ottieni “Scepter of Xorn” (Oggetto 147)",
             "Aggiungi l'evento di strada R-39 al mazzo",
-            "Aggiungi l'evento di città C-66 al mazzo"
+            "Aggiungi l'evento di città C-66 al mazzo",
+            "Missione personale 05 completata"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "Aggiungi l'evento di città C-55 al mazzo",
             "Aggiungi l'evento di città C-56 al mazzo",
             "Aggiungi l'evento di strada R-36 al mazzo",
-            "Apri la busta “Demoni”"
+            "Apri la busta “Demoni”",
+            "Demoni: Reputazione oltre 12 sbloccata"
         ]
     },
     "gh2-102": {

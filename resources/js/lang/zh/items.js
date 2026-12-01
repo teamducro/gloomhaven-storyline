@@ -973,7 +973,7 @@ export default {
     },
     "jotl-28": {
         "name": "跳蚤披肩",
-        "source": "来自 {SCENARIO 8} 的奖励\n来自 {SCENARIO 12} 的奖励",
+        "source": "来自 {SCENARIO 11} 的奖励\n来自 {SCENARIO 12} 的奖励",
         "desc": "就敌人选定目标而言，你视为先攻值为99。",
         "faq": "该道具并不会实际改变角色的先攻值，因此不影响其召唤物的先攻值，只会改变怪物在选定目标时对该角色的判定。"
     },

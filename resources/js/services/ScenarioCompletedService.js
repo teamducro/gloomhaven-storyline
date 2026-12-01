@@ -61,8 +61,8 @@ class ScenarioCompletedService {
                 })
             case 'unlock_114':
                 return new CompletionConfig(() => {
-                    // Reveal scenario 114 after GPA is awarded twice
-                    if (this.achievementRepository.find('GPA').count === 2) {
+                    // Reveal scenario 114 once GPA is awarded twice (section 118); a third or fourth keeps it
+                    if (this.achievementRepository.find('GPA').count >= 2) {
                         this.scenarioRepository.choose(scenario, 114);
                     }
                 }, () => {
@@ -71,6 +71,14 @@ class ScenarioCompletedService {
                         this.findScenariosWithChosenScenario(114).each((s) => {
                             this.scenarioRepository.choose(s, null);
                         });
+                        return;
+                    }
+                    // Still two or more: another completed scenario keeps 114 revealed
+                    const holders = this.findScenariosWithChosenScenario(114).filter(s => s.isComplete());
+                    const next = this.scenarioRepository.findMany([110, 111, 112, 113])
+                        .first(s => s.id !== scenario.id && s.isComplete());
+                    if (holders.isEmpty() && next) {
+                        this.scenarioRepository.choose(next, 114);
                     }
                 })
         }

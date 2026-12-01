@@ -17,4 +17,4 @@ City deck only (C-1…C-22, all start in the deck), scenario level, notes, class
 ## Characters and items
 
 - 4 starting classes (RG, DM, HT, VW), always unlocked; perks with attack modifier cards; no masteries.
-- Shop unlocked by completed scenarios (`calculateItemsJotl`). Item designs 26–36 ticked by hand. Enabling GH cross-game items adds all GH items.
+- Shop unlocked by completed scenarios (`calculateItemsJotl`). Item designs 27–36 ticked by hand (21–26 come with the shop after scenario 15). Enabling GH cross-game items adds all GH items.

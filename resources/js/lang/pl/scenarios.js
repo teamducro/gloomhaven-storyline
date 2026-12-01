@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Dodaj zdarzenie miejskie SoX3 do talii",
-            "Wybierz tylko jeden z następujących przedmiotów: „Ostrze Chłodu” (przedmiot 077), „Różdżka Chłodu” (przedmiot 083) lub „Kolia Fal” (przedmiot 111)"
+            [
+                "Dodaj zdarzenie miejskie SoX3 do talii",
+                "„Ostrze Chłodu” (przedmiot 077)"
+            ],
+            [
+                "Dodaj zdarzenie miejskie SoX3 do talii",
+                "„Różdżka Chłodu” (przedmiot 083)"
+            ],
+            [
+                "Dodaj zdarzenie miejskie SoX3 do talii",
+                "„Kolia Fal” (przedmiot 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Ruchome tryby",
         "rewards": [
-            "Wybierz jeden z poniższych zestawów: „Monokular Teleskopowy” (przedmiot 059) i „Pradawne Wiertło” (przedmiot 112) ALBO „Osobliwa Zębatka” (przedmiot 125) i „Mechaniczny Pająk” (przedmiot 126)"
+            [
+                "„Monokular Teleskopowy” (przedmiot 059)"
+            ],
+            [
+                "„Monokular Teleskopowy” (przedmiot 059)",
+                "„Pradawne Wiertło” (przedmiot 112)"
+            ],
+            [
+                "„Osobliwa Zębatka” (przedmiot 125)",
+                "„Mechaniczny Pająk” (przedmiot 126)"
+            ],
+            [
+                "„Pradawne Wiertło” (przedmiot 112)"
+            ],
+            [
+                "„Osobliwa Zębatka” (przedmiot 125)"
+            ],
+            [
+                "„Mechaniczny Pająk” (przedmiot 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "Po 10 szt. złota dla każdego",
-                "Po 5 pkt. doświadczenia dla każdego"
+                "Po 5 pkt. doświadczenia dla każdego",
+                "„Urządzenie Szczelinowe” (przedmiot 162)"
             ],
             [
                 "25 szt. złota do podziału",
@@ -1065,7 +1095,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Hidden Tumor"
+        "name": "Hidden Tumor",
+        "rewards": [
+            "Po 20 pkt. doświadczenia dla każdego"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "Nawiedzona krypta",
         "rewards": [
-            "Po 1 ✔ dla każdego"
+            "Po 2 ✔ dla każdego"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "Martwa mila",
         "rewards": [
             "Otrzymujecie wspólnie 3 {LUMBER}",
-            "Otrzymujecie wspólnie 3 {METAL}",
+            "Otrzymujecie wspólnie 3 {HIDE}",
             "Schemat „Converging Lenses” (przedmiot 67)"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "Wyspa Zamieci",
         "rewards": [
-            "Po 10 szt. złota dla każdego",
+            "Po 10 pkt. doświadczenia dla każdego",
             "Otrzymujecie wspólnie 2 {METAL}"
         ]
     },
@@ -2216,12 +2249,12 @@ export default {
             [
                 "Otrzymujecie wspólnie 10 szt. złota",
                 "Otrzymujecie wspólnie 2 {LUMBER}",
-                "“Trójgraniasty Kapelusz” 195"
+                "“Trójgraniasty Kapelusz” (przedmiot 195)"
             ],
             [
                 "Otrzymujecie wspólnie 10 szt. złota",
                 "Otrzymujecie wspólnie 2 {LUMBER}",
-                "“Trójgraniasty Kapelusz” 195",
+                "“Trójgraniasty Kapelusz” (przedmiot 195)",
                 "+1 do dobrobytu"
             ]
         ]
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "Po 10 pkt. doświadczenia dla każdego",
-            "+1 do dobrobytu"
+            "Po 10 pkt. doświadczenia dla każdego"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Cel życiowy „Protect and Serve”",
         "rewards": [
-            "„Blazing Boots” (przedmiot 90)",
             "+1 do reputacji"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Cel życiowy „Protect and Serve”",
         "rewards": [
             "Otwórz kopertę {BM}",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Cel życiowy „Natural Selection”",
         "rewards": [
             "Otwórz kopertę {LU}"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "„Spirit Libation” (przedmiot 41)"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Cel życiowy „At All Costs”",
         "rewards": [
+            "Zadanie „At All Costs” wykonane",
+            "Otwórzcie kopertę {AA}",
             "„Rockspine Bulwark” (przedmiot AA01)"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Cel życiowy „The Weight of Failure”",
         "rewards": [
+            "Zadanie „The Weight of failure” wykonane",
+            "Otwórzcie kopertę {AA}",
             "„Ghostshimmer Honey” (przedmiot AA02)"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "Zadanie „Ingenious Inventor” wykonane",
                 "Otwórzcie kopertę {QA}",
-                "Schemat „Steam Piston Hammer” (przedmiot QA02)",
-                "Schemat „Spider Climb Gloves” (przedmiot QA03)"
+                "Dodaj „Steam Piston Hammer” i „Spider Climb Gloves” do talii losowych schematów przedmiotów"
             ],
             [
                 "Zadanie „Ingenious Inventor” wykonane",
                 "Otwórzcie kopertę {QA}",
-                "Zdobądź jeden z poniższych: „Steam Piston Hammer” (przedmiot QA02) LUB „Spider Climb Gloves” (przedmiot QA03)",
-                "Dodaj kopię wybranego przedmiotu do dostępnych zasobów miasta",
-                "Dodaj drugi przedmiot do talii losowych schematów przedmiotów"
+                "Zdobądź „Steam Piston Hammer” (przedmiot QA02)",
+                "Dodaj jego kopię do dostępnych zasobów miasta",
+                "Dodaj „Spider Climb Gloves” do talii losowych schematów przedmiotów"
             ],
             [
                 "Zadanie „Ingenious Inventor” wykonane",
@@ -2880,6 +2914,13 @@ export default {
                 "„Steam Piston Hammer” (przedmiot QA02)",
                 "„Spider Climb Gloves” (przedmiot QA03)",
                 "Dodaj kopie do dostępnych zasobów miasta"
+            ],
+            [
+                "Zadanie „Ingenious Inventor” wykonane",
+                "Otwórzcie kopertę {QA}",
+                "Zdobądź „Spider Climb Gloves” (przedmiot QA03)",
+                "Dodaj jego kopię do dostępnych zasobów miasta",
+                "Dodaj „Steam Piston Hammer” do talii losowych schematów przedmiotów"
             ]
         ]
     },
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Cel życiowy „Brutal Enforcer”"
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "Dodaj zdarzenie miejskie C-55 do talii",
                 "Dodaj zdarzenie na szlaku R-37 do talii",
                 "Dodaj zdarzenie na szlaku R-38 do talii",
-                "Otwórz kopertę „Gildia Kupiecka”"
+                "Otwórz kopertę „Gildia Kupiecka”",
+                "Gildia Kupiecka: Odblokowano reputację powyżej 12"
             ],
             [
                 "+1 do dobrobytu",
@@ -3185,7 +3227,8 @@ export default {
                 "Dodaj zdarzenie miejskie C-53 do talii",
                 "Dodaj zdarzenie miejskie C-56 do talii",
                 "Dodaj zdarzenie na szlaku R-38 do talii",
-                "Otwórz kopertę „Wojsko”"
+                "Otwórz kopertę „Wojsko”",
+                "Wojsko: Odblokowano reputację powyżej 12"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "Po 20 pkt. doświadczenia dla każdego",
                 "Po 2 ✔ dla każdego",
                 "-1 do reputacji Wojska",
-                "Dodaj zdarzenie miejskie C-38 do talii",
+                "Dodaj zdarzenie miejskie C-39 do talii",
                 "Dodaj zdarzenie na szlaku R-32 do talii"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "Po 20 pkt. doświadczenia dla każdego",
                 "Po 2 ✔ dla każdego",
                 "-1 do reputacji Wojska",
-                "Dodaj zdarzenie miejskie C-38 do talii",
+                "Dodaj zdarzenie miejskie C-39 do talii",
                 "Dodaj zdarzenie na szlaku R-32 do talii"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "Po 1 ✔ dla każdego",
             "Otrzymujesz „Scepter of Xorn” (przedmiot 147)",
             "Dodaj zdarzenie na szlaku R-39 do talii",
-            "Dodaj zdarzenie miejskie C-66 do talii"
+            "Dodaj zdarzenie miejskie C-66 do talii",
+            "Cel życiowy 05 ukończony"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "Dodaj zdarzenie miejskie C-55 do talii",
             "Dodaj zdarzenie miejskie C-56 do talii",
             "Dodaj zdarzenie na szlaku R-36 do talii",
-            "Otwórz kopertę „Demony”"
+            "Otwórz kopertę „Demony”",
+            "Demony: Odblokowano reputację powyżej 12"
         ]
     },
     "gh2-102": {

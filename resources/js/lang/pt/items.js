@@ -973,7 +973,7 @@ export default {
     },
     "jotl-28": {
         "name": "Xale Roído por Pulgas",
-        "source": "Recompensa do {SCENARIO 8}\nRecompensa do {SCENARIO 12}",
+        "source": "Recompensa do {SCENARIO 11}\nRecompensa do {SCENARIO 12}",
         "desc": "És considerado como tendo iniciativa 99 para fins de foco dos inimigos.",
         "faq": "O item não altera de facto a iniciativa de um personagem, portanto não afeta a iniciativa das suas invocações. Ele só altera como os monstros tratam o personagem durante a avaliação de foco."
     },

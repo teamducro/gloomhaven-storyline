@@ -973,7 +973,7 @@ export default {
     },
     "jotl-28": {
         "name": "Flea-Bitten Shawl",
-        "source": "Jutalom: {SCENARIO 8}\nJutalom: {SCENARIO 12}",
+        "source": "Jutalom: {SCENARIO 11}\nJutalom: {SCENARIO 12}",
         "desc": "Az ellenségek célpontválasztásánál úgy számítasz, mintha 99-es kezdeményezési értéked lenne.",
         "faq": "A felszerelés valójában nem változtatja meg a karakter kezdeményezését, így nem érinti az idézett lényei kezdeményezését sem. Csak azt módosítja, hogyan kezelik a szörnyek a karaktert a fókusz meghatározásakor."
     },
