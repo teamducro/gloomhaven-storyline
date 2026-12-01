@@ -14,13 +14,20 @@ test('Every image is on the CDN', {skip: !cdnUrl && 'CDN_URL not set'}, async ()
     const missing = [];
     const queue = [...files];
     // The browser encodes these paths the same way, so a file with spaces or umlauts is checked as it's loaded.
-    const check = async file => {
-        const response = await fetch(`${cdnUrl}/${encodeURI(file)}`, {method: 'HEAD'});
-        if (!response.ok) missing.push(`${response.status} ${file}`);
+    // Spaces answers 403 for a missing file; anything else (a dropped connection, a 5xx) among ~15k requests is retried.
+    const check = async (file, attempt = 1) => {
+        const status = await fetch(`${cdnUrl}/${encodeURI(file)}`, {method: 'HEAD', signal: AbortSignal.timeout(10000)})
+            .then(response => response.ok ? null : response.status, error => error.cause?.code ?? error.message);
+        if (status === null) return;
+        if (![403, 404].includes(status) && attempt < 3) {
+            await new Promise(resolve => setTimeout(resolve, 1000 * attempt));
+            return check(file, attempt + 1);
+        }
+        missing.push(`${status} ${file}`);
     };
     await Promise.all(Array.from({length: 32}, async () => {
         while (queue.length) await check(queue.shift());
     }));
 
-    assert.deepEqual(missing.sort(), [], `${missing.length} of ${files.length} images missing, run \`npm run cdn\``);
+    assert.deepEqual(missing.sort(), [], `${missing.length} of ${files.length} images missing or unreachable, run \`npm run cdn\``);
 });
