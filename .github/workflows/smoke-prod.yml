@@ -9,7 +9,8 @@ on:
 
 concurrency:
   group: smoke-prod
-  cancel-in-progress: true
+  # A newer deploy supersedes a running check, but the daily run waits instead of cancelling a deploy's CDN check.
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   smoke:
@@ -62,7 +63,7 @@ jobs:
       # Daily, only check it's up; every image is checked after a deploy.
       - name: The CDN is reachable
         if: github.event_name == 'schedule'
-        run: curl -fsSI --retry 3 "$CDN_URL/img/background-lowres.jpg"
+        run: curl -fsSI --retry 3 --retry-all-errors "$CDN_URL/img/background-lowres.jpg"
 
       - uses: actions/checkout@v7
         if: github.event_name != 'schedule'
