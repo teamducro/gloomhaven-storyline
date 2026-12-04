@@ -62,11 +62,13 @@ describe('Story summaries', () => {
         });
         cy.get('#diary').should('not.contain.text', 'Completed #2');
 
-        // When notes are hidden
-        cy.get('[data-test=diary-filter-notes]').uncheck();
+        // When notes are hidden in the filter
+        cy.get('[data-test=diary-filter]').click();
+        cy.get('[data-test=diary-filter-notes]').click();
 
-        // Then the note is hidden and stays hidden on this device
+        // Then the note is hidden, the filter shows it's on, and it stays hidden on this device
         cy.get('[data-test=diary-text]').should('not.exist');
+        cy.get('[data-test=diary-filter]').should('have.class', 'text-primary');
         utilities.store().then(store => expect(JSON.parse(store.getItem('diaryHidden'))).to.deep.equal(['notes']));
     });
 
@@ -86,7 +88,7 @@ describe('Story summaries', () => {
         // Then everything so far is one baseline entry and the draw keeps its date
         cy.get('#diary').should('contain.text', 'The campaign so far')
             .and('contain.text', 'Drew City Event #12, chose A');
-        cy.get('#diary [aria-haspopup]').first().click();
+        cy.get('[data-test=diary-line] [aria-haspopup]').first().click();
         cy.get('#diary').should('contain.text', 'Completed #1 Black Barrow');
 
         // When the campaign travels through its share link into a new browser

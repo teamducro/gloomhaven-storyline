@@ -1,12 +1,33 @@
 <template>
     <div id="diary">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4" data-test="diary-filters">
-            <span class="material-icons" :title="$t('diary.filter')">filter_list</span>
-            <label v-for="category in categoryNames" :key="category" class="flex items-center cursor-pointer text-sm">
-                <input type="checkbox" class="mr-1" :data-test="'diary-filter-' + category"
-                       :checked="!hidden.includes(category)" @change="toggle(category)">
-                {{ $t('diary.categories.' + category) }}
-            </label>
+        <div class="fixed right-0 top-0 mt-1 z-5">
+            <dropdown ref="filter-dropdown" align="right">
+                <template v-slot:trigger>
+                    <button type="button" data-test="diary-filter"
+                            class="mdc-icon-button mdc-button--raised material-icons p-2 mr-2 mt-2 bg-black2-50! rounded-full"
+                            :class="{'text-primary': hidden.length}">
+                        filter_list
+                    </button>
+                </template>
+
+                <ul class="mdc-deprecated-list overflow-y-auto min-w-80" style="max-height: calc(100vh - 100px)"
+                    aria-orientation="vertical" tabindex="-1">
+                    <li class="mdc-deprecated-list-item cursor-pointer" @click="showAll">
+                        <span class="mdc-deprecated-list-item__ripple"></span>
+                        <span class="mdc-deprecated-list-item__text">{{ $t('Clear filter') }}</span>
+                    </li>
+
+                    <li role="separator" class="mdc-deprecated-list-divider my-2!"></li>
+
+                    <li v-for="category in categoryNames" :key="category" :data-test="'diary-filter-' + category"
+                        class="mdc-deprecated-list-item cursor-pointer"
+                        :class="{'mdc-deprecated-list-item--activated': !hidden.includes(category)}"
+                        @click="toggle(category)">
+                        <span class="mdc-deprecated-list-item__ripple"></span>
+                        <span class="mdc-deprecated-list-item__text">{{ $t('diary.categories.' + category) }}</span>
+                    </li>
+                </ul>
+            </dropdown>
         </div>
 
         <form v-if="!appData.read_only" class="mb-6" data-test="diary-add-note" @submit.prevent="addNote">
@@ -117,6 +138,11 @@ export default {
                 ? this.hidden.filter(hidden => hidden !== category)
                 : [...this.hidden, category];
             app.diary.setHiddenCategories(this.hidden);
+        },
+        showAll() {
+            this.hidden = [];
+            app.diary.setHiddenCategories(this.hidden);
+            this.$refs['filter-dropdown'].close();
         },
         addNote() {
             // The field holds minutes only: an untouched date means now, so the note follows what just happened.

@@ -761,7 +761,6 @@ export default {
         "save": "Save",
         "cancel": "Cancel",
         "delete": "Delete entry",
-        "filter": "Show",
         "categories": {
             "scenarios": "Scenarios",
             "achievements": "Achievements",
