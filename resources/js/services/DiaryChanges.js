@@ -16,12 +16,14 @@ export const categories = {
 export const categoryNames = ['scenarios', 'achievements', 'party', 'characters', 'items', 'events', 'buildings', 'notes'];
 
 // Changes to the same thing merge; a draw is its own moment.
-export const mergeKey = change => ['event', 'event-removed', 'retired', 'abandoned'].includes(change.t) ? null : change.t + '|' + change.s;
+export const mergeKey = change => ['event', 'event-removed', 'event-forgotten', 'retired', 'abandoned'].includes(change.t) ? null : change.t + '|' + change.s;
 
 export const isCompletion = change => change.t === 'scenario' && change.v === ScenarioState.complete;
 
 const visible = [ScenarioState.incomplete, ScenarioState.required, ScenarioState.blocked];
 const sheetCounters = {prosperityIndex: 'prosperity', reputation: 'reputation', donations: 'donations', morale: 'morale', totalDefense: 'defense', soldiers: 'soldiers'};
+// What the sheet models read a missing value as.
+const counterDefaults = {prosperityIndex: 1, soldiers: 4};
 
 export function changesFor(key, before, after) {
     const b = before || {};
@@ -87,8 +89,10 @@ function achievementChanges(id, b, a) {
 function sheetChanges(b, a) {
     const changes = [];
     Object.entries(sheetCounters).forEach(([field, t]) => {
-        if ((a[field] || 0) !== (b[field] || 0)) {
-            changes.push({t, s: '', f: b[field] || 0, v: a[field] || 0});
+        const from = b[field] ?? counterDefaults[field] ?? 0;
+        const to = a[field] ?? counterDefaults[field] ?? 0;
+        if (from !== to) {
+            changes.push({t, s: '', f: from, v: to});
         }
     });
     if ((a.calendar?.week || 0) !== (b.calendar?.week || 0)) {
@@ -96,7 +100,8 @@ function sheetChanges(b, a) {
     }
     changes.push(...keyChanges('sheet-unlock', b.unlocks, a.unlocks));
     changes.push(...keyChanges('design', b.itemDesigns, a.itemDesigns));
-    changes.push(...keyChanges('class-unlock', b.characterUnlocks, a.characterUnlocks));
+    // Numeric keys are the old format, read as class ids.
+    changes.push(...keyChanges('class-unlock', b.characterUnlocks, a.characterUnlocks).filter(change => isNaN(change.s)));
     changes.push(...keyChanges('recipe', b.recipes, a.recipes));
     changes.push(...countChanges('sacrificed', b.removedItems, a.removedItems));
     changes.push(...eventChanges(b.eventHistory || [], a.eventHistory || []));
@@ -133,7 +138,7 @@ function characterChanges(uuid, before, after) {
     if (b.id && a.quest?.id && a.quest.id !== b.quest?.id) {
         changes.push({t: 'quest', ...who, f: b.quest?.id ?? null, v: a.quest.id});
     }
-    countChanges('item', b.items, a.items).forEach(change => changes.push({...change, ...who, s: uuid + '|' + change.s, i: change.s}));
+    countChanges('item', itemIds(b.items, a.items), a.items).forEach(change => changes.push({...change, ...who, s: uuid + '|' + change.s, i: change.s}));
 
     return changes;
 }
@@ -153,15 +158,25 @@ function buildingChanges(id, b, a) {
 function eventChanges(b, a) {
     const drawn = entry => entry.date + entry.card;
     const before = Object.fromEntries(b.map(entry => [drawn(entry), entry]));
+    const after = new Set(a.map(drawn));
+    // Taken out of the history: the draw leaves the diary too.
+    const forgotten = b.filter(entry => !after.has(drawn(entry))).map(entry => ({t: 'event-forgotten', s: entry.card, d: entry.date}));
 
-    return a.flatMap(entry => {
+    return [...forgotten, ...a.flatMap(entry => {
         const old = before[drawn(entry)];
         if (!old) {
             return [{t: 'event', s: entry.card, v: entry.choice || null, d: entry.date}];
         }
 
         return entry.removed && !old.removed ? [{t: 'event-removed', s: entry.card, v: true}] : [];
-    });
+    })];
+}
+
+// Items stored before ids had a game prefix are read as {game}-{number}.
+function itemIds(before = {}, after = {}) {
+    return Object.fromEntries(Object.entries(before || {}).map(([id, count]) => [
+        isNaN(id) ? id : Object.keys(after || {}).find(key => key.endsWith('-' + id)) ?? id, count,
+    ]));
 }
 
 function keyChanges(t, b = {}, a = {}) {

@@ -18,6 +18,8 @@ export default class Diary {
         this.paused = 0;
         this.snapshot = null;
         this.pending = [];
+        // Entries this browser made or merged into since it loaded.
+        this.own = new Set();
         this.flushSoon = _.debounce(() => this.flush(), 300);
     }
 
@@ -27,8 +29,8 @@ export default class Diary {
             return;
         }
 
-        this.snapshot ??= _.cloneDeep(app.campaignData);
-        const before = this.snapshot[key] ?? this.defaultSheet(key);
+        this.snapshot ??= this.readSnapshot();
+        const before = this.snapshot[key] ?? this.readSheet(key);
         this.snapshot[key] = _.cloneDeep(values);
         if (!app.story?.read_only) {
             this.add(this.changes(key, before, values));
@@ -50,7 +52,7 @@ export default class Diary {
             return await callback();
         } finally {
             if (!--this.paused) {
-                this.snapshot = _.cloneDeep(app.campaignData);
+                this.snapshot = this.readSnapshot();
             }
         }
     }
@@ -65,12 +67,16 @@ export default class Diary {
 
         const now = Date.now();
         const leaving = pending.filter(change => ['retired', 'abandoned'].includes(change.t)).map(change => change.s);
-        const changes = pending.filter(change => !(change.t === 'character' && !change.v && leaving.includes(change.s)));
-        const entries = this.entries(app.game).filter(entry => !entry.baseline && !entry.text);
+        const all = this.entries(app.game);
+        const touched = new Set();
+        this.forget(all, pending.filter(change => change.t === 'event-forgotten'), touched);
+        const changes = pending.filter(change => change.t !== 'event-forgotten'
+            && !(change.t === 'character' && !change.v && leaving.includes(change.s)));
+        // On a shared campaign another device may be merging into the same entry: only merge into our own.
+        const entries = all.filter(entry => !entry.baseline && !entry.text && (!app.story || this.own.has(entry.id)));
         const lastCompletion = Math.max(0, ...entries.filter(entry => entry.changes.some(isCompletion)).map(entry => entry.created));
         // A completion starts a new chapter with everything it caused; un-completing merges back into it.
         const startsChapter = changes.some(isCompletion);
-        const touched = new Set();
         const fresh = [];
 
         changes.forEach(change => {
@@ -103,8 +109,11 @@ export default class Diary {
         _.remove(fresh, change => _.isEqual(change.f, change.v));
         touched.forEach(entry => entry.changes.length || entry.note ? entry.store() : entry.delete());
         if (fresh.length) {
-            new DiaryEntry({id: uuidv4(), game: app.game, date: now, created: now, updated: now, changes: fresh}).store();
+            const entry = new DiaryEntry({id: uuidv4(), game: app.game, date: now, created: now, updated: now, changes: fresh});
+            entry.store();
+            this.own.add(entry.id);
         }
+        touched.forEach(entry => this.own.add(entry.id));
 
         app.storySyncer.store();
         app.$bus.$emit('diary-updated');
@@ -125,7 +134,7 @@ export default class Diary {
             sheetKey,
             ...Object.keys({...sheet.characters, ...sheet.archivedCharacters}).map(uuid => 'character-' + uuid),
         ];
-        const changes = keys.flatMap(key => this.changes(key, undefined, app.campaignData[key]))
+        const changes = keys.flatMap(key => this.changes(key, undefined, this.snapshot?.[key] ?? app.campaignData[key]))
             // Draws keep their own date; open scenarios are only the next steps.
             .filter(change => !['event', 'event-removed'].includes(change.t) && (change.t !== 'scenario' || isCompletion(change)));
 
@@ -134,8 +143,9 @@ export default class Diary {
         new DiaryEntry({id, game, date: now, created: now, updated: now, changes: hasProgress ? changes : [], baseline: true}).store();
         (sheet.eventHistory || []).forEach(draw => {
             const date = Date.parse(draw.date) || now;
+            // A fixed key per draw: two devices backfilling the same campaign write the same entries.
             new DiaryEntry({
-                id: uuidv4(), game, date, created: date, updated: date,
+                id: `${id}-${date}-${draw.card}`, game, date, created: date, updated: date,
                 changes: [{t: 'event', s: draw.card, v: draw.choice || null, d: draw.date}, ...(draw.removed ? [{t: 'event-removed', s: draw.card, v: true}] : [])],
             }).store();
         });
@@ -190,11 +200,35 @@ export default class Diary {
         return changes.filter(change => change.t !== 'class-unlock' || !starters.includes(change.s));
     }
 
-    // A sheet is first stored on its first edit; compare that edit with an empty sheet, not with nothing.
-    defaultSheet(key) {
-        const game = key === 'sheet' ? Game.gh : key.match(/^(?:sheet|campaign)-(\w+)$/)?.[1];
+    // A forgotten draw takes its line out of the diary, wherever it is.
+    forget(entries, forgotten, touched) {
+        forgotten.forEach(draw => entries.forEach(entry => {
+            const index = entry.changes.findIndex(change => change.t === 'event' && change.s === draw.s && change.d === draw.d);
+            if (index >= 0) {
+                entry.changes = entry.changes.filter(change => !(['event', 'event-removed'].includes(change.t) && change.s === draw.s));
+                touched.add(entry);
+            }
+        }));
+    }
 
-        return game ? new SheetRepository().make(game).valuesToStore() : undefined;
+    // Sheets fix old data when read and store it on the next edit: compare with the sheet as read, not as stored.
+    readSnapshot() {
+        const snapshot = _.cloneDeep(app.campaignData);
+        Object.keys(snapshot).filter(key => snapshot[key] && /^(sheet|sheet-\w+|campaign-\w+)$/.test(key))
+            .forEach(key => snapshot[key] = _.cloneDeep(this.readSheet(key)));
+
+        return snapshot;
+    }
+
+    // A sheet as its model reads it: with defaults when it was never stored, so its first edit isn't compared with nothing.
+    readSheet(key) {
+        const game = key === 'sheet' ? Game.gh : key.match(/^(?:sheet|campaign)-(\w+)$/)?.[1];
+        try {
+            return game ? new SheetRepository().make(game).valuesToStore() : undefined;
+        } catch {
+            // Never let the diary break a load: compare with the stored data instead.
+            return app.campaignData[key] ?? undefined;
+        }
     }
 
     changed() {
