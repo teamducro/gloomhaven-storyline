@@ -2,7 +2,13 @@ import store from "store/dist/store.modern";
 import migrateDonationProsperity from "./app/migrateDonationProsperity";
 
 export default class Reseter {
-    reset(campaignId = 'local') {
+    // Resetting wipes the diary too; the empty campaign starts a new one.
+    async reset(campaignId = 'local') {
+        await app.diary.quietly(() => this.wipe(campaignId));
+        app.diary.ensureBaseline(app.game);
+    }
+
+    wipe(campaignId) {
         // The Gloomhaven edition settings are campaign choices, not progress
         const {edition, bothEditions} = store.get(campaignId)?.sheet || {};
         const sheet = _.pickBy({edition, bothEditions});
@@ -13,7 +19,6 @@ export default class Reseter {
             app.campaignData = migrateDonationProsperity(campaignId, app.campaignData);
         }
 
-        app.fetchAchievements();
-        app.fetchScenarios();
+        return Promise.all([app.fetchAchievements(), app.fetchScenarios()]);
     }
 }
