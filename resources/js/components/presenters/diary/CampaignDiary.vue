@@ -1,10 +1,11 @@
 <template>
     <div id="diary">
-        <div class="fixed right-0 top-0 mt-1 z-5">
+        <!-- From sm on the line of the Story and Diary tabs (the card is the positioned parent); on phones those are a full-width select -->
+        <div class="flex justify-end -mt-2 mb-2 sm:absolute sm:right-2 sm:top-2 sm:m-0 z-5">
             <dropdown ref="filter-dropdown" align="right">
                 <template v-slot:trigger>
                     <button type="button" data-test="diary-filter"
-                            class="mdc-icon-button mdc-button--raised material-icons p-2 mr-2 mt-2 bg-black2-50! rounded-full"
+                            class="mdc-icon-button material-icons p-2"
                             :class="{'text-primary': hidden.length}">
                         filter_list
                     </button>
