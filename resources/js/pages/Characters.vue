@@ -390,7 +390,7 @@ export default {
         async refreshInputFields() {
             await this.$nextTick();
 
-            this.$refs['name-field'].refresh();
+            this.$refs['name-field']?.refresh();
         },
         findSoloScenario() {
             this.soloScenario = this.scenarioRepository.findSolo(this.character.id);
