@@ -129,11 +129,6 @@ test('every image the game data points to exists', () => {
         if (game === 'gh2' && type === 'Q') return [`${folder}/${id}.jpg`];
         return type === 'Q' ? [`${folder}/${id}.jpg`, `${folder}/back.jpg`] : [`${folder}/${id}-f.jpg`, `${folder}/${id}-b.jpg`];
     };
-    // No scans of these yet.
-    const knownMissing = [
-        ...[59, 60, 63, 64, 65, 66, 67, 68, 69, 82].flatMap(id => cardImages(`R-${id}`, 'gh')),
-    ];
-
     const images = Object.entries(games).flatMap(([file, data]) => [
         ...(data.items || []).flatMap(item => {
             const image = `/img/items/${item.game || file}/${slug(item.name.replaceAll("'", ''))}`;
@@ -170,7 +165,6 @@ test('every image the game data points to exists', () => {
 
     // The webp component loads the .webp where the browser supports it, the original otherwise.
     const missing = [...new Set([...images, ...monsters])]
-        .filter(image => !knownMissing.includes(image))
         .flatMap(image => [image, image.replace(/\.\w+$/, '.webp')])
         .filter(image => !fs.existsSync(img + image));
 
