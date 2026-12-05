@@ -48,7 +48,7 @@
         "vue": "^3.5.44"
     },
     "dependencies": {
-        "@intlify/core-base": "11.4.17",
+        "@intlify/core-base": "11.4.22",
         "@material/button": "^14.0.0",
         "@material/checkbox": "^14.0.0",
         "@material/dialog": "^14.0.0",
