@@ -9,6 +9,7 @@ import Scenario from "../models/Scenario";
 import Achievement from "../models/Achievement";
 import Building from "../models/Building";
 import Overlay from "../models/Overlay";
+import DiaryEntry from "../models/DiaryEntry";
 import {Game} from "../models/Game";
 
 // Edits in quick succession send one PUT with the last state; shared by every StorySyncer.
@@ -71,6 +72,7 @@ export default class StorySyncer {
             'achievement': Achievement,
             'building': Building,
             'overlay': Overlay,
+            'diary': DiaryEntry,
         };
         let bumped = false;
 
@@ -97,7 +99,9 @@ export default class StorySyncer {
                     }
 
                     // Scenario/Building/Overlay/Achievement don't store id/game; recover them from the key so key() resolves correctly.
-                    if (['scenario', 'building', 'overlay'].includes(modelName)) {
+                    if (modelName === 'diary') {
+                        modelData.id = key.slice('diary-'.length);
+                    } else if (['scenario', 'building', 'overlay'].includes(modelName)) {
                         const parts = key.split('-');
                         modelData.game = parts[1];
                         modelData.id = parts.slice(2).join('-');
