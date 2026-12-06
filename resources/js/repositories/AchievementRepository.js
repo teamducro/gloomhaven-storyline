@@ -149,7 +149,8 @@ export default class AchievementRepository {
         const sheet = new SheetRepository().make(app.game);
         return this.where((achievement) => {
             return achievement.is_manual
-                && !achievement.manual_awarded
+                // Stacking stickers (Ancient Technology) can come from several events, so stay addable until full.
+                && (achievement.upgrades.length ? achievement.count <= achievement.upgrades.length : !achievement.manual_awarded)
                 && (!achievement.requires_event || sheet.hasEvent(achievement.requires_event))
                 && Helpers.sanitize(achievement._name).startsWith(query);
         });

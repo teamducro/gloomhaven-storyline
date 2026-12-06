@@ -637,4 +637,15 @@ describe('Character', () => {
         cy.window().its('notReloaded').should('eq', true);
     });
 
+    it('It keeps rendering when switching game on the characters page', () => {
+        cy.visit('/tracker/#/characters');
+        cy.get('input[name="name"]').should('have.value', 'Brute');
+
+        // Cypress fails the test on the uncaught rejection a missing name field ref used to cause
+        utilities.switchGame('jotl', false);
+
+        cy.get('input[name="name"]').should('exist');
+        cy.contains('Perks');
+    });
+
 });

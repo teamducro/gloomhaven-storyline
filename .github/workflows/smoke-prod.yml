@@ -9,7 +9,8 @@ on:
 
 concurrency:
   group: smoke-prod
-  cancel-in-progress: true
+  # A newer deploy supersedes a running check, but the daily run waits instead of cancelling a deploy's CDN check.
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   smoke:
@@ -48,9 +49,32 @@ jobs:
           env: readOnly=true,mainGame=${{ matrix.main-game }}
           spec: ${{ matrix.spec }}
 
-      # Both sites share the CDN, so check it once.
+  # Both sites share the CDN, so check it once.
+  cdn:
+    runs-on: ubuntu-latest
+    env:
+      CDN_URL: https://gh-storyline.ams3.cdn.digitaloceanspaces.com
+    steps:
+      # cdn.yml syncs resources/img on the same push.
+      - name: Wait for the CDN sync
+        if: github.event_name == 'push'
+        run: sleep 900
+
+      # Daily, only check it's up; every image is checked after a deploy.
+      - name: The CDN is reachable
+        if: github.event_name == 'schedule'
+        run: curl -fsSI --retry 3 --retry-all-errors "$CDN_URL/img/background-lowres.jpg"
+
+      - uses: actions/checkout@v7
+        if: github.event_name != 'schedule'
+        with:
+          ref: master
+
+      - uses: actions/setup-node@v7
+        if: github.event_name != 'schedule'
+        with:
+          node-version: '22'
+
       - name: Every image is on the CDN
-        if: ${{ !cancelled() && matrix.main-game == 'gh' }}
+        if: github.event_name != 'schedule'
         run: npm run test:cdn
-        env:
-          CDN_URL: https://gh-storyline.ams3.cdn.digitaloceanspaces.com
