@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Crittogramma trovato (vedi libro degli scenari, pagina 121)"
     },
+    "gh-SoX1-A": {
+        "name": "Ottieni 10 monete d'oro",
+    },
+    "gh-SoX1-B": {
+        "name": "Ottieni “Vesti Sacrificali” (Oggetto 102)",
+    },
     "fc-76": {
         "name": "Subisci 3 danni, ottieni {WOUND} e 10 monete d'oro"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Sblocca lo Scenario in Solitario del Diviner {DR} “Forecast of the Inevitable” (vedi pagina 25 del libro principale)"
     },
     "fc-87": {
-        "name": "Subisci 2 danni, ottieni Maledizione e 15 monete d'oro"
+        "name": "Subisci 2 danni, ottieni {CURSE} e 15 monete d'oro"
     },
     "fc-88": {
         "name": "Ottieni 1 ✓"
@@ -271,6 +277,9 @@ export default {
     },
     "fc-91": {
         "name": "Ottieni 30 monete d'oro e il Traguardo di Gruppo: “Opportuniste”. Aggiungi l'Evento di Città 84 al mazzo"
+    },
+    "fc-92": {
+        "name": "“Alabarda” (Oggetto 068)",
     },
     "fc-93": {
         "name": "“Scroll of Haste” (Oggetto 159)"
@@ -306,7 +315,7 @@ export default {
         "name": "Ottieni 5 monete d'oro"
     },
     "jotl-8": {
-        "name": "Subisci 3 danni, ottieni {POISON,"
+        "name": "Subisci 3 danni, ottieni {POISON}"
     },
     "jotl-9": {
         "name": "Ottieni 5 monete d'oro"
@@ -441,7 +450,7 @@ export default {
         "name": "“Curseblood Blade” (Oggetto 36)"
     },
     "cs-36": {
-        "name": "10 punti esperienza, ottieni {INVSIBLE}"
+        "name": "10 punti esperienza, ottieni {INVISIBLE}"
     },
     "cs-37": {
         "name": "“Draining Greaves” (Oggetto 15)"
@@ -485,6 +494,18 @@ export default {
     "cs-50": {
         "name": "“Bottled Moonlight” (Oggetto 18)"
     },
+    "cs-AA1-01": {
+        "name": "50 monete d'oro collettive",
+    },
+    "cs-AA2-02": {
+        "name": "“Polvere del Destino” (Oggetto gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots” (Oggetto RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge” (Oggetto RM01)",
+    },
     "fh-1": {
         "name": "Ottieni quattro carte bottino."
     },
@@ -495,16 +516,16 @@ export default {
         "name": "Ottieni un modello di oggetto casuale."
     },
     "fh-4": {
-        "name": "Ottieni Scettro del Vespro 200."
+        "name": "Ottieni “Scettro del Vespro” (Oggetto 200)."
     },
     "fh-5": {
-        "name": "Ottieni Severed Claw 204."
+        "name": "Ottieni “Severed Claw” (Oggetto 204)."
     },
     "fh-6": {
-        "name": "Ottieni Scarpe Opulente 199."
+        "name": "Ottieni “Scarpe Opulente” (Oggetto 199)."
     },
     "fh-7": {
-        "name": "Ottieni Data Drive 227."
+        "name": "Ottieni “Data Drive” (Oggetto 227)."
     },
     "fh-8": {
         "name": "Ottieni tre carte bottino."
@@ -522,7 +543,7 @@ export default {
         "name": "Trovate i resti di Camilla e i suoi dipinti di una maestosa creatura cornuta. Ottieni l’adesivo di campagna “Brummix” e aggiungi s 99.1 al calendario della campagna tra tre settimane."
     },
     "fh-13": {
-        "name": "Ottieni Amo da Pesca 207."
+        "name": "Ottieni “Amo da Pesca” (Oggetto 207)."
     },
     "fh-14": {
         "name": "Ottieni un modello di oggetto casuale."
@@ -531,7 +552,7 @@ export default {
         "name": "Sblocca uno scenario secondario casuale."
     },
     "fh-16": {
-        "name": "Ottieni Decanter of Mists 183."
+        "name": "Ottieni “Decanter of Mists” (Oggetto 183)."
     },
     "fh-17": {
         "name": "Ottieni 3 Legname."
@@ -546,10 +567,10 @@ export default {
         "name": "Ottieni quattro carte bottino."
     },
     "fh-21": {
-        "name": "Ottieni il modello Detonatore 064."
+        "name": "Ottieni il modello “Detonatore” (Oggetto 064)."
     },
     "fh-22": {
-        "name": "Ottieni il modello Armatura a Scaglie 068."
+        "name": "Ottieni il modello “Armatura a Scaglie” (Oggetto 068)."
     },
     "fh-23": {
         "name": "Sblocca uno scenario secondario casuale."
@@ -561,7 +582,7 @@ export default {
         "name": "Ottieni 1 Cappellocadavere e 1 Fruttofiamma."
     },
     "fh-26": {
-        "name": "Ottieni Lightning Rod 223."
+        "name": "Ottieni “Lightning Rod” (Oggetto 223)."
     },
     "fh-27": {
         "name": "Ottieni due carte bottino e {POISON}."
@@ -576,7 +597,7 @@ export default {
         "name": "Ottieni quattro carte bottino."
     },
     "fh-31": {
-        "name": "Ottieni il modello Balanced Scales 078."
+        "name": "Ottieni il modello “Balanced Scales” (Oggetto 078)."
     },
     "fh-32": {
         "name": "Ottieni tre carte bottino."
@@ -588,10 +609,10 @@ export default {
         "name": "Ottieni 1 ✔."
     },
     "fh-35": {
-        "name": "Ottieni Extendable Pole 228."
+        "name": "Ottieni “Extendable Pole” (Oggetto 228)."
     },
     "fh-36": {
-        "name": "Ottieni Scatola Nera 222."
+        "name": "Ottieni “Scatola Nera” (Oggetto 222)."
     },
     "fh-37": {
         "name": "Ottieni tre carte bottino."
@@ -603,13 +624,13 @@ export default {
         "name": "Sblocca uno scenario secondario casuale."
     },
     "fh-40": {
-        "name": "Ottieni il modello Cannone del Caos 077."
+        "name": "Ottieni il modello “Cannone del Caos” (Oggetto 077)."
     },
     "fh-41": {
-        "name": "Ottieni Intaglio Algox 225."
+        "name": "Ottieni “Intaglio Algox” (Oggetto 225)."
     },
     "fh-42": {
-        "name": "Ottieni Spada Gigante 206."
+        "name": "Ottieni “Spada Gigante” (Oggetto 206)."
     },
     "fh-43": {
         "name": "Ottieni quattro carte bottino."
@@ -630,7 +651,7 @@ export default {
         "name": "Ottieni tre carte bottino."
     },
     "fh-49": {
-        "name": "Ottieni il modello Bone Boots 071"
+        "name": "Ottieni il modello “Bone Boots” (Oggetto 071)"
     },
     "fh-50": {
         "name": "Ottieni Cured Leather Armor 017."
@@ -639,16 +660,16 @@ export default {
         "name": "Leggi 78.1."
     },
     "fh-52": {
-        "name": "Ottieni Titan Nail 208."
+        "name": "Ottieni “Titan Nail” (Oggetto 208)."
     },
     "fh-53": {
-        "name": "Ottieni Occhio della Tempesta 239."
+        "name": "Ottieni “Occhio della Tempesta” (Oggetto 239)."
     },
     "fh-54": {
         "name": "Un forziere del tesoro? Là non c’era nessun forziere del tesoro. Forse dovresti andarci piano con il bere."
     },
     "fh-55": {
-        "name": "Ottieni Arpione 205."
+        "name": "Ottieni “Arpione” (Oggetto 205)."
     },
     "fh-56": {
         "name": "Ottieni un modello di oggetto casuale."
@@ -660,7 +681,7 @@ export default {
         "name": "Ottieni un modello di oggetto casuale."
     },
     "fh-59": {
-        "name": "Ottieni il modello Simulacro del Dolore 081."
+        "name": "Ottieni il modello “Simulacro del Dolore” (Oggetto 081)."
     },
     "fh-60": {
         "name": "Ottieni tre carte bottino."
@@ -693,13 +714,13 @@ export default {
         "name": "Ottieni il modello Cubo Meccanico 082 quando trovi l’altra metà di questo modello."
     },
     "fh-70": {
-        "name": "Ottieni il modello Corno del Comando 076."
+        "name": "Ottieni il modello “Corno del Comando” (Oggetto 076)."
     },
     "fh-71": {
         "name": "Ottieni quattro carte bottino."
     },
     "fh-72": {
-        "name": "Ottieni il modello Pietra Vivente 080."
+        "name": "Ottieni il modello “Pietra Vivente” (Oggetto 080)."
     },
     "fh-73": {
         "name": "Ottieni un modello di oggetto casuale."
@@ -717,7 +738,7 @@ export default {
         "name": "Ottieni tre carte bottino."
     },
     "fh-78": {
-        "name": "Ottieni Scarpe Opulente 199."
+        "name": "Ottieni “Scarpe Opulente” (Oggetto 199)."
     },
     "fh-79": {
         "name": "Ottieni 10 punti esperienza."
@@ -726,16 +747,16 @@ export default {
         "name": "Ottieni 15 punti esperienza."
     },
     "fh-81": {
-        "name": "Ottieni Unfettered Arm 226."
+        "name": "Ottieni “Unfettered Arm” (Oggetto 226)."
     },
     "fh-82": {
-        "name": "Ottieni il modello Bastone di Quercia 072."
+        "name": "Ottieni il modello “Bastone di Quercia” (Oggetto 072)."
     },
     "fh-83": {
-        "name": "Ottieni Tricorno 195."
+        "name": "Ottieni “Tricorno” (Oggetto 195)."
     },
     "fh-84": {
-        "name": "Ottieni Ice Shiv 221."
+        "name": "Ottieni “Ice Shiv” (Oggetto 221)."
     },
     "fh-85": {
         "name": "Ottieni 10 monete."
@@ -900,7 +921,7 @@ export default {
         "name": "Ottieni 1 ✔"
     },
     "gh2-54": {
-        "name": "Ottieni 15 monete d'oro e “Anello d'Acciaio” (Oggetto 102)"
+        "name": "Ottieni “Anello d'Acciaio” (Oggetto 102), o 15 monete d'oro se un personaggio l'ha portato nello scenario"
     },
     "gh2-55": {
         "name": "Ottieni 20 punti esperienza"

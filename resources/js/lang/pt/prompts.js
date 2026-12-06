@@ -19,10 +19,14 @@ export default {
         "text": "Vocês apagaram as chamas e eliminaram os invasores. Quantos registos conseguiram salvar?"
     },
     "shiftingGears": {
-        "1": "Todos os inimigos foram mortos.",
-        "2": "???",
+        "1": "Todos os inimigos foram mortos: “Lente Telescópica”",
+        "2": "???: “Lente Telescópica” e “Broca Ancestral”",
+        "3": "???: “Engrenagem Curiosa” e “Aranha Remota”",
+        "4": "Todos os inimigos foram mortos: “Broca Ancestral”",
+        "5": "Todos os inimigos foram mortos: “Engrenagem Curiosa”",
+        "6": "Todos os inimigos foram mortos: “Aranha Remota”",
         "title": "A Oficina de Bastian",
-        "text": "Conseguiram matar todos os inimigos?"
+        "text": "Conseguiram matar todos os inimigos? Escolham o item que ganham."
     },
     "searchPiecesOfAnArtifact": {
         "1": "Todos os inimigos foram mortos.",
@@ -63,10 +67,18 @@ export default {
     },
     "capstoneTest": {
         "1": "Um inimigo nomeado foi morto",
-        "2": "Dois inimigos nomeados foram mortos",
+        "2": "Dois inimigos nomeados foram mortos: fiquem com “Steam Piston Hammer”",
         "3": "Três inimigos nomeados foram mortos",
+        "4": "Dois inimigos nomeados foram mortos: fiquem com “Spider Climb Gloves”",
         "title": "Testa o teu Power Modulator",
         "text": "Quantos Inimigos Nomeados conseguiram matar antes de ficarem exaustos?"
+    },
+    "floodedCrypt": {
+        "1": "“Lâmina Gélida”",
+        "2": "“Varinha de Gelo”",
+        "3": "“Crista da Onda”",
+        "title": "Flooded Crypt",
+        "text": "Escolham apenas um dos itens a seguir."
     },
     "unseenPlight": {
         "1": "Mataram o Guttermaw, ganhando Guttermaw's Bounty",

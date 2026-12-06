@@ -223,7 +223,7 @@ export default {
         "name": "Les Remparts de Havrenuit A",
         "rewards": [
             "30 pièces d'or chacun",
-            "5 réputation",
+            "-5 réputation",
             "-2 prospérité",
             "Ajoutez l'évènement de ville 79 au paquet"
         ],
@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Ajoutez l'évènement de ville SoX3 au paquet",
-            "Choisissez un seul des objets suivants : « Lame Glacée » (Objet 077), « Baguette de Glace » (Objet 083) ou « Crête des Vagues » (Objet 111)"
+            [
+                "Ajoutez l'évènement de ville SoX3 au paquet",
+                "« Lame Glacée » (Objet 077)"
+            ],
+            [
+                "Ajoutez l'évènement de ville SoX3 au paquet",
+                "« Baguette de Glace » (Objet 083)"
+            ],
+            [
+                "Ajoutez l'évènement de ville SoX3 au paquet",
+                "« Crête des Vagues » (Objet 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Engrenages Perturbants",
         "rewards": [
-            "Choisissez de gagner l'un des ensembles suivants : « Longue-vue Télescopique » (Objet 059) et « Ancienne Chignole » (Objet 112), OU « Rouage Curieux » (Objet 125) et « Araignée Mécanique » (Objet 126)"
+            [
+                "« Longue-vue Télescopique » (Objet 059)"
+            ],
+            [
+                "« Longue-vue Télescopique » (Objet 059)",
+                "« Ancienne Chignole » (Objet 112)"
+            ],
+            [
+                "« Rouage Curieux » (Objet 125)",
+                "« Araignée Mécanique » (Objet 126)"
+            ],
+            [
+                "« Ancienne Chignole » (Objet 112)"
+            ],
+            [
+                "« Rouage Curieux » (Objet 125)"
+            ],
+            [
+                "« Araignée Mécanique » (Objet 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 pièces d'or chacun",
-                "5 XP chacun"
+                "5 XP chacun",
+                "« Créateur de failles » (Objet 162)"
             ],
             [
                 "25 pièces d'or collectives",
@@ -1065,7 +1095,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "La Tumeur Cachée"
+        "name": "La Tumeur Cachée",
+        "rewards": [
+            "20 XP chacun"
+        ]
     },
     "jotl-9": {
         "name": "Évolution explosive",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "Le Caveau Hanté",
         "rewards": [
-            "Gagnez 1 ✔ chacun"
+            "Gagnez 2 ✔ chacun"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "Le Passage Inachevé",
         "rewards": [
             "Gagnez 3 {LUMBER} collectifs",
-            "Gagnez 3 {METAL} collectifs",
+            "Gagnez 3 {HIDE} collectifs",
             "Gagnez le plan de « Lentilles Convergentes » (Objet 67)"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "L'Île de Tous les Blizzards",
         "rewards": [
-            "Gagnez 10 pièces d'or chacun",
+            "Gagnez 10 XP chacun",
             "Gagnez 2 {METAL} collectifs"
         ]
     },
@@ -2216,12 +2249,12 @@ export default {
             [
                 "Gagnez 10 pièces d'or collectives",
                 "Gagnez 2 {LUMBER} collectifs",
-                "Gagnez « Tricorne » 195"
+                "Gagnez « Tricorne » (Objet 195)"
             ],
             [
                 "Gagnez 10 pièces d'or collectives",
                 "Gagnez 2 {LUMBER} collectifs",
-                "Gagnez « Tricorne » 195",
+                "Gagnez « Tricorne » (Objet 195)",
                 "Gagnez 1 prospérité"
             ]
         ]
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 XP chacun",
-            "+1 prospérité"
+            "10 XP chacun"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Quête Personnelle « Protect and Serve »",
         "rewards": [
-            "“Blazing Boots” (Objet 90)",
             "+1 réputation"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Quête Personnelle « Protect and Serve »",
         "rewards": [
             "Débloquez l'enveloppe {BM}",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Quête Personnelle « Natural Selection »",
         "rewards": [
             "Débloquez l'enveloppe {LU}"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (Objet 41)"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Quête Personnelle « At All Costs »",
         "rewards": [
+            "Quête personnelle «At All Costs» accomplie",
+            "Ouvrez l'enveloppe {AA}",
             "« Rockspine Bulwark » (Objet AA01)"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Quête Personnelle « The Weight of Failure »",
         "rewards": [
+            "Quête personnelle «The Weight of failure» accomplie",
+            "Ouvrez l'enveloppe {AA}",
             "« Ghostshimmer Honey » (Objet AA02)"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "Quête personnelle « Ingenious Inventor » accomplie",
                 "Ouvrez l'enveloppe {QA}",
-                "Modèle d'objet « Steam Piston Hammer » (Objet QA02)",
-                "Modèle d'objet « Spider Climb Gloves » (Objet QA03)"
+                "Ajoutez « Steam Piston Hammer » et « Spider Climb Gloves » au paquet de plans d'objets aléatoires"
             ],
             [
                 "Quête personnelle « Ingenious Inventor » accomplie",
                 "Ouvrez l'enveloppe {QA}",
-                "Gagnez l'un des objets suivants : « Steam Piston Hammer » (Objet QA02) OU « Spider Climb Gloves » (Objet QA03)",
-                "Ajoutez une copie de l'objet choisi à l'approvisionnement disponible de la ville",
-                "Ajoutez l'autre objet au paquet de plans d'objets aléatoires"
+                "Gagnez « Steam Piston Hammer » (Objet QA02)",
+                "Ajoutez-en une copie à l'approvisionnement disponible de la ville",
+                "Ajoutez « Spider Climb Gloves » au paquet de plans d'objets aléatoires"
             ],
             [
                 "Quête personnelle « Ingenious Inventor » accomplie",
@@ -2880,6 +2914,13 @@ export default {
                 "« Steam Piston Hammer » (Objet QA02)",
                 "« Spider Climb Gloves » (Objet QA03)",
                 "Ajoutez des copies à l'approvisionnement disponible de la ville"
+            ],
+            [
+                "Quête personnelle « Ingenious Inventor » accomplie",
+                "Ouvrez l'enveloppe {QA}",
+                "Gagnez « Spider Climb Gloves » (Objet QA03)",
+                "Ajoutez-en une copie à l'approvisionnement disponible de la ville",
+                "Ajoutez « Steam Piston Hammer » au paquet de plans d'objets aléatoires"
             ]
         ]
     },
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Quête Personnelle « Brutal Enforcer »"
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "Ajoutez l'évènement de ville C-55 au paquet",
                 "Ajoutez l'évènement de route R-37 au paquet",
                 "Ajoutez l'évènement de route R-38 au paquet",
-                "Ouvrez l'enveloppe « Guilde des Marchands »"
+                "Ouvrez l'enveloppe « Guilde des Marchands »",
+                "La Guilde des Marchands: Réputation supérieure à 12 débloquée"
             ],
             [
                 "+1 prospérité",
@@ -3185,7 +3227,8 @@ export default {
                 "Ajoutez l'évènement de ville C-53 au paquet",
                 "Ajoutez l'évènement de ville C-56 au paquet",
                 "Ajoutez l'évènement de route R-38 au paquet",
-                "Ouvrez l'enveloppe « Militaires »"
+                "Ouvrez l'enveloppe « Militaires »",
+                "Militaires: Réputation supérieure à 12 débloquée"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "20 XP chacun",
                 "2 ✔ chacun",
                 "-1 réputation Militaire",
-                "Ajoutez l'évènement de ville C-38 au paquet",
+                "Ajoutez l'évènement de ville C-39 au paquet",
                 "Ajoutez l'évènement de route R-32 au paquet"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "20 XP chacun",
                 "2 ✔ chacun",
                 "-1 réputation Militaire",
-                "Ajoutez l'évènement de ville C-38 au paquet",
+                "Ajoutez l'évènement de ville C-39 au paquet",
                 "Ajoutez l'évènement de route R-32 au paquet"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "1 ✔ chacun",
             "Gagnez « Scepter of Xorn » (Objet 147)",
             "Ajoutez l'évènement de route R-39 au paquet",
-            "Ajoutez l'évènement de ville C-66 au paquet"
+            "Ajoutez l'évènement de ville C-66 au paquet",
+            "Quête personnelle 05 accomplie"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "Ajoutez l'évènement de ville C-55 au paquet",
             "Ajoutez l'évènement de ville C-56 au paquet",
             "Ajoutez l'évènement de route R-36 au paquet",
-            "Ouvrez l'enveloppe « Démons »"
+            "Ouvrez l'enveloppe « Démons »",
+            "Démons: Réputation supérieure à 12 débloquée"
         ]
     },
     "gh2-102": {

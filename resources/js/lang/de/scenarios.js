@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Fügt Stadt-Ereignis SoX3 dem Deck hinzu",
-            "Wählt nur einen der folgenden: “Frostklinge” (Gegenstand 077), “Stab der Kälte” (Gegenstand 083) oder “Gischtkrone” (Gegenstand 111)"
+            [
+                "Fügt Stadt-Ereignis SoX3 dem Deck hinzu",
+                "“Frostklinge” (Gegenstand 077)"
+            ],
+            [
+                "Fügt Stadt-Ereignis SoX3 dem Deck hinzu",
+                "“Stab der Kälte” (Gegenstand 083)"
+            ],
+            [
+                "Fügt Stadt-Ereignis SoX3 dem Deck hinzu",
+                "“Gischtkrone” (Gegenstand 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Getrieberaum",
         "rewards": [
-            "Wählt eines der folgenden Sets: “Teleskoplinse” (Gegenstand 59) und “Alter Bohrer” (Gegenstand 112), ODER “Zahnrad” (Gegenstand 125) und “Mechanische Spinne” (Gegenstand 126)"
+            [
+                "“Teleskoplinse” (Gegenstand 059)"
+            ],
+            [
+                "“Teleskoplinse” (Gegenstand 059)",
+                "“Alter Bohrer” (Gegenstand 112)"
+            ],
+            [
+                "“Zahnrad” (Gegenstand 125)",
+                "“Mechanische Spinne” (Gegenstand 126)"
+            ],
+            [
+                "“Alter Bohrer” (Gegenstand 112)"
+            ],
+            [
+                "“Zahnrad” (Gegenstand 125)"
+            ],
+            [
+                "“Mechanische Spinne” (Gegenstand 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "je 10 Gold",
-                "je 5 Erfahrung"
+                "je 5 Erfahrung",
+                "“Riss-Apparat” (Gegenstand 162)"
             ],
             [
                 "25 gemeinsames Gold",
@@ -1065,7 +1095,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Verstecktes Geschwür"
+        "name": "Verstecktes Geschwür",
+        "rewards": [
+            "Je 20 Erfahrung"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "Spukkammer",
         "rewards": [
-            "Erhaltet je 1 ✔"
+            "Erhaltet je 2 ✔"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "Die Todesmeile",
         "rewards": [
             "Erhaltet insgesamt 3 {LUMBER}",
-            "Erhaltet insgesamt 3 {METAL}",
+            "Erhaltet insgesamt 3 {HIDE}",
             "Erhaltet den Gegenstandsplan “Sammellinsen” (Gegenstand 67)"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "Schneesturminsel",
         "rewards": [
-            "Erhaltet je 10 Gold",
+            "Erhaltet je 10 Erfahrung",
             "Erhaltet insgesamt 2 {METAL}"
         ]
     },
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "je 10 Erfahrung",
-            "+1 Wohlstand"
+            "je 10 Erfahrung"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Persönliche Quest „Protect and Serve“",
         "rewards": [
-            "“Blazing Boots” (Gegenstand 90)",
             "+1 Ansehen"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Persönliche Quest „Protect and Serve“",
         "rewards": [
             "Schaltet Umschlag {BM} frei",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Persönliche Quest „Natural Selection“",
         "rewards": [
             "Schaltet Umschlag {LU} frei"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (Gegenstand 41)"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Persönliche Quest „At All Costs“",
         "rewards": [
+            "Quest “At All Costs” abgeschlossen",
+            "Öffnet Umschlag {AA}",
             "“Rockspine Bulwark” (Gegenstand AA01)"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Persönliche Quest „The Weight of Failure“",
         "rewards": [
+            "Quest “The Weight of failure” abgeschlossen",
+            "Öffnet Umschlag {AA}",
             "“Ghostshimmer Honey” (Gegenstand AA02)"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "Quest “Ingenious Inventor” abgeschlossen",
                 "Öffnet Umschlag {QA}",
-                "“Steam Piston Hammer”-Plan (Gegenstand QA02)",
-                "“Spider Climb Gloves”-Plan (Gegenstand QA03)"
+                "Fügt “Steam Piston Hammer” und “Spider Climb Gloves” dem Deck der zufälligen Gegenstandspläne hinzu"
             ],
             [
                 "Quest “Ingenious Inventor” abgeschlossen",
                 "Öffnet Umschlag {QA}",
-                "Erhaltet einen der folgenden: “Steam Piston Hammer” (Gegenstand QA02) ODER “Spider Climb Gloves” (Gegenstand QA03)",
-                "Fügt dem verfügbaren Vorrat der Stadt eine Kopie des gewählten Gegenstands hinzu",
-                "Fügt den anderen Gegenstand dem Deck der zufälligen Gegenstandspläne hinzu"
+                "Erhaltet “Steam Piston Hammer” (Gegenstand QA02)",
+                "Fügt dem verfügbaren Vorrat der Stadt eine Kopie davon hinzu",
+                "Fügt “Spider Climb Gloves” dem Deck der zufälligen Gegenstandspläne hinzu"
             ],
             [
                 "Quest “Ingenious Inventor” abgeschlossen",
@@ -2880,6 +2914,13 @@ export default {
                 "“Steam Piston Hammer” (Gegenstand QA02)",
                 "“Spider Climb Gloves” (Gegenstand QA03)",
                 "Fügt dem verfügbaren Vorrat der Stadt Kopien hinzu"
+            ],
+            [
+                "Quest “Ingenious Inventor” abgeschlossen",
+                "Öffnet Umschlag {QA}",
+                "Erhaltet “Spider Climb Gloves” (Gegenstand QA03)",
+                "Fügt dem verfügbaren Vorrat der Stadt eine Kopie davon hinzu",
+                "Fügt “Steam Piston Hammer” dem Deck der zufälligen Gegenstandspläne hinzu"
             ]
         ]
     },
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Persönliche Quest „Brutal Enforcer“"
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "Fügt Stadt-Ereignis C-55 dem Deck hinzu",
                 "Fügt Weg-Ereignis R-37 dem Deck hinzu",
                 "Fügt Weg-Ereignis R-38 dem Deck hinzu",
-                "Öffnet Umschlag “Kaufmannsgilde”"
+                "Öffnet Umschlag “Kaufmannsgilde”",
+                "Kaufmannsgilde: Ansehen über 12 freigeschaltet"
             ],
             [
                 "+1 Wohlstand",
@@ -3185,7 +3227,8 @@ export default {
                 "Fügt Stadt-Ereignis C-53 dem Deck hinzu",
                 "Fügt Stadt-Ereignis C-56 dem Deck hinzu",
                 "Fügt Weg-Ereignis R-38 dem Deck hinzu",
-                "Öffnet Umschlag “Militär”"
+                "Öffnet Umschlag “Militär”",
+                "Militär: Ansehen über 12 freigeschaltet"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "je 20 Erfahrung",
                 "je 2 ✔",
                 "-1 Militär-Ansehen",
-                "Fügt Stadt-Ereignis C-38 dem Deck hinzu",
+                "Fügt Stadt-Ereignis C-39 dem Deck hinzu",
                 "Fügt Weg-Ereignis R-32 dem Deck hinzu"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "je 20 Erfahrung",
                 "je 2 ✔",
                 "-1 Militär-Ansehen",
-                "Fügt Stadt-Ereignis C-38 dem Deck hinzu",
+                "Fügt Stadt-Ereignis C-39 dem Deck hinzu",
                 "Fügt Weg-Ereignis R-32 dem Deck hinzu"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "je 1 ✔",
             "Erhaltet “Scepter of Xorn” (Gegenstand 147)",
             "Fügt Weg-Ereignis R-39 dem Deck hinzu",
-            "Fügt Stadt-Ereignis C-66 dem Deck hinzu"
+            "Fügt Stadt-Ereignis C-66 dem Deck hinzu",
+            "Persönliche Quest 05 abgeschlossen"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "Fügt Stadt-Ereignis C-55 dem Deck hinzu",
             "Fügt Stadt-Ereignis C-56 dem Deck hinzu",
             "Fügt Weg-Ereignis R-36 dem Deck hinzu",
-            "Öffnet Umschlag “Dämonen”"
+            "Öffnet Umschlag “Dämonen”",
+            "Dämonen: Ansehen über 12 freigeschaltet"
         ]
     },
     "gh2-102": {

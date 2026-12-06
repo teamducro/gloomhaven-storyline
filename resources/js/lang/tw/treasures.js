@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "發現密文（請參見劇本書第 121 頁）"
     },
+    "gh-SoX1-A": {
+        "name": "獲得 10 金幣",
+    },
+    "gh-SoX1-B": {
+        "name": "獲得「祭祀法袍」（道具 102）",
+    },
     "fc-76": {
         "name": "承受 3 點傷害，獲得 {WOUND} 與 10 金幣"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "解鎖預言師 {DR} 單人劇本「Forecast of the Inevitable」（請參見主書第 25 頁）"
     },
     "fc-87": {
-        "name": "承受 2 點傷害，獲得詛咒與 15 金幣"
+        "name": "承受 2 點傷害，獲得{CURSE}與 15 金幣"
     },
     "fc-88": {
         "name": "獲得 1 ✓"
@@ -271,6 +277,9 @@ export default {
     },
     "fc-91": {
         "name": "獲得 30 金幣與隊伍成就：「Opportunists」將城市事件 84 加入牌堆"
+    },
+    "fc-92": {
+        "name": "「Halberd」（道具 068）",
     },
     "fc-93": {
         "name": "「加速卷軸」（道具 159）"
@@ -306,7 +315,7 @@ export default {
         "name": "獲得 5 金幣"
     },
     "jotl-8": {
-        "name": "承受 3 點傷害，獲得 {POISON,"
+        "name": "承受 3 點傷害，獲得 {POISON}"
     },
     "jotl-9": {
         "name": "獲得 5 金幣"
@@ -441,7 +450,7 @@ export default {
         "name": "「Curseblood Blade」（道具 36）"
     },
     "cs-36": {
-        "name": "10 經驗值，獲得 {INVSIBLE}"
+        "name": "10 經驗值，獲得 {INVISIBLE}"
     },
     "cs-37": {
         "name": "「Draining Greaves」（道具 15）"
@@ -485,6 +494,18 @@ export default {
     "cs-50": {
         "name": "「Bottled Moonlight」（道具 18）"
     },
+    "cs-AA1-01": {
+        "name": "全隊 50 金幣",
+    },
+    "cs-AA2-02": {
+        "name": "「Doom Powder」（道具 gh-62）",
+    },
+    "cs-RM1-01": {
+        "name": "「Grisly Boots」（道具 RM02）",
+    },
+    "cs-RM3-02": {
+        "name": "「Serrated Edge」（道具 RM01）",
+    },
     "fh-1": {
         "name": "獲得四張拾取卡。"
     },
@@ -495,16 +516,16 @@ export default {
         "name": "獲得一個隨機道具設計圖。"
     },
     "fh-4": {
-        "name": "獲得 Eventide Scepter 200。"
+        "name": "獲得「Eventide Scepter」（道具 200）。"
     },
     "fh-5": {
-        "name": "獲得 Severed Claw 204。"
+        "name": "獲得「Severed Claw」（道具 204）。"
     },
     "fh-6": {
-        "name": "獲得 Opulent Shoes 199。"
+        "name": "獲得「Opulent Shoes」（道具 199）。"
     },
     "fh-7": {
-        "name": "獲得 Data Drive 227。"
+        "name": "獲得「Data Drive」（道具 227）。"
     },
     "fh-8": {
         "name": "獲得三張拾取卡。"
@@ -522,7 +543,7 @@ export default {
         "name": "你發現了卡蜜拉的遺骸，以及她描繪一頭威嚴有角生物的畫作。獲得「布魯米克斯」戰役貼紙，並於三週後將 s 99.1 加入戰役日曆。"
     },
     "fh-13": {
-        "name": "獲得 Fishhook 207。"
+        "name": "獲得「Fishhook」（道具 207）。"
     },
     "fh-14": {
         "name": "獲得一個隨機道具設計圖。"
@@ -531,7 +552,7 @@ export default {
         "name": "解鎖一個隨機支線劇本。"
     },
     "fh-16": {
-        "name": "獲得 Decanter of Mists 183。"
+        "name": "獲得「Decanter of Mists」（道具 183）。"
     },
     "fh-17": {
         "name": "獲得 3 木材。"
@@ -546,10 +567,10 @@ export default {
         "name": "獲得四張拾取卡。"
     },
     "fh-21": {
-        "name": "獲得 Detonator 設計圖 064。"
+        "name": "獲得「Detonator」（道具 064）設計圖。"
     },
     "fh-22": {
-        "name": "獲得鱗甲設計圖 068。"
+        "name": "獲得「鱗甲」（道具 068）設計圖。"
     },
     "fh-23": {
         "name": "解鎖一個隨機支線劇本。"
@@ -561,7 +582,7 @@ export default {
         "name": "獲得 1 屍蕈與 1 火焰果。"
     },
     "fh-26": {
-        "name": "獲得 Lightning Rod 223。"
+        "name": "獲得「Lightning Rod」（道具 223）。"
     },
     "fh-27": {
         "name": "獲得兩張拾取卡與 {POISON}。"
@@ -576,7 +597,7 @@ export default {
         "name": "獲得四張拾取卡。"
     },
     "fh-31": {
-        "name": "獲得 Balanced Scales 設計圖 078。"
+        "name": "獲得「Balanced Scales」（道具 078）設計圖。"
     },
     "fh-32": {
         "name": "獲得三張拾取卡。"
@@ -588,10 +609,10 @@ export default {
         "name": "獲得 1 ✔"
     },
     "fh-35": {
-        "name": "獲得 Extendable Pole 228。"
+        "name": "獲得「Extendable Pole」（道具 228）。"
     },
     "fh-36": {
-        "name": "獲得 Black Box 222。"
+        "name": "獲得「Black Box」（道具 222）。"
     },
     "fh-37": {
         "name": "獲得三張拾取卡。"
@@ -603,13 +624,13 @@ export default {
         "name": "解鎖一個隨機支線劇本。"
     },
     "fh-40": {
-        "name": "獲得 Chaos Cannon 設計圖 077。"
+        "name": "獲得「Chaos Cannon」（道具 077）設計圖。"
     },
     "fh-41": {
-        "name": "獲得 Algox Carving 225。"
+        "name": "獲得「Algox Carving」（道具 225）。"
     },
     "fh-42": {
-        "name": "獲得 Giant Sword 206。"
+        "name": "獲得「Giant Sword」（道具 206）。"
     },
     "fh-43": {
         "name": "獲得四張拾取卡。"
@@ -630,7 +651,7 @@ export default {
         "name": "獲得三張拾取卡。"
     },
     "fh-49": {
-        "name": "獲得 Bone Boots 設計圖 071"
+        "name": "獲得「Bone Boots」（道具 071）設計圖"
     },
     "fh-50": {
         "name": "獲得 Cured Leather Armor 017。"
@@ -639,16 +660,16 @@ export default {
         "name": "閱讀 78.1。"
     },
     "fh-52": {
-        "name": "獲得 Titan Nail 208。"
+        "name": "獲得「Titan Nail」（道具 208）。"
     },
     "fh-53": {
-        "name": "獲得 Eye of the Storm 239。"
+        "name": "獲得「Eye of the Storm」（道具 239）。"
     },
     "fh-54": {
         "name": "寶箱？那裡根本沒有寶箱。也許你該少喝一點了。"
     },
     "fh-55": {
-        "name": "獲得 Harpoon 205。"
+        "name": "獲得「Harpoon」（道具 205）。"
     },
     "fh-56": {
         "name": "獲得一個隨機道具設計圖。"
@@ -660,7 +681,7 @@ export default {
         "name": "獲得一個隨機道具設計圖。"
     },
     "fh-59": {
-        "name": "獲得 Pain Simulacrum 設計圖 081。"
+        "name": "獲得「Pain Simulacrum」（道具 081）設計圖。"
     },
     "fh-60": {
         "name": "獲得三張拾取卡。"
@@ -693,13 +714,13 @@ export default {
         "name": "當你找到這份設計圖的另一半時，獲得 Mechanical Cube 設計圖 082。"
     },
     "fh-70": {
-        "name": "獲得 Horn of Command 設計圖 076。"
+        "name": "獲得「Horn of Command」（道具 076）設計圖。"
     },
     "fh-71": {
         "name": "獲得四張拾取卡。"
     },
     "fh-72": {
-        "name": "獲得 Living Stone 設計圖 080。"
+        "name": "獲得「Living Stone」（道具 080）設計圖。"
     },
     "fh-73": {
         "name": "獲得一個隨機道具設計圖。"
@@ -717,7 +738,7 @@ export default {
         "name": "獲得三張拾取卡。"
     },
     "fh-78": {
-        "name": "獲得 Opulent Shoes 199。"
+        "name": "獲得「Opulent Shoes」（道具 199）。"
     },
     "fh-79": {
         "name": "獲得 10 經驗值"
@@ -726,16 +747,16 @@ export default {
         "name": "獲得 15 經驗值"
     },
     "fh-81": {
-        "name": "獲得 Unfettered Arm 226。"
+        "name": "獲得「Unfettered Arm」（道具 226）。"
     },
     "fh-82": {
-        "name": "獲得 Oak Staff 設計圖 072。"
+        "name": "獲得「Oak Staff」（道具 072）設計圖。"
     },
     "fh-83": {
-        "name": "獲得 Tri-Corner Hat 195。"
+        "name": "獲得「Tri-Corner Hat」（道具 195）。"
     },
     "fh-84": {
-        "name": "獲得 Ice Shiv 221。"
+        "name": "獲得「Ice Shiv」（道具 221）。"
     },
     "fh-85": {
         "name": "獲得 10 金幣"
@@ -900,7 +921,7 @@ export default {
         "name": "獲得 1 ✔"
     },
     "gh2-54": {
-        "name": "獲得 15 金幣與「鋼質戒指」（道具 102）"
+        "name": "獲得「鋼質戒指」（道具 102）；若有角色已帶入此情境，則改為獲得 15 金幣"
     },
     "gh2-55": {
         "name": "獲得 20 經驗值"

@@ -774,7 +774,8 @@ export default {
             "Mata dois Demónios do Gelo gerados dessa forma.",
             "Mata dois Demónios da Noite gerados dessa forma.",
             "Mata dois Demónios do Sol gerados dessa forma.",
-            "Mata dois Demónios do Vento gerados dessa forma."
+            "Mata dois Demónios do Vento gerados dessa forma.",
+            "Mata dois Demónios do Caos gerados dessa forma."
         ]
     },
     "cq-cq02": {

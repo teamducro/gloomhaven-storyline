@@ -709,6 +709,7 @@ export default {
             "Kill two Night Demons spawned this way.",
             "Kill two Sun Demons spawned this way.",
             "Kill two Wind Demons spawned this way.",
+            "Kill two Chaos Demons spawned this way.",
         ]
     },
     "cq-cq02": {

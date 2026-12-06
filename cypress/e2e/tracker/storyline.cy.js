@@ -552,4 +552,194 @@ describe('Storyline', () => {
         utilities.completeScenario(107);
         utilities.isNodeHidden(112);
     });
+
+    // Forgotten Circles scenarios 96 to 109 complete, so 110, 111 and 113 are unlocked; 98 and 99 lead to 102, 103, 104 and 105
+    const fcChain = {
+        'scenario-fc-96': {state: 'complete'},
+        'scenario-fc-97': {state: 'complete'},
+        'scenario-fc-98': {state: 'complete', choice: '102,103', promptChoice: 1},
+        'scenario-fc-99': {state: 'complete', choice: '104,105', promptChoice: 2},
+        'scenario-fc-101': {state: 'complete'},
+        'scenario-fc-102': {state: 'complete'},
+        'scenario-fc-104': {state: 'complete'},
+        'scenario-fc-109': {state: 'complete'},
+        'achievement-GKIP': {awarded: true, count: 2, lost: false},
+        'achievement-GKIP2': {awarded: true, count: 1, lost: false},
+    };
+    const gpa = () => utilities.achievements().then((achievements) => achievements.firstWhere('id', 'GPA').count);
+    const gpoa = () => utilities.achievements().then((achievements) => achievements.firstWhere('id', 'GPOA').count);
+
+    it('It keeps Forgotten Circles scenario 114 while two "A Peril Averted" remain after an undo', () => {
+        // Given 110 gave the first "A Peril Averted", 113 the second, revealing 114, and 111's escape the third
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData({
+            ...fcChain,
+            'scenario-fc-110': {state: 'complete'},
+            'scenario-fc-111': {state: 'incomplete'},
+            'scenario-fc-113': {state: 'incomplete'},
+            'achievement-GPA': {awarded: true, count: 1, lost: false},
+        });
+        cy.visit('/tracker/#/story');
+        utilities.completeScenario(113);
+        utilities.openScenario(111);
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label[for=escapeFromTheHusk2]').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').click();
+        utilities.closeModel();
+        gpa().should('eq', 3);
+
+        // When 113 is undone
+        utilities.incompleteScenario(113);
+
+        // Then 114 stays with two left, and is hidden once one is left
+        gpa().should('eq', 2);
+        utilities.isNodeIncomplete(114);
+        utilities.incompleteScenario(111);
+        gpa().should('eq', 1);
+        utilities.isNodeHidden(114);
+    });
+
+    it('It keeps Forgotten Circles scenario 114 in a campaign where only the second "A Peril Averted" revealed it', () => {
+        // Given a campaign from before the fix: 113 holds 114, while 111 gave the third "A Peril Averted" without holding it
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData({
+            ...fcChain,
+            'scenario-fc-110': {state: 'complete'},
+            'scenario-fc-111': {state: 'complete', promptChoice: 2},
+            'scenario-fc-113': {state: 'complete', choice: 114},
+            'scenario-fc-114': {state: 'incomplete'},
+            'achievement-GPA': {awarded: true, count: 3, lost: false},
+            'achievement-GPA2': {awarded: true, count: 1, lost: false},
+            'achievement-GPA3': {awarded: true, count: 1, lost: false},
+        });
+        cy.visit('/tracker/#/story');
+        utilities.isNodeIncomplete(114);
+
+        // When 113 is undone
+        utilities.incompleteScenario(113);
+
+        // Then another completed scenario keeps 114 revealed
+        gpa().should('eq', 2);
+        utilities.isNodeIncomplete(114);
+    });
+
+    it('It neither completes a Forgotten Circles scenario nor drops treasure 90 when another treasure is ticked', () => {
+        // Given two "A Peril Averted" and an incomplete 110, and an incomplete 107 with treasures 90 and 78 ticked
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData({
+            ...fcChain,
+            'scenario-fc-100': {state: 'complete', promptChoice: 2, choice: '106,107'},
+            'scenario-fc-107': {state: 'incomplete', treasures: [90, 78]},
+            'scenario-fc-110': {state: 'incomplete'},
+            'achievement-GPA': {awarded: true, count: 2, lost: false},
+            'achievement-GPA2': {awarded: true, count: 1, lost: false},
+            'achievement-GPOA': {awarded: true, count: 2, lost: false},
+            'achievement-GPOA2': {awarded: true, count: 1, lost: false},
+        });
+        cy.visit('/tracker/#/story');
+
+        // When treasure 84 of 110 is ticked and treasure 78 of 107 is unticked
+        utilities.openScenario(110);
+        cy.get('button').contains('Show treasures').click();
+        cy.get('#treasure-84').click({force: true});
+        utilities.closeModel();
+        // The modal keeps its treasures shown for the next scenario
+        utilities.openScenario(107);
+        cy.get('#treasure-78').click({force: true});
+        utilities.closeModel();
+
+        // Then 110 stays incomplete, and 107 keeps treasure 90 and its piece of the artifact
+        cy.window().its('app').should((app) => {
+            expect(app.scenarios.firstWhere('id', 110).state).eq('incomplete');
+            expect(app.scenarios.firstWhere('id', 110).unlockedTreasures).deep.eq([84]);
+            expect(app.scenarios.firstWhere('id', 107).unlockedTreasures).deep.eq([90]);
+            expect(app.achievements.firstWhere('id', 'GPA').count).eq(2);
+            expect(app.achievements.firstWhere('id', 'GPOA').count).eq(2);
+        });
+        utilities.isNodeHidden(114);
+    });
+
+    it('It unlocks only the item chosen at the end of Forgotten Circles scenario 100', () => {
+        // Given Forgotten Circles scenario 100 is unlocked
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData({
+            'scenario-fc-96': {state: 'complete'},
+            'scenario-fc-97': {state: 'complete'},
+            'scenario-fc-100': {state: 'incomplete'},
+        });
+        cy.visit('/tracker/#/story');
+        const completeWith = (option) => {
+            utilities.openScenario(100);
+            cy.get('#scenario-content label').contains('Complete').click();
+            cy.get('label').contains(option).click();
+            cy.get('.mdc-dialog--open button').contains('Choose').click();
+            utilities.closeModel();
+        };
+
+        // When all enemies are killed and the Curious Gear is chosen
+        completeWith('All enemies are killed: “Curious Gear”');
+
+        // Then only its design is unlocked
+        const designs = (expected) => cy.window().its('app.campaignData.sheet.itemDesigns').should((designs) => {
+            expect([59, 112, 125, 126].filter(id => designs[id])).deep.eq(expected);
+        });
+        designs([125]);
+
+        // And after the secret library with the second set, both its items are unlocked and 106 and 107 are revealed
+        utilities.incompleteScenario(100);
+        completeWith('???: “Curious Gear” and “Remote Spider”');
+        designs([125, 126]);
+        utilities.isNodeRequired(106);
+        gpoa().should('eq', 1);
+    });
+
+    it('It offers the three sides of Forgotten Circles scenario 108', () => {
+        // Given Forgotten Circles scenario 108 is unlocked
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData(fcChain);
+        cy.visit('/tracker/#/story');
+
+        // When it is completed
+        utilities.openScenario(108);
+        cy.get('#scenario-content label').contains('Complete').click();
+
+        // Then the prompt lists its own three sides
+        cy.get('.mdc-dialog--open input[name="choose"]').should('have.length', 3)
+            .parents('.mdc-dialog--open').find('label').should((labels) => {
+                expect([...labels].map(label => label.innerText.trim()).filter(Boolean))
+                    .deep.eq(['A: Assist the Valraths', 'B: Assist the Humans', 'C: Fight both sides']);
+            });
+
+        // And fighting both sides gains "Angels of Death"
+        cy.get('label').contains('C: Fight both sides').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').click();
+        utilities.achievements().then((achievements) => expect(achievements.firstWhere('id', 'PAD').awarded).eq(true));
+    });
+
+    it('It gains the party achievements of Forgotten Circles treasures 91 and 95', () => {
+        // Given Forgotten Circles scenarios 96 and 99 are complete
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData(fcChain);
+        cy.visit('/tracker/#/story');
+
+        // When treasure 91 of 96 and treasure 95 of 99 are looted
+        utilities.openScenario(96);
+        cy.get('#treasure-91').click({force: true});
+        utilities.closeModel();
+        utilities.openScenario(99);
+        cy.get('#treasure-95').click({force: true});
+        utilities.closeModel();
+
+        // Then "Opportunists" and "A Strongbox" are gained
+        utilities.achievements().then((achievements) => {
+            expect(achievements.firstWhere('id', 'PO').awarded).eq(true);
+            expect(achievements.firstWhere('id', 'PAS').awarded).eq(true);
+        });
+    });
 });

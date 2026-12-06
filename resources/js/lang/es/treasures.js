@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Criptograma encontrado (Mira la página 121 del libro de escenarios)"
     },
+    "gh-SoX1-A": {
+        "name": "Obtén 10 de oro",
+    },
+    "gh-SoX1-B": {
+        "name": "Obtén “Túnica de Sacrificio” (Objeto 102)",
+    },
     "fc-76": {
         "name": "Sufre 3 de daño y {WOUND}, obtén 10 de oro."
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Desbloquea el escenario en solitario de {DR} “Una visión de lo inevitable” (consulta la página 25 del libro principal)"
     },
     "fc-87": {
-        "name": "Sufre 2 de daño, obtén MALDICIÓN y 15 de oro"
+        "name": "Sufre 2 de daño, obtén {CURSE} y 15 de oro"
     },
     "fc-88": {
         "name": "Obtén 1 ✓."
@@ -271,6 +277,9 @@ export default {
     },
     "fc-91": {
         "name": "Obtén 30 de oro y el logro de grupo “Oportunistas”. Añade el evento de Fisura 84 al mazo."
+    },
+    "fc-92": {
+        "name": "Obtén “Alabarda” (Objeto 068).",
     },
     "fc-93": {
         "name": "Obtén “Pergamino de premura” (Objeto 159)."
@@ -306,7 +315,7 @@ export default {
         "name": "Obtén 5 de oro"
     },
     "jotl-8": {
-        "name": "Sufre 3 de daño, obtén VENENO,"
+        "name": "Sufre 3 de daño, obtén VENENO {POISON}"
     },
     "jotl-9": {
         "name": "Obtén 5 de oro"
@@ -441,7 +450,7 @@ export default {
         "name": "“Curseblood Blade” (Objeto 36)"
     },
     "cs-36": {
-        "name": "10 XP, obtén INVISIBILIDAD {INVSIBLE}"
+        "name": "10 XP, obtén INVISIBILIDAD {INVISIBLE}"
     },
     "cs-37": {
         "name": "“Draining Greaves” (Objeto 15)"
@@ -485,6 +494,18 @@ export default {
     "cs-50": {
         "name": "“Bottled Moonlight” (Objeto 18)"
     },
+    "cs-AA1-01": {
+        "name": "50 de oro colectivo",
+    },
+    "cs-AA2-02": {
+        "name": "“Polvo de Mal de Ojo” (Objeto gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots” (Objeto RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge” (Objeto RM01)",
+    },
     "fh-1": {
         "name": "Obtén cuatro cartas de botín."
     },
@@ -495,16 +516,16 @@ export default {
         "name": "Obtén un diseño de objeto aleatorio."
     },
     "fh-4": {
-        "name": "Obtén Eventide Scepter 200."
+        "name": "Obtén “Eventide Scepter” (Objeto 200)."
     },
     "fh-5": {
-        "name": "Obtén Pinza amputada 204."
+        "name": "Obtén “Pinza amputada” (Objeto 204)."
     },
     "fh-6": {
-        "name": "Obtén Zapatos opulentos 199."
+        "name": "Obtén “Zapatos opulentos” (Objeto 199)."
     },
     "fh-7": {
-        "name": "Obtén Unidad de datos 227."
+        "name": "Obtén “Unidad de datos” (Objeto 227)."
     },
     "fh-8": {
         "name": "Obtén tres cartas de botín."
@@ -522,7 +543,7 @@ export default {
         "name": "Encuentras los restos de Camilla y sus pinturas de una majestuosa criatura con cuernos. Obtén la pegatina de campaña “Brummix” y añade s 99.1 al calendario de campaña dentro de tres semanas."
     },
     "fh-13": {
-        "name": "Obtén Anzuelo 207."
+        "name": "Obtén “Anzuelo” (Objeto 207)."
     },
     "fh-14": {
         "name": "Obtén un diseño de objeto aleatorio."
@@ -531,7 +552,7 @@ export default {
         "name": "Desbloquea un escenario secundario aleatorio."
     },
     "fh-16": {
-        "name": "Obtén Jarra de nieblas 183."
+        "name": "Obtén “Jarra de nieblas” (Objeto 183)."
     },
     "fh-17": {
         "name": "Obtén 3 Madera."
@@ -546,10 +567,10 @@ export default {
         "name": "Obtén cuatro cartas de botín."
     },
     "fh-21": {
-        "name": "Obtén el diseño de Detonator 064."
+        "name": "Obtén el diseño de “Detonator” (Objeto 064)."
     },
     "fh-22": {
-        "name": "Obtén el diseño de Armadura de escamas 068."
+        "name": "Obtén el diseño de “Armadura de escamas” (Objeto 068)."
     },
     "fh-23": {
         "name": "Desbloquea un escenario secundario aleatorio."
@@ -561,7 +582,7 @@ export default {
         "name": "Obtén 1 Gorro de muerto y 1 Pitallama."
     },
     "fh-26": {
-        "name": "Obtén Lightning Rod 223."
+        "name": "Obtén “Pararrayos” (Objeto 223)."
     },
     "fh-27": {
         "name": "Obtén dos cartas de botín y {POISON}."
@@ -576,7 +597,7 @@ export default {
         "name": "Obtén cuatro cartas de botín."
     },
     "fh-31": {
-        "name": "Obtén el diseño de Balanced Scales 078."
+        "name": "Obtén el diseño de “Balanced Scales” (Objeto 078)."
     },
     "fh-32": {
         "name": "Obtén tres cartas de botín."
@@ -588,10 +609,10 @@ export default {
         "name": "Obtén 1 ✔."
     },
     "fh-35": {
-        "name": "Obtén Extendable Pole 228."
+        "name": "Obtén “Extendable Pole” (Objeto 228)."
     },
     "fh-36": {
-        "name": "Obtén Black Box 222."
+        "name": "Obtén “Black Box” (Objeto 222)."
     },
     "fh-37": {
         "name": "Obtén tres cartas de botín."
@@ -603,13 +624,13 @@ export default {
         "name": "Desbloquea un escenario secundario aleatorio."
     },
     "fh-40": {
-        "name": "Obtén el diseño de Cañón de caos 077."
+        "name": "Obtén el diseño de “Cañón de caos” (Objeto 077)."
     },
     "fh-41": {
-        "name": "Obtén Figura algox 225."
+        "name": "Obtén “Figura algox” (Objeto 225)."
     },
     "fh-42": {
-        "name": "Obtén Giant Sword 206."
+        "name": "Obtén “Giant Sword” (Objeto 206)."
     },
     "fh-43": {
         "name": "Obtén cuatro cartas de botín."
@@ -630,7 +651,7 @@ export default {
         "name": "Obtén tres cartas de botín."
     },
     "fh-49": {
-        "name": "Obtén el diseño de Botas de hueso 071"
+        "name": "Obtén el diseño de “Botas de hueso” (Objeto 071)"
     },
     "fh-50": {
         "name": "Obtén Armadura de cuero curtido 017."
@@ -639,16 +660,16 @@ export default {
         "name": "Lee 78.1."
     },
     "fh-52": {
-        "name": "Obtén Titan Nail 208."
+        "name": "Obtén “Titan Nail” (Objeto 208)."
     },
     "fh-53": {
-        "name": "Obtén Ojo de la tormenta 239."
+        "name": "Obtén “Ojo de la tormenta” (Objeto 239)."
     },
     "fh-54": {
         "name": "¿Cofre del tesoro? Allí no había ningún cofre del tesoro. Quizá deberías beber con más moderación."
     },
     "fh-55": {
-        "name": "Obtén Harpoon 205."
+        "name": "Obtén “Harpoon” (Objeto 205)."
     },
     "fh-56": {
         "name": "Obtén un diseño de objeto aleatorio."
@@ -660,7 +681,7 @@ export default {
         "name": "Obtén un diseño de objeto aleatorio."
     },
     "fh-59": {
-        "name": "Obtén el diseño de Efigie de dolor 081."
+        "name": "Obtén el diseño de “Efigie de dolor” (Objeto 081)."
     },
     "fh-60": {
         "name": "Obtén tres cartas de botín."
@@ -693,13 +714,13 @@ export default {
         "name": "Obtén el diseño de Mechanical Cube 082 cuando encuentres la otra mitad de este diseño."
     },
     "fh-70": {
-        "name": "Obtén el diseño de Cuerno de mando 076."
+        "name": "Obtén el diseño de “Cuerno de mando” (Objeto 076)."
     },
     "fh-71": {
         "name": "Obtén cuatro cartas de botín."
     },
     "fh-72": {
-        "name": "Obtén el diseño de Living Stone 080."
+        "name": "Obtén el diseño de “Living Stone” (Objeto 080)."
     },
     "fh-73": {
         "name": "Obtén un diseño de objeto aleatorio."
@@ -717,7 +738,7 @@ export default {
         "name": "Obtén tres cartas de botín."
     },
     "fh-78": {
-        "name": "Obtén Zapatos opulentos 199."
+        "name": "Obtén “Zapatos opulentos” (Objeto 199)."
     },
     "fh-79": {
         "name": "Obtén 10 XP."
@@ -726,16 +747,16 @@ export default {
         "name": "Obtén 15 XP."
     },
     "fh-81": {
-        "name": "Obtén Unfettered Arm 226."
+        "name": "Obtén “Unfettered Arm” (Objeto 226)."
     },
     "fh-82": {
-        "name": "Obtén el diseño de Báculo de roble 072."
+        "name": "Obtén el diseño de “Báculo de roble” (Objeto 072)."
     },
     "fh-83": {
-        "name": "Obtén Tricornio 195."
+        "name": "Obtén “Tricornio” (Objeto 195)."
     },
     "fh-84": {
-        "name": "Obtén Estilete de hielo 221."
+        "name": "Obtén “Estilete de hielo” (Objeto 221)."
     },
     "fh-85": {
         "name": "Obtén 10 monedas."
@@ -900,7 +921,7 @@ export default {
         "name": "Obtén 1 ✔"
     },
     "gh2-54": {
-        "name": "Obtén 15 de oro y “Anillo de Acero” (Objeto 102)"
+        "name": "Obtén “Anillo de Acero” (Objeto 102), o 15 de oro si un personaje lo trajo al escenario"
     },
     "gh2-55": {
         "name": "Obtén 20 XP"

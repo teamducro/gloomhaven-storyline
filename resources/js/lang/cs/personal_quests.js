@@ -774,7 +774,8 @@ export default {
             "Zabijte dvě takto zjevené nestvůry typu Frost Demon.",
             "Zabijte dva takto zjevené Démony Noci.",
             "Zabijte dvě takto zjevené nestvůry typu Sun Demon.",
-            "Zabijte dvě takto zjevené nestvůry typu Wind Demon."
+            "Zabijte dvě takto zjevené nestvůry typu Wind Demon.",
+            "Zabijte dva takto zjevené Démony Chaosu."
         ]
     },
     "cq-cq02": {

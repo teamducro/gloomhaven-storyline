@@ -774,7 +774,8 @@ export default {
             "Uccidi due Demoni del Gelo generati in questo modo.",
             "Uccidi due Demoni della Notte generati in questo modo.",
             "Uccidi due Demoni del Sole generati in questo modo.",
-            "Uccidi due Demoni del Vento generati in questo modo."
+            "Uccidi due Demoni del Vento generati in questo modo.",
+            "Uccidi due Demoni del Caos generati in questo modo."
         ]
     },
     "cq-cq02": {
