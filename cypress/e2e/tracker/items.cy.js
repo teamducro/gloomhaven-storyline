@@ -5,7 +5,7 @@ describe('Items', () => {
     it('It checks item designs', () => {
         cy.visit('/tracker/#/items');
 
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#item-75').click();
         utilities.closeModel();
         cy.get('#items').contains('Circlet of Elements');
@@ -13,15 +13,34 @@ describe('Items', () => {
         // Make sure it also works after a reload!
         cy.reload(true);
         cy.get('#items').contains('Circlet of Elements');
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#item-71').click();
         utilities.closeModel();
         cy.get('#items').contains('Boots of Levitation');
 
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#item-75').click();
         utilities.closeModel();
         cy.get('#items').contains('Circlet of Elements').should('not.exist');
+    });
+
+    it('It draws a random item design', () => {
+        // Given a new campaign with all 25 random item designs undrawn
+        cy.visit('/tracker/#/items');
+        cy.get('.items-to-add-toggle').click();
+        cy.get('#draw-random-item').contains('(25)');
+
+        // When a random item is drawn
+        cy.get('#draw-random-item').click();
+
+        // Then exactly one of the random designs (71-95) is ticked and shown
+        cy.get('.mdc-dialog--open').should('exist');
+        cy.window().then(win => {
+            const ticked = Object.keys(win.app.campaignData.sheet.itemDesigns).map(Number);
+            expect(ticked.filter(id => id >= 71 && id <= 95)).to.have.length(1);
+        });
+        utilities.closeModel();
+        utilities.assertTableCount('items', 15);
     });
 
     it('It can search items by name, id and description', () => {
@@ -192,7 +211,7 @@ describe('Items', () => {
 
     it('It can use items from other games', () => {
         cy.visit('/tracker/#/items');
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#cross-game-items-enabled-checkbox').click();
         cy.get('#jotl-items').click();
 
@@ -210,7 +229,7 @@ describe('Items', () => {
         utilities.switchGame('fh');
 
         cy.visit('/tracker/#/items');
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         utilities.scrollTo('50%');
         cy.get('#cross-game-items-enabled-checkbox').click();
         cy.get('#gh25').click();
@@ -237,12 +256,12 @@ describe('Items', () => {
             expect(item(39)._source).contains('Personal Quest 19');
         });
 
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#item-39').click();
         utilities.closeModel();
         cy.get('#items').contains('Abyss Axe');
 
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#item-67').click();
         utilities.closeModel();
 

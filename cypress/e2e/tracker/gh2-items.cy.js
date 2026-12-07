@@ -32,7 +32,7 @@ describe('GH2 Items', () => {
 
     it('It checks item designs and flips a flip item', () => {
         cy.visit('/tracker/#/items');
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#item-100').click();
         utilities.closeModel();
 

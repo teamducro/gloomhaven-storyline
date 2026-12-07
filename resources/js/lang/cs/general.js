@@ -409,6 +409,8 @@ export default {
     "snowthistle": "Sněhbodlák",
     "unfettered": "Nespoutaní",
     "random-item-treasure": "Náhodný předmět",
+    "random-blueprint": "Draw random blueprint",
+    "random-item": "Draw random item",
     "2 Herbs": "2 byliny",
     "3 Herbs": "3 byliny",
     "gh": "Gloomhaven",

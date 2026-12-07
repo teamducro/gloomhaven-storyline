@@ -409,6 +409,8 @@ export default {
     "snowthistle": "สโนว์ทิสเซิล",
     "unfettered": "อันเฟตเตอร์ด",
     "random-item-treasure": "ไอเท็มสุ่ม",
+    "random-blueprint": "Draw random blueprint",
+    "random-item": "Draw random item",
     "2 Herbs": "สมุนไพร 2",
     "3 Herbs": "สมุนไพร 3",
     "gh": "กลูมฮาเวน",

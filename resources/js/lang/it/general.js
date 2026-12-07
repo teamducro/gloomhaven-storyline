@@ -409,6 +409,8 @@ export default {
     "snowthistle": "Nevecardo",
     "unfettered": "Slegati",
     "random-item-treasure": "Oggetto casuale",
+    "random-blueprint": "Draw random blueprint",
+    "random-item": "Draw random item",
     "2 Herbs": "2 Erbe",
     "3 Herbs": "3 Erbe",
     "gh": "Gloomhaven",

@@ -15056,6 +15056,7 @@
             "max": 19
         },
         "itemDesigns": {
+            "random": {"item": [[81, 96]]},
             "ranges": [
                 [
                     69,
