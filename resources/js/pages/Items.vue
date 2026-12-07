@@ -15,8 +15,14 @@
 
             <h1 class="mt-4 text-xl">{{ campaignName }}</h1>
 
-            <div v-if="!appData.read_only && Object.keys(sheet.itemDesigns).length" class="absolute right-0 top-0 mt-14 sm:mt-4 mr-4 z-5">
-                <dropdown class="items-to-add-dropdown" align="right" width=""
+            <div class="absolute right-0 top-0 mt-14 sm:mt-4 mr-4 z-5 flex items-center">
+                <button id="compare-items" type="button" class="mdc-button mdc-button--raised bg-dark-gray2-75! mt-2 mr-2" @click="openCompare">
+                    <span class="mdc-button__ripple"></span>
+                    <i class="material-icons mdc-button__icon">grid_view</i>
+                    <span class="mdc-button__label">{{ $t('Compare') }}</span>
+                </button>
+                <dropdown v-if="!appData.read_only && Object.keys(sheet.itemDesigns).length"
+                          class="items-to-add-dropdown" align="right" width=""
                           @open="dropDownClose = true"
                           @close="dropDownClose = false">
                     <template v-slot:trigger>
@@ -333,6 +339,9 @@ export default {
                 this.selectedFilter = filter;
                 this.search['slot'] = filter;
             }
+        },
+        openCompare() {
+            this.$bus.$emit('compare-items', {items: this.items.values().items});
         },
         async openItemModel(item) {
             this.selectedItem = item;

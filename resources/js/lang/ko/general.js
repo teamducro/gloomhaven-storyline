@@ -448,6 +448,8 @@ export default {
     "Avail": "재고",
     "Use": "사용",
     "Effect": "효과",
+    "Compare": "Compare",
+    "Compare items": "Compare items",
     "Teleport": "순간이동",
     "Loot": "노획물",
     "Intro": "서막",

@@ -448,6 +448,8 @@ export default {
     "Avail": "Dost.",
     "Use": "Použití",
     "Effect": "Efekt",
+    "Compare": "Compare",
+    "Compare items": "Compare items",
     "Teleport": "Teleportace",
     "Loot": "Kořist",
     "Intro": "Úvod",

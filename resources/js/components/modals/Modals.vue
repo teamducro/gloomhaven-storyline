@@ -10,6 +10,7 @@
         <toast/>
         <confirm-transfer/>
         <building-modal/>
+        <compare-items-modal/>
         <item-modal/>
         <event-card/>
         <default-card-modal/>

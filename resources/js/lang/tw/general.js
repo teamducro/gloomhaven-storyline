@@ -448,6 +448,8 @@ export default {
     "Avail": "可用",
     "Use": "使用",
     "Effect": "效果",
+    "Compare": "Compare",
+    "Compare items": "Compare items",
     "Teleport": "傳送",
     "Loot": "拾取",
     "Intro": "引導",
