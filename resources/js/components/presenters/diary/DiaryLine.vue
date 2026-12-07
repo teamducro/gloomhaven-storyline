@@ -2,7 +2,7 @@
     <article class="diary-line flex gap-3 py-2 border-b border-gray-600" data-test="diary-line">
         <button type="button" class="text-sm text-white2-50 whitespace-nowrap text-left w-24 shrink-0"
                 :class="{'cursor-default': appData.read_only, 'hover:text-white': !appData.read_only}"
-                :disabled="appData.read_only" :title="appData.read_only ? null : $t('diary.edit-note')" @click="edit">
+                :disabled="appData.read_only" :title="appData.read_only ? null : $t(entry.note || entry.text ? 'diary.edit-note' : 'diary.add-note')" @click="edit">
             {{ formatTime(entry.date) }}
         </button>
 
@@ -14,25 +14,42 @@
                         <span class="font-bold">{{ $t('diary.baseline-text') }} ({{ changes.length }})</span>
                     </template>
                     <ul class="mt-1 text-sm">
-                        <li v-for="(change, index) in changes" :key="index">{{ describe(change) }}</li>
+                        <li v-for="(change, index) in changes" :key="index"><change-text v-bind="describe(change)"/></li>
                     </ul>
                 </collapse>
             </template>
             <template v-else>
-                <p v-if="changes.length" class="font-bold">{{ describe(changes[0]) }}</p>
+                <p v-if="changes.length" class="font-bold"><change-text v-bind="describe(changes[0])"/></p>
                 <ul v-if="changes.length > 1" class="text-sm text-white2-75">
-                    <li v-for="(change, index) in changes.slice(1)" :key="index">{{ describe(change) }}</li>
+                    <li v-for="(change, index) in changes.slice(1)" :key="index"><change-text v-bind="describe(change)"/></li>
                 </ul>
             </template>
-            <p v-if="entry.note && !editing" class="italic mt-1 whitespace-pre-line" data-test="diary-note">{{ entry.note }}</p>
+            <p v-if="entry.note && showNote && !editing" class="italic mt-1 whitespace-pre-line" data-test="diary-note">{{ entry.note }}</p>
 
             <form v-if="editing" class="mt-2" data-test="diary-edit" @submit.prevent="save">
                 <label class="block text-sm mb-1">
                     {{ $t('diary.date') }}
                     <input v-model="date" type="datetime-local" class="p-1 rounded bg-black2-25 ml-2">
                 </label>
+                <ul v-if="entry.changes.length && targets.length" class="text-sm my-2" data-test="diary-edit-lines">
+                    <li v-for="(change, index) in entry.changes" :key="index" class="flex flex-wrap items-center gap-2 py-1 border-b border-gray-700">
+                        <change-text class="flex-1 min-w-40" v-bind="describe(change)"/>
+                        <span v-if="entry.baseline && isCompletion(change)" class="flex items-center gap-1" data-test="diary-split">
+                            <input type="date" class="p-1 rounded bg-black2-25" :aria-label="$t('diary.date')">
+                            <button type="button" class="mdc-button" @click="split(change, $event.currentTarget.previousElementSibling.value)">
+                                <span class="mdc-button__ripple"></span>
+                                <span class="mdc-button__label">{{ $t('diary.split') }}</span>
+                            </button>
+                        </span>
+                        <select class="p-1 rounded bg-black2-25 max-w-48" data-test="diary-move" @change="move(change, $event.target.value)">
+                            <option value="" selected disabled>{{ $t('diary.move') }}</option>
+                            <option v-for="target in targets.filter(target => target.entry.id !== entry.id)" :key="target.entry.id"
+                                    :value="target.entry.id">{{ target.title }}</option>
+                        </select>
+                    </li>
+                </ul>
                 <textarea v-model="text" rows="2" class="w-full p-2 rounded bg-black2-25"
-                          :placeholder="$t('diary.note')"></textarea>
+                          :placeholder="$t(entry.text ? 'diary.note' : 'diary.add-note')"></textarea>
                 <div class="flex flex-wrap gap-2 mt-1">
                     <button type="submit" class="mdc-button mdc-button--raised">
                         <span class="mdc-button__ripple"></span>
@@ -54,17 +71,56 @@
 </template>
 
 <script>
+import {h} from "vue";
 import dayjs from "dayjs";
 import Card from "../../../models/Card";
 import ItemRepository from "../../../repositories/ItemRepository";
+import ScenarioNumber from "../../elements/ScenarioNumber.vue";
+import CharacterIcon from "../../elements/CharacterIcon.vue";
 import Confirm from "../../../mixins/Confirm";
+import {isCompletion} from "../../../services/DiaryChanges";
+
+// A described change with its names as links or scenario circles, and "level 1 → 2" with an icon arrow centered on the text instead of the font's arrow.
+const ChangeText = {
+    props: {text: String, links: Array},
+    render() {
+        const arrowed = text => text.split(/\s*→\s*/).flatMap((part, index) => index
+            ? [h('span', {class: 'material-icons text-[1em]! align-middle rotate-90 mx-1', role: 'img', 'aria-label': '→'}, 'arrow_upward'), part]
+            : [part]);
+        if (!this.links.length) {
+            return arrowed(this.text);
+        }
+        // Longest first, so a name inside another name doesn't take its link.
+        const names = this.links.map(link => link.text).sort((a, b) => b.length - a.length);
+
+        return this.text.split(new RegExp(`(${names.map(_.escapeRegExp).join('|')})`)).flatMap(part => {
+            const link = this.links.find(link => link.text === part);
+
+            if (!link) {
+                return arrowed(part);
+            }
+            if (link.node) {
+                return [link.node()];
+            }
+            const anchor = link.open ? h('a', {class: 'link', href: '#', onClick: e => {
+                e.preventDefault();
+                link.open();
+            }}, part) : part;
+
+            return link.icon ? [link.icon(), anchor] : [anchor];
+        });
+    },
+};
 
 export default {
     inject: ['appData'],
+    components: {ChangeText},
     mixins: [Confirm],
     props: {
         entry: Object,
         changes: Array,
+        showNote: {type: Boolean, default: true},
+        targets: {type: Array, default: () => []},
     },
     data() {
         return {
@@ -94,13 +150,29 @@ export default {
             this.editing = false;
             app.diary.update(this.entry);
         },
+        isCompletion,
+        split(change, day) {
+            if (!day) {
+                return;
+            }
+            this.editing = false;
+            app.diary.split(this.entry, change.s, dayjs(day).hour(12).valueOf());
+        },
+        move(change, id) {
+            const target = this.targets.find(target => target.entry.id === id);
+            if (target) {
+                this.editing = false;
+                app.diary.move(this.entry, change, target.entry);
+            }
+        },
         remove() {
-            this.confirm(this.$t('diary.delete'), this.entry.text || this.describe(this.changes[0] || this.entry.changes[0] || {}), () => {
+            this.confirm(this.$t('diary.delete'), this.entry.text || this.describe(this.changes[0] || this.entry.changes[0] || {}).text, () => {
                 this.editing = false;
                 app.diary.remove(this.entry);
             });
         },
-        // Sub-type of a change with its from/to: e.g. a scenario 'unlocked', 'completed' or 'uncompleted'.
+        // Its text and the names in it that open their scenario, item, card...; the key is the sub-type of a change with its
+        // from/to: e.g. a scenario 'unlocked', 'completed' or 'uncompleted'.
         describe(change) {
             const className = change.c ? this.$t(`characters.${change.c}.name`) : '';
             const who = {name: change.n || className, class: className};
@@ -138,7 +210,53 @@ export default {
                 }),
             }[app.diary.category(change)] || (() => ({})))();
 
-            return this.$t('diary.changes.' + key, {...values, ...who, ...subject});
+            const text = this.$t('diary.changes.' + key, {...values, ...who, ...subject});
+
+            return {
+                // A character named after its class: "Brute", not "Brute (Brute)".
+                text: who.name && who.name === who.class ? text.replace(`${who.name} (${who.class})`, who.name) : text,
+                links: this.links(change, subject, who.name),
+            };
+        },
+        // Only what still exists can be opened.
+        links(change, subject, name) {
+            const [id] = String(change.s).split('|');
+            const open = (event, payload) => () => this.$bus.$emit(event, payload);
+            const links = [];
+            // A link opens, an icon goes before the name, a node replaces it.
+            const add = (text, exists, open, extra = {}) => text && exists && links.push({text, open, ...extra});
+            // The scenario's circle, coloured by its state, with its name; it opens the scenario itself.
+            const scenario = (text, scenarioId) => {
+                const model = this.find(app.scenarios, scenarioId);
+                add(text, model, null, {node: () => h(ScenarioNumber, {scenario: model, showName: true, class: 'diary-scenario align-middle ml-1'})});
+            };
+            const icon = classId => () => h(CharacterIcon, {character: classId, class: 'inline-block w-5 h-5 align-text-bottom mr-1'});
+
+            scenario(subject.scenario, id);
+            if (change.t === 'choice') {
+                scenario(subject.choice, change.v);
+            }
+            add(subject.achievement, this.find(app.achievements, change.s), open('open-achievement', {id: change.s}));
+            add(subject.item, new ItemRepository().find(change.i ?? change.s), open('open-item', {id: change.i ?? change.s}));
+            add(subject.event, subject.event !== change.s, open('open-event-card', {id: change.s, game: this.appData.game}));
+            if (['building', 'building-state'].includes(change.t)) {
+                add(subject.building, this.find(app.buildings, change.s), open('open-building-card', {id: change.s}));
+            }
+            if (change.c && name) {
+                add(name, true, app.campaignData['character-' + id] ? () => this.openCharacter(id) : null, {icon: icon(change.c)});
+            }
+            if (change.t === 'class-unlock') {
+                add(subject.class, true, null, {icon: icon(change.s)});
+            }
+
+            return links;
+        },
+        // Like a character icon: to the character sheet, on this character.
+        async openCharacter(uuid) {
+            if (!this.$route.path.includes('/characters')) {
+                await this.$router.push('/characters');
+            }
+            this.$bus.$emit('select-character', uuid);
         },
         // Model names are translation keys.
         modelName(models, id) {
@@ -178,3 +296,18 @@ export default {
     }
 }
 </script>
+
+<style lang="scss">
+@reference "../../../../sass/tailwind.css";
+
+// Scenario circles sized to the text.
+.diary-line .diary-scenario {
+    button.is-small {
+        @apply size-4.5 text-[0.55rem] leading-4;
+    }
+
+    > span {
+        @apply ml-1;
+    }
+}
+</style>

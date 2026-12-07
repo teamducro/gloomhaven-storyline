@@ -161,20 +161,56 @@ export default class Diary {
             .sort((a, b) => a.date - b.date || a.created - b.created);
     }
 
-    addNote(game, date, text) {
-        const now = Date.now();
-        new DiaryEntry({id: uuidv4(), game, date, created: now, updated: now, text}).store();
-        this.changed();
-    }
-
     update(entry) {
         entry.store();
         this.changed();
     }
 
+    // A split chapter's lines go back to the baseline instead of out of the diary.
     remove(entry) {
+        const baseline = entry.split && this.baseline(entry.game);
+        if (baseline) {
+            baseline.changes.push(...entry.changes);
+            baseline.store();
+        }
         entry.delete();
         this.changed();
+    }
+
+    // A scenario completed before the diary started gets its own chapter, with what it gave from the baseline.
+    split(baseline, scenarioId, date) {
+        const scenario = app.scenarios?.first(scenario => String(scenario.id) === String(scenarioId));
+        const achievements = scenario ? [
+            ...scenario.achievements_awarded.all(),
+            ...Object.values(scenario.achievements_from_treasures.all()).flat(),
+        ] : [];
+        const belongs = change => (['scenario', 'choice', 'decision'].includes(change.t) && String(change.s) === String(scenarioId))
+            || (change.t === 'treasure' && String(change.s).split('|')[0] === String(scenarioId))
+            || (['achievement', 'achievement-count'].includes(change.t) && achievements.includes(change.s));
+        const entry = new DiaryEntry({
+            id: uuidv4(), game: baseline.game, date, created: date, updated: Date.now(), split: true,
+            changes: _.remove(baseline.changes, belongs),
+        });
+        entry.store();
+        baseline.store();
+        this.changed();
+
+        return entry;
+    }
+
+    // Puts a line in the entry it belongs to; an entry left without lines or a note goes.
+    move(from, change, to) {
+        _.pull(from.changes, change);
+        to.changes.push(change);
+        to.store();
+        from.changes.length || from.note || from.baseline ? from.store() : from.delete();
+        this.changed();
+    }
+
+    baseline(game) {
+        const id = 'baseline-' + game;
+
+        return app.campaignData['diary-' + id] ? new DiaryEntry({id}) : null;
     }
 
     hiddenCategories() {

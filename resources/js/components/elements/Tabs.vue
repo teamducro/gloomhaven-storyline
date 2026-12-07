@@ -71,6 +71,14 @@ export default {
             selected: null
         }
     },
+    // The menu can switch routes that share a page, which keeps this component.
+    watch: {
+        active(active) {
+            if (active) {
+                this.selected = active;
+            }
+        }
+    },
     methods: {
         select(tab, e) {
             e.preventDefault();

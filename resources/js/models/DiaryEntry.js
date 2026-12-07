@@ -16,6 +16,8 @@ class DiaryEntry {
         this.text = data.text;
         this.note = data.note;
         this.baseline = data.baseline;
+        // Split out of the baseline: deleting it puts its lines back there.
+        this.split = data.split;
 
         this.fieldsToStore = {
             "version": "version",
@@ -28,6 +30,7 @@ class DiaryEntry {
             "text": "text",
             "note": "note",
             "baseline": "baseline",
+            "split": "split",
         };
 
         if (this.id) {

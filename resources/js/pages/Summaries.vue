@@ -1,10 +1,10 @@
 <template>
     <div class="pt-12 pb-4 px-2 sm:px-4 md:px-8">
         <div id="summaries" class="relative bg-dark-gray2-75 p-4 rounded-lg m-auto mt-4 max-w-party">
-            <tabs id="summary-tabs" :tabs="[$t('diary.story'), $t('diary.title')]" :icons="['menu_book', 'list']"
-                  :active="tab" @select="tab = $event"/>
+            <tabs id="summary-tabs" class="mr-10 sm:mr-0" :tabs="[$t('diary.story'), $t('diary.title')]" :icons="['menu_book', 'history_edu']"
+                  :urls="['summaries', 'diary']" :active="isDiary ? $t('diary.title') : $t('diary.story')"/>
 
-            <campaign-diary v-if="tab === $t('diary.title')" class="mt-4"/>
+            <campaign-diary v-if="isDiary" class="mt-4"/>
             <template v-else>
                 <h1 class="text-xl my-4">{{ $t('Story summaries') }}</h1>
 
@@ -28,8 +28,12 @@ export default {
     data() {
         return {
             arcs: [],
-            tab: this.$t('diary.story'),
         }
+    },
+    computed: {
+        isDiary() {
+            return this.$route.path === '/diary';
+        },
     },
     mounted() {
         if (app.scenarios) {

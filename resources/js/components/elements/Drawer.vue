@@ -77,6 +77,15 @@
                         </li>
 
                         <li @click="toggle">
+                            <router-link to="/diary" class="mdc-deprecated-list-item"
+                                         active-class="mdc-deprecated-list-item--activated">
+                                <span class="mdc-deprecated-list-item__ripple"></span>
+                                <i class="material-icons mdc-deprecated-list-item__graphic" aria-hidden="true">history_edu</i>
+                                <span class="mdc-deprecated-list-item__text">{{ $t('diary.title') }}</span>
+                            </router-link>
+                        </li>
+
+                        <li @click="toggle">
                             <router-link to="/achievements" class="mdc-deprecated-list-item"
                                          active-class="mdc-deprecated-list-item--activated">
                                 <span class="mdc-deprecated-list-item__ripple"></span>

@@ -761,6 +761,8 @@ export default {
         "save": "Save",
         "cancel": "Cancel",
         "delete": "Delete entry",
+        "split": "Own chapter",
+        "move": "Move to…",
         "categories": {
             "scenarios": "Scenarios",
             "achievements": "Achievements",
