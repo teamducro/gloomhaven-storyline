@@ -89,6 +89,40 @@ describe('Items', () => {
         cy.get('.mdc-dialog').contains('Removed from game').should('not.exist');
     });
 
+    it('It lets a party of 5+ ignore the item stock', () => {
+        // Given a party of 5 where the Cragheart and Mindthief own both Boots of Striding
+        cy.visit('/tracker/#/characters');
+        ['Cragheart', 'Mindthief'].forEach(name => {
+            utilities.openCharacter(name);
+            cy.get('input[name="items"]').click();
+            cy.get('li').contains('Boots of Striding').click();
+            utilities.closeModel();
+        });
+        ['Scoundrel', 'Spellweaver', 'Tinkerer'].forEach(name => utilities.openCharacter(name));
+
+        // When the Tinkerer opens the sold out item
+        cy.visit('/tracker/#/items');
+        cy.get('#items tbody tr:first').click({scrollBehavior: 'center'});
+
+        // Then it can't be added, but the stock can be ignored
+        cy.get('.mdc-dialog').contains('Availability: 0 / 2');
+        cy.get('.mdc-dialog button').contains('Add').parents('button').should('be.disabled');
+        cy.get('.mdc-dialog .sold-out-hint').contains('Sold out. More than 4 characters?');
+
+        // When the item stock is ignored and the item added
+        cy.get('.mdc-dialog button.ignore-item-stock').click();
+        cy.get('.mdc-dialog button').contains('Add').click();
+
+        // Then a third character owns it
+        cy.get('.mdc-dialog').contains('Owned: 3 / 2');
+        cy.get('.mdc-dialog .sold-out-hint').should('not.exist');
+        cy.window().then((win) => {
+            expect(win.app.campaignData.sheet.ignoreItemStock).to.eq(true);
+        });
+        utilities.closeModel();
+        cy.get('#items tbody tr:first').contains('0 / 2');
+    });
+
     it('It unlocks items from treasures', () => {
         cy.visit('/tracker?states=1_c-2_c-4_c');
 

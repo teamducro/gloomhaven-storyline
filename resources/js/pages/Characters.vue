@@ -415,7 +415,7 @@ export default {
 
                 for (const id in this.itemAvailability.itemCountUses) {
                     // The following items are out of stock
-                    if (this.items[id] && this.itemAvailability.uses(id) >= this.items[id].count) {
+                    if (this.items[id] && this.itemAvailability.isOutOfStock(id, this.items[id].count)) {
                         this.outOfStockItems.push(id);
                     }
                 }
