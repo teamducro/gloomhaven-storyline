@@ -448,6 +448,8 @@ export default {
     "Avail": "คงเหลือ",
     "Use": "ใช้",
     "Effect": "ผล",
+    "Compare": "Compare",
+    "Compare items": "Compare items",
     "Teleport": "เทเลพอร์ต",
     "Loot": "เก็บของ",
     "Intro": "บทนำ",

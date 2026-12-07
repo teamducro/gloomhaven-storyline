@@ -448,6 +448,8 @@ export default {
     "Avail": "Elérh.",
     "Use": "Használ",
     "Effect": "Effekt",
+    "Compare": "Compare",
+    "Compare items": "Compare items",
     "Teleport": "Teleportálás",
     "Loot": "Zsákmányolás",
     "Intro": "Intró",

@@ -455,6 +455,8 @@ export default {
     "Avail": "Avail",
     "Use": "Use",
     "Effect": "Effect",
+    "Compare": "Compare",
+    "Compare items": "Compare items",
     "Teleport": "Teleport",
     "Loot": "Loot",
     "Intro": "Intro",

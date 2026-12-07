@@ -360,4 +360,28 @@ describe('Items', () => {
         cy.get('#scenario-content').contains('Forecast of the Inevitable');
         cy.window().its('app.campaignData.sheet.itemDesigns').should('not.have.property', 'page 25 of the main book');
     });
+
+    it('It compares items side by side and opens one', () => {
+        // Given the items page
+        cy.visit('/tracker/#/items');
+
+        // When two items are picked in the compare modal
+        cy.get('#compare-items').click();
+        cy.get('input[name="compare-item-search"]').click();
+        cy.get('input[name="compare-item-search"]').type('boots');
+        cy.get('.compare-items-modal li').contains('Boots of Striding').click();
+        cy.get('.compare-items-modal li').contains('Winged Shoes').click();
+
+        // Then the search field is emptied for the next pick
+        cy.get('input[name="compare-item-search"]').should('have.value', '');
+
+        // Then their cards show next to each other, in picked order
+        cy.get('#compare-items-cards img').then($images => {
+            expect([...$images].map(image => image.alt)).to.deep.equal(['Boots of Striding', 'Winged Shoes']);
+        });
+
+        // And clicking a card opens its item modal
+        cy.get('#compare-items-cards img[alt="Winged Shoes"]').click();
+        cy.get('.mdc-dialog--open .mdc-dialog__title').contains('#002');
+    });
 });

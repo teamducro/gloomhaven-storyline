@@ -448,6 +448,8 @@ export default {
     "Avail": "Доступно",
     "Use": "Использовать",
     "Effect": "Эффект",
+    "Compare": "Compare",
+    "Compare items": "Compare items",
     "Teleport": "Телепортация",
     "Loot": "Добыча",
     "Intro": "Вступление",

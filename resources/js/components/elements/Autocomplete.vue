@@ -51,6 +51,7 @@ export default {
         autoClose: {type: Boolean, default: false},
         // Clicking a disabled (already chosen) item emits "remove" instead of being ignored
         deselectable: {type: Boolean, default: false},
+        clearOnSelect: {type: Boolean, default: false},
         filterClosure: {
             type: Function,
             default: (query) => {
@@ -112,6 +113,12 @@ export default {
             }
 
             this.$emit('change', item);
+            if (this.clearOnSelect) {
+                this.query = '';
+                // Through MDC as well, so the floating label drops back
+                this.field.value = '';
+                this.filter();
+            }
             if (this.autoClose) {
                 this.close();
             }

@@ -448,6 +448,8 @@ export default {
     "Avail": "Dispo",
     "Use": "Utiliser",
     "Effect": "Effet",
+    "Compare": "Compare",
+    "Compare items": "Compare items",
     "Teleport": "Téléporter",
     "Loot": "Pillage",
     "Intro": "Introduction",
