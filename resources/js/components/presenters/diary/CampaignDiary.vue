@@ -90,8 +90,8 @@ export default {
             });
             chapters.push(current);
 
-            // Newest first, so the last play session is on top.
-            return chapters.filter(chapter => chapter.entries.length || chapter.date).reverse();
+            // Newest first, so the last play session is on top; the baseline above all, it holds what's left to sort.
+            return _.sortBy(chapters.filter(chapter => chapter.entries.length || chapter.date).reverse(), chapter => !chapter.entry?.baseline);
         },
         // Where a line can move: the entry that starts each chapter, oldest first.
         targets() {

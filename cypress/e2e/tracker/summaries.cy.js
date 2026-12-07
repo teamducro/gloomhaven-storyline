@@ -145,6 +145,7 @@ describe('Story summaries', () => {
         cy.contains('[data-test=diary-edit-lines] li', 'Black Barrow').find('[data-test=diary-split] input').type('2026-09-01').blur();
 
         // Then its completion, treasure and achievement are in that chapter and no longer in the baseline
+        cy.get('#diary .chapter h2').first().should('contain.text', 'The campaign so far');
         cy.contains('#diary .chapter', 'Scenario #1 Black Barrow').within(() => {
             cy.get('h2').should('contain.text', new Date(2026, 8, 1).toLocaleDateString());
             cy.get('[data-test=diary-line]').should('contain.text', 'Looted treasure 7')
@@ -163,9 +164,10 @@ describe('Story summaries', () => {
         // Then it is in that chapter
         cy.contains('#diary .chapter', 'Scenario #1 Black Barrow').should('contain.text', 'Prosperity checkmarks: 1');
 
-        // When that chapter is deleted (First Steps only comes from scenario 1, so it can't move)
+        // When that chapter is deleted (First Steps only comes from scenario 1, and the baseline is the only other place for prosperity: neither offers a move)
         cy.contains('#diary .chapter', 'Scenario #1 Black Barrow').find('[data-test=diary-line] > button').click();
         cy.contains('[data-test=diary-edit-lines] li', 'First Steps').find('[data-test=diary-move]').should('not.exist');
+        cy.contains('[data-test=diary-edit-lines] li', 'Prosperity').find('[data-test=diary-move]').should('not.exist');
         cy.get('[data-test=diary-delete]').click();
         cy.get('.mdc-dialog--open [data-mdc-dialog-action=yes]').click();
 

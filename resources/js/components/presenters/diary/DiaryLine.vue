@@ -181,8 +181,11 @@ export default {
                 return [];
             }
 
-            return this.targets.filter(target => target.entry.id !== this.entry.id
+            const targets = this.targets.filter(target => target.entry.id !== this.entry.id
                 && (!sources.length || target.entry.baseline || target.entry.changes.some(other => isCompletion(other) && sources.includes(String(other.s)))));
+
+            // Back to the baseline alone isn't worth a select: only offer it beside a chapter.
+            return targets.some(target => !target.entry.baseline) ? targets : [];
         },
         split(change, day) {
             // Typing a year fires a change for 0002, 0020, 0202 before 2026.
