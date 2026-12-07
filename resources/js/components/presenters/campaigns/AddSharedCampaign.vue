@@ -86,11 +86,12 @@ export default {
             this.auth.submitShareCode(this.code).then(response => {
                 this.sending = false;
                 this.code = null;
-                this.selectCampaign(response.data, isShared);
+                return this.selectCampaign(response.data, isShared);
             }).catch(e => {
                 this.sending = false;
-                e.response.data.message = 'Please request a new code. ' + e.response.data.message;
-                this.errors = e.response.data;
+                this.errors = e.response
+                    ? {...e.response.data, message: 'Please request a new code. ' + e.response.data.message}
+                    : {message: this.$t('reload-campaign-failed')};
                 this.codeField.focus();
                 if (isShared) {
                     this.$scrollTo("#add-shared-campaign");

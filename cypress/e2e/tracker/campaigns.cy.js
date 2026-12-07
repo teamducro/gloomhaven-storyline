@@ -51,6 +51,33 @@ describe('Campaigns', () => {
         });
     });
 
+    it('It shows an error when the campaign code request fails without a response', () => {
+        // Given
+        utilities.startServer();
+        cy.intercept('POST', '**/login/story-code', {forceNetworkError: true}).as('storyCode');
+
+        // When
+        cy.visit('/tracker/?code=654321#/campaigns');
+
+        // Then
+        cy.wait('@storyCode');
+        cy.get('#add-shared-campaign').contains('Failed to load the campaign from the server, try again later.');
+    });
+
+    it('It shows an error when loading the shared campaign fails', () => {
+        // Given
+        utilities.startServer();
+        cy.intercept('POST', '**/login/story-code', {body: {access_token: 'token'}}).as('storyCode');
+        cy.intercept('GET', '**/stories', {forceNetworkError: true}).as('stories');
+
+        // When
+        cy.visit('/tracker/?code=654321#/campaigns');
+
+        // Then
+        cy.wait('@stories');
+        cy.get('#add-shared-campaign').contains('Failed to load the campaign from the server, try again later.');
+    });
+
     it('It can request a login email', () => {
         cy.visit('/tracker/#/campaigns');
 
