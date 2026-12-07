@@ -47,6 +47,12 @@
                                              v-model:checked="sheet.crossGameItemsEnabled"
                                              @change="refreshItems();store()"/>
 
+                            <checkbox-with-label id="ignore-item-stock-checkbox"
+                                                 class="mt-2"
+                                                 :label="$t('ignore-item-stock-large-party')"
+                                                 v-model:checked="sheet.ignoreItemStock"
+                                                 @change="store()"/>
+
                             <template v-if="sheet.crossGameItemsEnabled">
                                 <ul v-if="currentGame !== 'fh'">
                                     <template v-for="code in Object.keys(sheet.crossGameItems)">
@@ -146,7 +152,7 @@
                         <span class="lg:hidden">
                             <webp :src="row.use" class="hidden sm:inline-block mr-2" width="20"/>
                             <span class="inline-block mr-2">
-                                {{ row.count - itemAvailability.uses(row.id) }}/{{ row.count }}
+                                {{ Math.max(0, row.count - itemAvailability.uses(row.id)) }}/{{ row.count }}
                             </span>
                             <add-links-and-icons v-if="row.cost && isNaN(row.cost)" :text="getResourceCost(row.cost).replaceAll('<br>', ' ')" class="resources inline-block md:hidden"/>
                             <span v-else class="inline-block md:hidden">{{ isNaN(row.cost) ? '-' : (row.cost + costModifier) }}</span>
@@ -160,7 +166,7 @@
                     </span>
                 </template>
                 <template #availability="{value, row}">
-                    {{ row.count - itemAvailability.uses(row.id) }} / {{ row.count }}
+                    {{ Math.max(0, row.count - itemAvailability.uses(row.id)) }} / {{ row.count }}
                 </template>
                 <template #desc="{value, row}">
                     <p v-if="row.backDesc">{{ $t('Front') }}:</p>
