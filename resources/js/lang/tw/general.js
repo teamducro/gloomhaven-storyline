@@ -431,7 +431,7 @@ export default {
     "Owned": "已擁有",
     "Ignore item stock": "忽略道具庫存",
     "ignore-item-stock-large-party": "角色超過 4 名的隊伍忽略道具庫存",
-    "item-sold-out-large-party": "已售罄。角色超過 4 名嗎？",
+    "item-sold-out-large-party": "已售完。角色超過 4 名嗎？",
     "Sticker": "貼紙",
     "State": "狀態",
     "Name": "名稱",

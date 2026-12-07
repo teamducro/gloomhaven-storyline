@@ -431,7 +431,7 @@ export default {
     "Owned": "Possédés",
     "Ignore item stock": "Ignorer le stock d'objets",
     "ignore-item-stock-large-party": "Ignorer le stock d'objets pour les compagnies de plus de 4 personnages",
-    "item-sold-out-large-party": "Épuisé. Plus de 4 personnages ?",
+    "item-sold-out-large-party": "Épuisé. Plus de 4 personnages ?",
     "Sticker": "Autocollant",
     "State": "État",
     "Name": "Nom",
