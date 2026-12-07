@@ -62,16 +62,12 @@
             </div>
 
             <!-- Games are made for up to 4 characters, so the item stock runs out for larger parties. -->
-            <div v-if="!owns && isOutOfStock && characters.count() > 4 && !appData.read_only"
-                 class="sold-out-hint mt-4 p-3 rounded-sm bg-black2-25 text-sm">
+            <div v-if="!owns && isOutOfStock && characters.count() > 4 && !appData.read_only" class="sold-out-hint mt-4 text-sm">
                 <p>{{ $t('item-sold-out-large-party') }}</p>
-                <div class="flex flex-wrap items-center gap-4 mt-2">
-                    <button type="button" class="ignore-item-stock mdc-button mdc-button--raised" @click="ignoreStock">
-                        <span class="mdc-button__ripple"></span>
-                        <span class="mdc-button__label">{{ $t('Ignore item stock') }}</span>
-                    </button>
-                    <router-link to="/items" class="link" @click="$emit('close')">{{ $t('Item settings') }}</router-link>
-                </div>
+                <button type="button" class="ignore-item-stock mt-2 mdc-button origin-left transform scale-90 mdc-button--raised" @click="ignoreStock">
+                    <span class="mdc-button__ripple"></span>
+                    <span class="mdc-button__label">{{ $t('Ignore item stock') }}</span>
+                </button>
             </div>
         </div>
     </div>
@@ -85,7 +81,7 @@ import SheetCalculations from "../../services/SheetCalculations";
 import SheetRepository from "../../repositories/SheetRepository";
 
 export default {
-    emits: ['change', 'close'],
+    emits: ['change'],
     inject: ['appData'],
     mixins: [SheetCalculations],
     props: {

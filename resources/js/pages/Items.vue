@@ -49,10 +49,9 @@
 
                             <checkbox-with-label id="ignore-item-stock-checkbox"
                                                  class="mt-2"
-                                                 :label="$t('Ignore item stock')"
+                                                 :label="$t('ignore-item-stock-large-party')"
                                                  v-model:checked="sheet.ignoreItemStock"
                                                  @change="store()"/>
-                            <p class="ml-10 mb-2 text-sm">{{ $t('ignore-item-stock-help') }}</p>
 
                             <template v-if="sheet.crossGameItemsEnabled">
                                 <ul v-if="currentGame !== 'fh'">

@@ -40,7 +40,7 @@
                         </p>
                     </div>
 
-                    <buy-item ref="buy-item" :item="item" class="max-sm:col-span-2" @close="close"/>
+                    <buy-item ref="buy-item" :item="item" class="max-sm:col-span-2"/>
                 </div>
             </template>
         </modal>
