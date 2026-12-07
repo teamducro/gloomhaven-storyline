@@ -36,7 +36,7 @@
         <section v-for="chapter in shownChapters" :key="chapter.key" class="chapter mb-8">
             <h2 class="font-title text-lg mb-2 border-b border-white2-25">
                 {{ chapter.title }}
-                <span v-if="chapter.date" class="text-sm text-white2-50 ml-2">{{ formatDay(chapter.date) }}</span>
+                <span v-if="chapter.date && !chapter.entry?.baseline" class="text-sm text-white2-50 ml-2">{{ formatDay(chapter.date) }}</span>
             </h2>
             <diary-line v-for="entry in chapter.entries" :key="entry.id" :entry="entry"
                         :changes="visibleChanges(entry)" :show-note="!hidden.includes('notes')" :targets="targets"/>

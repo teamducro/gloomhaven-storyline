@@ -136,12 +136,13 @@ describe('Story summaries', () => {
         cy.visit('/tracker/#/diary');
         cy.reload();
 
-        // When scenario 1 gets its own chapter on 1 September
-        cy.get('[data-test=diary-line] > button').first().click();
-        cy.contains('[data-test=diary-edit-lines] li', 'Black Barrow').within(() => {
-            cy.get('input[type=date]').type('2026-09-01');
-            cy.contains('button', 'Own chapter').click();
-        });
+        // When the baseline is opened for editing and scenario 1 gets its own chapter on 1 September
+        cy.get('[data-test=diary-line] [aria-haspopup]').first().click();
+        cy.get('[data-test=diary-baseline-edit]').click();
+        cy.get('[data-test=diary-edit-lines] li').should('have.length', 6);
+        cy.get('[data-test=diary-edit-lines] a, [data-test=diary-edit-lines] button.complete').should('not.exist');
+        cy.contains('[data-test=diary-edit-lines] li', 'Looted treasure 7').find('[data-test=diary-move]').should('not.exist');
+        cy.contains('[data-test=diary-edit-lines] li', 'Black Barrow').find('[data-test=diary-split] input').type('2026-09-01').blur();
 
         // Then its completion, treasure and achievement are in that chapter and no longer in the baseline
         cy.contains('#diary .chapter', 'Scenario #1 Black Barrow').within(() => {
@@ -154,15 +155,17 @@ describe('Story summaries', () => {
         ]));
 
         // When the prosperity line is moved to scenario 1's chapter
-        cy.contains('#diary .chapter', 'The campaign so far').find('[data-test=diary-line] > button').click();
-        cy.contains('[data-test=diary-edit-lines] li', 'Prosperity').find('[data-test=diary-move]')
+        cy.contains('#diary .chapter', 'The campaign so far').find('[aria-haspopup]').click();
+        cy.get('[data-test=diary-baseline-edit]').click();
+        cy.contains('[data-test=diary-edit-lines] li', 'Prosperity').find('[data-test=diary-move] select')
             .select('Scenario #1 Black Barrow (' + new Date(2026, 8, 1).toLocaleDateString() + ')');
 
         // Then it is in that chapter
         cy.contains('#diary .chapter', 'Scenario #1 Black Barrow').should('contain.text', 'Prosperity checkmarks: 1');
 
-        // When that chapter is deleted
+        // When that chapter is deleted (First Steps only comes from scenario 1, so it can't move)
         cy.contains('#diary .chapter', 'Scenario #1 Black Barrow').find('[data-test=diary-line] > button').click();
+        cy.contains('[data-test=diary-edit-lines] li', 'First Steps').find('[data-test=diary-move]').should('not.exist');
         cy.get('[data-test=diary-delete]').click();
         cy.get('.mdc-dialog--open [data-mdc-dialog-action=yes]').click();
 

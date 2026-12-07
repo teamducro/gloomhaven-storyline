@@ -207,6 +207,15 @@ export default class Diary {
         this.changed();
     }
 
+    // The scenarios that award an achievement on completion, by a choice or with a treasure.
+    achievementSources(id) {
+        return (app.scenarios?.all() || []).filter(scenario => [
+            ...scenario._achievements_awarded.all(),
+            ...scenario.achievements_awarded_by_choice.flatten().all(),
+            ...Object.values(scenario.achievements_from_treasures.all()).flat(),
+        ].includes(id)).map(scenario => String(scenario.id));
+    }
+
     baseline(game) {
         const id = 'baseline-' + game;
 

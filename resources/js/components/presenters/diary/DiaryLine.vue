@@ -1,51 +1,62 @@
 <template>
     <article class="diary-line flex gap-3 py-2 border-b border-gray-600" data-test="diary-line">
-        <button type="button" class="text-sm text-white2-50 whitespace-nowrap text-left w-24 shrink-0"
+        <!-- The baseline has no moment of its own: it opens from its edit button -->
+        <span v-if="entry.baseline" class="w-24 shrink-0"></span>
+        <button v-else type="button" class="text-sm text-white2-50 whitespace-nowrap text-left w-24 shrink-0"
                 :class="{'cursor-default': appData.read_only, 'hover:text-white': !appData.read_only}"
                 :disabled="appData.read_only" :title="appData.read_only ? null : $t(entry.note || entry.text ? 'diary.edit-note' : 'diary.add-note')" @click="edit">
             {{ formatTime(entry.date) }}
         </button>
 
         <div class="flex-1 min-w-0">
-            <p v-if="entry.text" class="whitespace-pre-line" data-test="diary-text">{{ entry.text }}</p>
-            <template v-else-if="entry.baseline">
-                <collapse>
+            <template v-if="!editing">
+                <p v-if="entry.text" class="whitespace-pre-line" data-test="diary-text">{{ entry.text }}</p>
+                <collapse v-else-if="entry.baseline">
                     <template #trigger>
                         <span class="font-bold">{{ $t('diary.baseline-text') }} ({{ changes.length }})</span>
                     </template>
                     <ul class="mt-1 text-sm">
                         <li v-for="(change, index) in changes" :key="index"><change-text v-bind="describe(change)"/></li>
                     </ul>
+                    <button v-if="!appData.read_only" type="button" class="mdc-button mt-1" data-test="diary-baseline-edit" @click="edit">
+                        <span class="mdc-button__ripple"></span>
+                        <span class="mdc-button__label">{{ $t('diary.edit') }}</span>
+                    </button>
                 </collapse>
+                <template v-else>
+                    <p v-if="changes.length" class="font-bold"><change-text v-bind="describe(changes[0])"/></p>
+                    <ul v-if="changes.length > 1" class="text-sm text-white2-75">
+                        <li v-for="(change, index) in changes.slice(1)" :key="index"><change-text v-bind="describe(change)"/></li>
+                    </ul>
+                </template>
+                <p v-if="entry.note && showNote" class="italic mt-1 whitespace-pre-line" data-test="diary-note">{{ entry.note }}</p>
             </template>
-            <template v-else>
-                <p v-if="changes.length" class="font-bold"><change-text v-bind="describe(changes[0])"/></p>
-                <ul v-if="changes.length > 1" class="text-sm text-white2-75">
-                    <li v-for="(change, index) in changes.slice(1)" :key="index"><change-text v-bind="describe(change)"/></li>
-                </ul>
-            </template>
-            <p v-if="entry.note && showNote && !editing" class="italic mt-1 whitespace-pre-line" data-test="diary-note">{{ entry.note }}</p>
 
-            <form v-if="editing" class="mt-2" data-test="diary-edit" @submit.prevent="save">
-                <label class="block text-sm mb-1">
+            <form v-else data-test="diary-edit" @submit.prevent="save">
+                <label v-if="!entry.baseline" class="block text-sm mb-1">
                     {{ $t('diary.date') }}
-                    <input v-model="date" type="datetime-local" class="p-1 rounded bg-black2-25 ml-2">
+                    <input v-model="date" type="date" required class="p-1 rounded bg-black2-25 ml-2 cursor-pointer" @click="showPicker">
                 </label>
-                <ul v-if="entry.changes.length && targets.length" class="text-sm my-2" data-test="diary-edit-lines">
-                    <li v-for="(change, index) in entry.changes" :key="index" class="flex flex-wrap items-center gap-2 py-1 border-b border-gray-700">
-                        <change-text class="flex-1 min-w-40" v-bind="describe(change)"/>
-                        <span v-if="entry.baseline && isCompletion(change)" class="flex items-center gap-1" data-test="diary-split">
-                            <input type="date" class="p-1 rounded bg-black2-25" :aria-label="$t('diary.date')">
-                            <button type="button" class="mdc-button" @click="split(change, $event.currentTarget.previousElementSibling.value)">
-                                <span class="mdc-button__ripple"></span>
-                                <span class="mdc-button__label">{{ $t('diary.split') }}</span>
-                            </button>
-                        </span>
-                        <select class="p-1 rounded bg-black2-25 max-w-48" data-test="diary-move" @change="move(change, $event.target.value)">
-                            <option value="" selected disabled>{{ $t('diary.move') }}</option>
-                            <option v-for="target in targets.filter(target => target.entry.id !== entry.id)" :key="target.entry.id"
-                                    :value="target.entry.id">{{ target.title }}</option>
-                        </select>
+                <!-- Plain text while editing: a click here edits, it doesn't open the scenario or item -->
+                <ul v-if="entry.changes.length" class="text-sm mb-2" data-test="diary-edit-lines">
+                    <li v-for="(change, index) in entry.changes" :key="index" class="flex flex-wrap items-center gap-x-4 gap-y-1 py-1 border-b border-gray-700">
+                        <span class="flex-1 min-w-40"><change-text :text="describe(change).text" :links="[]"/></span>
+                        <label v-if="entry.baseline && isCompletion(change)" class="flex items-center gap-2" data-test="diary-split">
+                            {{ $t('diary.split') }}
+                            <input type="date" class="p-1 rounded bg-black2-25 cursor-pointer" @click="showPicker"
+                                   @change="split(change, $event.target.value)">
+                        </label>
+                        <div v-else-if="targetsFor(change).length" class="relative border-b border-white2-25 w-56 max-w-full" data-test="diary-move">
+                            <select class="block w-full h-full bg-transparent absolute inset-0 opacity-0 cursor-pointer"
+                                    :aria-label="$t('diary.move')" @change="move(change, $event.target.value)">
+                                <option value="" selected disabled>{{ $t('diary.move') }}</option>
+                                <option v-for="target in targetsFor(change)" :key="target.entry.id" :value="target.entry.id">{{ target.title }}</option>
+                            </select>
+                            <span class="flex items-center text-white2-75">
+                                {{ $t('diary.move') }}
+                                <span class="ml-auto material-icons">keyboard_arrow_down</span>
+                            </span>
+                        </div>
                     </li>
                 </ul>
                 <textarea v-model="text" rows="2" class="w-full p-2 rounded bg-black2-25"
@@ -132,14 +143,15 @@ export default {
     },
     methods: {
         edit() {
-            this.date = this.initialDate = dayjs(this.entry.date).format('YYYY-MM-DDTHH:mm');
+            this.date = this.initialDate = dayjs(this.entry.date).format('YYYY-MM-DD');
             this.text = this.entry.text ?? this.entry.note ?? '';
             this.editing = true;
         },
         save() {
-            // The field holds minutes only: keep the exact time unless the date was changed.
+            // The field holds the day only: keep the time of day.
             if (this.date !== this.initialDate) {
-                this.entry.date = dayjs(this.date).valueOf() || this.entry.date;
+                const time = dayjs(this.entry.date);
+                this.entry.date = dayjs(this.date).hour(time.hour()).minute(time.minute()).valueOf() || this.entry.date;
             }
             // A custom note is its text; any other entry gets a note beside its changes.
             if (this.entry.text) {
@@ -151,8 +163,30 @@ export default {
             app.diary.update(this.entry);
         },
         isCompletion,
+        // Open the calendar on a click anywhere in the field, not only on its icon.
+        showPicker(event) {
+            try {
+                event.target.showPicker();
+            } catch {
+                // Not supported, or not from a real click: the field still takes typing.
+            }
+        },
+        // Scenario lines stay with their scenario; an achievement only goes to a scenario that awards it, or anywhere when none does.
+        targetsFor(change) {
+            if (app.diary.category(change) === 'scenarios') {
+                return [];
+            }
+            const sources = change.t === 'achievement' ? app.diary.achievementSources(change.s) : [];
+            if (sources.length === 1) {
+                return [];
+            }
+
+            return this.targets.filter(target => target.entry.id !== this.entry.id
+                && (!sources.length || target.entry.baseline || target.entry.changes.some(other => isCompletion(other) && sources.includes(String(other.s)))));
+        },
         split(change, day) {
-            if (!day) {
+            // Typing a year fires a change for 0002, 0020, 0202 before 2026.
+            if (!day || dayjs(day).year() < 2000) {
                 return;
             }
             this.editing = false;
