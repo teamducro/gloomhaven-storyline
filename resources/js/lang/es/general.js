@@ -429,7 +429,7 @@ export default {
     "Removed from game": "Retirado de la partida",
     "Restore": "Restaurar",
     "Owned": "En posesión",
-    "Ignore item stock": "Ignorar existencias de objetos",
+    "Ignore item stock": "Ignorar existencias",
     "ignore-item-stock-large-party": "Ignorar existencias de objetos para grupos de más de 4 personajes",
     "item-sold-out-large-party": "Agotado. ¿Más de 4 personajes?",
     "Sticker": "Pegatina",
