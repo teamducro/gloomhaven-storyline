@@ -409,6 +409,8 @@ export default {
     "snowthistle": "雪薊",
     "unfettered": "無拘者",
     "random-item-treasure": "隨機道具",
+    "random-blueprint": "Draw random blueprint",
+    "random-item": "Draw random item",
     "2 Herbs": "2 份草藥",
     "3 Herbs": "3 份草藥",
     "gh": "幽港迷城",

@@ -409,6 +409,8 @@ export default {
     "snowthistle": "Snowthistle",
     "unfettered": "Láncolatlanok",
     "random-item-treasure": "Véletlenszerű felszerelés",
+    "random-blueprint": "Draw random blueprint",
+    "random-item": "Draw random item",
     "2 Herbs": "2 gyógynövény",
     "3 Herbs": "3 gyógynövény",
     "gh": "Homályrév",

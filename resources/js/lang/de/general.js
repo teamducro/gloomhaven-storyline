@@ -409,6 +409,8 @@ export default {
     "snowthistle": "Schneedistel",
     "unfettered": "Entfesselte",
     "random-item-treasure": "Zufälliger Gegenstand",
+    "random-blueprint": "Draw random blueprint",
+    "random-item": "Draw random item",
     "2 Herbs": "2 Kräuter",
     "3 Herbs": "3 Kräuter",
     "gh": "Gloomhaven",

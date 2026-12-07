@@ -409,6 +409,8 @@ export default {
     "snowthistle": "Cardo-da-neve",
     "unfettered": "Desacorrentados",
     "random-item-treasure": "Item aleatório",
+    "random-blueprint": "Draw random blueprint",
+    "random-item": "Draw random item",
     "2 Herbs": "2 Ervas",
     "3 Herbs": "3 Ervas",
     "gh": "Gloomhaven",

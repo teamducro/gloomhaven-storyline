@@ -409,6 +409,8 @@ export default {
     "snowthistle": "Снежный чертополох",
     "unfettered": "Освобождённые",
     "random-item-treasure": "Случайный предмет",
+    "random-blueprint": "Draw random blueprint",
+    "random-item": "Draw random item",
     "2 Herbs": "2 травы",
     "3 Herbs": "3 травы",
     "gh": "Мрачная гавань",

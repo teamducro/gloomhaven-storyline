@@ -409,6 +409,8 @@ export default {
     "snowthistle": "눈엉겅퀴",
     "unfettered": "자율객체",
     "random-item-treasure": "무작위 아이템",
+    "random-blueprint": "Draw random blueprint",
+    "random-item": "Draw random item",
     "2 Herbs": "약초 2개",
     "3 Herbs": "약초 3개",
     "gh": "글룸헤이븐",

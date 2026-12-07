@@ -21554,6 +21554,7 @@
             "last": 19
         },
         "itemDesigns": {
+            "random": {"blueprint": [[51, 65]], "item": [[168, 192]]},
             "ids": [
                 24,
                 27,

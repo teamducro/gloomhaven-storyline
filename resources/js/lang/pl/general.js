@@ -409,6 +409,8 @@ export default {
     "snowthistle": "Śnieżny oset",
     "unfettered": "Nieposkromieni",
     "random-item-treasure": "Losowy przedmiot",
+    "random-blueprint": "Draw random blueprint",
+    "random-item": "Draw random item",
     "2 Herbs": "2 zioła",
     "3 Herbs": "3 zioła",
     "gh": "Gloomhaven",

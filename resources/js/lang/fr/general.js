@@ -409,6 +409,8 @@ export default {
     "snowthistle": "Chardoneige",
     "unfettered": "Émancipés",
     "random-item-treasure": "Objet aléatoire",
+    "random-blueprint": "Draw random blueprint",
+    "random-item": "Draw random item",
     "2 Herbs": "2 plantes",
     "3 Herbs": "3 plantes",
     "gh": "Gloomhaven",
