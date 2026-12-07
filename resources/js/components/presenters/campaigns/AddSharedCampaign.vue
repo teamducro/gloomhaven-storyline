@@ -89,7 +89,7 @@ export default {
                 return this.selectCampaign(response.data, isShared);
             }).catch(e => {
                 this.sending = false;
-                this.errors = e.response
+                this.errors = e.response?.data?.message
                     ? {...e.response.data, message: 'Please request a new code. ' + e.response.data.message}
                     : {message: this.$t('reload-campaign-failed')};
                 this.codeField.focus();
