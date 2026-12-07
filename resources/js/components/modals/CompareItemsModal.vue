@@ -10,7 +10,7 @@
                               :clear-on-select="true"
                               :auto-disable="false"
                               :filter-closure="filterClosure"
-                              width="w-auto"
+                              width="w-max"
                               class="mb-4"
                               @change="add"
                               @remove="remove">
@@ -46,7 +46,6 @@ export default {
     mixins: [Slugify],
     data() {
         return {
-            max: 10,
             items: {},
             selected: [],
         }
@@ -65,7 +64,7 @@ export default {
                 || Helpers.sanitize(this.$t(this.items[id].name)).includes(query);
         },
         add(id) {
-            if (this.selected.length < this.max) {
+            if (this.selected.length < 10) {
                 this.selected.push(id);
             }
         },
@@ -90,8 +89,7 @@ export default {
 .mdc-dialog.compare-items-modal .dropdown {
     max-height: 18rem;
     overflow-y: auto;
-    // Wider than the field so names don't clip (overrides Dropdown's inline width); 80px is the dialog margin and padding.
-    width: max-content !important;
+    // 80px is the dialog margin and padding.
     max-width: calc(100vw - 80px);
 }
 </style>

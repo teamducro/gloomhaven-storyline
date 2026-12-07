@@ -367,7 +367,6 @@ describe('Items', () => {
 
         // When two items are picked in the compare modal
         cy.get('#compare-items').click();
-        cy.get('input[name="compare-item-search"]').click();
         cy.get('input[name="compare-item-search"]').type('boots');
         cy.get('.compare-items-modal li').contains('Boots of Striding').click();
         cy.get('.compare-items-modal li').contains('Winged Shoes').click();
