@@ -41,7 +41,7 @@
                                         :disabled="!ids.length"
                                         class="mdc-button mdc-button--raised">
                                     <span class="mdc-button__ripple"></span>
-                                    <i class="material-icons mdc-button__icon">launch</i>
+                                    <i class="material-icons mdc-button__icon">casino</i>
                                     <span class="mdc-button__label">{{ $t('random-' + type) }} ({{ ids.length }})</span>
                                 </button>
                             </li>
