@@ -197,16 +197,14 @@ export default {
         "not-allowed": "Vous n'êtes pas le propriétaire de cette campagne, vous ne pouvez pas la partager avec d'autres.",
         "failed": "Impossible de mettre à jour le lien de partage, réessayez plus tard.",
         "1": "Partagez ce lien avec les membres de votre compagnie pour leur donner accès à cette campagne et activer la synchronisation de la progression sur tous vos appareils !",
-        "2": "Le lien fonctionne tant que la licence de la campagne est valide, y compris en navigation privée. Réinitialiser un lien ou supprimer le lien en lecture seule le désactive et déconnecte tous ceux qui l'ont utilisé pour rejoindre la campagne.",
+        "2": "Le lien fonctionne tant que la licence de la campagne est valide, y compris en navigation privée. Réinitialiser un lien le désactive et déconnecte tous ceux qui l'ont utilisé pour rejoindre la campagne.",
         "reset-confirm": "Réinitialiser ce lien ? L'ancien lien ne fonctionnera plus et tous ceux qui l'ont utilisé pour rejoindre la campagne seront déconnectés.",
-        "remove-read-only": "Supprimer le lien en lecture seule",
-        "remove-read-only-confirm": "Supprimer le lien en lecture seule ? Il ne fonctionnera plus et tous ceux qui l'ont utilisé pour rejoindre la campagne seront déconnectés.",
         "edit-title": "Lien pour rejoindre et modifier",
         "read-only-title": "Lien en lecture seule",
         "copy": "Copier",
         "reset": "Réinitialiser le lien",
         "reset-done": "Lien réinitialisé, partagez le nouveau lien avec les membres de votre compagnie.",
-        "create-read-only": "Créer aussi un lien en lecture seule",
+        "read-only": "Lecture seule",
         "share-description": "Rejoignez ma campagne"
     },
     "campaign page": {

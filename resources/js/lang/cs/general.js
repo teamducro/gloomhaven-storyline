@@ -197,16 +197,14 @@ export default {
         "not-allowed": "Nejste vlastníkem této kampaně, nemůžete ji sdílet s ostatními.",
         "failed": "Odkaz ke sdílení se nepodařilo aktualizovat, zkuste to později.",
         "1": "Sdílejte tento odkaz se členy své družiny, aby získali přístup k této kampani, a zapněte synchronizaci postupu na všech svých zařízeních!",
-        "2": "Odkaz funguje, dokud platí licence kampaně, i v anonymních oknech. Obnovení odkazu nebo odebrání odkazu jen pro čtení ho zruší a odhlásí všechny, kdo se jím připojili.",
+        "2": "Odkaz funguje, dokud platí licence kampaně, i v anonymních oknech. Obnovení odkazu ho zruší a odhlásí všechny, kdo se jím připojili.",
         "reset-confirm": "Obnovit tento odkaz? Starý odkaz přestane fungovat a všichni, kdo se jím připojili, budou odhlášeni.",
-        "remove-read-only": "Odebrat odkaz jen pro čtení",
-        "remove-read-only-confirm": "Odebrat odkaz jen pro čtení? Přestane fungovat a všichni, kdo se jím připojili, budou odhlášeni.",
         "edit-title": "Odkaz pro připojení a úpravy",
         "read-only-title": "Odkaz jen pro čtení",
         "copy": "Kopírovat",
         "reset": "Obnovit odkaz",
         "reset-done": "Odkaz byl obnoven, sdílejte nový odkaz se členy své družiny.",
-        "create-read-only": "Vytvořit také odkaz jen pro čtení",
+        "read-only": "Jen pro čtení",
         "share-description": "Připoj se k mé kampani"
     },
     "campaign page": {

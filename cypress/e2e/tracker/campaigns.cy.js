@@ -587,81 +587,83 @@ describe('Campaigns', () => {
                 cy.get('.mdc-dialog--open .share-link-url').should('have.value', Cypress.config('baseUrl') + '/tracker/?join=' + editLink.token + '#/campaigns');
             });
 
-            it('It keeps the read-only link and shows a toast when deleting fails', () => {
-                // Given the server refuses the deletion
-                cy.intercept('DELETE', '**/stories/7/links/2', {statusCode: 500}).as('remove');
+            const editUrl = () => Cypress.config('baseUrl') + '/tracker/?join=' + editLink.token + '#/campaigns';
+            const readOnlyUrl = () => Cypress.config('baseUrl') + '/tracker/?join=' + readOnlyLink.token + '#/campaigns';
+
+            // Fails the test on any DELETE, as unticking must keep the read-only link
+            function failOnDelete() {
+                cy.intercept('DELETE', '**/stories/7/links/*', req => {
+                    throw new Error('Unexpected DELETE ' + req.url);
+                });
+            }
+
+            it('It shows the edit link when a read-only link already exists', () => {
+                // Given the share modal for a campaign with both links
+                failOnDelete();
+
+                // When the owner opens it
                 openShareModal([editLink, readOnlyLink]);
 
-                // When the owner unticks the read-only link and confirms
-                cy.get('.mdc-dialog--open #read-only').uncheck({force: true});
-                cy.contains('.mdc-dialog--open button', 'Confirm').click();
-
-                // Then a toast says so and the read-only link stays
-                cy.wait('@remove');
-                cy.get('.toast').contains('Could not update the share link, try again later.');
-                cy.get('.mdc-dialog--open .share-link').should('have.length', 2);
+                // Then only the edit link is shown and the box is unticked
+                cy.get('.mdc-dialog--open .share-link').should('have.length', 1);
+                cy.get('.mdc-dialog--open .share-link[data-read-only=false] .share-link-url').should('have.value', editUrl());
+                cy.get('.mdc-dialog--open #read-only').should('not.be.checked');
             });
 
-            it('It creates and deletes a read-only link', () => {
+            it('It creates the read-only link once and keeps it when unticked', () => {
                 // Given the share modal with only an edit link
+                let creates = 0;
                 cy.intercept('POST', '**/stories/7/links', (req) => {
+                    creates++;
                     expect(req.body).to.deep.equal({read_only: true});
                     req.reply({body: {data: readOnlyLink}});
                 }).as('create');
-                cy.intercept('DELETE', '**/stories/7/links/2', {statusCode: 204, body: ''}).as('remove');
+                failOnDelete();
                 openShareModal([editLink]);
 
                 // When the owner ticks the box
                 cy.get('.mdc-dialog--open #read-only').check({force: true});
 
-                // Then the read-only link is shown
+                // Then only the read-only link is shown, with the share icons and without a second copy icon
                 cy.wait('@create');
-                cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url')
-                    .should('have.value', Cypress.config('baseUrl') + '/tracker/?join=' + readOnlyLink.token + '#/campaigns');
-
-                // And both links offer the share icons without a second copy icon
-                cy.get('.mdc-dialog--open .share-link').each(link => {
-                    cy.wrap(link).find('img[alt]').not('.qr-code')
-                        .then(icons => [...icons].map(icon => icon.alt))
-                        .should('deep.equal', ['whatsapp', 'email', 'messages']);
-                });
-                cy.get('.mdc-dialog--open .share-link[data-read-only=true] a[href^="sms:"]')
-                    .should('have.attr', 'href', 'sms:&body=' + encodeURIComponent('Join my campaign') + '%0A' + encodeURIComponent(Cypress.config('baseUrl') + '/tracker/?join=' + readOnlyLink.token + '#/campaigns'));
+                cy.get('.mdc-dialog--open .share-link').should('have.length', 1);
+                cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url').should('have.value', readOnlyUrl());
+                cy.get('.mdc-dialog--open .share-link[data-read-only=true] .qr-code').should('have.attr', 'src').and('match', /^data:image\/png;base64,/);
+                cy.get('.mdc-dialog--open .share-link img[alt]').not('.qr-code')
+                    .then(icons => [...icons].map(icon => icon.alt))
+                    .should('deep.equal', ['whatsapp', 'email', 'messages']);
+                cy.get('.mdc-dialog--open .share-link a[href^="sms:"]')
+                    .should('have.attr', 'href', 'sms:&body=' + encodeURIComponent('Join my campaign') + '%0A' + encodeURIComponent(readOnlyUrl()));
 
                 // When the owner unticks it
                 cy.get('.mdc-dialog--open #read-only').uncheck({force: true});
-                cy.contains('.mdc-dialog--open', 'Remove the read-only link?');
-                cy.contains('.mdc-dialog--open button', 'Confirm').click();
 
-                // Then it is deleted
-                cy.wait('@remove');
+                // Then the edit link is shown again
                 cy.get('.mdc-dialog--open .share-link').should('have.length', 1);
+                cy.get('.mdc-dialog--open .share-link[data-read-only=false] .share-link-url').should('have.value', editUrl());
+
+                // When the owner ticks it again
+                cy.get('.mdc-dialog--open #read-only').check({force: true});
+
+                // Then the existing read-only link is shown without creating another one
+                cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url').should('have.value', readOnlyUrl());
+                cy.then(() => expect(creates).to.equal(1));
             });
 
-            it('It keeps the links when the confirmation is cancelled', () => {
-                // Given the share modal with both links
-                let requests = 0;
-                cy.intercept('POST', '**/stories/7/links/*/reset', req => {
-                    requests++;
-                    req.reply({statusCode: 500});
-                });
-                cy.intercept('DELETE', '**/stories/7/links/2', req => {
-                    requests++;
-                    req.reply({statusCode: 204, body: ''});
-                });
+            it('It resets the read-only link that is shown', () => {
+                // Given the share modal with the read-only link shown
+                cy.intercept('POST', '**/stories/7/links/2/reset', {body: {data: {...readOnlyLink, token: 'NewRead0123456789abcdefghijklm'}}}).as('reset');
                 openShareModal([editLink, readOnlyLink]);
+                cy.get('.mdc-dialog--open #read-only').check({force: true});
 
-                // When the owner cancels both confirmations
-                cy.get('.mdc-dialog--open .share-link-reset').first().click();
-                cy.contains('.mdc-dialog--open button', 'Cancel').click();
-                cy.get('.mdc-dialog--open #read-only').uncheck({force: true});
-                cy.contains('.mdc-dialog--open', 'Remove the read-only link?');
-                cy.contains('.mdc-dialog--open button', 'Cancel').click();
+                // When the owner resets it and confirms
+                cy.get('.mdc-dialog--open .share-link-reset').click();
+                cy.contains('.mdc-dialog--open button', 'Confirm').click();
 
-                // Then nothing was sent and the read-only link is still ticked
-                cy.get('.mdc-dialog--open #read-only').should('be.checked');
-                cy.get('.mdc-dialog--open .share-link').should('have.length', 2);
-                cy.then(() => expect(requests).to.equal(0));
+                // Then the read-only link has the new token
+                cy.wait('@reset');
+                cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url')
+                    .should('have.value', Cypress.config('baseUrl') + '/tracker/?join=NewRead0123456789abcdefghijklm#/campaigns');
             });
 
             it('It unticks read-only again when creating it fails', () => {
@@ -673,9 +675,10 @@ describe('Campaigns', () => {
                 cy.get('.mdc-dialog--open #read-only').check({force: true});
                 cy.wait('@create');
 
-                // Then a toast says so and the box is unticked again
+                // Then a toast says so, the box is unticked again and the edit link is shown
                 cy.get('.toast').contains('Could not update the share link, try again later.');
                 cy.get('.mdc-dialog--open #read-only').should('not.be.checked');
+                cy.get('.mdc-dialog--open .share-link[data-read-only=false] .share-link-url').should('have.value', editUrl());
             });
         });
     });

@@ -197,16 +197,14 @@ export default {
         "not-allowed": "Non sei il proprietario di questa campagna, non puoi condividerla con altri.",
         "failed": "Impossibile aggiornare il link di condivisione, riprova più tardi.",
         "1": "Condividi questo link con i membri del tuo gruppo per dare loro accesso a questa campagna e attivare la sincronizzazione dei progressi su tutti i tuoi dispositivi!",
-        "2": "Il link funziona finché la licenza della campagna è attiva, anche nelle finestre private. Reimpostare un link o rimuovere il link di sola lettura lo disattiva e disconnette tutti quelli che si sono uniti con esso.",
+        "2": "Il link funziona finché la licenza della campagna è attiva, anche nelle finestre private. Reimpostare un link lo disattiva e disconnette tutti quelli che si sono uniti con esso.",
         "reset-confirm": "Reimpostare questo link? Il vecchio link smette di funzionare e tutti quelli che si sono uniti con esso vengono disconnessi.",
-        "remove-read-only": "Rimuovi link di sola lettura",
-        "remove-read-only-confirm": "Rimuovere il link di sola lettura? Smette di funzionare e tutti quelli che si sono uniti con esso vengono disconnessi.",
         "edit-title": "Link per unirsi e modificare",
         "read-only-title": "Link di sola lettura",
         "copy": "Copia",
         "reset": "Reimposta link",
         "reset-done": "Link reimpostato, condividi il nuovo link con i membri del tuo gruppo.",
-        "create-read-only": "Crea anche un link di sola lettura",
+        "read-only": "Sola lettura",
         "share-description": "Unisciti alla mia campagna"
     },
     "campaign page": {

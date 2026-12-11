@@ -197,16 +197,14 @@ export default {
         "not-allowed": "Ennek a kampánynak nem te vagy a tulajdonosa, nem tudod másokkal megosztani.",
         "failed": "Nem sikerült frissíteni a megosztási hivatkozást, próbáld újra később.",
         "1": "Oszd meg ezt a hivatkozást a csapattársaiddal, hogy hozzáférjenek ehhez a kampányhoz, és az előrehaladás minden eszközödön szinkronizálódjon!",
-        "2": "A hivatkozás addig működik, amíg a kampány licence érvényes, privát ablakokban is. A hivatkozás visszaállítása vagy a csak olvasható hivatkozás eltávolítása megszünteti azt, és kijelentkezteti mindenkit, aki ezzel csatlakozott.",
+        "2": "A hivatkozás addig működik, amíg a kampány licence érvényes, privát ablakokban is. A hivatkozás visszaállítása megszünteti azt, és kijelentkezteti mindenkit, aki ezzel csatlakozott.",
         "reset-confirm": "Visszaállítod ezt a hivatkozást? A régi hivatkozás nem fog működni, és mindenki kijelentkezik, aki ezzel csatlakozott.",
-        "remove-read-only": "Csak olvasható hivatkozás eltávolítása",
-        "remove-read-only-confirm": "Eltávolítod a csak olvasható hivatkozást? Nem fog működni, és mindenki kijelentkezik, aki ezzel csatlakozott.",
         "edit-title": "Hivatkozás csatlakozáshoz és szerkesztéshez",
         "read-only-title": "Csak olvasható hivatkozás",
         "copy": "Másolás",
         "reset": "Hivatkozás visszaállítása",
         "reset-done": "A hivatkozás visszaállítva, oszd meg az újat a csapattársaiddal.",
-        "create-read-only": "Csak olvasható hivatkozás létrehozása is",
+        "read-only": "Csak olvasható",
         "share-description": "Csatlakozz a kampányomhoz"
     },
     "campaign page": {

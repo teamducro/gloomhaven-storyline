@@ -8,29 +8,29 @@
                 <p>{{ $t('share-campaign-link.1') }}</p>
                 <p class="mt-2 text-sm">{{ $t('share-campaign-link.2') }}</p>
 
-                <div v-for="link in links" :key="link.id" class="share-link my-6" :data-read-only="link.read_only">
+                <div v-if="shownLink" :key="shownLink.id" class="share-link my-6" :data-read-only="shownLink.read_only">
                     <h3 class="font-bold">
-                        {{ link.read_only ? $t('share-campaign-link.read-only-title') : $t('share-campaign-link.edit-title') }}
+                        {{ shownLink.read_only ? $t('share-campaign-link.read-only-title') : $t('share-campaign-link.edit-title') }}
                     </h3>
                     <div class="flex items-center flex-col sm:flex-row">
-                        <img v-if="qrCodes[link.token]" :src="qrCodes[link.token]" class="qr-code bg-white rounded"
+                        <img v-if="qrCodes[shownLink.token]" :src="qrCodes[shownLink.token]" class="qr-code bg-white rounded"
                              width="160" height="160" alt="QR code">
                         <div class="sm:ml-4 min-w-0">
-                            <input type="text" readonly :value="link.url()" class="share-link-url w-full bg-transparent">
+                            <input type="text" readonly :value="shownLink.url()" class="share-link-url w-full bg-transparent">
                             <div class="flex">
-                                <button type="button" v-clipboard:copy="link.url()"
+                                <button type="button" v-clipboard:copy="shownLink.url()"
                                         class="share-link-copy mdc-button mdc-button--raised mr-2" :disabled="busy">
                                     <span class="mdc-button__ripple"></span>
                                     <span class="mdc-button__label">{{ $t('share-campaign-link.copy') }}</span>
                                 </button>
                                 <button type="button" class="share-link-reset mdc-button" :disabled="busy"
-                                        @click="confirmReset(link)">
+                                        @click="confirmReset(shownLink)">
                                     <span class="mdc-button__ripple"></span>
                                     <span class="mdc-button__label">{{ $t('share-campaign-link.reset') }}</span>
                                 </button>
                             </div>
                             <share-icons class="mt-2"
-                                         :url="link.url()"
+                                         :url="shownLink.url()"
                                          :copy="false"
                                          :networks="['whatsapp', 'email', 'messages']"
                                          :description="$t('share-campaign-link.share-description')"
@@ -41,8 +41,8 @@
 
                 <checkbox-with-label
                     id="read-only"
-                    :label="$t('share-campaign-link.create-read-only')"
-                    :checked="hasReadOnlyLink"
+                    :label="$t('share-campaign-link.read-only')"
+                    :checked="showReadOnly"
                     :disabled="busy"
                     @change="toggleReadOnlyLink"></checkbox-with-label>
             </template>
@@ -64,7 +64,7 @@ export default {
             story: null,
             links: [],
             qrCodes: {},
-            hasReadOnlyLink: false,
+            showReadOnly: false,
             busy: false,
             copyTippies: [],
             linkRepository: new StoryLinkRepository
@@ -75,6 +75,11 @@ export default {
     },
     unmounted() {
         this.destroyCopyTippies();
+    },
+    computed: {
+        shownLink() {
+            return this.links.find(link => link.read_only === this.showReadOnly);
+        }
     },
     methods: {
         async open(story) {
@@ -103,39 +108,18 @@ export default {
             }
         },
         async toggleReadOnlyLink(id, checked) {
-            if (checked) {
-                return this.createReadOnlyLink();
+            if (!checked || this.links.some(link => link.read_only)) {
+                this.showReadOnly = checked;
+                return;
             }
 
-            // Stay ticked until confirmed; cancelling the confirm needs no handling then.
-            this.hasReadOnlyLink = false;
-            await this.$nextTick();
-            this.hasReadOnlyLink = true;
-            this.confirm(
-                this.$t('share-campaign-link.remove-read-only'),
-                this.$t('share-campaign-link.remove-read-only-confirm'),
-                () => this.removeReadOnlyLink()
-            );
-        },
-        async createReadOnlyLink() {
             // Set first, so reverting on failure changes the checkbox's prop and unticks it
-            this.hasReadOnlyLink = true;
+            this.showReadOnly = true;
             this.busy = true;
             try {
                 await this.setLinks([...this.links, await this.linkRepository.createReadOnly(this.story)]);
             } catch {
-                this.hasReadOnlyLink = false;
-                this.fail();
-            } finally {
-                this.busy = false;
-            }
-        },
-        async removeReadOnlyLink() {
-            this.busy = true;
-            try {
-                await this.linkRepository.destroy(this.story, this.links.find(link => link.read_only));
-                await this.setLinks(this.links.filter(link => !link.read_only));
-            } catch {
+                this.showReadOnly = false;
                 this.fail();
             } finally {
                 this.busy = false;
@@ -162,7 +146,6 @@ export default {
         },
         async setLinks(links) {
             this.links = links;
-            this.hasReadOnlyLink = links.some(link => link.read_only);
 
             for (const link of links) {
                 try {
@@ -181,6 +164,7 @@ export default {
         reset() {
             this.story = null;
             this.links = [];
+            this.showReadOnly = false;
             this.qrCodes = {};
             this.destroyCopyTippies();
         },

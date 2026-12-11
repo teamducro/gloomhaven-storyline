@@ -197,16 +197,14 @@ export default {
         "not-allowed": "Du bist nicht der Besitzer dieser Kampagne und kannst sie nicht mit anderen teilen.",
         "failed": "Der Teilen-Link konnte nicht aktualisiert werden, versuche es später erneut.",
         "1": "Teile diesen Link mit deinen Gruppenmitgliedern, damit sie Zugriff auf diese Kampagne erhalten und der Fortschritt auf allen deinen Geräten synchronisiert wird!",
-        "2": "Der Link funktioniert, solange die Lizenz der Kampagne läuft, auch in privaten Fenstern. Wird ein Link zurückgesetzt oder der Nur-Lesen-Link entfernt, funktioniert er nicht mehr und alle, die damit beigetreten sind, werden abgemeldet.",
+        "2": "Der Link funktioniert, solange die Lizenz der Kampagne läuft, auch in privaten Fenstern. Wird ein Link zurückgesetzt, funktioniert er nicht mehr und alle, die damit beigetreten sind, werden abgemeldet.",
         "reset-confirm": "Diesen Link zurücksetzen? Der alte Link funktioniert nicht mehr und alle, die damit beigetreten sind, werden abgemeldet.",
-        "remove-read-only": "Nur-Lesen-Link entfernen",
-        "remove-read-only-confirm": "Den Nur-Lesen-Link entfernen? Er funktioniert dann nicht mehr und alle, die damit beigetreten sind, werden abgemeldet.",
         "edit-title": "Link zum Beitreten und Bearbeiten",
         "read-only-title": "Nur-Lesen-Link",
         "copy": "Kopieren",
         "reset": "Link zurücksetzen",
         "reset-done": "Link zurückgesetzt, teile den neuen Link mit deinen Gruppenmitgliedern.",
-        "create-read-only": "Zusätzlich einen Nur-Lesen-Link erstellen",
+        "read-only": "Nur lesen",
         "share-description": "Tritt meiner Kampagne bei"
     },
     "campaign page": {

@@ -197,16 +197,14 @@ export default {
         "not-allowed": "Nie jesteś właścicielem tej kampanii, nie możesz udostępniać jej innym.",
         "failed": "Nie udało się zaktualizować linku do udostępniania, spróbuj ponownie później.",
         "1": "Udostępnij ten link członkom drużyny, aby dać im dostęp do tej kampanii i włączyć synchronizację postępów na wszystkich Twoich urządzeniach!",
-        "2": "Link działa, dopóki trwa licencja kampanii, także w oknach prywatnych. Zresetowanie linku lub usunięcie linku tylko do odczytu wyłącza go i wylogowuje wszystkich, którzy dołączyli za jego pomocą.",
+        "2": "Link działa, dopóki trwa licencja kampanii, także w oknach prywatnych. Zresetowanie linku wyłącza go i wylogowuje wszystkich, którzy dołączyli za jego pomocą.",
         "reset-confirm": "Zresetować ten link? Stary link przestanie działać, a wszyscy, którzy dołączyli za jego pomocą, zostaną wylogowani.",
-        "remove-read-only": "Usuń link tylko do odczytu",
-        "remove-read-only-confirm": "Usunąć link tylko do odczytu? Przestanie działać, a wszyscy, którzy dołączyli za jego pomocą, zostaną wylogowani.",
         "edit-title": "Link do dołączenia i edycji",
         "read-only-title": "Link tylko do odczytu",
         "copy": "Kopiuj",
         "reset": "Zresetuj link",
         "reset-done": "Link został zresetowany, udostępnij nowy link członkom drużyny.",
-        "create-read-only": "Utwórz też link tylko do odczytu",
+        "read-only": "Tylko do odczytu",
         "share-description": "Dołącz do mojej kampanii"
     },
     "campaign page": {

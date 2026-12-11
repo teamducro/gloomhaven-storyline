@@ -19,8 +19,4 @@ export default class StoryLinkRepository extends ApiRepository {
 
         return new StoryLink(response.data.data);
     }
-
-    async destroy(story, link) {
-        await this.api.delete(`stories/${story.id}/links/${link.id}`);
-    }
 }

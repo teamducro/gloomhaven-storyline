@@ -197,16 +197,14 @@ export default {
         "not-allowed": "Não és o proprietário desta campanha e não a podes partilhar com outras pessoas.",
         "failed": "Não foi possível atualizar o link de partilha, tenta novamente mais tarde.",
         "1": "Partilha este link com os membros do grupo para lhes dar acesso a esta campanha e ativar a sincronização do progresso em todos os teus dispositivos!",
-        "2": "O link funciona enquanto a licença da campanha estiver ativa, também em janelas privadas. Repor um link ou remover o link só de leitura desativa-o e termina a sessão de todos os que entraram com ele.",
+        "2": "O link funciona enquanto a licença da campanha estiver ativa, também em janelas privadas. Repor um link desativa-o e termina a sessão de todos os que entraram com ele.",
         "reset-confirm": "Repor este link? O link antigo deixa de funcionar e termina a sessão de todos os que entraram com ele.",
-        "remove-read-only": "Remover link só de leitura",
-        "remove-read-only-confirm": "Remover o link só de leitura? Deixa de funcionar e termina a sessão de todos os que entraram com ele.",
         "edit-title": "Link para entrar e editar",
         "read-only-title": "Link só de leitura",
         "copy": "Copiar",
         "reset": "Repor link",
         "reset-done": "Link reposto, partilha o novo link com os membros do grupo.",
-        "create-read-only": "Criar também um link só de leitura",
+        "read-only": "Só de leitura",
         "share-description": "Junta-te à minha campanha"
     },
     "campaign page": {

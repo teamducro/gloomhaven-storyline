@@ -197,16 +197,14 @@ export default {
         "not-allowed": "No eres el propietario de esta campaña, no puedes compartirla con otros.",
         "failed": "No se pudo actualizar el enlace para compartir, inténtalo de nuevo más tarde.",
         "1": "Comparte este enlace con los miembros de tu grupo para darles acceso a esta campaña y activar la sincronización del progreso en todos tus dispositivos.",
-        "2": "El enlace funciona mientras la licencia de la campaña esté vigente, también en ventanas privadas. Restablecer un enlace o quitar el enlace de solo lectura lo desactiva y cierra la sesión de todos los que se unieron con él.",
+        "2": "El enlace funciona mientras la licencia de la campaña esté vigente, también en ventanas privadas. Restablecer un enlace lo desactiva y cierra la sesión de todos los que se unieron con él.",
         "reset-confirm": "¿Restablecer este enlace? El enlace anterior deja de funcionar y se cierra la sesión de todos los que se unieron con él.",
-        "remove-read-only": "Quitar enlace de solo lectura",
-        "remove-read-only-confirm": "¿Quitar el enlace de solo lectura? Deja de funcionar y se cierra la sesión de todos los que se unieron con él.",
         "edit-title": "Enlace para unirse y editar",
         "read-only-title": "Enlace de solo lectura",
         "copy": "Copiar",
         "reset": "Restablecer enlace",
         "reset-done": "Enlace restablecido, comparte el nuevo enlace con los miembros de tu grupo.",
-        "create-read-only": "Crear también un enlace de solo lectura",
+        "read-only": "Solo lectura",
         "share-description": "Únete a mi campaña"
     },
     "campaign page": {

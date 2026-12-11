@@ -201,16 +201,14 @@ export default {
         "not-allowed": "You are not the owner of this campaign, you can't share it with others.",
         "failed": "Could not update the share link, try again later.",
         "1": "Share this link with your party members to give them access to this campaign and enable progress sync across all your devices!",
-        "2": "The link works as long as the campaign license runs, also in private windows. Resetting a link or removing the read-only link stops it and signs out everyone who joined with it.",
+        "2": "The link works as long as the campaign license runs, also in private windows. Resetting a link stops it and signs out everyone who joined with it.",
         "reset-confirm": "Reset this link? The old link stops working and everyone who joined with it is signed out.",
-        "remove-read-only": "Remove read-only link",
-        "remove-read-only-confirm": "Remove the read-only link? It stops working and everyone who joined with it is signed out.",
         "edit-title": "Link to join and edit",
         "read-only-title": "Read-only link",
         "copy": "Copy",
         "reset": "Reset link",
         "reset-done": "Link reset, share the new link with your party members.",
-        "create-read-only": "Also create a read-only link",
+        "read-only": "Read only",
         "share-description": "Join my campaign"
     },
     "campaign page": {
