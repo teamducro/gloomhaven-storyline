@@ -193,15 +193,19 @@ export default {
         "title": "匯出到 Gloomhaven Secretariat"
     },
     "Download": "下載",
-    "share-campaign-code": {
-        "1": "與你的隊伍成員分享以下戰役代碼，即可在所有裝置之間同步進度！",
-        "2": "有效期限至",
-        "3": "此代碼的有效期限為一週。",
-        "4": "啟用後，使用此代碼的使用者將無法編輯劇情。",
+    "share-campaign-link": {
         "not-allowed": "你不是此戰役的擁有者，無法與他人分享。",
-        "failed": "無法建立戰役代碼，請稍後再試。"
+        "failed": "Could not update the share link, try again later.",
+        "1": "Share this link with your party members to give them access to this campaign and enable progress sync across all your devices!",
+        "2": "The link works as long as the campaign licence runs, also in private windows. Resetting a link stops the old link and signs out everyone who joined with it.",
+        "edit-title": "Link to join and edit",
+        "read-only-title": "Read-only link",
+        "copy": "Copy",
+        "reset": "Reset link",
+        "reset-done": "Link reset, share the new link with your party members.",
+        "create-read-only": "Also create a read-only link",
+        "share-description": "Join my Gloomhaven campaign:"
     },
-    "Read only mode": "唯讀模式",
     "campaign page": {
         "local desc": "本機戰役是你的免費戰役，儲存在你的裝置上，無法在成員之間自動同步。"
     },
@@ -245,7 +249,6 @@ export default {
     "German": "德文",
     "Spanish": "西班牙文",
     "Campaigns": "戰役",
-    "Campaign code": "戰役代碼",
     "Buy shared campaign": "購買新的共享戰役",
     "Renew shared campaign": "續訂共享戰役",
     "Add shared campaign": "新增共享戰役",
@@ -281,8 +284,6 @@ export default {
     "Version": "版本",
     "Description": "說明",
     "Release date": "發行日期",
-    "Received a campaign code?": "收到戰役代碼了嗎？",
-    "Add Campaign": "新增戰役",
     "Your campaign has been synced!": "你的戰役已同步！",
     "sync-conflict": "同一時間被其他人更新，已保留對方的變更：{resources}",
     "update-required": "此版本的應用程式已過時，無法再儲存至共享戰役。請關閉應用程式的所有分頁，然後重新開啟以進行更新。",

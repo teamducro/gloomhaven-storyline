@@ -1,27 +1,7 @@
 <template>
     <div id="add-shared-campaign">
-        <h2 class="text-xl">{{ $t('Received a campaign code?') }}</h2>
-
-        <p class="mt-2">
-            {{ $t('Fill in your campaign code, you\'ll get access to the shared campaign.') }}
-        </p>
-        <form @submit.prevent="submitCampaignCode" class="flex items-center">
-            <text-field ref="code" class="flex flex-1" id="code" :label="$t('Campaign code')" :auto-disable="false"
-                        v-model:value="code"/>
-            <div class="relative">
-                <button type="submit" class="mdc-button mdc-button--raised ml-3">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('Add Campaign') }}</span>
-                </button>
-            </div>
-        </form>
         <loader class="mt-4" v-if="sending"></loader>
-        <validation-errors :response="errors" field="code"/>
-        <transition name="fade">
-            <alert v-if="success" class="inline-block">
-                {{ $t('Your campaign has been synced!') }} 🎉
-            </alert>
-        </transition>
+        <validation-errors :response="errors"/>
     </div>
 </template>
 
@@ -30,9 +10,14 @@ import AuthRepository from "../../../apiRepositories/AuthRepository";
 import StoryRepository from "../../../apiRepositories/StoryRepository";
 import GameData from "../../../services/GameData";
 
+// Joins a shared campaign from a `?join=` link or a legacy `?code=` link; renders only the progress and errors.
 export default {
     props: {
         initCode: {
+            type: String,
+            default: ''
+        },
+        initToken: {
             type: String,
             default: ''
         },
@@ -47,56 +32,46 @@ export default {
     },
     data() {
         return {
-            code: '',
             errors: null,
             sending: false,
-            success: false,
             gameData: new GameData,
             auth: new AuthRepository,
             storyRepository: new StoryRepository
         }
     },
     mounted() {
-        if (this.initCode) {
-            this.code = this.initCode;
-            this.submitCampaignCode();
+        if (this.initToken) {
+            this.join(() => this.auth.submitShareLink(this.initToken), false);
+        } else if (this.initCode) {
+            this.join(() => this.auth.submitShareCode(this.initCode), true);
         }
     },
     methods: {
-        submitCampaignCode() {
-            if (this.sending) {
-                return;
-            }
+        join(submit, isCode) {
             this.sending = true;
             this.errors = null;
-            let isShared = this.code === this.initCode;
 
-            this.auth.submitShareCode(this.code).then(response => {
-                this.sending = false;
-                this.code = '';
-                return this.selectCampaign(response.data, isShared);
-            }).catch(e => {
-                this.sending = false;
-                this.errors = e.response?.data?.message
-                    ? {...e.response.data, message: 'Please request a new code. ' + e.response.data.message}
-                    : {message: this.$t('reload-campaign-failed')};
-                this.$refs['code'].focus();
-                if (isShared) {
-                    this.$scrollTo("#add-shared-campaign");
+            submit().then(response => this.selectCampaign(response.data)).catch(e => {
+                const data = e.response?.data;
+                if (!data?.message) {
+                    this.errors = {message: this.$t('reload-campaign-failed')};
+                } else if (isCode) {
+                    this.errors = {...data, message: 'Please request a new code. ' + data.message};
+                } else {
+                    this.errors = data.errors ? {errors: data.errors} : {message: data.message};
                 }
+                this.$scrollTo("#add-shared-campaign");
+            }).finally(() => {
+                this.sending = false;
             });
         },
-        async selectCampaign(data, isShared = false) {
+        async selectCampaign(data) {
             const stories = await this.storyRepository.stories(data.access_token);
             if (stories) {
                 const story = stories.first();
                 this.storyRepository.storeCampaignData(story);
-                this.$bus.$emit('campaign-selected', stories.first().campaignId);
-
-                this.success = true;
-                setTimeout(() => {
-                    this.success = false;
-                }, 5000);
+                this.$bus.$emit('campaign-selected', story.campaignId);
+                this.$bus.$emit('toast', this.$t('Your campaign has been synced!'));
 
                 // Select the game if it is valid
                 if (this.gameData.validate(this.game)) {
@@ -104,13 +79,7 @@ export default {
                 }
 
                 await this.$nextTick();
-
-                // Redirect to the correct path
-                if (isShared) {
-                    await this.$router.push('/' + this.redirectToPage);
-                } else {
-                    this.$scrollTo('#campaigns');
-                }
+                await this.$router.push('/' + this.redirectToPage);
             }
         }
     }

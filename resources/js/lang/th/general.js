@@ -193,15 +193,19 @@ export default {
         "title": "ส่งออกไปยัง Gloomhaven Secretariat"
     },
     "Download": "ดาวน์โหลด",
-    "share-campaign-code": {
-        "1": "แชร์รหัสแคมเปญต่อไปนี้กับสมาชิกในกลุ่มเพื่อเปิดใช้การซิงค์ความคืบหน้าในทุกอุปกรณ์ของคุณ!",
-        "2": "ใช้ได้ถึง",
-        "3": "รหัสนี้ใช้ได้หนึ่งสัปดาห์",
-        "4": "เมื่อเปิดใช้ ผู้ที่ใช้รหัสนี้จะแก้ไขเนื้อเรื่องไม่ได้",
+    "share-campaign-link": {
         "not-allowed": "คุณไม่ใช่เจ้าของแคมเปญนี้ จึงแชร์ให้ผู้อื่นไม่ได้",
-        "failed": "สร้างรหัสแคมเปญไม่สำเร็จ โปรดลองอีกครั้งภายหลัง"
+        "failed": "Could not update the share link, try again later.",
+        "1": "Share this link with your party members to give them access to this campaign and enable progress sync across all your devices!",
+        "2": "The link works as long as the campaign licence runs, also in private windows. Resetting a link stops the old link and signs out everyone who joined with it.",
+        "edit-title": "Link to join and edit",
+        "read-only-title": "Read-only link",
+        "copy": "Copy",
+        "reset": "Reset link",
+        "reset-done": "Link reset, share the new link with your party members.",
+        "create-read-only": "Also create a read-only link",
+        "share-description": "Join my Gloomhaven campaign:"
     },
-    "Read only mode": "โหมดอ่านอย่างเดียว",
     "campaign page": {
         "local desc": "แคมเปญในเครื่องคือแคมเปญฟรีของคุณ เก็บไว้ในอุปกรณ์ของคุณและซิงค์อัตโนมัติระหว่างสมาชิกไม่ได้"
     },
@@ -245,7 +249,6 @@ export default {
     "German": "เยอรมัน",
     "Spanish": "สเปน",
     "Campaigns": "แคมเปญ",
-    "Campaign code": "รหัสแคมเปญ",
     "Buy shared campaign": "ซื้อแคมเปญร่วมใหม่",
     "Renew shared campaign": "ต่ออายุแคมเปญร่วม",
     "Add shared campaign": "เพิ่มแคมเปญร่วม",
@@ -281,8 +284,6 @@ export default {
     "Version": "เวอร์ชัน",
     "Description": "คำอธิบาย",
     "Release date": "วันที่เผยแพร่",
-    "Received a campaign code?": "ได้รับรหัสแคมเปญหรือไม่?",
-    "Add Campaign": "เพิ่มแคมเปญ",
     "Your campaign has been synced!": "แคมเปญของคุณซิงค์แล้ว!",
     "sync-conflict": "มีผู้อื่นอัปเดตในเวลาเดียวกัน การเปลี่ยนแปลงของเขาถูกเก็บไว้: {resources}",
     "update-required": "แอปเวอร์ชันนี้ล้าสมัยและบันทึกลงแคมเปญร่วมไม่ได้อีกต่อไป โปรดปิดแท็บทั้งหมดของแอปแล้วเปิดใหม่เพื่ออัปเดต",

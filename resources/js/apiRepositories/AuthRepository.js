@@ -30,6 +30,14 @@ export default class AuthRepository extends ApiRepository {
             });
     }
 
+    async submitShareLink(token) {
+        return this.api.withoutToken()
+            .post('/login/story-link', {
+                'token': token,
+                'device_name': navigator.userAgent
+            });
+    }
+
     broadcast(socketId, channelName) {
         let storyId = channelName.split('.').pop();
 

@@ -193,15 +193,19 @@ export default {
         "title": "Exportálás a Gloomhaven Secretariatba"
     },
     "Download": "Letöltés",
-    "share-campaign-code": {
-        "1": "Oszd meg az alábbi kampánykódot a csapattársaiddal, hogy szinkronizáltan frissüljön minden eszközön!",
-        "2": "Érvényes eddig:",
-        "3": "A kód egy hétig érvényes.",
-        "4": "Ha engedélyezed, nem tudják módosítani a történetszálat azok akikkel megosztottad.",
+    "share-campaign-link": {
         "not-allowed": "Ennek a kampánynak nem te vagy a tulajdonosa, nem tudod másokkal megosztani.",
-        "failed": "A kampány kód létrehozása sikertelen, próbáld újra később."
+        "failed": "Could not update the share link, try again later.",
+        "1": "Share this link with your party members to give them access to this campaign and enable progress sync across all your devices!",
+        "2": "The link works as long as the campaign licence runs, also in private windows. Resetting a link stops the old link and signs out everyone who joined with it.",
+        "edit-title": "Link to join and edit",
+        "read-only-title": "Read-only link",
+        "copy": "Copy",
+        "reset": "Reset link",
+        "reset-done": "Link reset, share the new link with your party members.",
+        "create-read-only": "Also create a read-only link",
+        "share-description": "Join my Gloomhaven campaign:"
     },
-    "Read only mode": "Csak olvasás mód",
     "campaign page": {
         "local desc": "A helyi kampány ingyenes, az eszközödön van tárolva és nem fog szinkronizálni a csapattársaid eszközeivel."
     },
@@ -245,7 +249,6 @@ export default {
     "German": "Német",
     "Spanish": "Spanyol",
     "Campaigns": "Kampányok",
-    "Campaign code": "Kampány kód",
     "Buy shared campaign": "Vásárolj új megosztott kampányt",
     "Renew shared campaign": "Megosztott kampány megújítása",
     "Add shared campaign": "Adj hozzá egy megosztott kampányt",
@@ -281,8 +284,6 @@ export default {
     "Version": "Verzió",
     "Description": "Leírás",
     "Release date": "Megjelenés dátuma",
-    "Received a campaign code?": "Kaptál egy kampány kódot?",
-    "Add Campaign": "Kampány hozzáadása",
     "Your campaign has been synced!": "Kampányod szinkronizálva",
     "sync-conflict": "Valaki más ugyanabban a pillanatban frissítette, az ő módosítása maradt meg: {resources}",
     "update-required": "Az alkalmazás ezen verziója elavult, és már nem tud menteni a megosztott kampányba. Zárd be az alkalmazás összes lapját, majd nyisd meg újra a frissítéshez.",

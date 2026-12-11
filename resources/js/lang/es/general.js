@@ -193,15 +193,19 @@ export default {
         "title": "Exportar a Gloomhaven Secretariat"
     },
     "Download": "Descargar",
-    "share-campaign-code": {
-        "1": "¡Comparte el siguiente código de campaña con los miembros de tu grupo para sincronizar el progreso en todos vuestros dispositivos!",
-        "2": "Válido hasta",
-        "3": "El código es válido durante una semana.",
-        "4": "Cuando está activado, los usuarios que usen este código no podrán editar la historia.",
+    "share-campaign-link": {
         "not-allowed": "No eres el propietario de esta campaña, no puedes compartirla con otros.",
-        "failed": "No se pudo crear un código de campaña, inténtalo de nuevo más tarde."
+        "failed": "Could not update the share link, try again later.",
+        "1": "Share this link with your party members to give them access to this campaign and enable progress sync across all your devices!",
+        "2": "The link works as long as the campaign licence runs, also in private windows. Resetting a link stops the old link and signs out everyone who joined with it.",
+        "edit-title": "Link to join and edit",
+        "read-only-title": "Read-only link",
+        "copy": "Copy",
+        "reset": "Reset link",
+        "reset-done": "Link reset, share the new link with your party members.",
+        "create-read-only": "Also create a read-only link",
+        "share-description": "Join my Gloomhaven campaign:"
     },
-    "Read only mode": "Modo de solo lectura",
     "campaign page": {
         "local desc": "La campaña local es tu campaña gratuita, se almacena en tu dispositivo y no se puede sincronizar automáticamente entre miembros."
     },
@@ -245,7 +249,6 @@ export default {
     "German": "Alemán",
     "Spanish": "Español",
     "Campaigns": "Campañas",
-    "Campaign code": "Código de campaña",
     "Buy shared campaign": "Comprar nueva campaña compartida",
     "Renew shared campaign": "Renovar campaña compartida",
     "Add shared campaign": "Añadir campaña compartida",
@@ -281,8 +284,6 @@ export default {
     "Version": "Versión",
     "Description": "Descripción",
     "Release date": "Fecha de lanzamiento",
-    "Received a campaign code?": "¿Has recibido un código de campaña?",
-    "Add Campaign": "Agregar campaña",
     "Your campaign has been synced!": "¡Tu campaña se ha sincronizado!",
     "sync-conflict": "Alguien más lo ha actualizado en el mismo momento, se ha conservado su cambio: {resources}",
     "update-required": "Esta versión de la app está desactualizada y ya no puede guardar en la campaña compartida. Cierra todas las pestañas de la app y ábrela de nuevo para actualizarla.",

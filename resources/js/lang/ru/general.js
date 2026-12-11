@@ -193,15 +193,19 @@ export default {
         "title": "Экспорт в Gloomhaven Secretariat"
     },
     "Download": "Скачать",
-    "share-campaign-code": {
-        "1": "Поделитесь кодом кампании с членами вашего отряда, чтобы включить синхронизацию прогресса на всех ваших устройствах!",
-        "2": "Действителен до",
-        "3": "Код действителен одну неделю.",
-        "4": "Когда включено, пользователи, использующие этот код, не смогут вносить изменения в кампанию.",
+    "share-campaign-link": {
         "not-allowed": "Вы не можете поделиться этой кампанией, поскольку не являетесь её создателем.",
-        "failed": "Не удалось создать код кампании, попробуйте позже."
+        "failed": "Could not update the share link, try again later.",
+        "1": "Share this link with your party members to give them access to this campaign and enable progress sync across all your devices!",
+        "2": "The link works as long as the campaign licence runs, also in private windows. Resetting a link stops the old link and signs out everyone who joined with it.",
+        "edit-title": "Link to join and edit",
+        "read-only-title": "Read-only link",
+        "copy": "Copy",
+        "reset": "Reset link",
+        "reset-done": "Link reset, share the new link with your party members.",
+        "create-read-only": "Also create a read-only link",
+        "share-description": "Join my Gloomhaven campaign:"
     },
-    "Read only mode": "Режим «Только для чтения»",
     "campaign page": {
         "local desc": "Локальная кампания доступна вам бесплатно. Она хранится на вашем устройстве и не может быть автоматически синхронизирована с другими пользователями."
     },
@@ -245,7 +249,6 @@ export default {
     "German": "Немецкий",
     "Spanish": "Испанский",
     "Campaigns": "Кампании",
-    "Campaign code": "Код кампании",
     "Buy shared campaign": "Купить новую общую кампанию",
     "Renew shared campaign": "Продлить общую кампанию",
     "Add shared campaign": "Добавить общую кампанию",
@@ -281,8 +284,6 @@ export default {
     "Version": "Версия",
     "Description": "Описание",
     "Release date": "Дата выхода",
-    "Received a campaign code?": "Получили код кампании?",
-    "Add Campaign": "Добавить кампанию",
     "Your campaign has been synced!": "Ваша кампания синхронизирована!",
     "sync-conflict": "Кто-то другой обновил это в тот же момент, сохранено его изменение: {resources}",
     "update-required": "Эта версия приложения устарела и больше не может сохранять изменения в общей кампании. Закройте все вкладки приложения и откройте его снова, чтобы обновить.",

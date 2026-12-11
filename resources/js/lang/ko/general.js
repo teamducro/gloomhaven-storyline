@@ -193,15 +193,19 @@ export default {
         "title": "Gloomhaven Secretariat로 내보내기"
     },
     "Download": "다운로드",
-    "share-campaign-code": {
-        "1": "다음 캠페인 코드를 파티원들과 공유하여 모든 기기에서 진행 상황을 동기화하세요!",
-        "2": "유효 기간",
-        "3": "이 코드는 일주일 동안 유효합니다.",
-        "4": "활성화하면 이 코드를 사용하는 사용자는 스토리라인을 편집할 수 없습니다.",
+    "share-campaign-link": {
         "not-allowed": "이 캠페인의 소유자가 아니므로 다른 사람과 공유할 수 없습니다.",
-        "failed": "캠페인 코드를 만들지 못했습니다. 나중에 다시 시도해 주세요."
+        "failed": "Could not update the share link, try again later.",
+        "1": "Share this link with your party members to give them access to this campaign and enable progress sync across all your devices!",
+        "2": "The link works as long as the campaign licence runs, also in private windows. Resetting a link stops the old link and signs out everyone who joined with it.",
+        "edit-title": "Link to join and edit",
+        "read-only-title": "Read-only link",
+        "copy": "Copy",
+        "reset": "Reset link",
+        "reset-done": "Link reset, share the new link with your party members.",
+        "create-read-only": "Also create a read-only link",
+        "share-description": "Join my Gloomhaven campaign:"
     },
-    "Read only mode": "읽기 전용 모드",
     "campaign page": {
         "local desc": "로컬 캠페인은 무료 캠페인으로, 기기에 저장되며 구성원 간에 자동으로 동기화할 수 없습니다."
     },
@@ -245,7 +249,6 @@ export default {
     "German": "독일어",
     "Spanish": "스페인어",
     "Campaigns": "캠페인",
-    "Campaign code": "캠페인 코드",
     "Buy shared campaign": "새 공유 캠페인 구입",
     "Renew shared campaign": "공유 캠페인 갱신",
     "Add shared campaign": "공유 캠페인 추가",
@@ -281,8 +284,6 @@ export default {
     "Version": "버전",
     "Description": "설명",
     "Release date": "출시일",
-    "Received a campaign code?": "캠페인 코드를 받으셨나요?",
-    "Add Campaign": "캠페인 추가",
     "Your campaign has been synced!": "캠페인이 동기화되었습니다!",
     "sync-conflict": "동시에 다른 사람이 수정했으며, 그 사람의 변경이 유지되었습니다: {resources}",
     "update-required": "이 버전의 앱은 오래되어 더 이상 공유 캠페인에 저장할 수 없습니다. 앱의 모든 탭을 닫고 다시 열어 업데이트해 주세요.",

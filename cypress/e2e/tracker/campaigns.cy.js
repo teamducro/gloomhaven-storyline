@@ -2,31 +2,18 @@ import utilities from "../utilities";
 
 describe('Campaigns', () => {
 
-    it('It shows a validation message on an incorrect campaign code and email', () => {
+    it('It shows a validation message on an incorrect email', () => {
         cy.visit('/tracker/#/campaigns');
         cy.contains('Campaigns');
+        cy.contains('Received a campaign code?').should('not.exist');
 
         utilities.startServer();
-        cy.intercept('POST', '**/login/story-code', {
-            statusCode: 422,
-            fixture: 'incorrect-code.json'
-        }).as('storyCode');
-
-        utilities.scrollTo('50%');
-        cy.get('#add-shared-campaign').within(() => {
-            cy.get('input[name=code]').type('123456', {scrollBehavior: false});
-            cy.get('form').submit();
-            cy.wait('@storyCode').should((interception) => {
-                expect(interception.request.body.code).eq('123456');
-            });
-            cy.contains('The provided code is incorrect.');
-        });
-
         cy.intercept('POST', '**/mail-login-link', {
             statusCode: 422,
             fixture: 'incorrect-email.json'
         }).as('mailLoginLink');
 
+        utilities.scrollTo('50%');
         cy.get('#request-login-link').within(() => {
             cy.get('input[name=email]').type('test', {scrollBehavior: false});
             cy.get('form').submit();
@@ -76,6 +63,47 @@ describe('Campaigns', () => {
         // Then
         cy.wait('@stories');
         cy.get('#add-shared-campaign').contains('Failed to load the campaign from the server, try again later.');
+    });
+
+    describe('Joining with a share link', () => {
+        const joined = {id: 9, name: 'Joined', data: {}, games: ['gh'], expires_at: '2099-01-01', hash: 'x', is_shared: true};
+
+        it('It joins the shared campaign from a share link', () => {
+            // Given the server accepts the link
+            utilities.startServer();
+            cy.intercept('POST', '**/login/story-link', {body: {access_token: 'link-token'}}).as('storyLink');
+            cy.intercept('GET', '**/stories', {body: {data: [joined]}}).as('stories');
+            cy.intercept('GET', '**/stories/9', {body: joined});
+
+            // When the player opens the link, with characters outside the token that are stripped
+            cy.visit('/tracker/?join=AbC123xyz-%3Cb%3E#/campaigns');
+
+            // Then the campaign is selected and the story page opens
+            cy.wait('@storyLink').its('request.body.token').should('eq', 'AbC123xyzb');
+            cy.wait('@stories').its('request.headers.authorization').should('eq', 'Bearer link-token');
+            cy.location('hash').should('eq', '#/story');
+            cy.window().then(win => {
+                expect(win.app.campaignId).to.equal('_9');
+                expect(JSON.parse(win.localStorage.getItem('stories'))[0].name).to.equal('Joined');
+            });
+        });
+
+        it('It shows the error of an invalid or expired share link', () => {
+            // Given the server refuses the link
+            utilities.startServer();
+            cy.intercept('POST', '**/login/story-link', {
+                statusCode: 422,
+                body: {message: 'The given data was invalid.', errors: {token: ["This campaign's licence has expired, ask the owner to renew."]}}
+            }).as('storyLink');
+
+            // When the player opens it
+            cy.visit('/tracker/?join=expiredtoken#/campaigns');
+
+            // Then the message is shown and the player stays on the campaigns page
+            cy.wait('@storyLink');
+            cy.get('#add-shared-campaign').contains("This campaign's licence has expired, ask the owner to renew.");
+            cy.location('hash').should('eq', '#/campaigns');
+        });
     });
 
     it('It can request a login email', () => {
@@ -347,11 +375,11 @@ describe('Campaigns', () => {
             cy.get('#copy .copy-switch').should('have.class', 'mdc-select--activated');
         });
 
-        it('It does not request a campaign code for a shared campaign', () => {
+        it('It does not request share links for a shared campaign', () => {
             // Given the selected campaign is shared with this player
-            let codeRequests = 0;
-            cy.intercept('POST', '**/story-code/*', (req) => {
-                codeRequests++;
+            let linkRequests = 0;
+            cy.intercept('GET', '**/stories/*/links', (req) => {
+                linkRequests++;
                 req.reply({statusCode: 401, body: {message: 'Unauthenticated.'}});
             });
             cy.intercept('GET', '**/stories/*', {statusCode: 500});
@@ -364,12 +392,12 @@ describe('Campaigns', () => {
 
             // Then the modal explains only the owner can share it
             cy.get('.mdc-dialog--open').contains("You are not the owner of this campaign, you can't share it with others.");
-            cy.then(() => expect(codeRequests).to.equal(0));
+            cy.then(() => expect(linkRequests).to.equal(0));
         });
 
-        it('It closes the share modal with a toast when the campaign code fails', () => {
-            // Given the server refuses the code, as with an expired login
-            cy.intercept('POST', '**/story-code/7', {statusCode: 401, body: {message: 'Unauthenticated.'}}).as('code');
+        it('It closes the share modal with a toast when the share links fail', () => {
+            // Given the server refuses the links, as with an expired login
+            cy.intercept('GET', '**/stories/7/links', {statusCode: 401, body: {message: 'Unauthenticated.'}}).as('links');
             cy.intercept('GET', '**/stories/*', {statusCode: 500});
             visitWithStories({isPatron: false, stories: [ownedStory], campaignId: '_7'});
 
@@ -377,28 +405,99 @@ describe('Campaigns', () => {
             cy.contains('li', 'Doomed').contains('Share').click();
 
             // Then a toast says so and the modal closes
-            cy.wait('@code');
-            cy.get('.toast').contains('Could not create a campaign code, try again later.');
+            cy.wait('@links');
+            cy.get('.toast').contains('Could not update the share link, try again later.');
             cy.get('.mdc-dialog--open').should('not.exist');
         });
 
-        it('It unticks read only again when saving it fails', () => {
-            // Given the share modal shows a code
-            const code = {code: 'ABC123', read_only: false, created_at: '2026-01-01T00:00:00Z', expires_at: '2099-01-01T00:00:00Z'};
-            cy.intercept('POST', '**/story-code/7', {body: {data: code}});
-            cy.intercept('PUT', '**/story-code/7', {statusCode: 500}).as('update');
-            cy.intercept('GET', '**/stories/*', {statusCode: 500});
-            visitWithStories({isPatron: false, stories: [ownedStory], campaignId: '_7'});
-            cy.contains('li', 'Doomed').contains('Share').click();
-            cy.get('.mdc-dialog--open').contains('ABC123');
+        describe('Share links', () => {
+            const editLink = {id: 1, read_only: false, token: 'EditToken0123456789abcdefghijkl'};
+            const readOnlyLink = {id: 2, read_only: true, token: 'ReadToken0123456789abcdefghijkl'};
 
-            // When read only is ticked and the server refuses it
-            cy.get('.mdc-dialog--open #read-only').check({force: true});
-            cy.wait('@update');
+            function openShareModal(links) {
+                cy.intercept('GET', '**/stories/7/links', {body: {data: links}}).as('links');
+                cy.intercept('GET', '**/stories/*', {statusCode: 500});
+                visitWithStories({isPatron: false, stories: [ownedStory], campaignId: '_7'});
+                cy.contains('li', 'Doomed').contains('Share').click();
+                cy.wait('@links');
+            }
 
-            // Then a toast says so and the box is unticked again
-            cy.get('.toast').contains('Could not create a campaign code, try again later.');
-            cy.get('.mdc-dialog--open #read-only').should('not.be.checked');
+            it('It shows the edit link with a QR code', () => {
+                // When the owner opens the share modal
+                openShareModal([editLink]);
+
+                // Then the edit link and its QR code are shown
+                cy.get('.mdc-dialog--open').within(() => {
+                    cy.get('.share-link').should('have.length', 1);
+                    cy.get('.share-link-url').should('have.value', Cypress.config('baseUrl') + '/tracker/?join=' + editLink.token + '#/campaigns');
+                    cy.get('.qr-code').should('have.attr', 'src').and('match', /^data:image\/png;base64,/);
+                    cy.get('#read-only').should('not.be.checked');
+                });
+            });
+
+            it('It copies the link', () => {
+                // Given the share modal
+                openShareModal([editLink]);
+
+                // When the owner copies the link
+                cy.get('.mdc-dialog--open .share-link-copy').click();
+
+                // Then it says so
+                cy.get('.tippy-box').contains('Copied');
+            });
+
+            it('It resets a link to a new token', () => {
+                // Given the share modal
+                cy.intercept('POST', '**/stories/7/links/1/reset', {body: {data: {...editLink, token: 'NewToken0123456789abcdefghijkl'}}}).as('reset');
+                openShareModal([editLink]);
+
+                // When the owner resets the link
+                cy.get('.mdc-dialog--open .share-link-reset').click();
+
+                // Then the link has the new token
+                cy.wait('@reset');
+                cy.get('.toast').contains('Link reset');
+                cy.get('.mdc-dialog--open .share-link-url').should('have.value', Cypress.config('baseUrl') + '/tracker/?join=NewToken0123456789abcdefghijkl#/campaigns');
+            });
+
+            it('It creates and deletes a read-only link', () => {
+                // Given the share modal with only an edit link
+                cy.intercept('POST', '**/stories/7/links', (req) => {
+                    expect(req.body).to.deep.equal({read_only: true});
+                    req.reply({body: {data: readOnlyLink}});
+                }).as('create');
+                cy.intercept('DELETE', '**/stories/7/links/2', {statusCode: 204, body: ''}).as('remove');
+                openShareModal([editLink]);
+
+                // When the owner ticks the box
+                cy.get('.mdc-dialog--open #read-only').check({force: true});
+
+                // Then the read-only link is shown
+                cy.wait('@create');
+                cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url')
+                    .should('have.value', Cypress.config('baseUrl') + '/tracker/?join=' + readOnlyLink.token + '#/campaigns');
+
+                // When the owner unticks it
+                cy.get('.mdc-dialog--open #read-only').uncheck({force: true});
+
+                // Then it is deleted
+                cy.wait('@remove');
+                cy.get('.mdc-dialog--open .share-link').should('have.length', 1);
+            });
+
+            it('It unticks read-only again when creating it fails', () => {
+                // Given the share modal
+                cy.intercept('POST', '**/stories/7/links', {statusCode: 500}).as('create');
+                openShareModal([editLink]);
+
+                // When the server refuses the read-only link
+                cy.get('.mdc-dialog--open #read-only').check({force: true});
+                cy.wait('@create');
+
+                // Then a toast says so and the box is unticked again
+                cy.get('.toast').contains('Could not update the share link, try again later.');
+                cy.get('.mdc-dialog--open #read-only').should('not.be.checked');
+            });
         });
     });
 

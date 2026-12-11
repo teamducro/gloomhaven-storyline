@@ -193,15 +193,19 @@ export default {
         "title": "Nach Gloomhaven Secretariat exportieren"
     },
     "Download": "Herunterladen",
-    "share-campaign-code": {
-        "1": "Teile den folgenden Kampagnencode mit deinen Gruppenmitgliedern, um den Fortschritt auf allen Geräten zu synchronisieren!",
-        "2": "Gültig bis",
-        "3": "Der Code ist eine Woche lang gültig.",
-        "4": "Wenn aktiviert, können Nutzer, die diesen Code verwenden, die Storyline nicht bearbeiten.",
+    "share-campaign-link": {
         "not-allowed": "Du bist nicht der Besitzer dieser Kampagne und kannst sie nicht mit anderen teilen.",
-        "failed": "Der Kampagnencode konnte nicht erstellt werden, versuche es später erneut."
+        "failed": "Could not update the share link, try again later.",
+        "1": "Share this link with your party members to give them access to this campaign and enable progress sync across all your devices!",
+        "2": "The link works as long as the campaign licence runs, also in private windows. Resetting a link stops the old link and signs out everyone who joined with it.",
+        "edit-title": "Link to join and edit",
+        "read-only-title": "Read-only link",
+        "copy": "Copy",
+        "reset": "Reset link",
+        "reset-done": "Link reset, share the new link with your party members.",
+        "create-read-only": "Also create a read-only link",
+        "share-description": "Join my Gloomhaven campaign:"
     },
-    "Read only mode": "Nur-Lesen-Modus",
     "campaign page": {
         "local desc": "Die lokale Kampagne ist deine Gratis-Kampagne und wird auf deinem lokalen Endgerät gespeichert. Du kannst sie nicht automatisch mit deinen Gruppenmitgliedern synchronisieren."
     },
@@ -245,7 +249,6 @@ export default {
     "German": "Deutsch",
     "Spanish": "Spanisch",
     "Campaigns": "Kampagnen",
-    "Campaign code": "Kampagnencode",
     "Buy shared campaign": "Kaufe eine neue teilbare Kampagne",
     "Renew shared campaign": "Teilbare Kampagne verlängern",
     "Add shared campaign": "Füge eine teilbare Kampagne hinzu",
@@ -281,8 +284,6 @@ export default {
     "Version": "Version",
     "Description": "Beschreibung",
     "Release date": "Datum der Veröffentlichung",
-    "Received a campaign code?": "Hast du einen Kampagnen-Code erhalten?",
-    "Add Campaign": "Kampagne hinzufügen",
     "Your campaign has been synced!": "Deine Kampagne wurde synchronisiert!",
     "sync-conflict": "Gleichzeitig von jemand anderem aktualisiert, dessen Änderung wurde beibehalten: {resources}",
     "update-required": "Diese Version der App ist veraltet und kann nicht mehr in der geteilten Kampagne speichern. Schließe alle Tabs der App und öffne sie erneut, um sie zu aktualisieren.",

@@ -193,15 +193,19 @@ export default {
         "title": "Export do Gloomhaven Secretariat"
     },
     "Download": "Stáhnout",
-    "share-campaign-code": {
-        "1": "Sdílejte následující kód kampaně se členy své družiny, abyste umožnili synchronizaci postupu na všech zařízeních!",
-        "2": "Platné do",
-        "3": "Kód je platný jeden týden.",
-        "4": "Pokud je tato volba zapnutá, uživatelé používající tento kód nebudou moci upravovat příběh.",
+    "share-campaign-link": {
         "not-allowed": "Nejste vlastníkem této kampaně, nemůžete ji sdílet s ostatními.",
-        "failed": "Kód kampaně se nepodařilo vytvořit, zkuste to později."
+        "failed": "Could not update the share link, try again later.",
+        "1": "Share this link with your party members to give them access to this campaign and enable progress sync across all your devices!",
+        "2": "The link works as long as the campaign licence runs, also in private windows. Resetting a link stops the old link and signs out everyone who joined with it.",
+        "edit-title": "Link to join and edit",
+        "read-only-title": "Read-only link",
+        "copy": "Copy",
+        "reset": "Reset link",
+        "reset-done": "Link reset, share the new link with your party members.",
+        "create-read-only": "Also create a read-only link",
+        "share-description": "Join my Gloomhaven campaign:"
     },
-    "Read only mode": "Režim pouze pro čtení",
     "campaign page": {
         "local desc": "Lokální kampaň je vaše bezplatná kampaň, je uložena ve vašem zařízení a nelze ji mezi členy automaticky synchronizovat."
     },
@@ -245,7 +249,6 @@ export default {
     "German": "Němčina",
     "Spanish": "Španělština",
     "Campaigns": "Kampaně",
-    "Campaign code": "Kód kampaně",
     "Buy shared campaign": "Koupit novou sdílenou kampaň",
     "Renew shared campaign": "Obnovit sdílenou kampaň",
     "Add shared campaign": "Přidat sdílenou kampaň",
@@ -281,8 +284,6 @@ export default {
     "Version": "Verze",
     "Description": "Popis",
     "Release date": "Datum vydání",
-    "Received a campaign code?": "Obdrželi jste kód kampaně?",
-    "Add Campaign": "Přidat kampaň",
     "Your campaign has been synced!": "Vaše kampaň byla synchronizována!",
     "sync-conflict": "Někdo jiný provedl aktualizaci ve stejný okamžik, jeho změna byla zachována: {resources}",
     "update-required": "Tato verze aplikace je zastaralá a už nemůže ukládat do sdílené kampaně. Zavřete všechny karty s aplikací a otevřete ji znovu, aby se aktualizovala.",

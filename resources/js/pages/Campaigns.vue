@@ -17,7 +17,7 @@
             <share-icons :url="url" :black="true"/>
         </div>
 
-        <template v-if="!loggedIn && !paymentSuccess && !initCode">
+        <template v-if="!loggedIn && !paymentSuccess && !initCode && !initToken">
             <div class="mt-8 max-w-lg mx-auto rounded-lg shadow-lg overflow-hidden lg:max-w-3xl lg:flex">
                 <div class="bg-white px-6 py-8 lg:shrink lg:p-10 lg:flex-1">
                     <h3 class="text-2xl text-gray-900 sm:text-3xl sm:leading-9">
@@ -120,12 +120,11 @@
             </div>
         </div>
 
-        <div id="add-shared-campaign-container" class="m-auto w-full max-w-3xl lg:flex">
-            <div class="bg-dark-gray2-75 p-4 rounded-lg mt-8 lg:mr-4 lg:flex-1">
-                <add-shared-campaign :init-code="initCode" :game="redirectToGame" :redirect-to-page="redirectToPage"/>
-            </div>
+        <div id="add-shared-campaign-container" class="m-auto w-full max-w-3xl">
+            <add-shared-campaign :init-code="initCode" :init-token="initToken" :game="redirectToGame"
+                                 :redirect-to-page="redirectToPage"/>
 
-            <div class="bg-dark-gray2-75 p-4 rounded-lg m-auto mt-8 w-full max-w-3xl lg:ml-4 lg:flex-1">
+            <div class="bg-dark-gray2-75 p-4 rounded-lg mt-8">
                 <request-login-link/>
             </div>
         </div>
@@ -250,9 +249,9 @@ export default {
             user: null,
             paymentSuccess: false,
             initCode: '',
+            initToken: '',
             redirectToGame: '',
             redirectToPage: 'story',
-            receivedACampaignCode: false,
             url: import.meta.env.MIX_APP_URL,
             storyRepository: new StoryRepository
         }
@@ -265,10 +264,6 @@ export default {
         Helpers.removeQueryString();
         this.setUser();
         this.$listen('campaigns-changed', this.setUser);
-
-        if (this.receivedACampaignCode) {
-            this.scrollToForm();
-        }
     },
     computed: {
         showPurchaseButton() {
@@ -297,18 +292,15 @@ export default {
                 this.redirectToGame = parsed.game;
             }
 
-            if (typeof parsed['received-a-campaign-code'] !== 'undefined') {
-                this.receivedACampaignCode = true;
+            if (typeof parsed.join !== 'undefined') {
+                this.initToken = parsed.join.replace(/[^A-Za-z0-9]/g, '').substring(0, 64);
             }
-        },
-        scrollToForm() {
-            document.getElementById("add-shared-campaign-container").scrollIntoView();
         },
         shareCurrentStory() {
             if (app.campaignId === 'local') {
                 this.$bus.$emit('open-share-modal');
             } else {
-                this.$bus.$emit('open-share-campaign-code-modal', this.storyRepository.current());
+                this.$bus.$emit('open-share-campaign-link-modal', this.storyRepository.current());
             }
         }
     }

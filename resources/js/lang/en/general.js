@@ -197,15 +197,19 @@ export default {
         "4": "Select the file. Your characters (class, level and name) and the scenario are loaded. This replaces the current game in Gloomhaven Secretariat. To add the monsters, open the scenario at the bottom of Gloomhaven Secretariat and choose Restart Scenario."
     },
     "Download": "Download",
-    "share-campaign-code": {
+    "share-campaign-link": {
         "not-allowed": "You are not the owner of this campaign, you can't share it with others.",
-        "failed": "Could not create a campaign code, try again later.",
-        "1": "Share the following campaign code with your party members to enable progress sync across all your devices!",
-        "2": "Valid until",
-        "3": "The code is valid for one week.",
-        "4": "When enabled, users who use this code won't be able to edit the storyline.",
+        "failed": "Could not update the share link, try again later.",
+        "1": "Share this link with your party members to give them access to this campaign and enable progress sync across all your devices!",
+        "2": "The link works as long as the campaign licence runs, also in private windows. Resetting a link stops the old link and signs out everyone who joined with it.",
+        "edit-title": "Link to join and edit",
+        "read-only-title": "Read-only link",
+        "copy": "Copy",
+        "reset": "Reset link",
+        "reset-done": "Link reset, share the new link with your party members.",
+        "create-read-only": "Also create a read-only link",
+        "share-description": "Join my Gloomhaven campaign:"
     },
-    "Read only mode": "Read only mode",
     "campaign page": {
         "local desc": "The local campaign is your free campaign, it is stored on your device and cannot be synchronized automatically between members."
     },
@@ -249,7 +253,6 @@ export default {
     "German": "German",
     "Spanish": "Spanish",
     "Campaigns": "Campaigns",
-    "Campaign code": "Campaign code",
     "Buy shared campaign": "Buy new shared campaign",
     "Renew shared campaign": "Renew shared campaign",
     "Add shared campaign": "Add shared campaign",
@@ -285,8 +288,6 @@ export default {
     "Version": "Version",
     "Description": "Description",
     "Release date": "Release date",
-    "Received a campaign code?": "Received a campaign code?",
-    "Add Campaign": "Add Campaign",
     "Your campaign has been synced!": "Your campaign has been synced!",
     "sync-conflict": "Updated by someone else at the same moment, their change was kept: {resources}",
     "update-required": "This version of the app is outdated and can no longer save to the shared campaign. Close all tabs of the app and open it again to update.",
