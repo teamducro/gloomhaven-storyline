@@ -311,6 +311,7 @@ export default {
     "Reload from server": "从服务器重新加载",
     "reload-campaign-confirm": "要用服务器上的版本替换此设备上的“{name}”副本吗？尚未同步的更改将会丢失。",
     "reload-campaign-failed": "从服务器加载战役失败，请稍后重试。",
+    "access-revoked": "Your access to this campaign was revoked, ask the campaign owner for the new link.",
     "boot-error": "此战役未能完整加载。请前往“设置”进行恢复。",
     "campaign-deleted": "“{name}”已被其所有者删除，并已从此设备中移除。",
     "campaign-deleted-keep": "在此设备上保留一份副本作为本地战役？这将替换当前的本地战役。",

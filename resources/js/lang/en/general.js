@@ -315,6 +315,7 @@ export default {
     "Reload from server": "Reload from server",
     "reload-campaign-confirm": "Replace this device's copy of \"{name}\" with the one on the server? Changes that were not synced yet are lost.",
     "reload-campaign-failed": "Failed to load the campaign from the server, try again later.",
+    "access-revoked": "Your access to this campaign was revoked, ask the campaign owner for the new link.",
     "boot-error": "This campaign could not be loaded completely. See Settings to restore it.",
     "campaign-deleted": "\"{name}\" was deleted by its owner and has been removed from this device.",
     "campaign-deleted-keep": "Keep a copy as the local campaign on this device? This replaces the current local campaign.",

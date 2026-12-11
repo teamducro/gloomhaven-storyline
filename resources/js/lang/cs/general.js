@@ -311,6 +311,7 @@ export default {
     "Reload from server": "Načíst znovu ze serveru",
     "reload-campaign-confirm": "Nahradit kopii „{name}“ v tomto zařízení verzí ze serveru? Změny, které ještě nebyly synchronizovány, budou ztraceny.",
     "reload-campaign-failed": "Načtení kampaně ze serveru se nezdařilo, zkuste to později.",
+    "access-revoked": "Your access to this campaign was revoked, ask the campaign owner for the new link.",
     "boot-error": "Tuto kampaň se nepodařilo načíst celou. Obnovit ji můžete v Nastavení.",
     "campaign-deleted": "„{name}“ byla smazána svým vlastníkem a byla odstraněna z tohoto zařízení.",
     "campaign-deleted-keep": "Ponechat kopii jako lokální kampaň v tomto zařízení? Nahradí to současnou lokální kampaň.",

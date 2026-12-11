@@ -78,6 +78,11 @@ export default class StoryRepository extends ApiRepository {
                     return;
                 }
 
+                if (this.isRevoked(e, story)) {
+                    this.notifyRevoked(story);
+                    return;
+                }
+
                 // The API refuses writes from outdated builds; the local progress stays and is sent by the new build.
                 if (e.response?.status === 426) {
                     unsynced.add(story.id);
@@ -125,6 +130,10 @@ export default class StoryRepository extends ApiRepository {
             if (this.isDeleted(e)) {
                 this.removeDeleted(story);
                 return null;
+            }
+            if (this.isRevoked(e, story)) {
+                this.notifyRevoked(story);
+                return story;
             }
             throw e;
         }
@@ -231,6 +240,18 @@ export default class StoryRepository extends ApiRepository {
             }
         }, retryDelay));
         retryDelay = Math.min(retryDelay * 2, 60000);
+    }
+
+    // The owner reset or removed the link this player joined with.
+    isRevoked(e, story) {
+        return !!story.token && e.response?.status === 401;
+    }
+
+    // Local data stays; nothing is retried, the player needs the new link.
+    notifyRevoked(story) {
+        unsynced.delete(story.id);
+        clearTimeout(retries.get(story.id));
+        window.app.$bus.$emit('toast', window.app.$t('access-revoked'), false);
     }
 
     isDeleted(e) {

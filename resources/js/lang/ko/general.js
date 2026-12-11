@@ -311,6 +311,7 @@ export default {
     "Reload from server": "서버에서 다시 불러오기",
     "reload-campaign-confirm": "이 기기의 \"{name}\" 사본을 서버의 사본으로 교체하시겠습니까? 아직 동기화되지 않은 변경 사항은 사라집니다.",
     "reload-campaign-failed": "서버에서 캠페인을 불러오지 못했습니다. 나중에 다시 시도해 주세요.",
+    "access-revoked": "Your access to this campaign was revoked, ask the campaign owner for the new link.",
     "boot-error": "이 캠페인을 완전히 불러오지 못했습니다. 설정에서 복원하세요.",
     "campaign-deleted": "\"{name}\"이(가) 소유자에 의해 삭제되어 이 기기에서 제거되었습니다.",
     "campaign-deleted-keep": "이 기기에 사본을 로컬 캠페인으로 보관하시겠습니까? 현재 로컬 캠페인이 대체됩니다.",

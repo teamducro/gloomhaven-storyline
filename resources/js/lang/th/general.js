@@ -311,6 +311,7 @@ export default {
     "Reload from server": "โหลดใหม่จากเซิร์ฟเวอร์",
     "reload-campaign-confirm": "แทนที่สำเนาของ \"{name}\" บนอุปกรณ์นี้ด้วยสำเนาบนเซิร์ฟเวอร์หรือไม่? การเปลี่ยนแปลงที่ยังไม่ได้ซิงค์จะหายไป",
     "reload-campaign-failed": "โหลดแคมเปญจากเซิร์ฟเวอร์ไม่สำเร็จ โปรดลองอีกครั้งภายหลัง",
+    "access-revoked": "Your access to this campaign was revoked, ask the campaign owner for the new link.",
     "boot-error": "โหลดแคมเปญนี้ได้ไม่ครบถ้วน ไปที่การตั้งค่าเพื่อกู้คืน",
     "campaign-deleted": "\"{name}\" ถูกเจ้าของลบ และถูกนำออกจากอุปกรณ์นี้แล้ว",
     "campaign-deleted-keep": "เก็บสำเนาไว้เป็นแคมเปญในเครื่องบนอุปกรณ์นี้หรือไม่? แคมเปญในเครื่องปัจจุบันจะถูกแทนที่",

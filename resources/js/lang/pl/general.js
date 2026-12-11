@@ -311,6 +311,7 @@ export default {
     "Reload from server": "Wczytaj ponownie z serwera",
     "reload-campaign-confirm": "Zastąpić kopię „{name}” na tym urządzeniu wersją z serwera? Zmiany, które nie zostały jeszcze zsynchronizowane, zostaną utracone.",
     "reload-campaign-failed": "Nie udało się wczytać kampanii z serwera, spróbuj ponownie później.",
+    "access-revoked": "Your access to this campaign was revoked, ask the campaign owner for the new link.",
     "boot-error": "Nie udało się w pełni wczytać tej kampanii. Możesz ją przywrócić w Ustawieniach.",
     "campaign-deleted": "„{name}” została usunięta przez właściciela i usunięta z tego urządzenia.",
     "campaign-deleted-keep": "Zachować kopię jako lokalną kampanię na tym urządzeniu? Zastąpi to obecną lokalną kampanię.",

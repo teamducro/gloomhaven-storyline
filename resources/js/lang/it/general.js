@@ -311,6 +311,7 @@ export default {
     "Reload from server": "Ricarica dal server",
     "reload-campaign-confirm": "Sostituire la copia di \"{name}\" su questo dispositivo con quella sul server? Le modifiche non ancora sincronizzate andranno perse.",
     "reload-campaign-failed": "Impossibile caricare la campagna dal server, riprova più tardi.",
+    "access-revoked": "Your access to this campaign was revoked, ask the campaign owner for the new link.",
     "boot-error": "Impossibile caricare completamente questa campagna. Vai su Impostazioni per ripristinarla.",
     "campaign-deleted": "\"{name}\" è stata eliminata dal suo proprietario ed è stata rimossa da questo dispositivo.",
     "campaign-deleted-keep": "Conservare una copia come campagna locale su questo dispositivo? Questo sostituisce la campagna locale attuale.",

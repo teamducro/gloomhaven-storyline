@@ -311,6 +311,7 @@ export default {
     "Reload from server": "Újratöltés a szerverről",
     "reload-campaign-confirm": "Lecseréled a(z) \"{name}\" kampány ezen az eszközön lévő másolatát a szerveren lévőre? A még nem szinkronizált módosítások elvesznek.",
     "reload-campaign-failed": "A kampány betöltése a szerverről sikertelen, próbáld újra később.",
+    "access-revoked": "Your access to this campaign was revoked, ask the campaign owner for the new link.",
     "boot-error": "Ezt a kampányt nem sikerült teljesen betölteni. A Beállítások oldalon visszaállíthatod.",
     "campaign-deleted": "A(z) \"{name}\" kampányt a tulajdonosa törölte, és eltávolítottuk erről az eszközről.",
     "campaign-deleted-keep": "Megtartasz egy másolatot helyi kampányként ezen az eszközön? Ez felülírja a jelenlegi helyi kampányt.",

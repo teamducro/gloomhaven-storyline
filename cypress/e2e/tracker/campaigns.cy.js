@@ -423,6 +423,45 @@ describe('Campaigns', () => {
             cy.then(() => expect(linkRequests).to.equal(0));
         });
 
+        describe('Revoked access', () => {
+            const revoked = {statusCode: 401, body: {message: 'Unauthenticated.'}};
+            const toastText = 'Your access to this campaign was revoked, ask the campaign owner for the new link.';
+
+            it('It tells an edit player their access was revoked and keeps the local progress', () => {
+                // Given an edit player whose link was reset
+                const editShared = {...ownedStory, id: 8, name: 'Borrowed', is_shared: true, read_only: false, token: 'old-token', updated_at: '2026-06-01T00:00:00Z', data: {sheet: {notes: 'Local notes'}}};
+                cy.intercept('GET', '**/stories/8', {body: {...editShared, data: {}, updated_at: '2026-01-01T00:00:00Z'}});
+                let pushes = 0;
+                cy.intercept('PUT', '**/stories/8', req => {
+                    pushes++;
+                    req.reply(revoked);
+                });
+
+                // When the app pushes the newer local copy
+                visitWithStories({isPatron: false, stories: [editShared], campaignId: '_8'});
+
+                // Then the toast says so, the progress stays and the save is not retried
+                cy.get('.toast').contains(toastText);
+                cy.then(() => expect(pushes).to.equal(1));
+                cy.window().then(win => {
+                    expect(JSON.parse(win.localStorage.getItem('stories'))[0].data.sheet.notes).to.equal('Local notes');
+                });
+                
+            });
+
+            it('It tells a read-only player their access was revoked', () => {
+                // Given a read-only player whose link was removed
+                cy.intercept('GET', '**/stories/8', revoked);
+
+                // When the app loads the campaign
+                visitWithStories({isPatron: false, stories: [readOnlyShared], campaignId: '_8'});
+
+                // Then the toast says so and the campaign stays on the device
+                cy.get('.toast').contains(toastText);
+                cy.contains('li', 'Borrowed').should('exist');
+            });
+        });
+
         it('It closes the share modal with a toast when the share links fail', () => {
             // Given the server refuses the links, as with an expired login
             cy.intercept('GET', '**/stories/7/links', {statusCode: 401, body: {message: 'Unauthenticated.'}}).as('links');
