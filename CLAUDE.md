@@ -17,15 +17,6 @@ npm run test:arch                      # architecture + game data rules (`cypres
 
 PRs target `develop`.
 
-### Remote testing (T3 browser panel)
-
-When the user asks to test a branch remotely, serve the build and open it in this thread's T3 browser panel:
-1. Build for the port, keeping the image CDN from `.env`: `D=http://localhost:8094; MIX_APP_URL=$D/tracker MIX_WEB_URL=$D npm run dev`. Ports 8080/8093 belong to Cypress.
-2. Serve in the background on IPv4 and IPv6 (T3 reaches `localhost` over `::1`): `npx http-server public -a :: -p 8094 -c-1 --silent`.
-3. Open with `preview_open` and `target: {kind: 'environment-port', port: 8094, path: '/tracker/'}`.
-4. After a rebuild, the service worker still serves the old unhashed `app.js`: unregister it and clear `caches` in your own tab, then have the user reload.
-5. To load a campaign, navigate to its share link's path (`/tracker/#/shared/...`) on that port.
-
 ## Architecture
 
 - No Vuex: global state on root instance `window.app`; event bus `$bus` (`services/EventBus.js` on `globalProperties`; components subscribe with `this.$listen(event, callback)`, which unsubscribes on unmount); `provide/inject` for `appData.game`, `appData.story`.
