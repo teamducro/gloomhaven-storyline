@@ -6,23 +6,23 @@
             </template>
             <template v-else-if="links.length">
                 <p>
-                    {{ $t('share-campaign-link.1') }}
-                    <span class="share-link-info material-icons outlined align-middle text-base cursor-help" tabindex="0"
+                    <!-- The non-breaking space keeps the icon on the line of the last word. -->
+                    {{ $t('share-campaign-link.1') }}&nbsp;<span class="share-link-info material-icons outlined align-middle text-base cursor-help" tabindex="0"
                           :aria-label="$t('share-campaign-link.2')">info</span>
                 </p>
 
-                <div v-if="shownLink" :key="shownLink.id" class="share-link my-6" :data-read-only="shownLink.read_only">
-                    <h3 class="font-bold">
+                <div v-if="shownLink" :key="shownLink.id" class="share-link my-6 text-center sm:text-left" :data-read-only="shownLink.read_only">
+                    <h3 class="font-bold mb-2">
                         {{ shownLink.read_only ? $t('share-campaign-link.read-only-title') : $t('share-campaign-link.edit-title') }}
                     </h3>
                     <div class="flex items-center flex-col sm:flex-row">
-                        <img v-if="qrCodes[shownLink.token]" :src="qrCodes[shownLink.token]" class="qr-code bg-white rounded"
+                        <img v-if="qrCodes[shownLink.token]" :src="qrCodes[shownLink.token]" class="qr-code bg-white rounded shrink-0"
                              width="160" height="160" alt="QR code">
-                        <div class="sm:ml-4 min-w-0">
-                            <p class="share-link-url truncate">{{ shownLink.url() }}</p>
-                            <div class="flex">
+                        <div class="w-full sm:w-auto sm:flex-1 min-w-0 mt-3 sm:mt-0 sm:ml-4">
+                            <p class="share-link-url truncate mb-2">{{ shownLink.url() }}</p>
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-2">
                                 <button type="button" v-clipboard:copy="shownLink.url()"
-                                        class="share-link-copy mdc-button mdc-button--raised mr-2" :disabled="busy">
+                                        class="share-link-copy mdc-button mdc-button--raised" :disabled="busy">
                                     <span class="mdc-button__ripple"></span>
                                     <span class="mdc-button__label">{{ $t('share-campaign-link.copy') }}</span>
                                 </button>
@@ -32,7 +32,7 @@
                                     <span class="mdc-button__label">{{ $t('share-campaign-link.reset') }}</span>
                                 </button>
                             </div>
-                            <share-icons class="mt-2"
+                            <share-icons class="mt-3 justify-center sm:justify-start"
                                          :url="shownLink.url()"
                                          :copy="false"
                                          :networks="['whatsapp', 'email', 'messages']"

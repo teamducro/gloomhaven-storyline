@@ -592,6 +592,22 @@ describe('Campaigns', () => {
                 cy.get('.tippy-content').should('have.text', 'The link works as long as the campaign license runs, also in private windows. Resetting a link stops it and signs out everyone who joined with it.');
             });
 
+            it('It fits the share modal on a phone', () => {
+                // Given a phone-width screen
+                cy.viewport(360, 740);
+
+                // When the owner opens the share modal
+                openShareModal([editLink]);
+
+                // Then the link and its actions stay inside the dialog
+                cy.get('.mdc-dialog--open .share-link-reset').should($reset => {
+                    expect($reset[0].getBoundingClientRect().left).to.be.greaterThan(0);
+                });
+                cy.get('.mdc-dialog--open .mdc-dialog__content').should($content => {
+                    expect($content[0].scrollWidth).to.equal($content[0].clientWidth);
+                });
+            });
+
             it('It copies the link', () => {
                 // Given the share modal
                 openShareModal([editLink]);
