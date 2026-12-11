@@ -352,20 +352,27 @@ Object.entries(components)
 // Before Sentry, which wraps the errorHandler set here.
 registerGlobals(vueApp);
 
+// The ?join= token is a credential; strip the query string from anything Sentry records.
+const stripQuery = url => url.replace(/\?[^#]*/, '');
+
 if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
     Sentry.init({
         app: vueApp,
         dsn: import.meta.env.MIX_SENTRY_DSN,
         release: 'gloomhaven-storyline@' + __APP_VERSION__,
         logErrors: false,
+        // Component props (JoinSharedCampaign, ShareIcons) carry the token.
+        attachProps: false,
         // Noise from in-app browsers, extensions and the browser's own service worker updates, not from our code.
         ignoreErrors: ['Java object is gone', 'runtime.sendMessage', 'Failed to update the ServiceWorker'],
         denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//],
-        // The ?join= token is a credential; navigation breadcrumbs record the page url with its query string.
         beforeBreadcrumb: breadcrumb => {
+            if (typeof breadcrumb.message === 'string') {
+                breadcrumb.message = stripQuery(breadcrumb.message);
+            }
             for (const key of ['from', 'to', 'url']) {
                 if (typeof breadcrumb.data?.[key] === 'string') {
-                    breadcrumb.data[key] = breadcrumb.data[key].replace(/\?[^#]*/, '');
+                    breadcrumb.data[key] = stripQuery(breadcrumb.data[key]);
                 }
             }
             return breadcrumb;
@@ -376,7 +383,7 @@ if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
                 return null;
             }
             if (event.request?.url) {
-                event.request.url = event.request.url.replace(/\?[^#]*/, '');
+                event.request.url = stripQuery(event.request.url);
             }
             return event;
         },
