@@ -584,6 +584,12 @@ describe('Campaigns', () => {
                     cy.get('.qr-code').should('have.attr', 'src').and('match', /^data:image\/png;base64,/);
                     cy.get('#read-only').should('not.be.checked');
                 });
+
+                // When the owner hovers the info icon
+                cy.get('.mdc-dialog--open .share-link-info').trigger('mouseenter');
+
+                // Then it explains how long the link works
+                cy.get('.tippy-content').should('have.text', 'The link works as long as the campaign license runs, also in private windows. Resetting a link stops it and signs out everyone who joined with it.');
             });
 
             it('It copies the link', () => {

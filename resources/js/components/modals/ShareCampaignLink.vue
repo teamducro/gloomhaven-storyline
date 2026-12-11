@@ -5,8 +5,11 @@
                 <p>{{ $t('share-campaign-link.not-allowed') }}</p>
             </template>
             <template v-else-if="links.length">
-                <p>{{ $t('share-campaign-link.1') }}</p>
-                <p class="mt-2 text-sm">{{ $t('share-campaign-link.2') }}</p>
+                <p>
+                    {{ $t('share-campaign-link.1') }}
+                    <span class="share-link-info material-icons outlined align-middle text-base cursor-help" tabindex="0"
+                          :aria-label="$t('share-campaign-link.2')">info</span>
+                </p>
 
                 <div v-if="shownLink" :key="shownLink.id" class="share-link my-6" :data-read-only="shownLink.read_only">
                     <h3 class="font-bold">
@@ -200,7 +203,7 @@ export default {
                         tippy.hide();
                     }, 1500);
                 }
-            });
+            }).concat(tippy('.share-link-info', {content: this.$t('share-campaign-link.2')}));
         },
         destroyCopyTippies() {
             this.copyTippies.forEach(instance => instance.destroy());
