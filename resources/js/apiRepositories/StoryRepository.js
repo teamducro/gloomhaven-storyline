@@ -15,6 +15,10 @@ export default class StoryRepository extends ApiRepository {
         let promises = [];
 
         storyResponses.each(async (response) => {
+            // Before any push, so a rejoin after a reset survives a failed push (the local copy still holds the revoked token).
+            if (token) {
+                this.storeAccess(response, token);
+            }
             promises.push(this.updateStoryIfNeeded(response, token));
         });
 
@@ -152,10 +156,6 @@ export default class StoryRepository extends ApiRepository {
     // If local campaign is newer than remote campaign, update it
     async updateStoryIfNeeded(response, token = null) {
         let remoteStory = new Story(response);
-        // Before any push, so a rejoin after a reset survives a failed push (the local copy still holds the revoked token).
-        if (token) {
-            this.storeAccess(response, token);
-        }
         const localStory = this.getStory(remoteStory.id);
 
         if (localStory

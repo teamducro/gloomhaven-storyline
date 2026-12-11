@@ -94,7 +94,8 @@ describe('Campaigns', () => {
             cy.intercept('POST', '**/login/story-link', {body: {access_token: 'new-token'}});
             cy.intercept('GET', '**/user', {statusCode: 500});
             cy.intercept('GET', '**/stories', {body: {data: [remote]}});
-            cy.intercept('GET', '**/stories/9', {body: remote});
+            // The revoked token still opened at boot gets refused, only the new token is accepted
+            cy.intercept('GET', '**/stories/9', req => req.reply(req.headers.authorization === 'Bearer new-token' ? {body: remote} : {statusCode: 401}));
             cy.intercept('PUT', '**/stories/9', {statusCode: 500}).as('push');
             cy.visit('/');
             cy.window().then(win => {
@@ -476,7 +477,9 @@ describe('Campaigns', () => {
                 cy.get('.toast').contains(toastText);
                 cy.then(() => expect(pushes).to.equal(1));
                 cy.window().then(win => {
-                    expect(JSON.parse(win.localStorage.getItem('stories'))[0].data.sheet.notes).to.equal('Local notes');
+                    const stored = JSON.parse(win.localStorage.getItem('stories'));
+                    expect(stored).to.have.length(1);
+                    expect(stored[0].token).to.equal('old-token');
                 });
                 
             });
@@ -541,9 +544,9 @@ describe('Campaigns', () => {
                 // When the owner copies the link
                 let copied;
                 cy.window().then(win => {
-                    cy.stub(win.document, 'execCommand').callsFake(() => {
-                        copied = win.document.activeElement.value;
-                        return true;
+                    cy.stub(win.navigator.clipboard, 'writeText').callsFake(text => {
+                        copied = text;
+                        return Promise.resolve();
                     });
                 });
                 cy.get('.mdc-dialog--open .share-link-copy').click();
