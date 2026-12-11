@@ -51,6 +51,33 @@ describe('Campaigns', () => {
         });
     });
 
+    it('It shows an error when the campaign code request fails without a response', () => {
+        // Given
+        utilities.startServer();
+        cy.intercept('POST', '**/login/story-code', {forceNetworkError: true}).as('storyCode');
+
+        // When
+        cy.visit('/tracker/?code=654321#/campaigns');
+
+        // Then
+        cy.wait('@storyCode');
+        cy.get('#add-shared-campaign').contains('Failed to load the campaign from the server, try again later.');
+    });
+
+    it('It shows an error when loading the shared campaign fails', () => {
+        // Given
+        utilities.startServer();
+        cy.intercept('POST', '**/login/story-code', {body: {access_token: 'token'}}).as('storyCode');
+        cy.intercept('GET', '**/stories', {forceNetworkError: true}).as('stories');
+
+        // When
+        cy.visit('/tracker/?code=654321#/campaigns');
+
+        // Then
+        cy.wait('@stories');
+        cy.get('#add-shared-campaign').contains('Failed to load the campaign from the server, try again later.');
+    });
+
     it('It can request a login email', () => {
         cy.visit('/tracker/#/campaigns');
 
@@ -249,6 +276,57 @@ describe('Campaigns', () => {
             // Then only the warning shows, without a crash
             cy.get('#copy').contains('Transfer campaign data is not available in read only mode.');
             cy.get('#copy button').should('not.exist');
+        });
+
+        it('It asks to confirm a transfer to the picked campaign', () => {
+            // Given the settings of an owned campaign
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            visitWithStories({isPatron: false, stories: [ownedStory, readOnlyShared], campaignId: '_7'});
+            cy.contains('li', 'Borrowed');
+            cy.window().then(win => win.location.hash = '#/settings');
+
+            // When the local campaign is picked as target and transferred to
+            cy.get('#copy .copy-switch .mdc-select__anchor').click();
+            cy.get('#copy .copy-switch li').contains('Local Campaign').click();
+            cy.get('#copy button').contains('Transfer').click();
+
+            // Then the transfer from Doomed to the local campaign is asked to be confirmed
+            cy.get('.mdc-dialog--open')
+                .contains('Are you sure you want to transfer all campaign data from Doomed to Local Campaign?');
+        });
+
+        it('It stores the notes of a scenario', () => {
+            // Given a scenario of a cloud campaign
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            cy.intercept('PUT', '**/stories/*', {statusCode: 500});
+            visitWithStories({isPatron: true, stories: [ownedStory], page: 'scenarios', campaignId: '_7'});
+            cy.get('td').contains('#1 Black Barrow').click({scrollBehavior: 'center'});
+
+            // When its notes are written
+            cy.get('.mdc-dialog--open').contains('button', 'Notes').click();
+            cy.get('#notes').type('Found the key').blur();
+
+            // Then they are stored
+            cy.window().then(win => {
+                expect(win.app.scenarios.firstWhere('id', 1).notes).to.equal('Found the key');
+            });
+        });
+
+        it('It keeps the game when an unpurchased one is picked', () => {
+            // Given a cloud campaign with only Gloomhaven, and Frosthaven enabled
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            visitWithStories({isPatron: true, stories: [ownedStory], page: 'settings', campaignId: '_7'});
+            cy.get('#fh-enabled').check();
+
+            // When Frosthaven is picked
+            cy.contains('button', /^\s*menu\s*$/).click();
+            cy.get('.game-switch .mdc-select__anchor').click();
+            cy.get('.game-switch li.fh').click();
+
+            // Then unlocking it is offered and Gloomhaven stays selected
+            cy.get('.mdc-dialog--open').contains('Unlock Frosthaven for a New Adventure');
+            cy.window().its('app.game').should('eq', 'gh');
+            cy.get('.game-switch .mdc-select__selected-text').should('contain', 'Gloomhaven');
         });
 
         it('It sets up the transfer again after visiting a read-only campaign', () => {

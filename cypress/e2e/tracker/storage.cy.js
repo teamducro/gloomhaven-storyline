@@ -37,14 +37,14 @@ describe('Storage', () => {
 
         cy.visit('/tracker/#/items');
         cy.get('#items').contains('Boots of Striding');
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#cross-game-items-enabled-checkbox').check();
 
         cy.reload();
 
         cy.visit('/tracker/#/items');
         cy.get('#items').contains('Boots of Striding');
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#cross-game-items-enabled-checkbox').should('be.checked');
 
         cy.visit('/tracker/#/characters');

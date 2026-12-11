@@ -9,6 +9,10 @@ class ItemAvailability {
         return this.itemCountUses[id] || 0;
     }
 
+    isOutOfStock(id, count) {
+        return !this.sheet.ignoreItemStock && this.uses(id) >= count;
+    }
+
     getItemAvailability() {
         // Removed items are out of stock for good.
         this.itemCountUses = {...this.sheet.removedItems};

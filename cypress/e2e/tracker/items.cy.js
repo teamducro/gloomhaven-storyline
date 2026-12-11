@@ -5,7 +5,7 @@ describe('Items', () => {
     it('It checks item designs', () => {
         cy.visit('/tracker/#/items');
 
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#item-75').click();
         utilities.closeModel();
         cy.get('#items').contains('Circlet of Elements');
@@ -13,15 +13,34 @@ describe('Items', () => {
         // Make sure it also works after a reload!
         cy.reload(true);
         cy.get('#items').contains('Circlet of Elements');
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#item-71').click();
         utilities.closeModel();
         cy.get('#items').contains('Boots of Levitation');
 
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#item-75').click();
         utilities.closeModel();
         cy.get('#items').contains('Circlet of Elements').should('not.exist');
+    });
+
+    it('It draws a random item design', () => {
+        // Given a new campaign with all 25 random item designs undrawn
+        cy.visit('/tracker/#/items');
+        cy.get('.items-to-add-toggle').click();
+        cy.get('#draw-random-item').contains('(25)');
+
+        // When a random item is drawn
+        cy.get('#draw-random-item').click();
+
+        // Then exactly one of the random designs (71-95) is ticked and shown
+        cy.get('.mdc-dialog--open').should('exist');
+        cy.window().then(win => {
+            const ticked = Object.keys(win.app.campaignData.sheet.itemDesigns).map(Number);
+            expect(ticked.filter(id => id >= 71 && id <= 95)).to.have.length(1);
+        });
+        utilities.closeModel();
+        utilities.assertTableCount('items', 15);
     });
 
     it('It can search items by name, id and description', () => {
@@ -87,6 +106,40 @@ describe('Items', () => {
         // Then both copies are in stock again
         cy.get('.mdc-dialog').contains('Availability: 2 / 2');
         cy.get('.mdc-dialog').contains('Removed from game').should('not.exist');
+    });
+
+    it('It lets a party of 5+ ignore the item stock', () => {
+        // Given a party of 5 where the Cragheart and Mindthief own both Boots of Striding
+        cy.visit('/tracker/#/characters');
+        ['Cragheart', 'Mindthief'].forEach(name => {
+            utilities.openCharacter(name);
+            cy.get('input[name="items"]').click();
+            cy.get('li').contains('Boots of Striding').click();
+            utilities.closeModel();
+        });
+        ['Scoundrel', 'Spellweaver', 'Tinkerer'].forEach(name => utilities.openCharacter(name));
+
+        // When the Tinkerer opens the sold out item
+        cy.visit('/tracker/#/items');
+        cy.get('#items tbody tr:first').click({scrollBehavior: 'center'});
+
+        // Then it can't be added, but the stock can be ignored
+        cy.get('.mdc-dialog').contains('Availability: 0 / 2');
+        cy.get('.mdc-dialog button').contains('Add').parents('button').should('be.disabled');
+        cy.get('.mdc-dialog .sold-out-hint').contains('Sold out. More than 4 characters?');
+
+        // When the item stock is ignored and the item added
+        cy.get('.mdc-dialog button.ignore-item-stock').click();
+        cy.get('.mdc-dialog button').contains('Add').click();
+
+        // Then a third character owns it
+        cy.get('.mdc-dialog').contains('Owned: 3 / 2');
+        cy.get('.mdc-dialog .sold-out-hint').should('not.exist');
+        cy.window().then((win) => {
+            expect(win.app.campaignData.sheet.ignoreItemStock).to.eq(true);
+        });
+        utilities.closeModel();
+        cy.get('#items tbody tr:first').contains('0 / 2');
     });
 
     it('It unlocks items from treasures', () => {
@@ -158,7 +211,7 @@ describe('Items', () => {
 
     it('It can use items from other games', () => {
         cy.visit('/tracker/#/items');
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#cross-game-items-enabled-checkbox').click();
         cy.get('#jotl-items').click();
 
@@ -176,7 +229,7 @@ describe('Items', () => {
         utilities.switchGame('fh');
 
         cy.visit('/tracker/#/items');
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         utilities.scrollTo('50%');
         cy.get('#cross-game-items-enabled-checkbox').click();
         cy.get('#gh25').click();
@@ -203,12 +256,12 @@ describe('Items', () => {
             expect(item(39)._source).contains('Personal Quest 19');
         });
 
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#item-39').click();
         utilities.closeModel();
         cy.get('#items').contains('Abyss Axe');
 
-        cy.get('.items-to-add-dropdown button').click();
+        cy.get('.items-to-add-toggle').click();
         cy.get('#item-67').click();
         utilities.closeModel();
 
@@ -306,5 +359,28 @@ describe('Items', () => {
         // Then its text shows and no item design is stored for it
         cy.get('#scenario-content').contains('Forecast of the Inevitable');
         cy.window().its('app.campaignData.sheet.itemDesigns').should('not.have.property', 'page 25 of the main book');
+    });
+
+    it('It compares items side by side and opens one', () => {
+        // Given the items page
+        cy.visit('/tracker/#/items');
+
+        // When two items are picked in the compare modal
+        cy.get('#compare-items').click();
+        cy.get('input[name="compare-item-search"]').type('boots');
+        cy.get('.compare-items-modal li').contains('Boots of Striding').click();
+        cy.get('.compare-items-modal li').contains('Winged Shoes').click();
+
+        // Then the search field is emptied for the next pick
+        cy.get('input[name="compare-item-search"]').should('have.value', '');
+
+        // Then their cards show next to each other, in picked order
+        cy.get('#compare-items-cards img').then($images => {
+            expect([...$images].map(image => image.alt)).to.deep.equal(['Boots of Striding', 'Winged Shoes']);
+        });
+
+        // And clicking a card opens its item modal
+        cy.get('#compare-items-cards img[alt="Winged Shoes"]').click();
+        cy.get('.mdc-dialog--open .mdc-dialog__title').contains('#002');
     });
 });

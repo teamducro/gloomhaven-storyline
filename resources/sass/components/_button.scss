@@ -16,6 +16,14 @@
         }
     }
 
+    // For buttons that read as content (names, sections) rather than actions
+    &.mdc-button--white {
+        --mdc-text-button-label-text-color: white;
+        --mdc-outlined-button-label-text-color: white;
+        --mdc-text-button-label-text-tracking: normal;
+        --mdc-outlined-button-label-text-tracking: normal;
+    }
+
     @apply whitespace-nowrap;
     &.mdc-button--circle {
         @apply rounded-full min-w-0 px-2;

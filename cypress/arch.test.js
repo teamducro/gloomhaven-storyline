@@ -43,7 +43,7 @@ const storage = {
         fields: ['version', 'hash', 'calendar', 'checks', 'perks', 'morale', 'resources', 'soldiers', 'inspiration',
             'totalDefense', 'prosperityIndex', 'summerRoad', 'summerOutpost', 'winterRoad', 'winterOutpost', 'boat', 'notes',
             'deckOrder', 'unlocks', 'scenarioLevel', 'eventHistory', 'itemDesigns', 'crossGameItemsEnabled', 'crossGameItems',
-            'removedItems', 'recipes', 'characterUnlocks', 'characters', 'archivedCharacters', 'hidePersonalQuests',
+            'removedItems', 'ignoreItemStock', 'recipes', 'characterUnlocks', 'characters', 'archivedCharacters', 'hidePersonalQuests',
             'enhancementsEnabled', 'enhancements'],
     },
     Character: {
@@ -62,7 +62,7 @@ const storage = {
         fields: ['version', 'hash', 'reputation', 'donations', 'prosperityIndex', 'city', 'road', 'rift', 'notes', 'deckOrder',
             'unlocks', 'scenarioLevel', 'eventHistory', 'factionReputation', 'inspiration', 'imbuement', 'edition', 'bothEditions',
             'itemDesigns',
-            'crossGameItemsEnabled', 'crossGameItems', 'removedItems', 'xResult', 'characterUnlocks', 'characters',
+            'crossGameItemsEnabled', 'crossGameItems', 'removedItems', 'ignoreItemStock', 'xResult', 'characterUnlocks', 'characters',
             'archivedCharacters', 'hidePersonalQuests', 'enhancementsEnabled', 'enhancements', 'classEventsAdded'],
     },
 };
@@ -130,11 +130,6 @@ test('every image the game data points to exists', () => {
         if (game === 'gh2' && type === 'Q') return [`${folder}/${id}.jpg`];
         return type === 'Q' ? [`${folder}/${id}.jpg`, `${folder}/back.jpg`] : [`${folder}/${id}-f.jpg`, `${folder}/${id}-b.jpg`];
     };
-    // No scans of these yet.
-    const knownMissing = [
-        ...[59, 60, 63, 64, 65, 66, 67, 68, 69, 82].flatMap(id => cardImages(`R-${id}`, 'gh')),
-    ];
-
     const images = Object.entries(games).flatMap(([file, data]) => [
         ...(data.items || []).flatMap(item => {
             const image = `/img/items/${item.game || file}/${slug(item.name.replaceAll("'", ''))}`;
@@ -171,7 +166,6 @@ test('every image the game data points to exists', () => {
 
     // The webp component loads the .webp where the browser supports it, the original otherwise.
     const missing = [...new Set([...images, ...monsters])]
-        .filter(image => !knownMissing.includes(image))
         .flatMap(image => [image, image.replace(/\.\w+$/, '.webp')])
         .filter(image => !fs.existsSync(img + image));
 
@@ -235,6 +229,25 @@ test('components and pages use global components without importing them', () => 
         .filter(file => /from\s+['"][^'"]*components\/[^'"]+\.vue['"]/.test(read(file)));
 
     assert.deepEqual(offenders, []);
+});
+
+// UI consistency: the elements are the building blocks, everything else composes them.
+const composing = sources.filter(file => /^(components|pages)\/.*\.vue$/.test(file) && !file.startsWith('components/elements/'));
+const offenders = count => composing.filter(file => count(read(file)));
+
+test('form fields use the element components', () => {
+    const fields = offenders(source => /<(input|select|textarea)(?=[\s>/])|\bmdc-select(?=[\s"])/.test(source));
+
+    assert.deepEqual(fields, [], 'use <text-field>, <number-field>, <select-field>, <material-select>, <checkbox>, <radio>, '
+        + '<autocomplete> or <notes>, or add the missing one to components/elements');
+});
+
+test('buttons are material buttons', () => {
+    // The opening tag, also when an attribute holds a `>` (arrow functions).
+    const buttons = offenders(source => (source.match(/<button\b(?:"[^"]*"|'[^']*'|[^'">])*>/g) || [])
+        .some(tag => !/\bmdc-(icon-)?button\b/.test(tag)));
+
+    assert.deepEqual(buttons, [], 'give the <button> the mdc-button class (mdc-button--raised for a primary action) or mdc-icon-button');
 });
 
 test('every material icon is in the font subset', () => {

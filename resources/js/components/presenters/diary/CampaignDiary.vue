@@ -40,7 +40,7 @@
             </button>
         </div>
         <form v-if="writing" class="mb-6" data-test="diary-note-form" @submit.prevent="addNote">
-            <textarea v-model="note" rows="3" required class="w-full p-2 rounded bg-black2-25" :placeholder="$t('diary.add-note')"></textarea>
+            <text-area v-model="note" rows="3" required :placeholder="$t('diary.add-note')"/>
             <div class="flex gap-2 mt-1">
                 <button type="submit" class="mdc-button mdc-button--raised">
                     <span class="mdc-button__ripple"></span>

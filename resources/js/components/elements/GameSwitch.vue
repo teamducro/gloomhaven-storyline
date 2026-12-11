@@ -1,32 +1,10 @@
-<template xmlns="http://www.w3.org/1999/html">
-    <div ref="game-switch" class="game-switch mdc-select mdc-select--filled w-full"
-         :class="{'with-transparency': withTransparency}">
-        <span class="mdc-deprecated-list-item absolute z-1 pointer-events-none text-xs! -mt-2! text-white2-60!">
-            {{ $t('Selected Game') }}
-        </span>
-        <div class="mdc-select__anchor w-full" role="button" aria-haspopup="listbox" aria-expanded="false">
-            <span class="mdc-select__ripple"></span>
-            <span class="mdc-select__selected-text-container">
-                <span class="mdc-select__selected-text">
-                    {{ current ? $t(current) : $t('gh') }}
-                </span>
-            </span>
-            <select-dropdown-icon></select-dropdown-icon>
-            <span class="mdc-line-ripple"></span>
-        </div>
-
-        <div class="mdc-select__menu mdc-menu mdc-menu-surface overflow-visible" style="min-width: 240px">
-            <ul class="mdc-deprecated-list" role="listbox">
-                <li role="option" v-for="code in games"
-                    :key="code" :data-value="code"
-                    class="mdc-deprecated-list-item cursor-pointer whitespace-nowrap flex items-center"
-                    :aria-selected="current === code"
-                    :class="[code, {'mdc-deprecated-list-item--selected': current === code}]">
-                    <span class="mdc-deprecated-list-item__ripple"></span>
-                    <span class="mdc-deprecated-list-item__text">{{ $t(code) }}</span>
-                </li>
-            </ul>
-        </div>
+<template>
+    <div>
+        <material-select class="game-switch" :class="{'with-transparency': withTransparency}"
+                         :hint="$t('Selected Game')" :options="options"
+                         :model-value="current || ''" @update:model-value="selected">
+            <template #selected>{{ current ? $t(current) : $t('gh') }}</template>
+        </material-select>
         <purchase v-if="story" ref="purchase"
                   :story-id="story.id" :showTrigger="false"></purchase>
     </div>
@@ -34,7 +12,6 @@
 
 <script>
 
-import {MDCSelect} from "@material/select/component"
 import GameData from "../../services/GameData"
 import StoryRepository from "../../repositories/StoryRepository"
 import SheetRepository from "../../repositories/SheetRepository"
@@ -58,21 +35,15 @@ export default {
             gameData: new GameData
         }
     },
+    computed: {
+        options() {
+            return this.games.map(code => ({value: code, label: this.$t(code), class: code}))
+        },
+    },
     mounted() {
         this.$listen('campaigns-changed', this.setCurrent)
         this.$listen('game-selected', this.setSelected)
         this.$listen('enabled-games-changed', this.setGames)
-
-        this.select = new MDCSelect(this.$refs['game-switch'])
-        this.select.listen('MDCSelect:change', this.selected)
-    },
-    updated() {
-        // MDC caches option values and owns the selected text, so resync after Vue re-renders the options
-        this.select.layoutOptions()
-        this.select.setSelectedIndex(this.games.indexOf(this.current), true)
-    },
-    unmounted() {
-        this.select?.destroy()
     },
     methods: {
         open() {
@@ -101,14 +72,9 @@ export default {
             const accessGame = this.gameData.accessGame(code)
             return this.story && this.gameData.purchasable().includes(accessGame) && !this.story?.games?.includes(accessGame)
         },
-        selected(event) {
-            const code = event?.detail?.value
-
+        selected(code) {
+            // The game is not purchased yet; current stays, so the select keeps showing it
             if (this.isNotAvailable(code)) {
-                // This prevent this game from being selected
-                this.setSelected(this.current)
-
-                // The game is not purchased yet
                 this.$refs.purchase.openExpandModal(code)
             }
 
@@ -117,9 +83,7 @@ export default {
             }
         },
         setSelected(code) {
-            if (this.select.selectedIndex !== this.games.indexOf(code)) {
-                this.select.selectedIndex = this.games.indexOf(code)
-            }
+            this.current = code
         }
     }
 }

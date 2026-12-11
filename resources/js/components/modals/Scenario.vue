@@ -238,7 +238,7 @@
                                 <ul v-if="monstersVisible" class="flex flex-wrap gap-x-4 gap-y-2">
                                     <li v-for="monster in scenario.monsters" :key="monster">
                                         <button v-if="hasMonsterImage(monster)" type="button"
-                                                class="flex items-center gap-2 text-left hover:underline"
+                                                class="mdc-button mdc-button--white normal-case flex items-center gap-2 text-left"
                                                 @click="openMonster(monster)">
                                             <monster-icon :game="scenario.game" :monster="monster"/>
                                             {{ $t('monsters.' + monster) }}
@@ -265,24 +265,9 @@
                                 </i>
                             </button>
 
-                            <transition-expand
-                                 :duration="{ enter: 500, leave: 800 }"
-                                @after-enter="notesEntered"
-                                @leave="notesLeft">
-                                <div v-if="notesIsOpen" ref="notes"
-                                     class="mdc-text-field mdc-text-field--outlined mdc-text-field--textarea w-full">
-                                    <span class="mdc-text-field__resizer">
-                                        <textarea id="notes" @change="noteChanged" v-model="scenario.notes" :disabled="appData.read_only"
-                                                  class="mdc-text-field__input" rows="4" cols="40"></textarea>
-                                    </span>
-                                    <div class="mdc-notched-outline">
-                                        <div class="mdc-notched-outline__leading"></div>
-                                        <div class="mdc-notched-outline__notch">
-                                            <label for="notes" class="mdc-floating-label">{{ $t('Notes') }}</label>
-                                        </div>
-                                        <div class="mdc-notched-outline__trailing"></div>
-                                    </div>
-                                </div>
+                            <transition-expand :duration="{ enter: 500, leave: 800 }">
+                                <notes v-if="notesIsOpen" id="notes" :label="$t('Notes')" :is-local-campaign="false"
+                                       v-model:value="scenario.notes" @change="noteChanged"/>
                             </transition-expand>
                         </div>
 
@@ -354,7 +339,6 @@
 import ScenarioRepository from "../../repositories/ScenarioRepository";
 import AchievementRepository from "../../repositories/AchievementRepository";
 import ChoiceService from "../../services/ChoiceService";
-import {MDCTextField} from "@material/textfield/component";
 import {ScenarioState} from "../../models/ScenarioState";
 import PreloadImage from "../../services/PreloadImage";
 import MonsterImages from "../../services/MonsterImages";
@@ -378,7 +362,6 @@ export default {
             rollback: null,
             virtualBoardUrl: null,
             integrations: {},
-            notes: null,
             showNotes: false,
             notesIsOpen: false,
             scenarioRepository: new ScenarioRepository(),
@@ -459,15 +442,6 @@ export default {
                 this.$bus.$emit('scenarios-updated');
             }
         },
-        notesEntered() {
-            if (!this.notes && this.$refs['notes']) {
-                this.notes = new MDCTextField(this.$refs['notes']);
-            }
-        },
-        notesLeft() {
-            this.notes?.destroy();
-            this.notes = null;
-        },
         noteChanged() {
             this.scenario.store();
             this.storySyncer.store();
@@ -544,7 +518,6 @@ export default {
             this.treasuresVisible = this.scenario.lootedAllTreasures;
             this.monstersVisible = false;
             this.rollback = null;
-            this.notesEntered();
 
             let questCount = this.questCount + this.scenario.cards.count();
             this.questExpand = new Array(questCount);
@@ -569,7 +542,6 @@ export default {
             this.showNotes = app.campaignId !== 'local';
         },
         close() {
-            this.notesLeft();
             this.$refs['modal'].close();
         },
         unsetScenario() {

@@ -52,6 +52,8 @@ class Sheet {
         this.crossGameItems = {...data.crossGameItems};
         // Item id => count removed from the game, e.g. sacrificed in a scenario.
         this.removedItems = {...data.removedItems};
+        // Any number of characters can own the same item, for parties of 5+.
+        this.ignoreItemStock = data.ignoreItemStock || false;
 
         // Characters
         this.xResult = data.xResult || '';
@@ -98,6 +100,7 @@ class Sheet {
             crossGameItemsEnabled: 'crossGameItemsEnabled',
             crossGameItems: {'crossGameItems': {}},
             removedItems: {'removedItems': {}},
+            ignoreItemStock: 'ignoreItemStock',
 
             // Characters
             xResult: {'xResult': ''},

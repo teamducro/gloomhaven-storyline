@@ -5,9 +5,7 @@
             <div v-if="!appData.read_only" class="fixed right-0 top-0 mt-1 z-5">
                 <dropdown ref="achievement-to-add-dropdown" align="right"
                           @open="dropDownClose = true"
-                          @close="dropDownClose = false"
-                          @opened="achievementToAddOpened"
-                          @closed="achievementToAddClosed">
+                          @close="dropDownClose = false">
                     <template v-slot:trigger>
                         <button type="button"
                                 class="mdc-icon-button mdc-button--raised material-icons p-2 mr-2 mt-2 bg-black2-50! rounded-full transform transition-transform"
@@ -20,14 +18,8 @@
                         <p class="text-white text-sm">
                             {{ $t('Add achievements gained by events other than completing scenarios manually') }}.
                         </p>
-                        <label class="flex-1 mdc-text-field mdc-text-field--filled" ref="achievement-to-add">
-                            <span class="mdc-text-field__ripple"></span>
-                            <input class="mdc-text-field__input" aria-labelledby="achievement-to-add-label"
-                                   type="text" name="achievement-to-add"
-                                   v-model="achievementQuery" @keyup="filterAchievementsToAdd">
-                            <span class="mdc-floating-label" id="achievement-to-add-label">Achievement</span>
-                            <span class="mdc-line-ripple"></span>
-                        </label>
+                        <text-field id="achievement-to-add" label="Achievement" :auto-disable="false"
+                                    v-model:value="achievementQuery" @update:value="filterAchievementsToAdd"/>
 
                         <ul v-if="!achievementsToAdd.isEmpty()" class="mdc-deprecated-list" aria-hidden="true"
                             aria-orientation="vertical" tabindex="-1">
@@ -110,7 +102,6 @@
 import AchievementRepository from "../repositories/AchievementRepository";
 import SheetRepository from "../repositories/SheetRepository";
 import {MDCList} from "@material/list/component";
-import {MDCTextField} from "@material/textfield/component";
 
 export default {
     inject: ['appData'],
@@ -199,14 +190,6 @@ export default {
                     }).get(event.detail.index).id;
                     this.open(this.achievementRepository.find(id));
                 });
-            }
-        },
-        achievementToAddOpened() {
-            this.achievementToAddField = new MDCTextField(this.$refs['achievement-to-add']);
-        },
-        achievementToAddClosed() {
-            if (this.achievementToAddField) {
-                this.achievementToAddField.destroy();
             }
         },
         filterAchievementsToAdd() {

@@ -41,29 +41,29 @@
                                 {{ $t('Enhancement') }}
                                 <div class="flex items-center gap-2">
                                     <enhancement-icon :type="type" :size="20"/>
-                                    <select id="enhancement-type" v-model="type" class="bg-dark-gray2-75 p-2 rounded-sm flex-1">
+                                    <select-field id="enhancement-type" v-model="type" class="flex-1">
                                         <option v-for="option in typeOptions" :value="option">
                                             {{ enhancementDisplayLabel(option) }}
                                         </option>
-                                    </select>
+                                    </select-field>
                                 </div>
                             </label>
 
                             <label class="flex flex-col">
                                 {{ $t('Action') }}
-                                <select id="enhancement-half" v-model="half" class="bg-dark-gray2-75 p-2 rounded-sm">
+                                <select-field id="enhancement-half" v-model="half">
                                     <option value="top">{{ $t('Top action') }}</option>
                                     <option value="bottom">{{ $t('Bottom action') }}</option>
-                                </select>
+                                </select-field>
                             </label>
 
                             <label v-if="hasFrosthavenCards(character)" class="flex flex-col">
                                 {{ $t('Ability property') }}
-                                <select v-model="abilityProperty" class="bg-dark-gray2-75 p-2 rounded-sm">
+                                <select-field v-model="abilityProperty">
                                     <option value="normal">{{ $t('Normal') }}</option>
                                     <option value="lost">{{ $t('Lost (no persistent)') }}</option>
                                     <option v-if="sheet.game !== 'gh2'" value="persistent">{{ $t('Persistent bonus') }}</option>
-                                </select>
+                                </select-field>
                             </label>
 
                             <checkbox-with-label v-if="canDoubleForMultiTarget" id="enhancement-multi-target"

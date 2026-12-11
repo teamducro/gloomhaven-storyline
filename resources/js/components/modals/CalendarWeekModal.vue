@@ -11,7 +11,7 @@
 
                     <ul v-if="calendar.sections[week] && calendar.sections[week].length" class="my-4 list-none" :key="'list-'+hash">
                         <li v-for="(section, index) in calendar.sections[week]">
-                            <button type="button" class="inline-flex items-center text-white py-2 pr-4"
+                            <button type="button" class="mdc-button mdc-button--white normal-case"
                                     :disabled="appData.read_only" @click.stop="removeSection(index)">
                                 <inline-svg class="w-3 mr-2 inline-block" src="icons/book"/>
                                 {{ section }}

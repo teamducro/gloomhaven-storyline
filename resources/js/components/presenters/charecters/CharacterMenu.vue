@@ -2,36 +2,28 @@
     <div class="sm:w-30">
         <!-- Mobile menu -->
         <div class="relative sm:hidden pb-2 mb-4 border-b border-white2-25">
-            <select id="mobile-character-menu" @change="mobileSelect"
-                    class="block w-full absolute opacity-0 font-title text-md -ml-1">
+            <select-field id="mobile-character-menu" :model-value="mobileValue" @update:model-value="mobileSelect"
+                          class="block w-full absolute opacity-0 font-title text-md -ml-1">
                 <option value="party">
                     {{ $t(sheetLabel) }}
                 </option>
                 <optgroup :label="$t('Characters')">
                     <template v-for="character in orderedCharacters">
-                        <option
-                            :selected="selected === character.uuid && !abilities"
-                            :value="character.uuid">
+                        <option :value="character.uuid">
                             {{
                                 character.name === character.characterName
                                     ? $t(character.characterName)
                                     : character.name
                             }}
                         </option>
-                        <option
-                            v-if="character.hasAbilities"
-                            :selected="selected === character.uuid && abilities"
-                            :value="character.uuid+'|abilities'"
-                        >
+                        <option v-if="character.hasAbilities" :value="character.uuid+'|abilities'">
                             &nbsp;&nbsp;&nbsp;{{ $t('Abilities') }}
                         </option>
                     </template>
                 </optgroup>
                 <optgroup v-if="!isLocalCampaign && Object.keys(sheet.archivedCharacters).length"
                           :label="$t('Retired')">
-                    <option v-for="character in sheet.archivedCharacters"
-                            :selected="selected === character.uuid"
-                            :value="character.uuid">
+                    <option v-for="character in sheet.archivedCharacters" :value="character.uuid">
                         {{ character.name === character.characterName ? $t(character.characterName) : character.name }}
                     </option>
                 </optgroup>
@@ -41,7 +33,7 @@
                 <option v-if="sheet.game === Game.fh" value="buildings">
                     {{ $t('Buildings') }}
                 </option>
-            </select>
+            </select-field>
             <label v-if="selectedCharacter" for="mobile-character-menu" class="flex items-center">
                 <character-icon class="shrink-0 w-5 mr-2"
                                 :key="'selected-character-icon-'+selectedCharacter.id"
@@ -138,6 +130,14 @@ export default {
         }
     },
     computed: {
+        mobileValue() {
+            if (!this.selected) {
+                return 'party';
+            }
+
+            // Retired characters have no abilities entry
+            return this.abilities && this.sheet.characters[this.selected] ? this.selected + '|abilities' : this.selected;
+        },
         Game() {
             return Game
         },
@@ -178,8 +178,8 @@ export default {
                 this.$emit('select', uuid, abilities);
             }
         },
-        mobileSelect(e) {
-            const valueParts = e.target.value.split('|');
+        mobileSelect(value) {
+            const valueParts = value.split('|');
             const uuid = valueParts.shift();
             const abilities = !!(valueParts.shift() || false);
 

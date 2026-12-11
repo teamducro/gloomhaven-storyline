@@ -2,10 +2,10 @@
     <article class="diary-line flex flex-col sm:flex-row gap-x-3 gap-y-1 py-2 border-b border-gray-600" data-test="diary-line">
         <!-- The baseline has no moment of its own: on phones it gets the full width -->
         <span v-if="entry.baseline" class="hidden sm:block w-24 shrink-0"></span>
-        <button v-else type="button" class="text-sm text-white2-50 whitespace-nowrap text-left sm:w-24 shrink-0"
-                :class="{'cursor-default': appData.read_only, 'hover:text-white': !appData.read_only}"
+        <button v-else type="button" class="mdc-button mdc-button--white normal-case h-auto! min-w-0! p-0! justify-start items-start text-left sm:w-24 shrink-0 group"
+                :class="{'cursor-default': appData.read_only}"
                 :disabled="appData.read_only" :title="appData.read_only ? null : $t('diary.edit')" @click="edit">
-            {{ formatTime(entry.date) }}
+            <span class="text-sm font-normal text-white2-50 whitespace-nowrap" :class="{'group-hover:text-white': !appData.read_only}">{{ formatTime(entry.date) }}</span>
         </button>
 
         <div class="flex-1 min-w-0">
@@ -38,7 +38,7 @@
             <form v-else data-test="diary-edit" @submit.prevent="save">
                 <label v-if="!entry.baseline" class="block text-sm mb-1">
                     {{ $t('diary.date') }}
-                    <input v-model="date" type="date" required :max="today" class="p-1 rounded bg-black2-25 ml-2 cursor-pointer" @click="showPicker">
+                    <date-field v-model="date" required :max="today" class="ml-2"/>
                 </label>
                 <!-- Plain text while editing: a click here edits, it doesn't open the scenario or item -->
                 <ul v-if="entry.changes.length" class="text-sm mb-2" data-test="diary-edit-lines">
@@ -49,8 +49,7 @@
                         <div v-if="entry.baseline && isCompletion(change)" class="flex flex-wrap items-center gap-2" data-test="diary-split">
                             <label class="flex items-center gap-2">
                                 {{ $t('diary.split') }}
-                                <input v-model="splitDates[changeKey(change)]" type="date" :max="today" class="p-1 rounded bg-black2-25 cursor-pointer"
-                                       @click="showPicker" @keydown.enter.prevent="split(change, $event)">
+                                <date-field v-model="splitDates[changeKey(change)]" :max="today" @keydown.enter.prevent="split(change, $event)"/>
                             </label>
                             <button v-if="splitDates[changeKey(change)]" type="button" class="mdc-button mdc-button--raised" data-test="diary-split-button"
                                     @click="split(change, $event)">
@@ -59,11 +58,11 @@
                             </button>
                         </div>
                         <div v-else-if="targetsFor(change).length" class="relative border-b border-white2-25 w-56 max-w-full" data-test="diary-move">
-                            <select class="block w-full h-full bg-transparent absolute inset-0 opacity-0 cursor-pointer"
-                                    :aria-label="$t('diary.move')" @change="move(change, $event.target.value)">
+                            <select-field model-value="" class="block w-full h-full bg-transparent absolute inset-0 opacity-0 cursor-pointer"
+                                          :aria-label="$t('diary.move')" @update:model-value="id => move(change, id)">
                                 <option value="" selected disabled>{{ $t('diary.move') }}</option>
                                 <option v-for="target in targetsFor(change)" :key="target.entry.id" :value="target.entry.id">{{ target.title }}</option>
-                            </select>
+                            </select-field>
                             <span class="flex items-center text-white2-75">
                                 {{ $t('diary.move') }}
                                 <span class="ml-auto material-icons">keyboard_arrow_down</span>
@@ -71,8 +70,7 @@
                         </div>
                     </li>
                 </ul>
-                <textarea v-model="text" rows="2" class="w-full p-2 rounded bg-black2-25"
-                          :placeholder="$t(entry.text ? 'diary.note' : 'diary.add-note')"></textarea>
+                <text-area v-model="text" rows="2" :placeholder="$t(entry.text ? 'diary.note' : 'diary.add-note')"/>
                 <div class="flex flex-wrap gap-2 mt-1">
                     <button type="submit" class="mdc-button mdc-button--raised">
                         <span class="mdc-button__ripple"></span>
@@ -215,14 +213,6 @@ export default {
             this.$bus.$emit('toast', _.escape(message));
         },
         isCompletion,
-        // Open the calendar on a click anywhere in the field, not only on its icon.
-        showPicker(event) {
-            try {
-                event.target.showPicker();
-            } catch {
-                // Not supported, or not from a real click: the field still takes typing.
-            }
-        },
         // Scenario lines stay with their scenario; an achievement only goes to a scenario that awards it, or anywhere when none does.
         targetsFor(change) {
             if (app.diary.category(change) === 'scenarios') {

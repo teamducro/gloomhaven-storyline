@@ -300,7 +300,6 @@ import SheetCalculations from "../services/SheetCalculations";
 import SheetRepository from "../repositories/SheetRepository";
 import Character from "../models/Character";
 import CharacterRepository from "../repositories/CharacterRepository";
-import {MDCTextField} from "@material/textfield/component";
 import ItemRepository from "../repositories/ItemRepository";
 import Ability from "../models/Ability";
 import store from "store/dist/store.modern";
@@ -390,7 +389,7 @@ export default {
         async refreshInputFields() {
             await this.$nextTick();
 
-            this.$refs['name-field'].refresh();
+            this.$refs['name-field']?.refresh();
         },
         findSoloScenario() {
             this.soloScenario = this.scenarioRepository.findSolo(this.character.id);
@@ -415,7 +414,7 @@ export default {
 
                 for (const id in this.itemAvailability.itemCountUses) {
                     // The following items are out of stock
-                    if (this.items[id] && this.itemAvailability.uses(id) >= this.items[id].count) {
+                    if (this.items[id] && this.itemAvailability.isOutOfStock(id, this.items[id].count)) {
                         this.outOfStockItems.push(id);
                     }
                 }

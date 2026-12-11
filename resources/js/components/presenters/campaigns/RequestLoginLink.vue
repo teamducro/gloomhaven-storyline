@@ -6,13 +6,7 @@
             {{ $t('Fill in your email, you\'ll receive a link to sync your campaign.') }}
         </p>
         <form @submit="requestLoginLink" class="flex items-center">
-            <label class="flex-1 mdc-text-field mdc-text-field--filled" ref="email">
-                <span class="mdc-text-field__ripple"></span>
-                <input class="mdc-text-field__input" aria-labelledby="email-label"
-                       v-model="email" type="text" name="email">
-                <span class="mdc-floating-label" id="email-label">Email</span>
-                <span class="mdc-line-ripple"></span>
-            </label>
+            <text-field class="flex flex-1" id="email" label="Email" :auto-disable="false" v-model:value="email"/>
             <div class="relative">
                 <button type="submit" class="mdc-button mdc-button--raised mt-2 ml-3">
                     <span class="mdc-button__ripple"></span>
@@ -31,26 +25,18 @@
 </template>
 
 <script>
-    import {MDCTextField} from "@material/textfield/component";
     import Csrf from "../../../services/Csrf";
     import AuthRepository from "../../../apiRepositories/AuthRepository";
 
     export default {
         data() {
             return {
-                email: null,
-                emailField: null,
+                email: '',
                 errors: null,
                 success: false,
                 sending: false,
                 auth: new AuthRepository
             }
-        },
-        mounted() {
-            this.emailField = new MDCTextField(this.$refs['email']);
-        },
-        unmounted() {
-            this.emailField?.destroy();
         },
         methods: {
             requestLoginLink(e) {
@@ -62,7 +48,7 @@
                 this.errors = null;
                 this.auth.mailLoginToken(this.email).then(response => {
                     this.sending = false;
-                    this.email = null;
+                    this.email = '';
                     this.success = true;
                     setTimeout(() => {
                         this.success = false;

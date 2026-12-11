@@ -129,7 +129,7 @@ describe('Story summaries', () => {
             const diary = Object.entries(win.app.campaignData).filter(([key, value]) => key.startsWith('diary-') && value);
             expect(diary.map(([, entry]) => entry.changes.map(change => change.t))).to.deep.equal([['prosperity'], ['scenario', 'achievement'], ['event']]);
             cy.visit('/tracker/#/settings');
-            cy.get('[data-test=backup-link]').invoke('val').then(link => {
+            cy.get('input[name="backup-link"]').invoke('val').then(link => {
                 cy.clearLocalStorage();
                 utilities.visitShared(link.replace(/^.*#/, '/tracker/#'));
 

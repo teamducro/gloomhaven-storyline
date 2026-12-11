@@ -15,13 +15,19 @@
 
             <h1 class="mt-4 text-xl">{{ campaignName }}</h1>
 
-            <div v-if="!appData.read_only && Object.keys(sheet.itemDesigns).length" class="absolute right-0 top-0 mt-14 sm:mt-4 mr-4 z-5">
-                <dropdown class="items-to-add-dropdown" align="right" width=""
+            <div class="absolute right-0 top-0 mt-14 sm:mt-4 mr-4 z-5 flex items-center">
+                <button id="compare-items" type="button" class="mdc-button mdc-button--raised bg-dark-gray2-75! mt-2 mr-2" @click="openCompare">
+                    <span class="mdc-button__ripple"></span>
+                    <i class="material-icons mdc-button__icon">grid_view</i>
+                    <span class="mdc-button__label">{{ $t('Compare') }}</span>
+                </button>
+                <dropdown v-if="!appData.read_only && Object.keys(sheet.itemDesigns).length"
+                          class="items-to-add-dropdown" align="right" width=""
                           @open="dropDownClose = true"
                           @close="dropDownClose = false">
                     <template v-slot:trigger>
                         <button type="button"
-                                class="mdc-icon-button mdc-button--raised material-icons p-2 mr-2 mt-2 bg-black2-50! rounded-full transform transition-transform"
+                                class="items-to-add-toggle mdc-icon-button mdc-button--raised material-icons p-2 mr-2 mt-2 bg-black2-50! rounded-full transform transition-transform"
                                 :class="{'rotate-45': dropDownClose}">
                             add
                         </button>
@@ -29,6 +35,17 @@
 
                     <div class="w-full">
                         <h2>{{ $t('{game} Items', {game: $t(sheet.game)}) }}</h2>
+                        <ul v-if="Object.keys(undrawnRandomIds).length" class="flex flex-row flex-wrap my-2">
+                            <li v-for="(ids, type) in undrawnRandomIds" class="mr-4 mb-2">
+                                <button :id="'draw-random-' + type" @click="drawRandomItem(ids)"
+                                        :disabled="!ids.length"
+                                        class="mdc-button mdc-button--raised">
+                                    <span class="mdc-button__ripple"></span>
+                                    <i class="material-icons mdc-button__icon">casino</i>
+                                    <span class="mdc-button__label">{{ $t('random-' + type) }} ({{ ids.length }})</span>
+                                </button>
+                            </li>
+                        </ul>
                         <ul class="flex flex-row flex-wrap -mx-2">
                             <li v-for="(checked, item) in sheet.itemDesigns"
                                 class="flex items-center">
@@ -46,6 +63,12 @@
                                              :label="$t('Enable items from other games')"
                                              v-model:checked="sheet.crossGameItemsEnabled"
                                              @change="refreshItems();store()"/>
+
+                            <checkbox-with-label id="ignore-item-stock-checkbox"
+                                                 class="mt-2"
+                                                 :label="$t('ignore-item-stock-large-party')"
+                                                 v-model:checked="sheet.ignoreItemStock"
+                                                 @change="store()"/>
 
                             <template v-if="sheet.crossGameItemsEnabled">
                                 <ul v-if="currentGame !== 'fh'">
@@ -92,14 +115,8 @@
 
             <div class="flex justify-between flex-wrap items-end">
                 <div>
-                    <label class="flex-1 mdc-text-field mdc-text-field--filled" ref="search-field">
-                        <span class="mdc-text-field__ripple"></span>
-                        <input class="mdc-text-field__input" aria-labelledby="item-search"
-                               type="text" name="item-search"
-                               v-model="query" @keyup="applySearch">
-                        <span class="mdc-floating-label" id="item-search">{{ $t('Search') }}</span>
-                        <span class="mdc-line-ripple"></span>
-                    </label>
+                    <text-field class="flex" id="item-search" :label="$t('Search')" :auto-disable="false"
+                                v-model:value="query" @update:value="applySearch"/>
                 </div>
 
                 <div>
@@ -146,7 +163,7 @@
                         <span class="lg:hidden">
                             <webp :src="row.use" class="hidden sm:inline-block mr-2" width="20"/>
                             <span class="inline-block mr-2">
-                                {{ row.count - itemAvailability.uses(row.id) }}/{{ row.count }}
+                                {{ Math.max(0, row.count - itemAvailability.uses(row.id)) }}/{{ row.count }}
                             </span>
                             <add-links-and-icons v-if="row.cost && isNaN(row.cost)" :text="getResourceCost(row.cost).replaceAll('<br>', ' ')" class="resources inline-block md:hidden"/>
                             <span v-else class="inline-block md:hidden">{{ isNaN(row.cost) ? '-' : (row.cost + costModifier) }}</span>
@@ -160,7 +177,7 @@
                     </span>
                 </template>
                 <template #availability="{value, row}">
-                    {{ row.count - itemAvailability.uses(row.id) }} / {{ row.count }}
+                    {{ Math.max(0, row.count - itemAvailability.uses(row.id)) }} / {{ row.count }}
                 </template>
                 <template #desc="{value, row}">
                     <p v-if="row.backDesc">{{ $t('Front') }}:</p>
@@ -174,7 +191,6 @@
 </template>
 
 <script>
-import {MDCTextField} from "@material/textfield/component";
 import StorySyncer from "../services/StorySyncer";
 import GetCampaignName from "../services/GetCampaignName";
 import SheetCalculations from "../services/SheetCalculations";
@@ -183,6 +199,7 @@ import SheetRepository from "../repositories/SheetRepository";
 import ScenarioRepository from "../repositories/ScenarioRepository";
 import BuildingRepository from "../repositories/BuildingRepository";
 import ItemAvailability from "../services/ItemAvailability";
+import GameData from "../services/GameData";
 import {Game} from "../models/Game";
 
 export default {
@@ -204,12 +221,12 @@ export default {
             selectedFilter: null,
             filters: ['body', 'head', 'legs', 'one-hand', 'small-item', 'two-hands'],
             sortable: ['number', 'name', 'cost'],
-            field: null,
             dropDownClose: false,
             storySyncer: new StorySyncer,
             itemRepository: new ItemRepository,
             scenarioRepository: new ScenarioRepository,
             buildingRepository: new BuildingRepository,
+            gameData: new GameData,
             sheetRepository: new SheetRepository,
         }
     },
@@ -250,6 +267,14 @@ export default {
         },
         currentGame() {
             return this.sheet.game === 'fc' ? 'gh' : this.sheet.game;
+        },
+        // Undrawn random item designs per type, e.g. {blueprint: [51, ...], item: [168, ...]}
+        undrawnRandomIds() {
+            const random = this.gameData.decks(this.currentGame).itemDesigns?.random || {};
+
+            return _.mapValues(random, ranges => ranges
+                .flatMap(([from, to]) => _.range(from, to + 1))
+                .filter(id => !this.sheet.itemDesigns[id]));
         }
     },
     methods: {
@@ -265,7 +290,6 @@ export default {
 
             this.loading = false;
 
-            this.field = new MDCTextField(this.$refs['search-field']);
         },
         refreshItems() {
             this.items = this.shopItems(this.sheet);
@@ -276,6 +300,11 @@ export default {
             // The deep itemDesigns watcher refreshes the items
             this.sheet.itemDesigns[item] = isChecked;
             this.store();
+        },
+        drawRandomItem(ids) {
+            const id = _.sample(ids);
+            this.changeItem('item-' + id, true);
+            this.openItemModel(this.itemRepository.find(id));
         },
         store() {
             if (this.loading) {
@@ -301,6 +330,9 @@ export default {
                 this.selectedFilter = filter;
                 this.search['slot'] = filter;
             }
+        },
+        openCompare() {
+            this.$bus.$emit('compare-items', {items: this.items.values().items});
         },
         async openItemModel(item) {
             this.selectedItem = item;

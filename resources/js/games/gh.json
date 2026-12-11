@@ -18100,6 +18100,7 @@
             "max": 9
         },
         "itemDesigns": {
+            "random": {"item": [[71, 95]]},
             "ranges": [
                 [
                     71,
