@@ -72,7 +72,7 @@ export default {
 
                 // The campaign may not include the game the player came from (e.g. a Frosthaven-only campaign joined from Gloomhaven)
                 const wanted = this.gameData.validate(this.game) ? this.game : window.app.game;
-                const game = story.games?.length && !story.games.includes(wanted) ? story.games[0] : wanted;
+                const game = story.games?.length && !this.gameData.isAvailableIn(wanted, story) ? story.games[0] : wanted;
                 if (this.gameData.validate(this.game) || game !== wanted) {
                     this.$bus.$emit('game-selected', game);
                 }
