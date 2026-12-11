@@ -115,14 +115,8 @@
 
             <div class="flex justify-between flex-wrap items-end">
                 <div>
-                    <label class="flex-1 mdc-text-field mdc-text-field--filled" ref="search-field">
-                        <span class="mdc-text-field__ripple"></span>
-                        <input class="mdc-text-field__input" aria-labelledby="item-search"
-                               type="text" name="item-search"
-                               v-model="query" @keyup="applySearch">
-                        <span class="mdc-floating-label" id="item-search">{{ $t('Search') }}</span>
-                        <span class="mdc-line-ripple"></span>
-                    </label>
+                    <text-field class="flex" id="item-search" :label="$t('Search')" :auto-disable="false"
+                                v-model:value="query" @update:value="applySearch"/>
                 </div>
 
                 <div>
@@ -197,7 +191,6 @@
 </template>
 
 <script>
-import {MDCTextField} from "@material/textfield/component";
 import StorySyncer from "../services/StorySyncer";
 import GetCampaignName from "../services/GetCampaignName";
 import SheetCalculations from "../services/SheetCalculations";
@@ -228,7 +221,6 @@ export default {
             selectedFilter: null,
             filters: ['body', 'head', 'legs', 'one-hand', 'small-item', 'two-hands'],
             sortable: ['number', 'name', 'cost'],
-            field: null,
             dropDownClose: false,
             storySyncer: new StorySyncer,
             itemRepository: new ItemRepository,
@@ -298,7 +290,6 @@ export default {
 
             this.loading = false;
 
-            this.field = new MDCTextField(this.$refs['search-field']);
         },
         refreshItems() {
             this.items = this.shopItems(this.sheet);

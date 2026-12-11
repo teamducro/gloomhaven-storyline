@@ -1,36 +1,14 @@
 <template>
-    <div class="language-switch mdc-select mdc-select--filled w-full">
-        <div class="mdc-select__anchor w-full" role="button" aria-haspopup="listbox" aria-expanded="false">
-            <span class="mdc-select__ripple"></span>
-            <span class="mdc-select__selected-text-container">
-                <span class="mdc-select__selected-text">
-                    {{ languages[current] }} {{ flags[current] }}
-                </span>
-            </span>
-            <select-dropdown-icon></select-dropdown-icon>
-            <span class="mdc-floating-label mdc-floating-label--float-above">{{ $t('Language') }}</span>
-            <div class="mdc-line-ripple"></div>
-        </div>
-
-        <div class="mdc-select__menu mdc-menu mdc-menu-surface demo-width-class">
-            <ul class="mdc-deprecated-list" role="listbox">
-                <li role="option" v-for="(name, lang) in languages"
-                    :key="lang" :data-value="lang"
-                    class="mdc-deprecated-list-item cursor-pointer"
-                    :aria-selected="lang === current"
-                    :class="{'mdc-deprecated-list-item--selected': lang === current}">
-                    <span class="mdc-deprecated-list-item__ripple"></span>
-                    <span class="mdc-deprecated-list-item__text"><span class="mr-6">{{ flags[lang] }}</span> {{ name }}</span>
-                </li>
-            </ul>
-        </div>
-    </div>
+    <material-select class="language-switch" :label="$t('Language')" :options="options"
+                     :model-value="current" @update:model-value="changeLanguage">
+        <template #selected>{{ flags[current] }} {{ languages[current] }}</template>
+        <template #option="{option}"><span class="mr-6">{{ flags[option.value] }}</span> {{ option.label }}</template>
+    </material-select>
 </template>
 
 <script>
 import {loadLanguageAsync} from "../../services/I18n-setup";
 import store from "store/dist/store.modern";
-import {MDCSelect} from "@material/select/component";
 import Helpers from "../../services/Helpers";
 import UserRepository from "../../apiRepositories/UserRepository";
 import {getInitialLanguage, languages} from "../../services/app/setInitialLanguage";
@@ -68,21 +46,18 @@ export default {
             loadLanguageAsync(this.current)
                 .then(() => this.updateUserLanguage())
         }
-
-        if (c('.language-switch').length) {
-            this.select = new MDCSelect(c('.language-switch')[0]);
-            this.select.listen('MDCSelect:change', this.changeLanguage);
-        }
     },
-    unmounted() {
-        this.select?.destroy()
+    computed: {
+        options() {
+            return Object.entries(this.languages).map(([value, label]) => ({value, label}));
+        },
     },
     methods: {
         open() {
             document.querySelector('.language-switch .mdc-select__anchor').click();
         },
-        changeLanguage() {
-            this.current = this.select.value;
+        changeLanguage(lang) {
+            this.current = lang;
             loadLanguageAsync(this.current);
             store.set('lang', this.current);
             this.updateUserLanguage();

@@ -19,7 +19,7 @@
                               class="inline align-middle mr-2 returned" :alt="$t('Returned to deck')" :title="$t('Returned to deck')"/>
                         <span class="text-sm">{{ new Date(entry.date).toLocaleDateString() }}</span>
                         <button v-if="!appData.read_only" @click.stop="forget(entry, card)"
-                                class="forget material-icons align-middle ml-2" :title="$t('Remove from history')">close</button>
+                                class="forget mdc-icon-button material-icons align-middle ml-2 w-6! h-6! p-0!" :title="$t('Remove from history')">close</button>
                     </span>
                 </li>
             </ul>

@@ -300,7 +300,6 @@ import SheetCalculations from "../services/SheetCalculations";
 import SheetRepository from "../repositories/SheetRepository";
 import Character from "../models/Character";
 import CharacterRepository from "../repositories/CharacterRepository";
-import {MDCTextField} from "@material/textfield/component";
 import ItemRepository from "../repositories/ItemRepository";
 import Ability from "../models/Ability";
 import store from "store/dist/store.modern";
