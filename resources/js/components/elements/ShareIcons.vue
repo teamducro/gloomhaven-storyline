@@ -1,6 +1,6 @@
 <template>
     <div class="flex">
-        <a v-clipboard:copy="url" class="cursor-pointer mr-2 copied">
+        <a v-if="copy" v-clipboard:copy="url" class="cursor-pointer mr-2 copied">
             <img :src="`${baseUrl}/img/icons/copy-link${black ? '-black' : ''}.png`" alt="copy-link"
                  :srcset="`${baseUrl}/img/icons/copy-link${black ? '-black' : ''}@2x.png 2x`"
                  class="opacity-75 hover:opacity-100 transition-opacity duration-200"/>
@@ -49,6 +49,10 @@
                 type: Boolean,
                 default: false
             },
+            copy: {
+                type: Boolean,
+                default: true
+            },
             marginCenter: {
                 type: Boolean,
                 default: false
@@ -84,6 +88,7 @@
                 return {
                     whatsapp: `https://api.whatsapp.com/send?text=${title}%0D%0A${url}%0D%0A%0D%0A${description}`,
                     email: `mailto:?subject=${title}&body=${url}%0D%0A%0D%0A${description}`,
+                    messages: `sms:&body=${description}%0A${url}`,
                     reddit: `https://www.reddit.com/submit?url=${url}&title=${title}`,
                     facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}&hashtag=${hashtags}`,
                     twitter: `https://twitter.com/intent/tweet?text=${title}&url=${url}&hashtags=${hashtags}`,

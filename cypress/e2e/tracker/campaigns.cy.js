@@ -619,6 +619,15 @@ describe('Campaigns', () => {
                 cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url')
                     .should('have.value', Cypress.config('baseUrl') + '/tracker/?join=' + readOnlyLink.token + '#/campaigns');
 
+                // And both links offer the share icons without a second copy icon
+                cy.get('.mdc-dialog--open .share-link').each(link => {
+                    cy.wrap(link).find('img[alt]').not('.qr-code')
+                        .then(icons => [...icons].map(icon => icon.alt))
+                        .should('deep.equal', ['whatsapp', 'email', 'messages']);
+                });
+                cy.get('.mdc-dialog--open .share-link[data-read-only=true] a[href^="sms:"]')
+                    .should('have.attr', 'href', 'sms:&body=' + encodeURIComponent('Join my campaign') + '%0A' + encodeURIComponent(Cypress.config('baseUrl') + '/tracker/?join=' + readOnlyLink.token + '#/campaigns'));
+
                 // When the owner unticks it
                 cy.get('.mdc-dialog--open #read-only').uncheck({force: true});
                 cy.contains('.mdc-dialog--open', 'Remove the read-only link?');

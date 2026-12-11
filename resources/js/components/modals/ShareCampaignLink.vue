@@ -29,14 +29,14 @@
                                     <span class="mdc-button__label">{{ $t('share-campaign-link.reset') }}</span>
                                 </button>
                             </div>
+                            <share-icons class="mt-2"
+                                         :url="link.url()"
+                                         :copy="false"
+                                         :networks="['whatsapp', 'email', 'messages']"
+                                         :description="$t('share-campaign-link.share-description')"
+                            />
                         </div>
                     </div>
-                    <share-icons v-if="!link.read_only"
-                                 class="mt-2"
-                                 :url="link.url()"
-                                 :networks="['whatsapp', 'email']"
-                                 :description="$t('share-campaign-link.share-description')"
-                    />
                 </div>
 
                 <checkbox-with-label
