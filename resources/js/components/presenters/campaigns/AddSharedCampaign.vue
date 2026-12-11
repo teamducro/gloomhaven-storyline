@@ -68,7 +68,7 @@ export default {
         async selectCampaign(data) {
             const stories = await this.storyRepository.stories(data.access_token);
             if (stories) {
-                const story = stories.first();
+                const story = stories.firstWhere('token', data.access_token);
                 this.storyRepository.storeCampaignData(story);
                 this.$bus.$emit('campaign-selected', story.campaignId);
                 this.$bus.$emit('toast', this.$t('Your campaign has been synced!'));

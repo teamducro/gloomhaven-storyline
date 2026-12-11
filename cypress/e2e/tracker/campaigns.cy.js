@@ -88,6 +88,34 @@ describe('Campaigns', () => {
             });
         });
 
+        it('It keeps the new token when rejoining after a reset with a newer local copy', () => {
+            // Given a local copy edited after the server's, still holding the revoked token
+            const remote = {...joined, updated_at: '2026-01-01T00:00:00Z', read_only: false};
+            utilities.startServer();
+            cy.intercept('POST', '**/login/story-link', {body: {access_token: 'new-token'}});
+            cy.intercept('GET', '**/user', {statusCode: 500});
+            cy.intercept('GET', '**/stories', {body: {data: [remote]}});
+            cy.intercept('GET', '**/stories/9', {body: remote});
+            cy.intercept('PUT', '**/stories/9', {statusCode: 500}).as('push');
+            cy.visit('/');
+            cy.window().then(win => {
+                win.localStorage.setItem('stories', JSON.stringify([
+                    {...remote, token: 'old-token', is_shared: true, updated_at: '2026-06-01T00:00:00Z', data: {sheet: {notes: 'Local notes'}}}
+                ]));
+            });
+
+            // When the player opens the new link and the push of the local copy fails
+            cy.visit('/tracker/?join=NewLinkToken#/campaigns');
+
+            // Then the push used the new token and it is kept for later saves
+            cy.wait('@push').its('request.headers.authorization').should('eq', 'Bearer new-token');
+            cy.window().then(win => {
+                const stored = JSON.parse(win.localStorage.getItem('stories'));
+                expect(stored[0].token).to.equal('new-token');
+                expect(stored[0].data.sheet.notes).to.equal('Local notes');
+            });
+        });
+
         it('It shows the error of an invalid or expired share link', () => {
             // Given the server refuses the link
             utilities.startServer();

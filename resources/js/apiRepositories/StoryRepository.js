@@ -143,6 +143,10 @@ export default class StoryRepository extends ApiRepository {
     // If local campaign is newer than remote campaign, update it
     async updateStoryIfNeeded(response, token = null) {
         let remoteStory = new Story(response);
+        // Before any push, so a rejoin after a reset survives a failed push (the local copy still holds the revoked token).
+        if (token) {
+            this.storeAccess(response, token);
+        }
         const localStory = this.getStory(remoteStory.id);
 
         if (localStory
@@ -159,6 +163,14 @@ export default class StoryRepository extends ApiRepository {
         this.storeCampaignData(remoteStory);
 
         return remoteStory;
+    }
+
+    // Keeps the local copy's data but takes over the token and mode the server granted.
+    storeAccess(response, token) {
+        store.set('stories', collect(store.get('stories', [])).map(story => story.id === response.id
+            ? {...story, token, read_only: response.read_only ?? story.read_only}
+            : story
+        ).toArray());
     }
 
     // Replaces the local copy with the server's, without pushing a newer local copy first.
