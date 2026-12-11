@@ -16,7 +16,7 @@
                         <img v-if="qrCodes[shownLink.token]" :src="qrCodes[shownLink.token]" class="qr-code bg-white rounded"
                              width="160" height="160" alt="QR code">
                         <div class="sm:ml-4 min-w-0">
-                            <input type="text" readonly :value="shownLink.url()" class="share-link-url w-full bg-transparent">
+                            <p class="share-link-url truncate" :title="shownLink.url()">{{ shownLink.url() }}</p>
                             <div class="flex">
                                 <button type="button" v-clipboard:copy="shownLink.url()"
                                         class="share-link-copy mdc-button mdc-button--raised mr-2" :disabled="busy">

@@ -531,7 +531,7 @@ describe('Campaigns', () => {
                 // Then the edit link and its QR code are shown
                 cy.get('.mdc-dialog--open').within(() => {
                     cy.get('.share-link').should('have.length', 1);
-                    cy.get('.share-link-url').should('have.value', Cypress.config('baseUrl') + '/tracker/?join=' + editLink.token + '#/campaigns');
+                    cy.get('.share-link-url').should('have.text', Cypress.config('baseUrl') + '/tracker/?join=' + editLink.token + '#/campaigns');
                     cy.get('.qr-code').should('have.attr', 'src').and('match', /^data:image\/png;base64,/);
                     cy.get('#read-only').should('not.be.checked');
                 });
@@ -569,7 +569,7 @@ describe('Campaigns', () => {
                 // Then the link has the new token
                 cy.wait('@reset');
                 cy.get('.toast').contains(/^Link reset, share the new link with your party members\.$/);
-                cy.get('.mdc-dialog--open .share-link-url').should('have.value', Cypress.config('baseUrl') + '/tracker/?join=NewToken0123456789abcdefghijkl#/campaigns');
+                cy.get('.mdc-dialog--open .share-link-url').should('have.text', Cypress.config('baseUrl') + '/tracker/?join=NewToken0123456789abcdefghijkl#/campaigns');
             });
 
             it('It keeps the link and shows a toast when resetting fails', () => {
@@ -584,7 +584,7 @@ describe('Campaigns', () => {
                 // Then a toast says so and the old link stays
                 cy.wait('@reset');
                 cy.get('.toast').contains('Could not update the share link, try again later.');
-                cy.get('.mdc-dialog--open .share-link-url').should('have.value', Cypress.config('baseUrl') + '/tracker/?join=' + editLink.token + '#/campaigns');
+                cy.get('.mdc-dialog--open .share-link-url').should('have.text', Cypress.config('baseUrl') + '/tracker/?join=' + editLink.token + '#/campaigns');
             });
 
             const editUrl = () => Cypress.config('baseUrl') + '/tracker/?join=' + editLink.token + '#/campaigns';
@@ -606,7 +606,7 @@ describe('Campaigns', () => {
 
                 // Then only the edit link is shown and the box is unticked
                 cy.get('.mdc-dialog--open .share-link').should('have.length', 1);
-                cy.get('.mdc-dialog--open .share-link[data-read-only=false] .share-link-url').should('have.value', editUrl());
+                cy.get('.mdc-dialog--open .share-link[data-read-only=false] .share-link-url').should('have.text', editUrl());
                 cy.get('.mdc-dialog--open #read-only').should('not.be.checked');
             });
 
@@ -627,7 +627,7 @@ describe('Campaigns', () => {
                 // Then only the read-only link is shown, with the share icons and without a second copy icon
                 cy.wait('@create');
                 cy.get('.mdc-dialog--open .share-link').should('have.length', 1);
-                cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url').should('have.value', readOnlyUrl());
+                cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url').should('have.text', readOnlyUrl());
                 cy.get('.mdc-dialog--open .share-link[data-read-only=true] .qr-code').should('have.attr', 'src').and('match', /^data:image\/png;base64,/);
                 cy.get('.mdc-dialog--open .share-link img[alt]').not('.qr-code')
                     .then(icons => [...icons].map(icon => icon.alt))
@@ -640,13 +640,13 @@ describe('Campaigns', () => {
 
                 // Then the edit link is shown again
                 cy.get('.mdc-dialog--open .share-link').should('have.length', 1);
-                cy.get('.mdc-dialog--open .share-link[data-read-only=false] .share-link-url').should('have.value', editUrl());
+                cy.get('.mdc-dialog--open .share-link[data-read-only=false] .share-link-url').should('have.text', editUrl());
 
                 // When the owner ticks it again
                 cy.get('.mdc-dialog--open #read-only').check({force: true});
 
                 // Then the existing read-only link is shown without creating another one
-                cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url').should('have.value', readOnlyUrl());
+                cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url').should('have.text', readOnlyUrl());
                 cy.then(() => expect(creates).to.equal(1));
             });
 
@@ -663,7 +663,7 @@ describe('Campaigns', () => {
                 // Then the read-only link has the new token
                 cy.wait('@reset');
                 cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url')
-                    .should('have.value', Cypress.config('baseUrl') + '/tracker/?join=NewRead0123456789abcdefghijklm#/campaigns');
+                    .should('have.text', Cypress.config('baseUrl') + '/tracker/?join=NewRead0123456789abcdefghijklm#/campaigns');
             });
 
             it('It unticks read-only again when creating it fails', () => {
@@ -678,7 +678,7 @@ describe('Campaigns', () => {
                 // Then a toast says so, the box is unticked again and the edit link is shown
                 cy.get('.toast').contains('Could not update the share link, try again later.');
                 cy.get('.mdc-dialog--open #read-only').should('not.be.checked');
-                cy.get('.mdc-dialog--open .share-link[data-read-only=false] .share-link-url').should('have.value', editUrl());
+                cy.get('.mdc-dialog--open .share-link[data-read-only=false] .share-link-url').should('have.text', editUrl());
             });
         });
     });
