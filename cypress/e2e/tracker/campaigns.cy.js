@@ -520,6 +520,8 @@ describe('Campaigns', () => {
 
                 // When the owner resets the link
                 cy.get('.mdc-dialog--open .share-link-reset').click();
+                cy.contains('.mdc-dialog--open', 'The old link stops working');
+                cy.contains('.mdc-dialog--open button', 'Confirm').click();
 
                 // Then the link has the new token
                 cy.wait('@reset');
@@ -546,10 +548,38 @@ describe('Campaigns', () => {
 
                 // When the owner unticks it
                 cy.get('.mdc-dialog--open #read-only').uncheck({force: true});
+                cy.contains('.mdc-dialog--open', 'Remove the read-only link?');
+                cy.contains('.mdc-dialog--open button', 'Confirm').click();
 
                 // Then it is deleted
                 cy.wait('@remove');
                 cy.get('.mdc-dialog--open .share-link').should('have.length', 1);
+            });
+
+            it('It keeps the links when the confirmation is cancelled', () => {
+                // Given the share modal with both links
+                let requests = 0;
+                cy.intercept('POST', '**/stories/7/links/*/reset', req => {
+                    requests++;
+                    req.reply({statusCode: 500});
+                });
+                cy.intercept('DELETE', '**/stories/7/links/2', req => {
+                    requests++;
+                    req.reply({statusCode: 204, body: ''});
+                });
+                openShareModal([editLink, readOnlyLink]);
+
+                // When the owner cancels both confirmations
+                cy.get('.mdc-dialog--open .share-link-reset').first().click();
+                cy.contains('.mdc-dialog--open button', 'Cancel').click();
+                cy.get('.mdc-dialog--open #read-only').uncheck({force: true});
+                cy.contains('.mdc-dialog--open', 'Remove the read-only link?');
+                cy.contains('.mdc-dialog--open button', 'Cancel').click();
+
+                // Then nothing was sent and the read-only link is still ticked
+                cy.get('.mdc-dialog--open #read-only').should('be.checked');
+                cy.get('.mdc-dialog--open .share-link').should('have.length', 2);
+                cy.then(() => expect(requests).to.equal(0));
             });
 
             it('It unticks read-only again when creating it fails', () => {

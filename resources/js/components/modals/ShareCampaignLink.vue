@@ -23,7 +23,7 @@
                                     <span class="mdc-button__ripple"></span>
                                     <span class="mdc-button__label">{{ $t('share-campaign-link.copy') }}</span>
                                 </button>
-                                <button type="button" class="share-link-reset mdc-button" @click="resetLink(link)">
+                                <button type="button" class="share-link-reset mdc-button" @click="confirmReset(link)">
                                     <span class="mdc-button__ripple"></span>
                                     <span class="mdc-button__label">{{ $t('share-campaign-link.reset') }}</span>
                                 </button>
@@ -52,8 +52,10 @@
 import tippy from 'tippy.js';
 import QRCode from 'qrcode';
 import StoryLinkRepository from "../../apiRepositories/StoryLinkRepository";
+import Confirm from "../../mixins/Confirm";
 
 export default {
+    mixins: [Confirm],
     data() {
         return {
             story: null,
@@ -89,19 +91,44 @@ export default {
             }
         },
         async toggleReadOnlyLink(id, checked) {
+            if (checked) {
+                return this.createReadOnlyLink();
+            }
+
+            // Stay ticked until confirmed; cancelling the confirm needs no handling then.
+            this.hasReadOnlyLink = false;
+            await this.$nextTick();
+            this.hasReadOnlyLink = true;
+            this.confirm(
+                this.$t('share-campaign-link.remove-read-only'),
+                this.$t('share-campaign-link.remove-read-only-confirm'),
+                () => this.removeReadOnlyLink()
+            );
+        },
+        async createReadOnlyLink() {
             // Set first, so reverting on failure changes the checkbox's prop and unticks it
-            this.hasReadOnlyLink = checked;
+            this.hasReadOnlyLink = true;
             try {
-                if (checked) {
-                    await this.setLinks([...this.links, await this.linkRepository.createReadOnly(this.story)]);
-                } else {
-                    await this.linkRepository.remove(this.story, this.links.find(link => link.read_only));
-                    await this.setLinks(this.links.filter(link => !link.read_only));
-                }
+                await this.setLinks([...this.links, await this.linkRepository.createReadOnly(this.story)]);
             } catch {
-                this.hasReadOnlyLink = !checked;
+                this.hasReadOnlyLink = false;
                 this.fail();
             }
+        },
+        async removeReadOnlyLink() {
+            try {
+                await this.linkRepository.remove(this.story, this.links.find(link => link.read_only));
+                await this.setLinks(this.links.filter(link => !link.read_only));
+            } catch {
+                this.fail();
+            }
+        },
+        confirmReset(link) {
+            this.confirm(
+                this.$t('share-campaign-link.reset'),
+                this.$t('share-campaign-link.reset-confirm'),
+                () => this.resetLink(link)
+            );
         },
         async resetLink(link) {
             try {
