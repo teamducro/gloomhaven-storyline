@@ -230,6 +230,25 @@ test('components and pages use global components without importing them', () => 
     assert.deepEqual(offenders, []);
 });
 
+// UI consistency: the elements are the building blocks, everything else composes them.
+const composing = sources.filter(file => /^(components|pages)\/.*\.vue$/.test(file) && !file.startsWith('components/elements/'));
+const offenders = count => composing.filter(file => count(read(file)));
+
+test('form fields use the element components', () => {
+    const fields = offenders(source => /<(input|select|textarea)(?=[\s>/])|\bmdc-select(?=[\s"])/.test(source));
+
+    assert.deepEqual(fields, [], 'use <text-field>, <number-field>, <select-field>, <material-select>, <checkbox>, <radio>, '
+        + '<autocomplete> or <notes>, or add the missing one to components/elements');
+});
+
+test('buttons are material buttons', () => {
+    // The opening tag, also when an attribute holds a `>` (arrow functions).
+    const buttons = offenders(source => (source.match(/<button\b(?:"[^"]*"|'[^']*'|[^'">])*>/g) || [])
+        .some(tag => !/\bmdc-(icon-)?button\b/.test(tag)));
+
+    assert.deepEqual(buttons, [], 'give the <button> the mdc-button class (mdc-button--raised for a primary action) or mdc-icon-button');
+});
+
 test('every material icon is in the font subset', () => {
     const fonts = fs.readFileSync(path.join(__dirname, '../resources/sass/_fonts.scss'), 'utf8');
     const subset = fonts.match(/icon_names=([\w,]+)/)[1].split(',');

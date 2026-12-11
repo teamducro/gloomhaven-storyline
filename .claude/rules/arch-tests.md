@@ -17,3 +17,4 @@ A failure means the change breaks a project rule; fix the code, not the test:
 - Translations: a `$t` key missing from `lang/en`, or a locale whose keys, `{TOKEN}`s or `|` count differ from English. Add the key in English to every locale (see the translations rule).
 - Icons: add the icon to the font subset (see the icons rule).
 - Components: file names are unique, because they register globally by name; use them without importing.
+- UI: outside `components/elements/`, form fields are element components (`<text-field>`, `<number-field>`, `<select-field>` (native), `<material-select>`, `<checkbox>`, `<radio>`, `<autocomplete>`, `<notes>`; a missing kind becomes a new element) and every `<button>` has the `mdc-button` or `mdc-icon-button` class (add `mdc-button--white` for a button that reads as content, like a name).

@@ -11,8 +11,8 @@
         <h2 class="text-xl mt-6">{{ $t('local-backup.backup') }}</h2>
         <p class="text-base mt-2">{{ $t('local-backup.backup-text') }}</p>
         <div class="flex items-center mt-2">
-            <input class="flex-1 min-w-0 p-2 rounded bg-black2-25 truncate" type="text" readonly
-                   data-test="backup-link" :value="link" @focus="$event.target.select()">
+            <text-field class="flex flex-1 min-w-0" id="backup-link" :label="$t('local-backup.backup')"
+                        :value="link" readonly :auto-disable="false" @focusin="$event.target.select()"/>
             <button v-clipboard:copy="link" @click="copied" type="button"
                     class="mdc-button mdc-button--raised ml-3" data-test="copy-backup">
                 <span class="mdc-button__ripple"></span>
@@ -24,8 +24,8 @@
         <h2 class="text-xl mt-6">{{ $t('local-backup.restore') }}</h2>
         <p class="text-base mt-2">{{ $t('local-backup.restore-text') }}</p>
         <form @submit.prevent="restore" class="flex items-center mt-2 mb-2">
-            <input class="flex-1 min-w-0 p-2 rounded bg-black2-25" type="text" v-model="restoreLink"
-                   data-test="restore-link" :placeholder="$t('local-backup.paste')">
+            <text-field class="flex flex-1 min-w-0" id="restore-link" :label="$t('local-backup.paste')"
+                        v-model:value="restoreLink" :auto-disable="false"/>
             <button type="submit" class="mdc-button mdc-button--raised ml-3" data-test="restore-backup">
                 <span class="mdc-button__ripple"></span>
                 <i class="material-icons mdc-button__icon" aria-hidden="true">restore</i>

@@ -21,13 +21,13 @@ describe('Settings', () => {
         cy.visit('/tracker/#/party');
         cy.get('#notes').type('Backup note').blur();
         cy.visit('/tracker/#/settings');
-        cy.get('[data-test="backup-link"]').invoke('val').as('link', {type: 'static'});
+        cy.get('input[name="backup-link"]').invoke('val').as('link', {type: 'static'});
 
         // When the campaign is changed and the backup is restored
         cy.visit('/tracker/#/party');
         cy.get('#notes').clear().type('Changed note').blur();
         cy.visit('/tracker/#/settings');
-        cy.get('@link').then(link => cy.get('[data-test="restore-link"]').type(link, {delay: 0}));
+        cy.get('@link').then(link => cy.get('input[name="restore-link"]').type(link, {delay: 0}));
         cy.get('[data-test="restore-backup"]').click();
         cy.get('[data-test="shared-replace"]').click();
 
@@ -43,7 +43,7 @@ describe('Settings', () => {
         cy.visit('/tracker/#/settings');
 
         // When an invalid link is restored
-        cy.get('[data-test="restore-link"]').type('https://example.com/not-a-backup');
+        cy.get('input[name="restore-link"]').type('https://example.com/not-a-backup');
         cy.get('[data-test="restore-backup"]').click();
 
         // Then nothing is replaced
@@ -102,6 +102,20 @@ describe('Settings', () => {
         // Then
         cy.get('#chapter1').should('exist');
         cy.get('@consoleError').should('not.have.been.called');
+    });
+
+    it('It switches the language', () => {
+        // Given the settings page
+        cy.visit('/tracker/#/settings');
+        cy.contains('Danger zone!');
+
+        // When German is picked
+        cy.get('.language-switch .mdc-select__anchor').click();
+        cy.get('.language-switch li[data-value="de"]').click();
+
+        // Then the page is in German and the choice is stored
+        cy.contains('Gefahrenzone!');
+        cy.window().then(win => expect(JSON.parse(win.localStorage.getItem('lang'))).to.equal('de'));
     });
 
     it('It loads the settings page and applies the chosen font, also after a reload', () => {

@@ -20,6 +20,29 @@ describe('Character', () => {
         cy.get('li.add-character').contains('Cragheart').contains('Cragheart').parent().should('have.class', 'grayscale');
     });
 
+    it('It switches between a character, its abilities and other pages in the mobile menu', () => {
+        // Given a character on a phone
+        cy.visit('/tracker/#/characters');
+        utilities.openCharacter();
+        cy.viewport(400, 800);
+        cy.get('#mobile-character-menu').invoke('val').should('match', /^[0-9a-f-]{36}$/);
+
+        // When its abilities are picked
+        cy.get('#mobile-character-menu option[value$="|abilities"]').then(option => {
+            cy.get('#mobile-character-menu').select(option.val(), {force: true});
+        });
+
+        // Then the abilities show and stay picked
+        cy.get('#mobile-character-menu').invoke('val').should('match', /\|abilities$/);
+        cy.get('label[for=mobile-character-menu]').should('contain', 'Abilities');
+
+        // When the items are picked
+        cy.get('#mobile-character-menu').select('items', {force: true});
+
+        // Then the items page opens
+        cy.url().should('include', '#/items');
+    });
+
     it('It can choose a retired character\'s class again', () => {
         const story = {id: 1, name: 'Synced', data: {}, expires_at: '2099-01-01'};
         cy.intercept('PUT', '**/stories/1', (req) => req.reply(story));

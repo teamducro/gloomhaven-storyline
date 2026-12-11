@@ -6,13 +6,8 @@
             {{ $t('Fill in your campaign code, you\'ll get access to the shared campaign.') }}
         </p>
         <form @submit.prevent="submitCampaignCode" class="flex items-center">
-            <label class="flex-1 mdc-text-field mdc-text-field--filled" ref="code">
-                <span class="mdc-text-field__ripple"></span>
-                <input class="mdc-text-field__input" aria-labelledby="code-label"
-                       v-model="code" type="text" name="code">
-                <span class="mdc-floating-label" id="code-label">{{ $t('Campaign code') }}</span>
-                <span class="mdc-line-ripple"></span>
-            </label>
+            <text-field ref="code" class="flex flex-1" id="code" :label="$t('Campaign code')" :auto-disable="false"
+                        v-model:value="code"/>
             <div class="relative">
                 <button type="submit" class="mdc-button mdc-button--raised ml-3">
                     <span class="mdc-button__ripple"></span>
@@ -31,7 +26,6 @@
 </template>
 
 <script>
-import {MDCTextField} from "@material/textfield/component";
 import AuthRepository from "../../../apiRepositories/AuthRepository";
 import StoryRepository from "../../../apiRepositories/StoryRepository";
 import GameData from "../../../services/GameData";
@@ -53,8 +47,7 @@ export default {
     },
     data() {
         return {
-            code: null,
-            codeField: null,
+            code: '',
             errors: null,
             sending: false,
             success: false,
@@ -64,15 +57,10 @@ export default {
         }
     },
     mounted() {
-        this.codeField = new MDCTextField(this.$refs['code']);
-
         if (this.initCode) {
             this.code = this.initCode;
             this.submitCampaignCode();
         }
-    },
-    unmounted() {
-        this.codeField?.destroy();
     },
     methods: {
         submitCampaignCode() {
@@ -85,14 +73,14 @@ export default {
 
             this.auth.submitShareCode(this.code).then(response => {
                 this.sending = false;
-                this.code = null;
+                this.code = '';
                 return this.selectCampaign(response.data, isShared);
             }).catch(e => {
                 this.sending = false;
                 this.errors = e.response?.data?.message
                     ? {...e.response.data, message: 'Please request a new code. ' + e.response.data.message}
                     : {message: this.$t('reload-campaign-failed')};
-                this.codeField.focus();
+                this.$refs['code'].focus();
                 if (isShared) {
                     this.$scrollTo("#add-shared-campaign");
                 }

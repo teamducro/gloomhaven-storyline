@@ -5,7 +5,7 @@
                 <button v-for="character in characters" :key="character.id" type="button"
                         :id="'choose-edition-' + character.id"
                         data-mdc-dialog-action="chosen"
-                        class="flex-1 flex flex-col items-center gap-2 p-4 rounded-lg border border-white2-25 hover:bg-black2-50 text-white"
+                        class="mdc-button mdc-button--outlined mdc-button--white normal-case h-auto! flex-1 flex-col gap-2 p-4!"
                         @click="$emit('chosen', character.id, characters[0].id)">
                     <character-icon class="w-16" :character="character.id"/>
                     <span class="font-title text-lg">{{ $t(character.translatedName) }}</span>
