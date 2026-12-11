@@ -361,8 +361,25 @@ if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
         // Noise from in-app browsers, extensions and the browser's own service worker updates, not from our code.
         ignoreErrors: ['Java object is gone', 'runtime.sendMessage', 'Failed to update the ServiceWorker'],
         denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//],
+        // The ?join= token is a credential; navigation breadcrumbs record the page url with its query string.
+        beforeBreadcrumb: breadcrumb => {
+            for (const key of ['from', 'to', 'url']) {
+                if (typeof breadcrumb.data?.[key] === 'string') {
+                    breadcrumb.data[key] = breadcrumb.data[key].replace(/\?[^#]*/, '');
+                }
+            }
+            return breadcrumb;
+        },
         // Offline requests are expected (offline-first, sync retries); online, a Network Error means the API is unreachable.
-        beforeSend: (event, hint) => navigator.onLine === false && hint.originalException?.message === 'Network Error' ? null : event,
+        beforeSend: (event, hint) => {
+            if (navigator.onLine === false && hint.originalException?.message === 'Network Error') {
+                return null;
+            }
+            if (event.request?.url) {
+                event.request.url = event.request.url.replace(/\?[^#]*/, '');
+            }
+            return event;
+        },
     });
 }
 
