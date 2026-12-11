@@ -51,13 +51,13 @@ describe('Story summaries', () => {
         cy.contains('nav a', 'Diary').should('have.class', 'text-white');
         // In Cypress the drawer stays open after navigating and covers the page
         cy.reload();
-        cy.get('[data-test=diary-line] button').first().click();
+        cy.get('[data-test=diary-chapter-edit]').click();
         cy.get('[data-test=diary-edit] textarea').type('Black Barrow cleared on the second try');
         cy.get('[data-test=diary-edit] button[type=submit]').click();
 
         // Then scenario 1 starts a chapter with what it caused and its note, and the undone completion is gone
         cy.get('#diary .chapter').should('have.length', 1).first().within(() => {
-            cy.get('h2').should('contain.text', 'Scenario #1 Black Barrow');
+            cy.get('h2').should('contain.text', '#1 Black Barrow');
             cy.get('[data-test=diary-line]').should('have.length', 1);
             cy.get('[data-test=diary-line]').first()
                 .should('contain.text', 'Completed')
@@ -69,6 +69,14 @@ describe('Story summaries', () => {
             cy.get('[data-test=diary-note]').should('have.text', 'Black Barrow cleared on the second try');
         });
         cy.get('#diary').should('not.contain.text', 'Completed #2');
+
+        // When a note of the players' own is written
+        cy.get('[data-test=diary-add-note]').click();
+        cy.get('[data-test=diary-note-form] textarea').type('Next time: the Spellweaver');
+        cy.get('[data-test=diary-note-form] button[type=submit]').click();
+
+        // Then it follows in scenario 1's chapter
+        cy.get('#diary .chapter').should('have.length', 1).first().find('[data-test=diary-text]').should('have.text', 'Next time: the Spellweaver');
 
         // When notes are hidden in the filter
         cy.get('[data-test=diary-filter]').click();
@@ -85,6 +93,16 @@ describe('Story summaries', () => {
 
         // Then it opens
         cy.get('.mdc-dialog--open').should('contain.text', 'First Steps');
+
+        // When Forgotten Circles, played on the same campaign, is opened (the reload closes the achievement)
+        cy.reload();
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        cy.visit('/tracker/#/diary');
+
+        // Then it shows the same diary, without a baseline of its own
+        cy.contains('#diary .chapter h2', '#1 Black Barrow').should('exist');
+        cy.window().its('app.campaignData').should('not.have.key', 'diary-baseline-fc');
     });
 
     it('It starts an older campaign with a baseline and keeps the diary in a share link', () => {
@@ -158,7 +176,7 @@ describe('Story summaries', () => {
         cy.get('#diary .chapter h2').first().should('contain.text', 'The campaign so far');
         cy.get('.toast').should('contain.text', '#1 Black Barrow got its own chapter on ' + new Date(2026, 8, 1).toLocaleDateString());
         cy.get('[data-test=diary-edit-lines] li').should('have.length', 3);
-        cy.contains('#diary .chapter h2', 'Scenario #1 Black Barrow').parent().within(() => {
+        cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').within(() => {
             cy.get('h2').should('contain.text', new Date(2026, 8, 1).toLocaleDateString());
             cy.get('[data-test=diary-line]').should('contain.text', 'Looted treasure 7')
                 .and('contain.text', 'Gained First Steps');
@@ -170,14 +188,22 @@ describe('Story summaries', () => {
         // When, with a note typed in the still open baseline, the prosperity line is moved to scenario 1's chapter
         cy.get('[data-test=diary-edit] textarea').type('Played with the 2015 box');
         cy.contains('[data-test=diary-edit-lines] li', 'Prosperity').find('[data-test=diary-move] select')
-            .select('Scenario #1 Black Barrow (' + new Date(2026, 8, 1).toLocaleDateString() + ')');
+            .select('#1 Black Barrow (' + new Date(2026, 8, 1).toLocaleDateString() + ')');
 
         // Then it is in that chapter and the note is kept
-        cy.contains('#diary .chapter h2', 'Scenario #1 Black Barrow').parent().should('contain.text', 'Prosperity checkmarks: 1');
+        cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').should('contain.text', 'Prosperity checkmarks: 1');
         cy.window().its('app.campaignData.diary-baseline-gh.note').should('equal', 'Played with the 2015 box');
 
+        // When prosperity is gained today, then its line is today's, not merged into the back-dated chapter
+        cy.window().then(win => {
+            win.app.diary.mark({t: 'prosperity', s: '', f: 1, v: 2});
+            win.app.diary.flush();
+            const today = Object.values(win.app.campaignData).filter(entry => entry?.changes?.some(change => change.t === 'prosperity' && change.v === 2));
+            expect(today.map(entry => entry.split)).to.deep.equal([undefined]);
+        });
+
         // When that chapter is deleted (First Steps only comes from scenario 1, and the baseline is the only other place for prosperity: neither offers a move)
-        cy.contains('#diary .chapter h2', 'Scenario #1 Black Barrow').parent().find('[data-test=diary-line] > button').click();
+        cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-line] > button').click();
         cy.contains('[data-test=diary-edit-lines] li', 'First Steps').find('[data-test=diary-move]').should('not.exist');
         cy.contains('[data-test=diary-edit-lines] li', 'Prosperity').find('[data-test=diary-move]').should('not.exist');
         cy.get('[data-test=diary-delete]').click();
@@ -186,7 +212,7 @@ describe('Story summaries', () => {
         cy.get('.mdc-dialog--open [data-mdc-dialog-action=yes]').click();
 
         // Then its lines are back in the baseline
-        cy.get('#diary').should('not.contain.text', 'Scenario #1 Black Barrow');
+        cy.contains('#diary .chapter h2', '#1 Black Barrow').should('not.exist');
         cy.window().then(win => expect(win.app.campaignData['diary-baseline-gh'].changes.map(change => change.t + ' ' + change.s)).to.have.members([
             'scenario 1', 'scenario 2', 'treasure 1|7', 'achievement PFS', 'achievement GCRM', 'prosperity ',
         ]));
@@ -211,7 +237,7 @@ describe('Story summaries', () => {
         cy.reload();
 
         // When its chapter moves to 1 September
-        cy.contains('#diary .chapter h2', 'Scenario #1 Black Barrow').parent().find('[data-test=diary-line] > button').first().click();
+        cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-line] > button').first().click();
         cy.get('[data-test=diary-edit] input[type=date]').first().type('2026-09-01');
         cy.get('[data-test=diary-edit] button[type=submit]').click();
 

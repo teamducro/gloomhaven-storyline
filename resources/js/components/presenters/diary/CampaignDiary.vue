@@ -56,15 +56,18 @@
         <p v-if="!chapters.length">{{ $t('diary.empty') }}</p>
 
         <section v-for="chapter in shownChapters" :key="chapter.key" class="chapter mb-8">
-            <h2 class="font-title text-lg mb-2 border-b border-white2-25 flex items-center flex-wrap gap-x-2">
-                {{ chapter.title }}
-                <span v-if="chapter.date && !chapter.entry?.baseline" class="text-sm text-white2-50">{{ formatDay(chapter.date) }}</span>
+            <div class="flex items-center flex-wrap gap-x-2 mb-2 border-b border-white2-25">
+                <h2 class="font-title text-lg">
+                    {{ chapter.title }}
+                    <span v-if="chapter.date && !chapter.entry?.baseline" class="text-sm text-white2-50 ml-2">{{ formatDay(chapter.date) }}</span>
+                </h2>
                 <button v-if="!appData.read_only && chapter.entry && !chapter.entry.baseline && chapter.entries.includes(chapter.entry)"
-                        type="button" class="mdc-button font-sans" data-test="diary-chapter-edit" @click="lines[chapter.entry.id]?.edit()">
+                        type="button" class="mdc-button" data-test="diary-chapter-edit" @click="lines[chapter.entry.id]?.edit()">
                     <span class="mdc-button__ripple"></span>
+                    <i class="material-icons mdc-button__icon" aria-hidden="true">edit</i>
                     <span class="mdc-button__label">{{ $t('diary.edit') }}</span>
                 </button>
-            </h2>
+            </div>
             <diary-line v-for="entry in chapter.entries" :key="entry.id" :ref="line => lines[entry.id] = line" :entry="entry"
                         :changes="visibleChanges(entry)" :show-note="!hidden.includes('notes')" :targets="targets"/>
         </section>
@@ -120,7 +123,7 @@ export default {
                     current = {
                         key: entry.id,
                         entry,
-                        title: this.$t('diary.chapter', {scenario: completed.map(change => this.scenarioName(change.s)).join(', ')}),
+                        title: completed.map(change => this.scenarioName(change.s)).join(', '),
                         date: entry.date,
                         entries: [],
                     };

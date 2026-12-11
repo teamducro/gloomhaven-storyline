@@ -736,7 +736,6 @@ export default {
         "baseline": "The campaign so far",
         "baseline-text": "Everything that happened before the diary started.",
         "before": "Before the first scenario",
-        "chapter": "Scenario {scenario}",
         "earlier": "Show earlier chapters",
         "add-note": "Add note",
         "note": "Note",
@@ -757,7 +756,6 @@ export default {
         "split-button": "Split",
         "split-done": "{scenario} got its own chapter on {date}.",
         "moved": "Moved to {chapter}.",
-        "undo": "Undo",
         "in-scenario": "in {scenario}",
         "since": "Since the diary started",
         "categories": {

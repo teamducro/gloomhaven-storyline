@@ -109,7 +109,7 @@ export default class Diary {
         _.remove(fresh, change => _.isEqual(change.f, change.v));
         touched.forEach(entry => entry.changes.length || entry.note ? entry.store() : entry.delete());
         if (fresh.length) {
-            const entry = new DiaryEntry({id: uuidv4(), game: app.game, date: now, created: now, updated: now, changes: fresh});
+            const entry = new DiaryEntry({id: uuidv4(), game: this.diaryGame(app.game), date: now, created: now, updated: now, changes: fresh});
             entry.store();
             this.own.add(entry.id);
         }
@@ -121,6 +121,7 @@ export default class Diary {
 
     // Older campaigns start with one entry holding everything so far; its fixed key keeps two devices from making two.
     ensureBaseline(game) {
+        game = this.diaryGame(game);
         const id = 'baseline-' + game;
         if (app.story?.read_only || ('diary-' + id) in app.campaignData) {
             return;
@@ -155,6 +156,7 @@ export default class Diary {
     }
 
     entries(game) {
+        game = this.diaryGame(game);
         return Object.keys(app.campaignData)
             .filter(key => key.startsWith('diary-') && app.campaignData[key]?.game === game)
             .map(key => new DiaryEntry({id: key.slice('diary-'.length)}))
@@ -184,7 +186,7 @@ export default class Diary {
     split(baseline, scenarioId, date) {
         const belongs = this.causedBy(scenarioId);
         const entry = new DiaryEntry({
-            id: uuidv4(), game: baseline.game, date, created: date, updated: Date.now(), split: true,
+            id: uuidv4(), game: baseline.game, date, created: date, updated: date, split: true,
             changes: _.remove(baseline.changes, change => (change.t === 'scenario' && String(change.s) === String(scenarioId)) || belongs(change)),
         });
         entry.store();
@@ -194,19 +196,10 @@ export default class Diary {
         return entry;
     }
 
-    // Undoes a split: the baseline gets its lines back in their old order.
-    unsplit(entry, changes) {
-        const baseline = this.baseline(entry.game);
-        baseline.changes = changes;
-        baseline.store();
-        new DiaryEntry({id: entry.id}).delete();
-        this.changed();
-    }
-
     // A note of the player's own, written today.
     addNote(game, text) {
         const now = Date.now();
-        new DiaryEntry({id: uuidv4(), game, date: now, created: now, updated: now, text}).store();
+        new DiaryEntry({id: uuidv4(), game: this.diaryGame(game), date: now, created: now, updated: now, text}).store();
         this.changed();
     }
 
@@ -240,26 +233,13 @@ export default class Diary {
             || (['achievement', 'achievement-count'].includes(change.t) && achievements.includes(change.s));
     }
 
-    // Puts a line in the entry it belongs to; an entry left without lines or a note goes. Returns how to undo it.
+    // Puts a line in the entry it belongs to; an entry left without lines or a note goes.
     move(from, change, to) {
-        const index = from.changes.indexOf(change);
         _.pull(from.changes, change);
         to.changes.push(change);
         to.store();
-        const kept = from.changes.length || from.note || from.baseline;
-        kept ? from.store() : from.delete();
+        from.changes.length || from.note || from.baseline ? from.store() : from.delete();
         this.changed();
-
-        return () => {
-            const target = new DiaryEntry({id: to.id});
-            _.pullAt(target.changes, _.findLastIndex(target.changes, other => _.isEqual(other, change)));
-            target.store();
-            // An emptied entry's key is a tombstone now: it comes back under a new one.
-            const source = kept ? new DiaryEntry({id: from.id}) : new DiaryEntry({..._.pick(from, ['game', 'date', 'created', 'updated', 'text', 'note', 'split']), id: uuidv4()});
-            source.changes.splice(index, 0, change);
-            source.store();
-            this.changed();
-        };
     }
 
     // The scenarios that award an achievement on completion, by a choice or with a treasure.
@@ -272,9 +252,14 @@ export default class Diary {
     }
 
     baseline(game) {
-        const id = 'baseline-' + game;
+        const id = 'baseline-' + this.diaryGame(game);
 
         return app.campaignData['diary-' + id] ? new DiaryEntry({id}) : null;
+    }
+
+    // Forgotten Circles is played on the Gloomhaven campaign: one campaign, one diary.
+    diaryGame(game) {
+        return game === Game.fc ? Game.gh : game;
     }
 
     hiddenCategories() {

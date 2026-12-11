@@ -17,18 +17,19 @@
                             <span class="font-bold">{{ $t('diary.baseline-text') }} ({{ changes.length }})</span>
                         </template>
                         <ul class="mt-1 text-sm">
-                            <li v-for="(change, index) in changes" :key="index"><change-text v-bind="describe(change)"/></li>
+                            <li v-for="(change, index) in changes" :key="index"><change-text v-bind="describe(change, changes[index - 1])"/></li>
                         </ul>
                     </collapse>
                     <button v-if="!appData.read_only" type="button" class="mdc-button shrink-0" data-test="diary-baseline-edit" @click="edit">
                         <span class="mdc-button__ripple"></span>
+                        <i class="material-icons mdc-button__icon" aria-hidden="true">edit</i>
                         <span class="mdc-button__label">{{ $t('diary.edit') }}</span>
                     </button>
                 </div>
                 <template v-else>
                     <p v-if="changes.length" class="font-bold"><change-text v-bind="describe(changes[0])"/></p>
                     <ul v-if="changes.length > 1" class="text-sm text-white2-75">
-                        <li v-for="(change, index) in changes.slice(1)" :key="index"><change-text v-bind="describe(change)"/></li>
+                        <li v-for="(change, index) in changes.slice(1)" :key="index"><change-text v-bind="describe(change, changes[index])"/></li>
                     </ul>
                 </template>
                 <p v-if="entry.note && showNote" class="italic mt-1 whitespace-pre-line" data-test="diary-note">{{ entry.note }}</p>
@@ -209,9 +210,9 @@ export default {
         changeKey(change) {
             return JSON.stringify(change);
         },
-        // Says what happened, with a way back.
-        notify(message, undo) {
-            this.$bus.$emit('toast', _.escape(message), true, {label: this.$t('diary.undo'), callback: undo});
+        // Says where the line went; deleting a split chapter puts its lines back.
+        notify(message) {
+            this.$bus.$emit('toast', _.escape(message));
         },
         isCompletion,
         // Open the calendar on a click anywhere in the field, not only on its icon.
@@ -247,17 +248,16 @@ export default {
                 return;
             }
             this.apply();
-            const before = [...this.entry.changes];
-            const entry = app.diary.split(this.entry, change.s, Math.min(dayjs(day).hour(12).valueOf(), Date.now()));
+            app.diary.split(this.entry, change.s, Math.min(dayjs(day).hour(12).valueOf(), Date.now()));
             delete this.splitDates[key];
-            this.notify(this.$t('diary.split-done', {scenario: this.scenarioName(change.s), date: dayjs(day).toDate().toLocaleDateString()}),
-                () => app.diary.unsplit(entry, before));
+            this.notify(this.$t('diary.split-done', {scenario: this.scenarioName(change.s), date: dayjs(day).toDate().toLocaleDateString()}));
         },
         move(change, id) {
             const target = this.targets.find(target => target.entry.id === id);
             if (target) {
                 this.apply();
-                this.notify(this.$t('diary.moved', {chapter: target.title}), app.diary.move(this.entry, change, target.entry));
+                app.diary.move(this.entry, change, target.entry);
+                this.notify(this.$t('diary.moved', {chapter: target.title}));
             }
         },
         remove() {
@@ -275,7 +275,8 @@ export default {
         },
         // Its text and the names in it that open their scenario, item, card...; the key is the sub-type of a change with its
         // from/to: e.g. a scenario 'unlocked', 'completed' or 'uncompleted'.
-        describe(change) {
+        // The line before it, when shown: a line right below its own scenario doesn't name it again.
+        describe(change, previous = null) {
             const className = change.c ? this.$t(`characters.${change.c}.name`) : '';
             const who = {name: change.n || className, class: className};
             const values = {from: change.f, to: change.v};
@@ -315,7 +316,7 @@ export default {
             const text = this.$t('diary.changes.' + key, {...values, ...who, ...subject});
 
             return {
-                where: this.where(change),
+                where: previous && this.scenarioOf(previous) === this.scenarioOf(change) ? null : this.where(change),
                 // A character named after its class: "Brute", not "Brute (Brute)".
                 text: who.name && who.name === who.class ? text.replace(`${who.name} (${who.class})`, who.name) : text,
                 links: this.links(change, subject, who.name),
@@ -323,14 +324,17 @@ export default {
         },
         // The scenario a treasure, choice or achievement came from; not in that scenario's own chapter, where it's clear.
         where(change) {
-            const id = ['treasure', 'treasure-removed', 'choice', 'decision'].includes(change.t) ? String(change.s).split('|')[0]
-                : this.causes[this.changeKey(change)];
-            if (!id || (!this.entry.baseline && this.entry.changes.some(other => isCompletion(other) && String(other.s) === id))) {
+            const id = this.scenarioOf(change);
+            if (isCompletion(change) || !id || (!this.entry.baseline && this.entry.changes.some(other => isCompletion(other) && String(other.s) === id))) {
                 return null;
             }
             const scenario = this.scenarioName(id);
 
             return {text: this.$t('diary.in-scenario', {scenario}), links: this.scenarioLink(scenario, id)};
+        },
+        scenarioOf(change) {
+            return isCompletion(change) || ['treasure', 'treasure-removed', 'choice', 'decision'].includes(change.t)
+                ? String(change.s).split('|')[0] : this.causes[this.changeKey(change)];
         },
         // The scenario's circle, coloured by its state, with its name; it opens the scenario itself.
         scenarioLink(text, id) {
@@ -416,8 +420,10 @@ export default {
 <style lang="scss">
 @reference "../../../../sass/tailwind.css";
 
-// Scenario circles sized to the text.
+// Scenario circles sized to the text and centred on it.
 .diary-line .diary-scenario {
+    @apply items-center;
+
     button.is-small {
         @apply size-4.5 text-[0.55rem] leading-4;
     }

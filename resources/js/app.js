@@ -256,6 +256,8 @@ const vueApp = createApp({
             await this.switchCampaign(this.campaignId);
         },
         async switchCampaign(campaignId, shouldFetch = false) {
+            // Store what's pending under the campaign it happened in, before the id changes.
+            this.diary.flush();
             await flushSync();
             this.campaignId = campaignId;
             store.set('campaignId', this.campaignId);
