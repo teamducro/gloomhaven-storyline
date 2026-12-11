@@ -148,7 +148,7 @@ export default class ShareState {
                 data[key] = value;
             } else if (value) {
                 const time = ms => (ms || 0).toString(36);
-                diary.push([value.game, time(value.date), time(value.created), time(value.updated), value.changes || [], value.text || '', value.note || '', value.baseline ? 1 : 0]);
+                diary.push([value.game, time(value.date), time(value.created), time(value.updated), value.changes || [], value.text || '', value.note || '', value.baseline ? 1 : 0, value.split ? 1 : 0]);
             }
         });
         if (diary.length) {
@@ -160,10 +160,10 @@ export default class ShareState {
 
     unpackDiary(decoded) {
         const {diary, ...data} = decoded;
-        (Array.isArray(diary) ? diary : []).forEach(([game, date, created, updated, changes, text, note, baseline]) => {
+        (Array.isArray(diary) ? diary : []).forEach(([game, date, created, updated, changes, text, note, baseline, split]) => {
             data['diary-' + (baseline ? 'baseline-' + game : uuidv4())] = _.pickBy({
                 game, date: parseInt(date, 36), created: parseInt(created, 36), updated: parseInt(updated, 36),
-                changes: changes?.length ? changes : null, text, note, baseline: baseline ? true : null,
+                changes: changes?.length ? changes : null, text, note, baseline: baseline ? true : null, split: split ? true : null,
             }, value => value !== null && value !== '');
         });
 

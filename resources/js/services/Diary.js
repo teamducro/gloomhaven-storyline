@@ -166,8 +166,11 @@ export default class Diary {
         this.changed();
     }
 
-    // A split chapter's lines go back to the baseline instead of out of the diary.
+    // A split chapter's lines go back to the baseline instead of out of the diary; the baseline itself stays.
     remove(entry) {
+        if (entry.baseline) {
+            return;
+        }
         const baseline = entry.split && this.baseline(entry.game);
         if (baseline) {
             baseline.changes.push(...entry.changes);
@@ -179,17 +182,10 @@ export default class Diary {
 
     // A scenario completed before the diary started gets its own chapter, with what it gave from the baseline.
     split(baseline, scenarioId, date) {
-        const scenario = app.scenarios?.first(scenario => String(scenario.id) === String(scenarioId));
-        const achievements = scenario ? [
-            ...scenario.achievements_awarded.all(),
-            ...Object.values(scenario.achievements_from_treasures.all()).flat(),
-        ] : [];
-        const belongs = change => (['scenario', 'choice', 'decision'].includes(change.t) && String(change.s) === String(scenarioId))
-            || (change.t === 'treasure' && String(change.s).split('|')[0] === String(scenarioId))
-            || (['achievement', 'achievement-count'].includes(change.t) && achievements.includes(change.s));
+        const belongs = this.causedBy(scenarioId);
         const entry = new DiaryEntry({
             id: uuidv4(), game: baseline.game, date, created: date, updated: Date.now(), split: true,
-            changes: _.remove(baseline.changes, belongs),
+            changes: _.remove(baseline.changes, change => (change.t === 'scenario' && String(change.s) === String(scenarioId)) || belongs(change)),
         });
         entry.store();
         baseline.store();
@@ -198,13 +194,72 @@ export default class Diary {
         return entry;
     }
 
-    // Puts a line in the entry it belongs to; an entry left without lines or a note goes.
+    // Undoes a split: the baseline gets its lines back in their old order.
+    unsplit(entry, changes) {
+        const baseline = this.baseline(entry.game);
+        baseline.changes = changes;
+        baseline.store();
+        new DiaryEntry({id: entry.id}).delete();
+        this.changed();
+    }
+
+    // A note of the player's own, written today.
+    addNote(game, text) {
+        const now = Date.now();
+        new DiaryEntry({id: uuidv4(), game, date: now, created: now, updated: now, text}).store();
+        this.changed();
+    }
+
+    // A completion moving to another day takes along what its scenario gave later in its chapter; the rest stays.
+    takeAlong(entry) {
+        const entries = this.entries(entry.game).filter(other => !other.baseline);
+        const index = entries.findIndex(other => other.id === entry.id);
+        const next = entries.findIndex((other, i) => i > index && other.changes.some(isCompletion));
+        entry.changes.filter(isCompletion).forEach(completion => {
+            const belongs = this.causedBy(completion.s);
+            entries.slice(index + 1, next < 0 ? undefined : next).forEach(other => {
+                const taken = _.remove(other.changes, belongs);
+                if (taken.length) {
+                    entry.changes.push(...taken);
+                    other.changes.length || other.note ? other.store() : other.delete();
+                }
+            });
+        });
+    }
+
+    // What completing a scenario gave: its treasures, choice, decision and achievements.
+    causedBy(scenarioId) {
+        const scenario = app.scenarios?.first(scenario => String(scenario.id) === String(scenarioId));
+        const achievements = scenario ? [
+            ...scenario.achievements_awarded.all(),
+            ...Object.values(scenario.achievements_from_treasures.all()).flat(),
+        ] : [];
+
+        return change => (['choice', 'decision'].includes(change.t) && String(change.s) === String(scenarioId))
+            || (change.t === 'treasure' && String(change.s).split('|')[0] === String(scenarioId))
+            || (['achievement', 'achievement-count'].includes(change.t) && achievements.includes(change.s));
+    }
+
+    // Puts a line in the entry it belongs to; an entry left without lines or a note goes. Returns how to undo it.
     move(from, change, to) {
+        const index = from.changes.indexOf(change);
         _.pull(from.changes, change);
         to.changes.push(change);
         to.store();
-        from.changes.length || from.note || from.baseline ? from.store() : from.delete();
+        const kept = from.changes.length || from.note || from.baseline;
+        kept ? from.store() : from.delete();
         this.changed();
+
+        return () => {
+            const target = new DiaryEntry({id: to.id});
+            _.pullAt(target.changes, _.findLastIndex(target.changes, other => _.isEqual(other, change)));
+            target.store();
+            // An emptied entry's key is a tombstone now: it comes back under a new one.
+            const source = kept ? new DiaryEntry({id: from.id}) : new DiaryEntry({..._.pick(from, ['game', 'date', 'created', 'updated', 'text', 'note', 'split']), id: uuidv4()});
+            source.changes.splice(index, 0, change);
+            source.store();
+            this.changed();
+        };
     }
 
     // The scenarios that award an achievement on completion, by a choice or with a treasure.

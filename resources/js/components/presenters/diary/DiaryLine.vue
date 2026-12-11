@@ -1,28 +1,30 @@
 <template>
-    <article class="diary-line flex gap-3 py-2 border-b border-gray-600" data-test="diary-line">
-        <!-- The baseline has no moment of its own: it opens from its edit button -->
-        <span v-if="entry.baseline" class="w-24 shrink-0"></span>
-        <button v-else type="button" class="text-sm text-white2-50 whitespace-nowrap text-left w-24 shrink-0"
+    <article class="diary-line flex flex-col sm:flex-row gap-x-3 gap-y-1 py-2 border-b border-gray-600" data-test="diary-line">
+        <!-- The baseline has no moment of its own: on phones it gets the full width -->
+        <span v-if="entry.baseline" class="hidden sm:block w-24 shrink-0"></span>
+        <button v-else type="button" class="text-sm text-white2-50 whitespace-nowrap text-left sm:w-24 shrink-0"
                 :class="{'cursor-default': appData.read_only, 'hover:text-white': !appData.read_only}"
-                :disabled="appData.read_only" :title="appData.read_only ? null : $t(entry.note || entry.text ? 'diary.edit-note' : 'diary.add-note')" @click="edit">
+                :disabled="appData.read_only" :title="appData.read_only ? null : $t('diary.edit')" @click="edit">
             {{ formatTime(entry.date) }}
         </button>
 
         <div class="flex-1 min-w-0">
             <template v-if="!editing">
                 <p v-if="entry.text" class="whitespace-pre-line" data-test="diary-text">{{ entry.text }}</p>
-                <collapse v-else-if="entry.baseline">
-                    <template #trigger>
-                        <span class="font-bold">{{ $t('diary.baseline-text') }} ({{ changes.length }})</span>
-                    </template>
-                    <ul class="mt-1 text-sm">
-                        <li v-for="(change, index) in changes" :key="index"><change-text v-bind="describe(change)"/></li>
-                    </ul>
-                    <button v-if="!appData.read_only" type="button" class="mdc-button mt-1" data-test="diary-baseline-edit" @click="edit">
+                <div v-else-if="entry.baseline" class="flex items-start gap-2">
+                    <collapse class="flex-1 min-w-0">
+                        <template #trigger>
+                            <span class="font-bold">{{ $t('diary.baseline-text') }} ({{ changes.length }})</span>
+                        </template>
+                        <ul class="mt-1 text-sm">
+                            <li v-for="(change, index) in changes" :key="index"><change-text v-bind="describe(change)"/></li>
+                        </ul>
+                    </collapse>
+                    <button v-if="!appData.read_only" type="button" class="mdc-button shrink-0" data-test="diary-baseline-edit" @click="edit">
                         <span class="mdc-button__ripple"></span>
                         <span class="mdc-button__label">{{ $t('diary.edit') }}</span>
                     </button>
-                </collapse>
+                </div>
                 <template v-else>
                     <p v-if="changes.length" class="font-bold"><change-text v-bind="describe(changes[0])"/></p>
                     <ul v-if="changes.length > 1" class="text-sm text-white2-75">
@@ -35,17 +37,26 @@
             <form v-else data-test="diary-edit" @submit.prevent="save">
                 <label v-if="!entry.baseline" class="block text-sm mb-1">
                     {{ $t('diary.date') }}
-                    <input v-model="date" type="date" required class="p-1 rounded bg-black2-25 ml-2 cursor-pointer" @click="showPicker">
+                    <input v-model="date" type="date" required :max="today" class="p-1 rounded bg-black2-25 ml-2 cursor-pointer" @click="showPicker">
                 </label>
                 <!-- Plain text while editing: a click here edits, it doesn't open the scenario or item -->
                 <ul v-if="entry.changes.length" class="text-sm mb-2" data-test="diary-edit-lines">
-                    <li v-for="(change, index) in entry.changes" :key="index" class="flex flex-wrap items-center gap-x-4 gap-y-1 py-1 border-b border-gray-700">
-                        <span class="flex-1 min-w-40"><change-text :text="describe(change).text" :links="[]"/></span>
-                        <label v-if="entry.baseline && isCompletion(change)" class="flex items-center gap-2" data-test="diary-split">
-                            {{ $t('diary.split') }}
-                            <input type="date" class="p-1 rounded bg-black2-25 cursor-pointer" @click="showPicker"
-                                   @change="split(change, $event.target.value)">
-                        </label>
+                    <li v-for="change in entry.changes" :key="changeKey(change)" class="flex flex-wrap items-center gap-x-4 gap-y-1 py-1 border-b border-gray-700">
+                        <span class="flex-1 min-w-40">
+                            <change-text v-bind="describe(change)" plain/>
+                        </span>
+                        <div v-if="entry.baseline && isCompletion(change)" class="flex flex-wrap items-center gap-2" data-test="diary-split">
+                            <label class="flex items-center gap-2">
+                                {{ $t('diary.split') }}
+                                <input v-model="splitDates[changeKey(change)]" type="date" :max="today" class="p-1 rounded bg-black2-25 cursor-pointer"
+                                       @click="showPicker" @keydown.enter.prevent="split(change, $event)">
+                            </label>
+                            <button v-if="splitDates[changeKey(change)]" type="button" class="mdc-button mdc-button--raised" data-test="diary-split-button"
+                                    @click="split(change, $event)">
+                                <span class="mdc-button__ripple"></span>
+                                <span class="mdc-button__label">{{ $t('diary.split-button') }}</span>
+                            </button>
+                        </div>
                         <div v-else-if="targetsFor(change).length" class="relative border-b border-white2-25 w-56 max-w-full" data-test="diary-move">
                             <select class="block w-full h-full bg-transparent absolute inset-0 opacity-0 cursor-pointer"
                                     :aria-label="$t('diary.move')" @change="move(change, $event.target.value)">
@@ -70,7 +81,8 @@
                         <span class="mdc-button__ripple"></span>
                         <span class="mdc-button__label">{{ $t('diary.cancel') }}</span>
                     </button>
-                    <button type="button" class="mdc-button ml-auto" data-test="diary-delete" @click="remove">
+                    <!-- The baseline holds what's left to sort: it can't be deleted -->
+                    <button v-if="!entry.baseline" type="button" class="mdc-button ml-auto" data-test="diary-delete" @click="remove">
                         <span class="mdc-button__ripple"></span>
                         <i class="material-icons mdc-button__icon" aria-hidden="true">delete</i>
                         <span class="mdc-button__label">{{ $t('diary.delete') }}</span>
@@ -91,35 +103,43 @@ import CharacterIcon from "../../elements/CharacterIcon.vue";
 import Confirm from "../../../mixins/Confirm";
 import {isCompletion} from "../../../services/DiaryChanges";
 
-// A described change with its names as links or scenario circles, and "level 1 → 2" with an icon arrow centered on the text instead of the font's arrow.
+// A described change with its names as links or scenario circles, and "level 1 → 2" with an icon arrow centered on the text
+// instead of the font's arrow; the scenario it happened in follows in grey.
 const ChangeText = {
-    props: {text: String, links: Array},
+    props: {text: String, links: Array, where: Object, plain: Boolean},
     render() {
-        const arrowed = text => text.split(/\s*→\s*/).flatMap((part, index) => index
-            ? [h('span', {class: 'material-icons text-[1em]! align-middle rotate-90 mx-1', role: 'img', 'aria-label': '→'}, 'arrow_upward'), part]
-            : [part]);
-        if (!this.links.length) {
-            return arrowed(this.text);
-        }
-        // Longest first, so a name inside another name doesn't take its link.
-        const names = this.links.map(link => link.text).sort((a, b) => b.length - a.length);
-
-        return this.text.split(new RegExp(`(${names.map(_.escapeRegExp).join('|')})`)).flatMap(part => {
-            const link = this.links.find(link => link.text === part);
-
-            if (!link) {
-                return arrowed(part);
+        const parts = (text, links) => {
+            const arrowed = text => text.split(/\s*→\s*/).flatMap((part, index) => index
+                ? [h('span', {class: 'material-icons text-[1em]! align-middle rotate-90 mx-1', role: 'img', 'aria-label': '→'}, 'arrow_upward'), part]
+                : [part]);
+            if (this.plain || !links.length) {
+                return arrowed(text);
             }
-            if (link.node) {
-                return [link.node()];
-            }
-            const anchor = link.open ? h('a', {class: 'link', href: '#', onClick: e => {
-                e.preventDefault();
-                link.open();
-            }}, part) : part;
+            // Longest first, so a name inside another name doesn't take its link.
+            const names = links.map(link => link.text).sort((a, b) => b.length - a.length);
 
-            return link.icon ? [link.icon(), anchor] : [anchor];
-        });
+            return text.split(new RegExp(`(${names.map(_.escapeRegExp).join('|')})`)).flatMap(part => {
+                const link = links.find(link => link.text === part);
+
+                if (!link) {
+                    return arrowed(part);
+                }
+                if (link.node) {
+                    return [link.node()];
+                }
+                const anchor = link.open ? h('a', {class: 'link', href: '#', onClick: e => {
+                    e.preventDefault();
+                    link.open();
+                }}, part) : part;
+
+                return link.icon ? [link.icon(), anchor] : [anchor];
+            });
+        };
+
+        return [
+            ...parts(this.text, this.links),
+            ...(this.where ? [h('span', {class: 'text-white2-50 font-normal', 'data-test': 'diary-where'}, [' ', ...parts(this.where.text, this.where.links)])] : []),
+        ];
     },
 };
 
@@ -139,7 +159,23 @@ export default {
             date: '',
             initialDate: '',
             text: '',
+            // The day typed per scenario in the baseline, until it's split off.
+            splitDates: {},
+            // Local, like the date fields: no chapter in the future.
+            today: dayjs().format('YYYY-MM-DD'),
         }
+    },
+    computed: {
+        // The scenario whose completion in this entry gave an achievement.
+        causes() {
+            const causes = {};
+            this.entry.changes.filter(isCompletion).forEach(completion => {
+                const belongs = app.diary.causedBy(completion.s);
+                this.entry.changes.filter(belongs).forEach(change => causes[this.changeKey(change)] ??= String(completion.s));
+            });
+
+            return causes;
+        },
     },
     methods: {
         edit() {
@@ -147,11 +183,16 @@ export default {
             this.text = this.entry.text ?? this.entry.note ?? '';
             this.editing = true;
         },
-        save() {
-            // The field holds the day only: keep the time of day.
-            if (this.date !== this.initialDate) {
-                const time = dayjs(this.entry.date);
-                this.entry.date = dayjs(this.date).hour(time.hour()).minute(time.minute()).valueOf() || this.entry.date;
+        // Keeps what's typed in the form without closing it, so a move or split doesn't lose it.
+        apply() {
+            // The field holds the day only: keep the time of day, but never past now.
+            const time = dayjs(this.entry.date);
+            const date = !this.entry.baseline && this.date !== this.initialDate
+                && Math.min(dayjs(this.date).hour(time.hour()).minute(time.minute()).valueOf(), Date.now());
+            if (date) {
+                app.diary.takeAlong(this.entry);
+                this.entry.date = date;
+                this.initialDate = this.date;
             }
             // A custom note is its text; any other entry gets a note beside its changes.
             if (this.entry.text) {
@@ -159,8 +200,18 @@ export default {
             } else {
                 this.entry.note = this.text.trim() || undefined;
             }
+        },
+        save() {
+            this.apply();
             this.editing = false;
             app.diary.update(this.entry);
+        },
+        changeKey(change) {
+            return JSON.stringify(change);
+        },
+        // Says what happened, with a way back.
+        notify(message, undo) {
+            this.$bus.$emit('toast', _.escape(message), true, {label: this.$t('diary.undo'), callback: undo});
         },
         isCompletion,
         // Open the calendar on a click anywhere in the field, not only on its icon.
@@ -187,25 +238,39 @@ export default {
             // Back to the baseline alone isn't worth a select: only offer it beside a chapter.
             return targets.some(target => !target.entry.baseline) ? targets : [];
         },
-        split(change, day) {
-            // Typing a year fires a change for 0002, 0020, 0202 before 2026.
-            if (!day || dayjs(day).year() < 2000) {
+        // On the button or Enter, not on every change: a half-typed or mistyped day mustn't split already.
+        split(change, event) {
+            const key = this.changeKey(change);
+            const input = event.target.closest('[data-test=diary-split]').querySelector('input');
+            const day = this.splitDates[key];
+            if (!day || !input.reportValidity()) {
                 return;
             }
-            this.editing = false;
-            app.diary.split(this.entry, change.s, dayjs(day).hour(12).valueOf());
+            this.apply();
+            const before = [...this.entry.changes];
+            const entry = app.diary.split(this.entry, change.s, Math.min(dayjs(day).hour(12).valueOf(), Date.now()));
+            delete this.splitDates[key];
+            this.notify(this.$t('diary.split-done', {scenario: this.scenarioName(change.s), date: dayjs(day).toDate().toLocaleDateString()}),
+                () => app.diary.unsplit(entry, before));
         },
         move(change, id) {
             const target = this.targets.find(target => target.entry.id === id);
             if (target) {
-                this.editing = false;
-                app.diary.move(this.entry, change, target.entry);
+                this.apply();
+                this.notify(this.$t('diary.moved', {chapter: target.title}), app.diary.move(this.entry, change, target.entry));
             }
         },
         remove() {
-            this.confirm(this.$t('diary.delete'), this.entry.text || this.describe(this.changes[0] || this.entry.changes[0] || {}).text, () => {
-                this.editing = false;
-                app.diary.remove(this.entry);
+            const completed = this.entry.changes.filter(isCompletion).map(change => this.scenarioName(change.s)).join(', ');
+            this.confirm({
+                title: completed ? this.$t('diary.delete-chapter', {scenario: completed}) : this.$t('diary.delete-entry'),
+                message: this.entry.text || this.$t(this.entry.split ? 'diary.delete-split' : 'diary.delete-lines', {count: this.entry.changes.length}),
+                note: this.entry.split || this.entry.text ? null : this.$t('diary.delete-note'),
+                confirmLabel: this.$t('diary.delete-confirm'),
+                callback: () => {
+                    this.editing = false;
+                    app.diary.remove(this.entry);
+                },
             });
         },
         // Its text and the names in it that open their scenario, item, card...; the key is the sub-type of a change with its
@@ -250,10 +315,28 @@ export default {
             const text = this.$t('diary.changes.' + key, {...values, ...who, ...subject});
 
             return {
+                where: this.where(change),
                 // A character named after its class: "Brute", not "Brute (Brute)".
                 text: who.name && who.name === who.class ? text.replace(`${who.name} (${who.class})`, who.name) : text,
                 links: this.links(change, subject, who.name),
             };
+        },
+        // The scenario a treasure, choice or achievement came from; not in that scenario's own chapter, where it's clear.
+        where(change) {
+            const id = ['treasure', 'treasure-removed', 'choice', 'decision'].includes(change.t) ? String(change.s).split('|')[0]
+                : this.causes[this.changeKey(change)];
+            if (!id || (!this.entry.baseline && this.entry.changes.some(other => isCompletion(other) && String(other.s) === id))) {
+                return null;
+            }
+            const scenario = this.scenarioName(id);
+
+            return {text: this.$t('diary.in-scenario', {scenario}), links: this.scenarioLink(scenario, id)};
+        },
+        // The scenario's circle, coloured by its state, with its name; it opens the scenario itself.
+        scenarioLink(text, id) {
+            const model = this.find(app.scenarios, id);
+
+            return text && model ? [{text, node: () => h(ScenarioNumber, {scenario: model, showName: true, class: 'diary-scenario align-middle ml-1'})}] : [];
         },
         // Only what still exists can be opened.
         links(change, subject, name) {
@@ -262,11 +345,7 @@ export default {
             const links = [];
             // A link opens, an icon goes before the name, a node replaces it.
             const add = (text, exists, open, extra = {}) => text && exists && links.push({text, open, ...extra});
-            // The scenario's circle, coloured by its state, with its name; it opens the scenario itself.
-            const scenario = (text, scenarioId) => {
-                const model = this.find(app.scenarios, scenarioId);
-                add(text, model, null, {node: () => h(ScenarioNumber, {scenario: model, showName: true, class: 'diary-scenario align-middle ml-1'})});
-            };
+            const scenario = (text, scenarioId) => links.push(...this.scenarioLink(text, scenarioId));
             const icon = classId => () => h(CharacterIcon, {character: classId, class: 'inline-block w-5 h-5 align-text-bottom mr-1'});
 
             scenario(subject.scenario, id);

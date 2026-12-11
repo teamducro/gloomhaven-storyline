@@ -88,11 +88,12 @@ describe('Story summaries', () => {
     });
 
     it('It starts an older campaign with a baseline and keeps the diary in a share link', () => {
-        // Given a campaign from before the diary, with a completed scenario and a drawn event
+        // Given a campaign from before the diary, with a completed scenario, a drawn event and a chapter split out of the baseline
         cy.visit('/tracker');
         cy.window().then(win => win.localStorage.setItem('local', JSON.stringify({
             'scenario-gh-1': {state: 'complete'},
             sheet: {eventHistory: [{card: 'C-12', choice: 'A', removed: false, date: '2026-10-01T19:30:00.000Z'}]},
+            'diary-split': {game: 'gh', date: 1, created: 1, updated: 1, split: true, changes: [{t: 'prosperity', s: '', f: 0, v: 1}]},
         })));
 
         // When it is opened
@@ -108,7 +109,7 @@ describe('Story summaries', () => {
         // When the campaign travels through its share link into a new browser
         cy.window().then(win => {
             const diary = Object.entries(win.app.campaignData).filter(([key, value]) => key.startsWith('diary-') && value);
-            expect(diary.map(([, entry]) => entry.changes.map(change => change.t))).to.deep.equal([['scenario', 'achievement'], ['event']]);
+            expect(diary.map(([, entry]) => entry.changes.map(change => change.t))).to.deep.equal([['prosperity'], ['scenario', 'achievement'], ['event']]);
             cy.visit('/tracker/#/settings');
             cy.get('[data-test=backup-link]').invoke('val').then(link => {
                 cy.clearLocalStorage();
@@ -117,8 +118,9 @@ describe('Story summaries', () => {
                 // Then the diary comes along
                 cy.window().then(shared => {
                     const imported = Object.values(shared.app.campaignData).filter(entry => entry?.changes?.length);
-                    expect(imported.map(entry => entry.changes.map(change => change.t))).to.deep.equal([['scenario', 'achievement'], ['event']]);
+                    expect(imported.map(entry => entry.changes.map(change => change.t))).to.deep.equal([['prosperity'], ['scenario', 'achievement'], ['event']]);
                     expect(shared.app.campaignData['diary-baseline-gh'].baseline).to.equal(true);
+                    expect(imported.filter(entry => entry.split).map(entry => entry.changes[0].t)).to.deep.equal(['prosperity']);
                 });
             });
         });
@@ -142,11 +144,21 @@ describe('Story summaries', () => {
         cy.get('[data-test=diary-edit-lines] li').should('have.length', 6);
         cy.get('[data-test=diary-edit-lines] a, [data-test=diary-edit-lines] button.complete').should('not.exist');
         cy.contains('[data-test=diary-edit-lines] li', 'Looted treasure 7').find('[data-test=diary-move]').should('not.exist');
-        cy.contains('[data-test=diary-edit-lines] li', 'Black Barrow').find('[data-test=diary-split] input').type('2026-09-01').blur();
+        cy.contains('[data-test=diary-edit-lines] li', 'Looted treasure 7').find('[data-test=diary-where]').should('have.text', ' in #1 Black Barrow');
+        cy.contains('[data-test=diary-edit-lines] li', 'Gained First Steps').find('[data-test=diary-where]').should('have.text', ' in #1 Black Barrow');
+        cy.get('[data-test=diary-edit] [data-test=diary-delete]').should('not.exist');
+        // A day in the future is refused
+        cy.contains('[data-test=diary-edit-lines] li', 'Black Barrow').find('[data-test=diary-split] input').type('2099-09-01');
+        cy.contains('[data-test=diary-edit-lines] li', 'Black Barrow').find('[data-test=diary-split-button]').click();
+        cy.get('[data-test=diary-edit-lines] li').should('have.length', 6);
+        cy.contains('[data-test=diary-edit-lines] li', 'Black Barrow').find('[data-test=diary-split] input').clear().type('2026-09-01');
+        cy.contains('[data-test=diary-edit-lines] li', 'Black Barrow').find('[data-test=diary-split-button]').click();
 
         // Then its completion, treasure and achievement are in that chapter and no longer in the baseline
         cy.get('#diary .chapter h2').first().should('contain.text', 'The campaign so far');
-        cy.contains('#diary .chapter', 'Scenario #1 Black Barrow').within(() => {
+        cy.get('.toast').should('contain.text', '#1 Black Barrow got its own chapter on ' + new Date(2026, 8, 1).toLocaleDateString());
+        cy.get('[data-test=diary-edit-lines] li').should('have.length', 3);
+        cy.contains('#diary .chapter h2', 'Scenario #1 Black Barrow').parent().within(() => {
             cy.get('h2').should('contain.text', new Date(2026, 8, 1).toLocaleDateString());
             cy.get('[data-test=diary-line]').should('contain.text', 'Looted treasure 7')
                 .and('contain.text', 'Gained First Steps');
@@ -155,20 +167,22 @@ describe('Story summaries', () => {
             'scenario 2', 'achievement GCRM', 'prosperity ',
         ]));
 
-        // When the prosperity line is moved to scenario 1's chapter
-        cy.contains('#diary .chapter', 'The campaign so far').find('[aria-haspopup]').click();
-        cy.get('[data-test=diary-baseline-edit]').click();
+        // When, with a note typed in the still open baseline, the prosperity line is moved to scenario 1's chapter
+        cy.get('[data-test=diary-edit] textarea').type('Played with the 2015 box');
         cy.contains('[data-test=diary-edit-lines] li', 'Prosperity').find('[data-test=diary-move] select')
             .select('Scenario #1 Black Barrow (' + new Date(2026, 8, 1).toLocaleDateString() + ')');
 
-        // Then it is in that chapter
-        cy.contains('#diary .chapter', 'Scenario #1 Black Barrow').should('contain.text', 'Prosperity checkmarks: 1');
+        // Then it is in that chapter and the note is kept
+        cy.contains('#diary .chapter h2', 'Scenario #1 Black Barrow').parent().should('contain.text', 'Prosperity checkmarks: 1');
+        cy.window().its('app.campaignData.diary-baseline-gh.note').should('equal', 'Played with the 2015 box');
 
         // When that chapter is deleted (First Steps only comes from scenario 1, and the baseline is the only other place for prosperity: neither offers a move)
-        cy.contains('#diary .chapter', 'Scenario #1 Black Barrow').find('[data-test=diary-line] > button').click();
+        cy.contains('#diary .chapter h2', 'Scenario #1 Black Barrow').parent().find('[data-test=diary-line] > button').click();
         cy.contains('[data-test=diary-edit-lines] li', 'First Steps').find('[data-test=diary-move]').should('not.exist');
         cy.contains('[data-test=diary-edit-lines] li', 'Prosperity').find('[data-test=diary-move]').should('not.exist');
         cy.get('[data-test=diary-delete]').click();
+        cy.get('.mdc-dialog--open').should('contain.text', 'Delete chapter #1 Black Barrow?')
+            .and('contain.text', 'Its 4 lines go back to “The campaign so far”.');
         cy.get('.mdc-dialog--open [data-mdc-dialog-action=yes]').click();
 
         // Then its lines are back in the baseline
@@ -176,5 +190,36 @@ describe('Story summaries', () => {
         cy.window().then(win => expect(win.app.campaignData['diary-baseline-gh'].changes.map(change => change.t + ' ' + change.s)).to.have.members([
             'scenario 1', 'scenario 2', 'treasure 1|7', 'achievement PFS', 'achievement GCRM', 'prosperity ',
         ]));
+    });
+
+    it('It takes what a scenario gave along when its chapter moves to another day', () => {
+        // Given scenario 1 completed on 2 September, and its treasure and achievement noted an hour later beside prosperity
+        const completed = new Date(2026, 8, 2, 20).getTime();
+        const later = completed + 60 * 60 * 1000;
+        cy.visit('/tracker');
+        cy.window().then(win => win.localStorage.setItem('local', JSON.stringify({
+            'scenario-gh-1': {state: 'complete', treasures: [7]},
+            'achievement-PFS': {awarded: true},
+            'diary-baseline-gh': {id: 'baseline-gh', game: 'gh', date: 0, created: 0, updated: 0, baseline: true, changes: []},
+            'diary-completed': {id: 'completed', game: 'gh', date: completed, created: completed, updated: completed,
+                changes: [{t: 'scenario', s: '1', f: 'incomplete', v: 'complete'}]},
+            'diary-later': {id: 'later', game: 'gh', date: later, created: later, updated: later, changes: [
+                {t: 'treasure', s: '1|7', f: false, v: true}, {t: 'achievement', s: 'PFS', f: false, v: true}, {t: 'prosperity', s: '', f: 1, v: 2},
+            ]},
+        })));
+        cy.visit('/tracker/#/diary');
+        cy.reload();
+
+        // When its chapter moves to 1 September
+        cy.contains('#diary .chapter h2', 'Scenario #1 Black Barrow').parent().find('[data-test=diary-line] > button').first().click();
+        cy.get('[data-test=diary-edit] input[type=date]').first().type('2026-09-01');
+        cy.get('[data-test=diary-edit] button[type=submit]').click();
+
+        // Then the treasure and achievement moved along, and prosperity stayed on its own day
+        cy.window().then(win => {
+            expect(win.app.campaignData['diary-completed'].date).to.equal(new Date(2026, 8, 1, 20).getTime());
+            expect(win.app.campaignData['diary-completed'].changes.map(change => change.t + ' ' + change.s)).to.deep.equal(['scenario 1', 'treasure 1|7', 'achievement PFS']);
+            expect(win.app.campaignData['diary-later'].changes.map(change => change.t + ' ' + change.s)).to.deep.equal(['prosperity ']);
+        });
     });
 });
