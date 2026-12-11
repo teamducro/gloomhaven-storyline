@@ -9,7 +9,7 @@
                 v-for="network in networks"
                 :key="network"
                 :href="shareUrl(network)"
-                target="_blank"
+                :target="network === 'messages' ? null : '_blank'"
                 rel="noopener"
                 class="cursor-pointer"
                 :class="{
@@ -76,7 +76,9 @@
             }
         },
         mounted() {
-            this.addCopyTippy();
+            if (this.copy) {
+                this.addCopyTippy();
+            }
         },
         methods: {
             shareUrl(network) {
@@ -88,7 +90,7 @@
                 return {
                     whatsapp: `https://api.whatsapp.com/send?text=${title}%0D%0A${url}%0D%0A%0D%0A${description}`,
                     email: `mailto:?subject=${title}&body=${url}%0D%0A%0D%0A${description}`,
-                    messages: `sms:&body=${description}%0A${url}`,
+                    messages: `sms:?&body=${description}%0A${url}`,
                     reddit: `https://www.reddit.com/submit?url=${url}&title=${title}`,
                     facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}&hashtag=${hashtags}`,
                     twitter: `https://twitter.com/intent/tweet?text=${title}&url=${url}&hashtags=${hashtags}`,

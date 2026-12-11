@@ -16,7 +16,7 @@
                         <img v-if="qrCodes[shownLink.token]" :src="qrCodes[shownLink.token]" class="qr-code bg-white rounded"
                              width="160" height="160" alt="QR code">
                         <div class="sm:ml-4 min-w-0">
-                            <p class="share-link-url truncate" :title="shownLink.url()">{{ shownLink.url() }}</p>
+                            <p class="share-link-url truncate">{{ shownLink.url() }}</p>
                             <div class="flex">
                                 <button type="button" v-clipboard:copy="shownLink.url()"
                                         class="share-link-copy mdc-button mdc-button--raised mr-2" :disabled="busy">
@@ -51,7 +51,6 @@
 </template>
 
 <script>
-import {toRaw} from 'vue';
 import tippy from 'tippy.js';
 import QRCode from 'qrcode';
 import StoryLinkRepository from "../../apiRepositories/StoryLinkRepository";
@@ -76,6 +75,13 @@ export default {
     unmounted() {
         this.destroyCopyTippies();
     },
+    watch: {
+        // The copy button is re-rendered for the other link, so it needs its tooltip again.
+        async shownLink() {
+            await this.$nextTick();
+            this.addCopyTippies();
+        }
+    },
     computed: {
         shownLink() {
             return this.links.find(link => link.read_only === this.showReadOnly);
@@ -95,12 +101,12 @@ export default {
             try {
                 const links = await this.linkRepository.list(story);
                 // Closed or opened for another campaign meanwhile; this is a stale response.
-                if (toRaw(this.story) !== toRaw(story)) {
+                if (this.story?.id !== story.id) {
                     return;
                 }
                 await this.setLinks(links);
             } catch {
-                if (toRaw(this.story) !== toRaw(story)) {
+                if (this.story?.id !== story.id) {
                     return;
                 }
                 this.$refs['modal'].close();
@@ -116,9 +122,17 @@ export default {
             // Set first, so reverting on failure changes the checkbox's prop and unticks it
             this.showReadOnly = true;
             this.busy = true;
+            const story = this.story;
             try {
-                await this.setLinks([...this.links, await this.linkRepository.createReadOnly(this.story)]);
+                const link = await this.linkRepository.createReadOnly(story);
+                if (this.story?.id !== story.id) {
+                    return;
+                }
+                await this.setLinks([...this.links, link]);
             } catch {
+                if (this.story?.id !== story.id) {
+                    return;
+                }
                 this.showReadOnly = false;
                 this.fail();
             } finally {
@@ -134,11 +148,18 @@ export default {
         },
         async resetLink(link) {
             this.busy = true;
+            const story = this.story;
             try {
-                const fresh = await this.linkRepository.reset(this.story, link);
+                const fresh = await this.linkRepository.reset(story, link);
+                if (this.story?.id !== story.id) {
+                    return;
+                }
                 await this.setLinks(this.links.map(l => l.id === fresh.id ? fresh : l));
                 this.$bus.$emit('toast', this.$t('share-campaign-link.reset-done'));
             } catch {
+                if (this.story?.id !== story.id) {
+                    return;
+                }
                 this.fail();
             } finally {
                 this.busy = false;
@@ -163,6 +184,7 @@ export default {
         },
         reset() {
             this.story = null;
+            this.busy = false;
             this.links = [];
             this.showReadOnly = false;
             this.qrCodes = {};
