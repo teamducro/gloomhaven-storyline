@@ -207,7 +207,7 @@ export default {
         "reset": "Reset link",
         "reset-done": "Link reset, share the new link with your party members.",
         "create-read-only": "Also create a read-only link",
-        "share-description": "Join my Gloomhaven campaign:"
+        "share-description": "Join my campaign"
     },
     "campaign page": {
         "local desc": "本機戰役是你的免費戰役，儲存在你的裝置上，無法在成員之間自動同步。"

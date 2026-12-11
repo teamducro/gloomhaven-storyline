@@ -5,7 +5,6 @@ describe('Campaigns', () => {
     it('It shows a validation message on an incorrect email', () => {
         cy.visit('/tracker/#/campaigns');
         cy.contains('Campaigns');
-        cy.contains('Received a campaign code?').should('not.exist');
 
         utilities.startServer();
         cy.intercept('POST', '**/mail-login-link', {
@@ -48,7 +47,7 @@ describe('Campaigns', () => {
 
         // Then
         cy.wait('@storyCode');
-        cy.get('#add-shared-campaign').contains('Failed to load the campaign from the server, try again later.');
+        cy.get('#join-shared-campaign').contains('Failed to load the campaign from the server, try again later.');
     });
 
     it('It shows an error when loading the shared campaign fails', () => {
@@ -62,7 +61,7 @@ describe('Campaigns', () => {
 
         // Then
         cy.wait('@stories');
-        cy.get('#add-shared-campaign').contains('Failed to load the campaign from the server, try again later.');
+        cy.get('#join-shared-campaign').contains('Failed to load the campaign from the server, try again later.');
     });
 
     describe('Joining with a share link', () => {
@@ -116,12 +115,12 @@ describe('Campaigns', () => {
             });
         });
 
-        it('It shows the error of an invalid or expired share link', () => {
-            // Given the server refuses the link
+        it('It shows the error of an expired share link', () => {
+            // Given the campaign license of the link has expired
             utilities.startServer();
             cy.intercept('POST', '**/login/story-link', {
                 statusCode: 422,
-                body: {message: 'The given data was invalid.', errors: {token: ["This campaign's licence has expired, ask the owner to renew."]}}
+                body: {message: 'The given data was invalid.', errors: {token: ["This campaign's license has expired, ask the owner to renew."]}}
             }).as('storyLink');
 
             // When the player opens it
@@ -129,8 +128,41 @@ describe('Campaigns', () => {
 
             // Then the message is shown and the player stays on the campaigns page
             cy.wait('@storyLink');
-            cy.get('#add-shared-campaign').contains("This campaign's licence has expired, ask the owner to renew.");
+            cy.get('#join-shared-campaign').contains("This campaign's license has expired, ask the owner to renew.");
             cy.location('hash').should('eq', '#/campaigns');
+        });
+
+        it('It shows the error of an invalid share link', () => {
+            // Given the server does not know the link
+            utilities.startServer();
+            cy.intercept('POST', '**/login/story-link', {
+                statusCode: 422,
+                body: {message: 'The given data was invalid.', errors: {token: ['This link is invalid, ask the campaign owner for the current one.']}}
+            }).as('storyLink');
+
+            // When the player opens it
+            cy.visit('/tracker/?join=unknowntoken#/campaigns');
+
+            // Then the message is shown and the player stays on the campaigns page
+            cy.wait('@storyLink');
+            cy.get('#join-shared-campaign').contains('This link is invalid, ask the campaign owner for the current one.');
+            cy.location('hash').should('eq', '#/campaigns');
+        });
+
+        it('It selects the first game of the campaign when it does not include the current game', () => {
+            // Given a Frosthaven-only campaign
+            const fhOnly = {...joined, games: ['fh']};
+            utilities.startServer();
+            cy.intercept('POST', '**/login/story-link', {body: {access_token: 'link-token'}});
+            cy.intercept('GET', '**/stories', {body: {data: [fhOnly]}});
+            cy.intercept('GET', '**/stories/9', {body: fhOnly});
+
+            // When the player joins it from Gloomhaven
+            cy.visit('/tracker/?join=AbC123xyz&game=gh#/campaigns');
+
+            // Then Frosthaven is selected
+            cy.location('hash').should('eq', '#/story');
+            cy.window().then(win => expect(win.app.game).to.equal('fh'));
         });
     });
 
@@ -507,10 +539,18 @@ describe('Campaigns', () => {
                 openShareModal([editLink]);
 
                 // When the owner copies the link
+                let copied;
+                cy.window().then(win => {
+                    cy.stub(win.document, 'execCommand').callsFake(() => {
+                        copied = win.document.activeElement.value;
+                        return true;
+                    });
+                });
                 cy.get('.mdc-dialog--open .share-link-copy').click();
 
-                // Then it says so
+                // Then the link is copied and it says so
                 cy.get('.tippy-box').contains('Copied');
+                cy.then(() => expect(copied).to.equal(Cypress.config('baseUrl') + '/tracker/?join=' + editLink.token + '#/campaigns'));
             });
 
             it('It resets a link to a new token', () => {
@@ -525,8 +565,38 @@ describe('Campaigns', () => {
 
                 // Then the link has the new token
                 cy.wait('@reset');
-                cy.get('.toast').contains('Link reset');
+                cy.get('.toast').contains(/^Link reset, share the new link with your party members\.$/);
                 cy.get('.mdc-dialog--open .share-link-url').should('have.value', Cypress.config('baseUrl') + '/tracker/?join=NewToken0123456789abcdefghijkl#/campaigns');
+            });
+
+            it('It keeps the link and shows a toast when resetting fails', () => {
+                // Given the server refuses the reset
+                cy.intercept('POST', '**/stories/7/links/1/reset', {statusCode: 500}).as('reset');
+                openShareModal([editLink]);
+
+                // When the owner resets the link
+                cy.get('.mdc-dialog--open .share-link-reset').click();
+                cy.contains('.mdc-dialog--open button', 'Confirm').click();
+
+                // Then a toast says so and the old link stays
+                cy.wait('@reset');
+                cy.get('.toast').contains('Could not update the share link, try again later.');
+                cy.get('.mdc-dialog--open .share-link-url').should('have.value', Cypress.config('baseUrl') + '/tracker/?join=' + editLink.token + '#/campaigns');
+            });
+
+            it('It keeps the read-only link and shows a toast when deleting fails', () => {
+                // Given the server refuses the deletion
+                cy.intercept('DELETE', '**/stories/7/links/2', {statusCode: 500}).as('remove');
+                openShareModal([editLink, readOnlyLink]);
+
+                // When the owner unticks the read-only link and confirms
+                cy.get('.mdc-dialog--open #read-only').uncheck({force: true});
+                cy.contains('.mdc-dialog--open button', 'Confirm').click();
+
+                // Then a toast says so and the read-only link stays
+                cy.wait('@remove');
+                cy.get('.toast').contains('Could not update the share link, try again later.');
+                cy.get('.mdc-dialog--open .share-link').should('have.length', 2);
             });
 
             it('It creates and deletes a read-only link', () => {

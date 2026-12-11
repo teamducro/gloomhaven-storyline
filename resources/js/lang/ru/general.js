@@ -207,7 +207,7 @@ export default {
         "reset": "Reset link",
         "reset-done": "Link reset, share the new link with your party members.",
         "create-read-only": "Also create a read-only link",
-        "share-description": "Join my Gloomhaven campaign:"
+        "share-description": "Join my campaign"
     },
     "campaign page": {
         "local desc": "Локальная кампания доступна вам бесплатно. Она хранится на вашем устройстве и не может быть автоматически синхронизирована с другими пользователями."

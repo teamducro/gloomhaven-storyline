@@ -120,9 +120,9 @@
             </div>
         </div>
 
-        <div id="add-shared-campaign-container" class="m-auto w-full max-w-3xl">
-            <add-shared-campaign :init-code="initCode" :init-token="initToken" :game="redirectToGame"
-                                 :redirect-to-page="redirectToPage"/>
+        <div class="m-auto w-full max-w-3xl">
+            <join-shared-campaign :init-code="initCode" :init-token="initToken" :game="redirectToGame"
+                                  :redirect-to-page="redirectToPage"/>
 
             <div class="bg-dark-gray2-75 p-4 rounded-lg mt-8">
                 <request-login-link/>
@@ -258,7 +258,7 @@ export default {
     },
     beforeMount() {
         this.paymentSuccess = this.isPaymentSuccess();
-        this.applyShareCode();
+        this.readQueryParams();
     },
     mounted() {
         Helpers.removeQueryString();
@@ -277,7 +277,7 @@ export default {
         isPaymentSuccess() {
             return location.search.includes('payment_success');
         },
-        applyShareCode() {
+        readQueryParams() {
             let parsed = Object.fromEntries(new URLSearchParams(location.search));
 
             if (typeof parsed.code !== 'undefined') {

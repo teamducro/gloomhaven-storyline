@@ -19,11 +19,12 @@
                             <input type="text" readonly :value="link.url()" class="share-link-url w-full bg-transparent">
                             <div class="flex">
                                 <button type="button" v-clipboard:copy="link.url()"
-                                        class="share-link-copy mdc-button mdc-button--raised mr-2">
+                                        class="share-link-copy mdc-button mdc-button--raised mr-2" :disabled="busy">
                                     <span class="mdc-button__ripple"></span>
                                     <span class="mdc-button__label">{{ $t('share-campaign-link.copy') }}</span>
                                 </button>
-                                <button type="button" class="share-link-reset mdc-button" @click="confirmReset(link)">
+                                <button type="button" class="share-link-reset mdc-button" :disabled="busy"
+                                        @click="confirmReset(link)">
                                     <span class="mdc-button__ripple"></span>
                                     <span class="mdc-button__label">{{ $t('share-campaign-link.reset') }}</span>
                                 </button>
@@ -42,6 +43,7 @@
                     id="read-only"
                     :label="$t('share-campaign-link.create-read-only')"
                     :checked="hasReadOnlyLink"
+                    :disabled="busy"
                     @change="toggleReadOnlyLink"></checkbox-with-label>
             </template>
         </template>
@@ -49,6 +51,7 @@
 </template>
 
 <script>
+import {toRaw} from 'vue';
 import tippy from 'tippy.js';
 import QRCode from 'qrcode';
 import StoryLinkRepository from "../../apiRepositories/StoryLinkRepository";
@@ -62,6 +65,7 @@ export default {
             links: [],
             qrCodes: {},
             hasReadOnlyLink: false,
+            busy: false,
             copyTippies: [],
             linkRepository: new StoryLinkRepository
         }
@@ -78,14 +82,22 @@ export default {
             this.story = story;
             this.$refs['modal'].open();
 
-            // Only the owner gets links; the server refuses a shared campaign with a 401.
+            // Only the owner gets links; the server refuses a shared campaign with a 403.
             if (story.is_shared) {
                 return;
             }
 
             try {
-                await this.setLinks(await this.linkRepository.all(story));
+                const links = await this.linkRepository.list(story);
+                // Closed or opened for another campaign meanwhile; this is a stale response.
+                if (toRaw(this.story) !== toRaw(story)) {
+                    return;
+                }
+                await this.setLinks(links);
             } catch {
+                if (toRaw(this.story) !== toRaw(story)) {
+                    return;
+                }
                 this.$refs['modal'].close();
                 this.fail();
             }
@@ -108,19 +120,25 @@ export default {
         async createReadOnlyLink() {
             // Set first, so reverting on failure changes the checkbox's prop and unticks it
             this.hasReadOnlyLink = true;
+            this.busy = true;
             try {
                 await this.setLinks([...this.links, await this.linkRepository.createReadOnly(this.story)]);
             } catch {
                 this.hasReadOnlyLink = false;
                 this.fail();
+            } finally {
+                this.busy = false;
             }
         },
         async removeReadOnlyLink() {
+            this.busy = true;
             try {
-                await this.linkRepository.remove(this.story, this.links.find(link => link.read_only));
+                await this.linkRepository.destroy(this.story, this.links.find(link => link.read_only));
                 await this.setLinks(this.links.filter(link => !link.read_only));
             } catch {
                 this.fail();
+            } finally {
+                this.busy = false;
             }
         },
         confirmReset(link) {
@@ -131,12 +149,15 @@ export default {
             );
         },
         async resetLink(link) {
+            this.busy = true;
             try {
                 const fresh = await this.linkRepository.reset(this.story, link);
                 await this.setLinks(this.links.map(l => l.id === fresh.id ? fresh : l));
                 this.$bus.$emit('toast', this.$t('share-campaign-link.reset-done'));
             } catch {
                 this.fail();
+            } finally {
+                this.busy = false;
             }
         },
         async setLinks(links) {
@@ -144,14 +165,18 @@ export default {
             this.hasReadOnlyLink = links.some(link => link.read_only);
 
             for (const link of links) {
-                this.qrCodes[link.token] ??= await QRCode.toDataURL(link.url(), {margin: 1, width: 320});
+                try {
+                    this.qrCodes[link.token] ??= await QRCode.toDataURL(link.url(), {margin: 1, width: 320});
+                } catch {
+                    // The link still works without its QR code, so this is no API failure.
+                }
             }
 
             await this.$nextTick();
             this.addCopyTippies();
         },
         fail() {
-            this.$bus.$emit('toast', this.$t('share-campaign-link.failed'));
+            this.$bus.$emit('toast', this.$t('share-campaign-link.failed'), false);
         },
         reset() {
             this.story = null;

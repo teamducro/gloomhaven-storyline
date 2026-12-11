@@ -1,5 +1,5 @@
 <template>
-    <div id="add-shared-campaign">
+    <div id="join-shared-campaign">
         <loader class="mt-4" v-if="sending"></loader>
         <validation-errors :response="errors"/>
     </div>
@@ -40,27 +40,24 @@ export default {
         }
     },
     mounted() {
-        if (this.initToken) {
-            this.join(() => this.auth.submitShareLink(this.initToken), false);
-        } else if (this.initCode) {
-            this.join(() => this.auth.submitShareCode(this.initCode), true);
+        if (this.initToken || this.initCode) {
+            this.join();
         }
     },
     methods: {
-        join(submit, isCode) {
+        join() {
             this.sending = true;
             this.errors = null;
 
-            submit().then(response => this.selectCampaign(response.data)).catch(e => {
+            // A legacy `?code=` link still works until the existing codes expire.
+            const request = this.initToken
+                ? this.auth.submitShareLink(this.initToken)
+                : this.auth.submitShareCode(this.initCode);
+
+            request.then(response => this.selectCampaign(response.data)).catch(e => {
                 const data = e.response?.data;
-                if (!data?.message) {
-                    this.errors = {message: this.$t('reload-campaign-failed')};
-                } else if (isCode) {
-                    this.errors = {...data, message: 'Please request a new code. ' + data.message};
-                } else {
-                    this.errors = data.errors ? {errors: data.errors} : {message: data.message};
-                }
-                this.$scrollTo("#add-shared-campaign");
+                this.errors = data?.message ? data : {message: this.$t('reload-campaign-failed')};
+                this.$scrollTo("#join-shared-campaign");
             }).finally(() => {
                 this.sending = false;
             });
@@ -73,9 +70,11 @@ export default {
                 this.$bus.$emit('campaign-selected', story.campaignId);
                 this.$bus.$emit('toast', this.$t('Your campaign has been synced!'));
 
-                // Select the game if it is valid
-                if (this.gameData.validate(this.game)) {
-                    this.$bus.$emit('game-selected', this.game);
+                // The campaign may not include the game the player came from (e.g. a Frosthaven-only campaign joined from Gloomhaven)
+                const wanted = this.gameData.validate(this.game) ? this.game : window.app.game;
+                const game = story.games?.length && !story.games.includes(wanted) ? story.games[0] : wanted;
+                if (this.gameData.validate(this.game) || game !== wanted) {
+                    this.$bus.$emit('game-selected', game);
                 }
 
                 await this.$nextTick();

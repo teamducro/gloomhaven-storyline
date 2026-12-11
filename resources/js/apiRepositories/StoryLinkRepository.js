@@ -2,7 +2,7 @@ import ApiRepository from "./ApiRepository";
 import StoryLink from "../apiModels/StoryLink";
 
 export default class StoryLinkRepository extends ApiRepository {
-    async all(story) {
+    async list(story) {
         const response = await this.api.get(`stories/${story.id}/links`);
 
         return response.data.data.map(link => new StoryLink(link));
@@ -20,7 +20,7 @@ export default class StoryLinkRepository extends ApiRepository {
         return new StoryLink(response.data.data);
     }
 
-    async remove(story, link) {
+    async destroy(story, link) {
         await this.api.delete(`stories/${story.id}/links/${link.id}`);
     }
 }
