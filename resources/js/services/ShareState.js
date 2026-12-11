@@ -170,6 +170,21 @@ export default class ShareState {
         return data;
     }
 
+    // Only a campaign of the shape this app writes is imported, all of it or nothing: every model an object (or a
+    // tombstone or migration flag), every diary entry a row with a list of changes.
+    isCampaign(decoded) {
+        const isObject = value => !!value && typeof value === 'object' && !Array.isArray(value);
+        if (!isObject(decoded)) {
+            return false;
+        }
+        const {diary = [], ...models} = decoded;
+
+        return Object.values(models).every(value => value === null || typeof value === 'boolean' || isObject(value))
+            && Array.isArray(diary)
+            && diary.every(row => Array.isArray(row) && typeof row[0] === 'string' && Array.isArray(row[4])
+                && row[4].every(change => isObject(change) && typeof change.t === 'string'));
+    }
+
     // False for a truncated or corrupt link.
     decodeNewLink(compressed) {
         try {
@@ -184,7 +199,7 @@ export default class ShareState {
             });
 
             const decoded = JSON.parse(decompressed);
-            return decoded && typeof decoded === 'object' && !Array.isArray(decoded) ? this.unpackDiary(decoded) : false;
+            return this.isCampaign(decoded) ? this.unpackDiary(decoded) : false;
         } catch {
             return false;
         }

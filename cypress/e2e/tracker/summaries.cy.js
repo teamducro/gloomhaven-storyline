@@ -218,6 +218,40 @@ describe('Story summaries', () => {
         ]));
     });
 
+    it('It logs a Frosthaven starting building from the level it starts at', () => {
+        // Given a Frosthaven campaign
+        cy.visit('/tracker');
+        utilities.switchGame('fh');
+
+        // When the Craftsman, built at level 1 from the start, is upgraded
+        cy.window().then(win => {
+            win.app.buildings.first(building => String(building.id) === '34').level = 2;
+            win.app.diary.flush();
+
+            // Then the diary says 1 → 2
+            const changes = Object.values(win.app.campaignData).flatMap(entry => entry?.changes || []).filter(change => change.t === 'building');
+            expect(changes).to.deep.equal([{t: 'building', s: '34', f: 1, v: 2}]);
+        });
+    });
+
+    it('It keeps the baseline when its last line goes', () => {
+        // Given a baseline holding only a drawn event
+        cy.visit('/tracker');
+        cy.window().then(win => win.localStorage.setItem('local', JSON.stringify({
+            'diary-baseline-gh': {game: 'gh', date: 1, created: 1, updated: 1, baseline: true, changes: [{t: 'event', s: 'C-12', v: 'A', d: '2026-10-01'}]},
+        })));
+        cy.reload();
+
+        // When that draw is forgotten
+        cy.window().then(win => {
+            win.app.diary.mark({t: 'event-forgotten', s: 'C-12', d: '2026-10-01'});
+            win.app.diary.flush();
+
+            // Then the baseline stays, empty, for split chapters to return to
+            expect(win.app.campaignData['diary-baseline-gh']).to.include({baseline: true});
+        });
+    });
+
     it('It takes what a scenario gave along when its chapter moves to another day', () => {
         // Given scenario 1 completed on 2 September, and its treasure and achievement noted an hour later beside prosperity
         const completed = new Date(2026, 8, 2, 20).getTime();

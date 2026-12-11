@@ -5,6 +5,7 @@ import {categories, categoryNames, changesFor, isCompletion, mergeKey} from "./D
 import {Game} from "../models/Game";
 import SheetRepository from "../repositories/SheetRepository";
 import GameData from "./GameData";
+import BuildingRepository from "../repositories/BuildingRepository";
 
 // A change merges into the same thing's last entry until a scenario is completed or this long has passed.
 export const mergeWindow = 4 * 60 * 60 * 1000;
@@ -30,7 +31,7 @@ export default class Diary {
         }
 
         this.snapshot ??= this.readSnapshot();
-        const before = this.snapshot[key] ?? this.readSheet(key);
+        const before = this.snapshot[key] ?? this.readSheet(key) ?? this.readBuilding(key);
         this.snapshot[key] = _.cloneDeep(values);
         if (!app.story?.read_only) {
             this.add(this.changes(key, before, values));
@@ -107,7 +108,7 @@ export default class Diary {
         });
 
         _.remove(fresh, change => _.isEqual(change.f, change.v));
-        touched.forEach(entry => entry.changes.length || entry.note ? entry.store() : entry.delete());
+        touched.forEach(entry => entry.changes.length || entry.note || entry.baseline ? entry.store() : entry.delete());
         if (fresh.length) {
             const entry = new DiaryEntry({id: uuidv4(), game: this.diaryGame(app.game), date: now, created: now, updated: now, changes: fresh});
             entry.store();
@@ -303,6 +304,13 @@ export default class Diary {
             .forEach(key => snapshot[key] = _.cloneDeep(this.readSheet(key)));
 
         return snapshot;
+    }
+
+    // Starting buildings come built from game data and are only stored on their first change: compare with that, not with nothing.
+    readBuilding(key) {
+        const game = key.match(/^building-(\w+)-/)?.[1];
+
+        return game ? new BuildingRepository().fetch(game).first(building => building.key() === key)?.valuesToStore() : undefined;
     }
 
     // A sheet as its model reads it: with defaults when it was never stored, so its first edit isn't compared with nothing.
