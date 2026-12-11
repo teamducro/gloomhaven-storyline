@@ -1,12 +1,8 @@
 <template>
-    <article class="diary-line flex flex-col sm:flex-row gap-x-3 gap-y-1 py-2 border-b border-gray-600" data-test="diary-line">
+    <article class="diary-line relative flex flex-col sm:flex-row gap-x-3 gap-y-1 py-2 border-b border-gray-600" data-test="diary-line">
         <!-- The baseline has no moment of its own: on phones it gets the full width -->
         <span v-if="entry.baseline" class="hidden sm:block w-24 shrink-0"></span>
-        <button v-else type="button" class="mdc-button mdc-button--white normal-case h-auto! min-w-0! p-0! justify-start items-start text-left sm:w-24 shrink-0 group"
-                :class="{'cursor-default': appData.read_only}"
-                :disabled="appData.read_only" :title="appData.read_only ? null : $t('diary.edit')" @click="edit">
-            <span class="text-sm font-normal text-white2-50 whitespace-nowrap" :class="{'group-hover:text-white': !appData.read_only}">{{ formatTime(entry.date) }}</span>
-        </button>
+        <span v-else class="text-sm text-white2-50 whitespace-nowrap sm:w-24 shrink-0">{{ formatTime(entry.date) }}</span>
 
         <div class="flex-1 min-w-0">
             <template v-if="!editing">
@@ -89,6 +85,9 @@
                 </div>
             </form>
         </div>
+        <!-- A chapter's first entry and the baseline have their Edit beside their heading -->
+        <button v-if="!editing && !entry.baseline && !headed && !appData.read_only" type="button" data-test="diary-line-edit"
+                class="mdc-icon-button material-icons text-primary absolute top-0 right-0 sm:static sm:self-start sm:-my-2" :title="$t('diary.edit')" @click="edit">edit</button>
     </article>
 </template>
 
@@ -151,6 +150,8 @@ export default {
         changes: Array,
         showNote: {type: Boolean, default: true},
         targets: {type: Array, default: () => []},
+        // Its chapter heading has the Edit button for it.
+        headed: {type: Boolean, default: false},
     },
     data() {
         return {

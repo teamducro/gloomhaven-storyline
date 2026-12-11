@@ -77,6 +77,9 @@ describe('Story summaries', () => {
 
         // Then it follows in scenario 1's chapter
         cy.get('#diary .chapter').should('have.length', 1).first().find('[data-test=diary-text]').should('have.text', 'Next time: the Spellweaver');
+        // Only the note has an edit button of its own: the scenario's entry is edited from the chapter heading
+        cy.contains('[data-test=diary-line]', 'Next time: the Spellweaver').find('[data-test=diary-line-edit]').should('exist');
+        cy.get('[data-test=diary-line-edit]').should('have.length', 1);
 
         // When notes are hidden in the filter
         cy.get('[data-test=diary-filter]').click();
@@ -203,7 +206,7 @@ describe('Story summaries', () => {
         });
 
         // When that chapter is deleted (First Steps only comes from scenario 1, and the baseline is the only other place for prosperity: neither offers a move)
-        cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-line] > button').click();
+        cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-chapter-edit]').click();
         cy.contains('[data-test=diary-edit-lines] li', 'First Steps').find('[data-test=diary-move]').should('not.exist');
         cy.contains('[data-test=diary-edit-lines] li', 'Prosperity').find('[data-test=diary-move]').should('not.exist');
         cy.get('[data-test=diary-delete]').click();
@@ -271,7 +274,7 @@ describe('Story summaries', () => {
         cy.reload();
 
         // When its chapter moves to 1 September
-        cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-line] > button').first().click();
+        cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-chapter-edit]').click();
         cy.get('[data-test=diary-edit] input[type=date]').first().type('2026-09-01');
         cy.get('[data-test=diary-edit] button[type=submit]').click();
 

@@ -69,7 +69,8 @@
                 </button>
             </div>
             <diary-line v-for="entry in chapter.entries" :key="entry.id" :ref="line => lines[entry.id] = line" :entry="entry"
-                        :changes="visibleChanges(entry)" :show-note="!hidden.includes('notes')" :targets="targets"/>
+                        :changes="visibleChanges(entry)" :show-note="!hidden.includes('notes')" :targets="targets"
+                        :headed="entry === chapter.entry"/>
         </section>
 
         <button v-if="chapters.length > limit" type="button" class="mdc-button" data-test="diary-earlier"
