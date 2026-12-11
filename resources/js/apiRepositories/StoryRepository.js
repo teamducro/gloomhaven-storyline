@@ -16,10 +16,16 @@ export default class StoryRepository extends ApiRepository {
 
         storyResponses.each(async (response) => {
             // Before any push, so a rejoin after a reset survives a failed push (the local copy still holds the revoked token).
-            if (token) {
+            // A read-only link goes after it: the push of newer local edits needs the old, writable access.
+            const afterPush = token && response.read_only === true;
+            if (token && !afterPush) {
                 this.storeAccess(response, token);
             }
-            promises.push(this.updateStoryIfNeeded(response, token));
+            promises.push(this.updateStoryIfNeeded(response, token).finally(() => {
+                if (afterPush) {
+                    this.storeAccess(response, token);
+                }
+            }));
         });
 
         await Promise.all(promises);
@@ -242,7 +248,7 @@ export default class StoryRepository extends ApiRepository {
         retryDelay = Math.min(retryDelay * 2, 60000);
     }
 
-    // The owner reset or removed the link this player joined with.
+    // The owner reset the link this player joined with.
     isRevoked(e, story) {
         return !!story.token && e.response?.status === 401;
     }

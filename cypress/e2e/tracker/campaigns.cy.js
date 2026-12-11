@@ -150,6 +150,54 @@ describe('Campaigns', () => {
             cy.location('hash').should('eq', '#/campaigns');
         });
 
+        it('It pushes newer local edits instead of overwriting them when joining with a read-only link', () => {
+            // Given a local copy edited after the server's, with an edit token
+            const remote = {...joined, updated_at: '2026-01-01T00:00:00Z', read_only: true};
+            const progress = {sheet: {notes: 'Local notes'}};
+            utilities.startServer();
+            cy.intercept('POST', '**/login/story-link', {body: {access_token: 'read-token'}});
+            cy.intercept('GET', '**/user', {statusCode: 500});
+            cy.intercept('GET', '**/stories', {body: {data: [remote]}});
+            cy.intercept('GET', '**/stories/9', req => req.reply(req.headers.authorization === 'Bearer old-token' ? {body: {...remote, read_only: false}} : {body: remote}));
+            // The server echoes the pushed data back
+            cy.intercept('PUT', '**/stories/9', req => req.reply({body: {...remote, read_only: false, updated_at: '2026-07-01T00:00:00Z', data: JSON.parse(req.body.data)}})).as('push');
+            cy.visit('/');
+            cy.window().then(win => {
+                win.localStorage.setItem('stories', JSON.stringify([
+                    {...remote, read_only: false, token: 'old-token', is_shared: true, updated_at: '2026-06-01T00:00:00Z', data: progress}
+                ]));
+                win.localStorage.setItem('_9', JSON.stringify(progress));
+            });
+
+            // When the player opens the read-only link
+            cy.visit('/tracker/?join=ReadOnlyLink#/campaigns');
+
+            // Then the edits are pushed with the old token and kept, and the campaign becomes read-only
+            cy.wait('@push').its('request.headers.authorization').should('eq', 'Bearer old-token');
+            cy.location('hash').should('eq', '#/story');
+            cy.window().then(win => {
+                const stored = JSON.parse(win.localStorage.getItem('stories'));
+                expect(JSON.parse(win.localStorage.getItem('_9')).sheet.notes).to.equal('Local notes');
+                expect(stored[0].token).to.equal('read-token');
+                expect(stored[0].read_only).to.equal(true);
+            });
+        });
+
+        it('It keeps a free game when the campaign includes only purchasable games', () => {
+            // Given a Gloomhaven-only campaign
+            utilities.startServer();
+            cy.intercept('POST', '**/login/story-link', {body: {access_token: 'link-token'}});
+            cy.intercept('GET', '**/stories', {body: {data: [joined]}});
+            cy.intercept('GET', '**/stories/9', {body: joined});
+
+            // When the player joins it from Jaws of the Lion
+            cy.visit('/tracker/?join=AbC123xyz&game=jotl#/campaigns');
+
+            // Then Jaws of the Lion stays selected
+            cy.location('hash').should('eq', '#/story');
+            cy.window().then(win => expect(win.app.game).to.equal('jotl'));
+        });
+
         it('It selects the first game of the campaign when it does not include the current game', () => {
             // Given a Frosthaven-only campaign
             const fhOnly = {...joined, games: ['fh']};
@@ -226,7 +274,7 @@ describe('Campaigns', () => {
 
     const ownedStory = {id: 7, name: 'Doomed', data: {}, games: ['gh'], expires_at: '2099-01-01', hash: 'x'};
 
-    function visitWithStories({isPatron, stories, page = 'campaigns', campaignId = 'local'}) {
+    function visitWithStories({isPatron, stories, page = 'campaigns', campaignId = 'local', blobs = {}}) {
         utilities.startServer();
         // The state comes from local storage, the sync requests fail like when offline
         cy.intercept('GET', '**/user', {statusCode: 500});
@@ -238,6 +286,7 @@ describe('Campaigns', () => {
             win.localStorage.setItem('user', JSON.stringify({id: 1, name: 'Test', email: 'a@b.c', is_patron: isPatron}));
             win.localStorage.setItem('stories', JSON.stringify(stories));
             win.localStorage.setItem('campaignId', JSON.stringify(campaignId));
+            Object.entries(blobs).forEach(([key, blob]) => win.localStorage.setItem(key, JSON.stringify(blob)));
         });
         cy.visit('/tracker/#/' + page);
     }
@@ -471,7 +520,7 @@ describe('Campaigns', () => {
                 });
 
                 // When the app pushes the newer local copy
-                visitWithStories({isPatron: false, stories: [editShared], campaignId: '_8'});
+                visitWithStories({isPatron: false, stories: [editShared], campaignId: '_8', blobs: {_8: editShared.data}});
 
                 // Then the toast says so, the progress stays and the save is not retried
                 cy.get('.toast').contains(toastText);
@@ -480,12 +529,12 @@ describe('Campaigns', () => {
                     const stored = JSON.parse(win.localStorage.getItem('stories'));
                     expect(stored).to.have.length(1);
                     expect(stored[0].token).to.equal('old-token');
+                    expect(JSON.parse(win.localStorage.getItem('_8')).sheet.notes).to.equal('Local notes');
                 });
-                
             });
 
             it('It tells a read-only player their access was revoked', () => {
-                // Given a read-only player whose link was removed
+                // Given a read-only player whose link was reset
                 cy.intercept('GET', '**/stories/8', revoked);
 
                 // When the app loads the campaign
@@ -612,9 +661,7 @@ describe('Campaigns', () => {
 
             it('It creates the read-only link once and keeps it when unticked', () => {
                 // Given the share modal with only an edit link
-                let creates = 0;
                 cy.intercept('POST', '**/stories/7/links', (req) => {
-                    creates++;
                     expect(req.body).to.deep.equal({read_only: true});
                     req.reply({body: {data: readOnlyLink}});
                 }).as('create');
@@ -632,8 +679,9 @@ describe('Campaigns', () => {
                 cy.get('.mdc-dialog--open .share-link img[alt]').not('.qr-code')
                     .then(icons => [...icons].map(icon => icon.alt))
                     .should('deep.equal', ['whatsapp', 'email', 'messages']);
+                cy.get('.mdc-dialog--open .share-link a[href^="sms:"]').should('not.have.attr', 'target');
                 cy.get('.mdc-dialog--open .share-link a[href^="sms:"]')
-                    .should('have.attr', 'href', 'sms:&body=' + encodeURIComponent('Join my campaign') + '%0A' + encodeURIComponent(readOnlyUrl()));
+                    .should('have.attr', 'href', 'sms:?&body=' + encodeURIComponent('Join my campaign') + '%0A' + encodeURIComponent(readOnlyUrl()));
 
                 // When the owner unticks it
                 cy.get('.mdc-dialog--open #read-only').uncheck({force: true});
@@ -647,7 +695,7 @@ describe('Campaigns', () => {
 
                 // Then the existing read-only link is shown without creating another one
                 cy.get('.mdc-dialog--open .share-link[data-read-only=true] .share-link-url').should('have.text', readOnlyUrl());
-                cy.then(() => expect(creates).to.equal(1));
+                cy.get('@create.all').should('have.length', 1);
             });
 
             it('It resets the read-only link that is shown', () => {
