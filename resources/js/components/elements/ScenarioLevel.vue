@@ -91,7 +91,7 @@ export default {
             this.$emit('change', toSave);
         },
         isChecked(level) {
-            return this.level == level;
+            return this.level === level;
         }
     }
 }

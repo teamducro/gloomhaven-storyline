@@ -17,7 +17,7 @@
                     <template v-for="(unlocked, id) in sheet.characterUnlocks" :key="id">
                         <li v-if="isListed(id) && isUnlocked(id)"
                             class="add-character flow-root"
-                            :class="['order-'+sheet.characterOrder[id], sheet.characterOrder[id] == 0 ? 'mt-0' : 'mt-6']">
+                            :class="['order-'+sheet.characterOrder[id], sheet.characterOrder[id] === '0' ? 'mt-0' : 'mt-6']">
                             <a @click.stop.prevent="$emit('create', id)" href="#"
                                class="-m-3 p-3 whitespace-nowrap flex items-center rounded-md text-base font-medium text-white hover:bg-black2-75 transition ease-in-out duration-150"
                                :class="{'text-white2-50 grayscale cursor-default': inParty(id)}">

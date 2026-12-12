@@ -102,11 +102,14 @@ export default {
     },
     mounted() {
         this.resources = shuffle(this.resources);
-        setInterval(this.cycleAnyIcon, 3000);
+        this.anyIconTimer = setInterval(this.cycleAnyIcon, 3000);
 
         this.render();
 
         this.$listen('campaigns-changed', this.render);
+    },
+    unmounted() {
+        clearInterval(this.anyIconTimer);
     },
     watch: {
 

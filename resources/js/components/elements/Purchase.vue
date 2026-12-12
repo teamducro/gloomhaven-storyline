@@ -205,7 +205,7 @@ export default {
 
             const response = await this.checkout.checkout(this.effectiveStoryId, this.games)
                 .catch(e => {
-                    this.error(e.response?.data?.message || e.message);
+                    this.error(_.escape(e.response?.data?.message || e.message));
                 });
 
             if (response) {

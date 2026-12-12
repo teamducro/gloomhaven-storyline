@@ -218,10 +218,9 @@ export default {
         },
         removeZoom() {
             if (this.zoom) {
-                try {
-                    this.zoom.destroy();
-                } catch (e) {
-                }
+                this.zoom.destroy();
+                // svg-pan-zoom throws on a second destroy, and overlapping rerenders get here twice.
+                this.zoom = null;
             }
         },
         scenarioClicked(e) {

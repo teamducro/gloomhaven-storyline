@@ -317,6 +317,54 @@ test('every component is used', () => {
     assert.deepEqual(unused, [], 'remove it, or use it');
 });
 
+test('comparisons are strict', () => {
+    // A comparison with null also matches undefined, the one loose comparison worth keeping. `!=]` is a regex class.
+    const loose = /[^=!<>]==(?!=|\s*null\b)|!=(?!=|\]|\s*null\b)/;
+    const withoutStrings = file => code(file).replace(/'(?:\\.|[^'\\\n])*'/g, "''");
+    const found = sources.flatMap(file => withoutStrings(file).split('\n')
+        .flatMap((line, index) => loose.test(line) ? [`${file}:${index + 1}`] : []));
+
+    assert.deepEqual(found, [], 'use === or !== on that line; check the types first, a strict comparison of \'0\' with 0 is false');
+});
+
+test('every module is imported', () => {
+    const imported = new Set(sources.flatMap(file => [...read(file).matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g)]
+        .map(match => path.join(path.dirname(file), match[1]).replace(/(\.\w+)?$/, extension => extension || '.js'))));
+    const modules = sources.filter(file => file.endsWith('.js') && file.includes('/') && !/^(pages|components)\//.test(file));
+
+    assert.deepEqual(modules.filter(file => !imported.has(file)), [], 'no file imports it by a relative path: delete it, or import it where it is needed');
+});
+
+test('no empty catch', () => {
+    // Only the try/catch block: a promise's `.catch(() => {})` has no body to explain itself in.
+    const empty = sources.filter(file => /catch\s*(\([^)]*\))?\s*\{\s*\}/.test(read(file)));
+
+    assert.deepEqual(empty, [], 'handle the error, or put a comment inside the catch saying why it is safe to ignore');
+});
+
+test('components clean up their timers and listeners', () => {
+    const leaks = vue.flatMap(file => {
+        const count = pattern => (code(file).match(pattern) || []).length;
+
+        return [
+            count(/setInterval\(/g) > count(/clearInterval\(/g) && `${file}: a setInterval without clearInterval`,
+            count(/\b(document|window)\.addEventListener\(/g) > count(/\b(document|window)\.removeEventListener\(/g)
+                && `${file}: a document/window addEventListener without removeEventListener`,
+        ].filter(Boolean);
+    });
+
+    assert.deepEqual(leaks, [], 'keep the timer id or the handler on `this` and clear or remove it in unmounted()');
+});
+
+test('v-html stays where its content is trusted', () => {
+    // Toast: callers escape the names and server messages they pass. FAQ: our own translations.
+    const allowed = ['components/elements/Toast.vue', 'pages/sections/FAQ.vue'];
+
+    assert.deepEqual(vue.filter(file => !allowed.includes(file) && /\bv-html\b/.test(read(file))), [],
+        'render it with {{ }} or a component such as <add-links-and-icons>; if it must be HTML, '
+        + 'escape everything interpolated into it and add the file to `allowed` in this test with the reason');
+});
+
 test('every material icon is in the font subset', () => {
     const fonts = fs.readFileSync(path.join(__dirname, '../resources/sass/_fonts.scss'), 'utf8');
     const subset = fonts.match(/icon_names=([\w,]+)/)[1].split(',');
