@@ -250,6 +250,65 @@ test('buttons are material buttons', () => {
     assert.deepEqual(buttons, [], 'give the <button> the mdc-button class (mdc-button--raised for a primary action) or mdc-icon-button');
 });
 
+// Comments removed, so a rule only sees code.
+const code = file => read(file).replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?<![:'"`\\])\/\/.*/g, '');
+const inLayer = (...layers) => file => layers.includes(file.split('/')[0]);
+const vue = sources.filter(file => file.endsWith('.vue'));
+
+// name → [which files, what must not appear in them, how to fix it].
+const banned = {
+    'game data is read through GameData': [file => file !== 'services/GameData.js', /games\/\w+\.json/,
+        'add a method to services/GameData.js'],
+    'only services use axios': [file => !file.startsWith('services/'), /\baxios\b/, 'go through services/ApiClient.js'],
+    'storage goes through store': [() => true, /\blocalStorage\./, 'use `store`, as the rest of the code does'],
+    'the local and the api layers stay apart': [inLayer('models', 'repositories', 'validators'),
+        /from\s+['"][^'"]*\/api(Models|Repositories)\//, 'let a service or the component bring the two together'],
+    'the api layers do not import the local layers': [inLayer('apiModels', 'apiRepositories'),
+        /from\s+['"][^'"]*\/(models|repositories|validators)\//, 'let a service or the component bring the two together'],
+    'models, repositories and validators stay out of the DOM': [inLayer('models', 'repositories', 'validators', 'apiModels'),
+        /\bdocument\.|\bwindow\.(?!app\b)/, 'DOM work belongs in a component or a service'],
+    'components use the Options API': [file => file.endsWith('.vue'), /<script setup|\bsetup\s*\(|\bprops:\s*\[/,
+        'Options API, with props declared as an object'],
+    'no debugging leftovers': [() => true, /\bdebugger\b|console\.(log|debug|info)\(/, 'remove it (console.error is fine)'],
+    'components do not reach into their parent': [() => true, /\$parent\b|\$forceUpdate\b/, 'use props, emits or the bus'],
+};
+
+Object.entries(banned).forEach(([name, [applies, pattern, fix]]) => test(name, () => {
+    assert.deepEqual(sources.filter(applies).filter(file => pattern.test(code(file))), [], fix);
+}));
+
+test('every component event is declared in emits', () => {
+    const undeclared = vue.flatMap(file => {
+        const source = read(file);
+        const declared = source.match(/emits:\s*\[([^\]]*)\]/)?.[1] || '';
+
+        return [...source.matchAll(/(?<!bus\.)\$emit\(\s*['"]([^'"]+)/g)]
+            .filter(match => !declared.includes(`'${match[1]}'`))
+            .map(match => `${file}: ${match[1]}`);
+    });
+
+    assert.deepEqual(undeclared, [], 'an undeclared event also lands on the root element as a native listener');
+});
+
+test('every component is used', () => {
+    // The root templates live in the index.html of each site.
+    const html = ['gh', 'fh'].flatMap(game => fs.globSync(path.join(root, `../public-${game}/**/*.html`)))
+        .map(file => fs.readFileSync(file, 'utf8'));
+    const contents = Object.fromEntries(sources.map(file => [file, read(file)]));
+    const kebab = name => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+    const others = file => sources.filter(other => other !== file).map(other => contents[other]).concat(html);
+    const unused = vue.filter(file => file.startsWith('components/')).filter(file => {
+        const name = path.basename(file, '.vue');
+        // A tag, a `:is` name or an import.
+        const used = new RegExp(`<${kebab(name)}[\\s>/]|['"\`]${kebab(name)}['"\`]|/${name}\\.vue['"]`);
+
+        return !others(file).some(source => used.test(source));
+    });
+
+    // Registered by the glob in services/app/components.js, so they have no import.
+    assert.deepEqual(unused, [], 'remove it, or use it');
+});
+
 test('every material icon is in the font subset', () => {
     const fonts = fs.readFileSync(path.join(__dirname, '../resources/sass/_fonts.scss'), 'utf8');
     const subset = fonts.match(/icon_names=([\w,]+)/)[1].split(',');
