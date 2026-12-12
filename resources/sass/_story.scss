@@ -59,6 +59,13 @@
         }
     }
 
+    // Safari doesn't inherit dominant-baseline from the root <svg>, so numbers sit above the node centre
+    &.storyline-gh2, &.storyline-fh {
+        text {
+            dominant-baseline: central;
+        }
+    }
+
     &.storyline-fh {
         .node + text, text.label {
             font-size: 12px;
