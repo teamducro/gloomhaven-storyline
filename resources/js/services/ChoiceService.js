@@ -73,22 +73,31 @@ class ChoiceService {
                 });
 
             case 'shiftingGears':
+                // Option 1 and 4–6: all enemies killed, gain one item (section 36); 2 and 3: the secret library, gain one set (section 80)
                 return new PromptConfig(scenario, {
-                    options: 2,
+                    options: [1, 4, 5, 6, 2, 3].map(id => ({id, text: `prompts.shiftingGears.${id}`})),
                     callback: (value) => {
                         if (value) {
-                            if (value === 2) {
+                            if ([2, 3].includes(value)) {
                                 this.scenarioRepository.choose(scenario, '106,107');
                             }
                         } else {
                             // reset
-                            if (scenario.promptChoice === 2) {
+                            if ([2, 3].includes(scenario.promptChoice)) {
                                 this.scenarioRepository.choose(scenario, null);
                                 this.scenarioRepository.setHidden(106);
                                 this.scenarioRepository.setHidden(107);
                             }
                         }
 
+                        this.setChoice(scenario, value);
+                    }
+                });
+
+            case 'floodedCrypt':
+                return new PromptConfig(scenario, {
+                    options: 3,
+                    callback: (value) => {
                         this.setChoice(scenario, value);
                     }
                 });
@@ -116,9 +125,17 @@ class ChoiceService {
                 });
 
             case 'bloodyWar':
-            case 'capstoneTest':
                 return new PromptConfig(scenario, {
                     options: 3,
+                    callback: (value) => {
+                        this.setChoice(scenario, value);
+                    }
+                });
+
+            case 'capstoneTest':
+                // Two kills keep one of the two items: option 2 the hammer, option 4 the gloves
+                return new PromptConfig(scenario, {
+                    options: [1, 2, 4, 3].map(id => ({id, text: `prompts.capstoneTest.${id}`})),
                     callback: (value) => {
                         this.setChoice(scenario, value);
                     }

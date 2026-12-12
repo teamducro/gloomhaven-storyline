@@ -21,10 +21,14 @@ export default {
         "text": "You doused the flames and disposed the interlopers. How many records were you able to save?"
     },
     "shiftingGears": {
-        "1": "All enemies are killed.",
-        "2": "???",
+        "1": "All enemies are killed: “Telescopic Lens”",
+        "2": "???: “Telescopic Lens” and “Ancient Drill”",
+        "3": "???: “Curious Gear” and “Remote Spider”",
+        "4": "All enemies are killed: “Ancient Drill”",
+        "5": "All enemies are killed: “Curious Gear”",
+        "6": "All enemies are killed: “Remote Spider”",
         "title": "Bastian’s workshop",
-        "text": "Did you manage to kill all enemies?"
+        "text": "Did you manage to kill all enemies? Choose the item you gain."
     },
     "searchPiecesOfAnArtifact": {
         "1": "All enemies are killed.",
@@ -66,10 +70,18 @@ export default {
     },
     "capstoneTest": {
         "1": "One named enemy is killed",
-        "2": "Two named enemies are killed",
+        "2": "Two named enemies are killed: keep “Steam Piston Hammer”",
         "3": "Three named enemies are killed",
+        "4": "Two named enemies are killed: keep “Spider Climb Gloves”",
         "title": "Test your Power Modulator",
         "text": "How many Named Enemies were you able to kill before exhausting?"
+    },
+    "floodedCrypt": {
+        "1": "“Frigid Blade”",
+        "2": "“Wand of Frost”",
+        "3": "“Wave Crest”",
+        "title": "Flooded Crypt",
+        "text": "Choose only one of the following items."
     },
     "unseenPlight": {
         "1": "Killed the Guttermaw, claiming Guttermaw's Bounty",

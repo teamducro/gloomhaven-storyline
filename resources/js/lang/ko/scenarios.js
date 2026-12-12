@@ -223,7 +223,7 @@ export default {
         "name": "글룸헤이븐 흉벽 A",
         "rewards": [
             "각자 금화 30개",
-            "평판 5",
+            "평판 -5",
             "번영도 -2",
             "도시 이벤트 79 카드를 덱에 추가"
         ],
@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "도시 이벤트 SoX3 카드를 덱에 추가",
-            "다음 중 하나만 선택: “혹한검” (아이템 077), “서리 지팡이” (아이템 083) 또는 “파도의 문장” (아이템 111)"
+            [
+                "도시 이벤트 SoX3 카드를 덱에 추가",
+                "“혹한검” (아이템 077)"
+            ],
+            [
+                "도시 이벤트 SoX3 카드를 덱에 추가",
+                "“서리 지팡이” (아이템 083)"
+            ],
+            [
+                "도시 이벤트 SoX3 카드를 덱에 추가",
+                "“파도의 문장” (아이템 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "다음 중 한 세트를 선택하여 획득: “망원 렌즈” (아이템 059)와 “고대 천공기” (아이템 112), 또는 “기이한 톱니바퀴” (아이템 125)와 “원격조종 거미” (아이템 126)"
+            [
+                "“망원 렌즈” (아이템 059)"
+            ],
+            [
+                "“망원 렌즈” (아이템 059)",
+                "“고대 천공기” (아이템 112)"
+            ],
+            [
+                "“기이한 톱니바퀴” (아이템 125)",
+                "“원격조종 거미” (아이템 126)"
+            ],
+            [
+                "“고대 천공기” (아이템 112)"
+            ],
+            [
+                "“기이한 톱니바퀴” (아이템 125)"
+            ],
+            [
+                "“원격조종 거미” (아이템 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "각자 금화 10개",
-                "각자 경험치 5"
+                "각자 경험치 5",
+                "“균열 장치” (아이템 162)"
             ],
             [
                 "공동으로 금화 25개",
@@ -1065,7 +1095,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "숨겨진 종양"
+        "name": "숨겨진 종양",
+        "rewards": [
+            "각자 경험치 20"
+        ]
     },
     "jotl-9": {
         "name": "폭발적인 진화",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "귀기 어린 금고",
         "rewards": [
-            "각자 ✔ 1 획득"
+            "각자 ✔ 2 획득"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "죽음의 회차선",
         "rewards": [
             "공동으로 {LUMBER} 3개 획득",
-            "공동으로 {METAL} 3개 획득",
+            "공동으로 {HIDE} 3개 획득",
             "“볼록 렌즈” (아이템 67) 설계도 획득"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "눈보라의 섬",
         "rewards": [
-            "각자 금화 10개 획득",
+            "각자 경험치 10 획득",
             "공동으로 {METAL} 2개 획득"
         ]
     },
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "각자 경험치 10",
-            "번영도 +1"
+            "각자 경험치 10"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "“Protect and Serve” 개인 퀘스트",
         "rewards": [
-            "“Blazing Boots” (아이템 90)",
             "평판 +1"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "“Protect and Serve” 개인 퀘스트",
         "rewards": [
             "봉투 {BM} 해금",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "“Natural Selection” 개인 퀘스트",
         "rewards": [
             "봉투 {LU} 해금"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (아이템 41)"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "“At All Costs” 개인 퀘스트",
         "rewards": [
+            "“At All Costs” 퀘스트 완료",
+            "봉투 {AA} 개봉",
             "“Rockspine Bulwark” (아이템 AA01)"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "“The Weight of failure” 개인 퀘스트",
         "rewards": [
+            "“The Weight of failure” 퀘스트 완료",
+            "봉투 {AA} 개봉",
             "“Ghostshimmer Honey” (아이템 AA02)"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "“Ingenious Inventor” 퀘스트 완료",
                 "봉투 {QA} 개봉",
-                "“Steam Piston Hammer” 도안 (아이템 QA02)",
-                "“Spider Climb Gloves” 도안 (아이템 QA03)"
+                "“Steam Piston Hammer”와(과) “Spider Climb Gloves”을(를) 무작위 아이템 도안 덱에 추가"
             ],
             [
                 "“Ingenious Inventor” 퀘스트 완료",
                 "봉투 {QA} 개봉",
-                "다음 중 하나를 획득: “Steam Piston Hammer” (아이템 QA02) 또는 “Spider Climb Gloves” (아이템 QA03)",
-                "선택한 아이템의 사본 1개를 도시의 입수 가능한 공급처에 추가",
-                "나머지 아이템을 무작위 아이템 도안 덱에 추가"
+                "“Steam Piston Hammer” (아이템 QA02) 획득",
+                "사본 1개를 도시의 입수 가능한 공급처에 추가",
+                "“Spider Climb Gloves”을(를) 무작위 아이템 도안 덱에 추가"
             ],
             [
                 "“Ingenious Inventor” 퀘스트 완료",
@@ -2880,6 +2914,13 @@ export default {
                 "“Steam Piston Hammer” (아이템 QA02)",
                 "“Spider Climb Gloves” (아이템 QA03)",
                 "사본을 도시의 입수 가능한 공급처에 추가"
+            ],
+            [
+                "“Ingenious Inventor” 퀘스트 완료",
+                "봉투 {QA} 개봉",
+                "“Spider Climb Gloves” (아이템 QA03) 획득",
+                "사본 1개를 도시의 입수 가능한 공급처에 추가",
+                "“Steam Piston Hammer”을(를) 무작위 아이템 도안 덱에 추가"
             ]
         ]
     },
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "“Brutal Enforcer” 개인 퀘스트"
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "도시 이벤트 C-55 카드를 덱에 추가",
                 "여로 이벤트 R-37 카드를 덱에 추가",
                 "여로 이벤트 R-38 카드를 덱에 추가",
-                "봉투 “상인 길드” 개봉"
+                "봉투 “상인 길드” 개봉",
+                "상인 길드: 평판 12 초과 해제됨"
             ],
             [
                 "번영도 +1",
@@ -3185,7 +3227,8 @@ export default {
                 "도시 이벤트 C-53 카드를 덱에 추가",
                 "도시 이벤트 C-56 카드를 덱에 추가",
                 "여로 이벤트 R-38 카드를 덱에 추가",
-                "봉투 “군부” 개봉"
+                "봉투 “군부” 개봉",
+                "군부: 평판 12 초과 해제됨"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "각자 경험치 20",
                 "각자 ✔ 2",
                 "군부 평판 -1",
-                "도시 이벤트 C-38 카드를 덱에 추가",
+                "도시 이벤트 C-39 카드를 덱에 추가",
                 "여로 이벤트 R-32 카드를 덱에 추가"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "각자 경험치 20",
                 "각자 ✔ 2",
                 "군부 평판 -1",
-                "도시 이벤트 C-38 카드를 덱에 추가",
+                "도시 이벤트 C-39 카드를 덱에 추가",
                 "여로 이벤트 R-32 카드를 덱에 추가"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "각자 ✔ 1",
             "“Scepter of Xorn” (아이템 147) 획득",
             "여로 이벤트 R-39 카드를 덱에 추가",
-            "도시 이벤트 C-66 카드를 덱에 추가"
+            "도시 이벤트 C-66 카드를 덱에 추가",
+            "개인 퀘스트 05 완료"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "도시 이벤트 C-55 카드를 덱에 추가",
             "도시 이벤트 C-56 카드를 덱에 추가",
             "여로 이벤트 R-36 카드를 덱에 추가",
-            "봉투 “악마” 개봉"
+            "봉투 “악마” 개봉",
+            "악마: 평판 12 초과 해제됨"
         ]
     },
     "gh2-102": {

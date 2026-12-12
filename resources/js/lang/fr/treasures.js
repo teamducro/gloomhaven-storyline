@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Cryptogramme trouvé (voir livre de scénarios page 121)"
     },
+    "gh-SoX1-A": {
+        "name": "10 pièces d'or",
+    },
+    "gh-SoX1-B": {
+        "name": "“Robes Sacrificielles” (Objet 102)",
+    },
     "fc-76": {
         "name": "Subissez 3 dégâts, gagnez {WOUND} et 10 pièces d'or"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Débloquez le scénario solo de la Devineresse {DR} « Forecast of the Inevitable » (voir page 25 du livre principal)"
     },
     "fc-87": {
-        "name": "Subissez 2 dégâts, gagnez MALÉDICTION et 15 pièces d'or"
+        "name": "Subissez 2 dégâts, gagnez {CURSE} et 15 pièces d'or"
     },
     "fc-88": {
         "name": "1 ✓"
@@ -271,6 +277,9 @@ export default {
     },
     "fc-91": {
         "name": "30 pièces d'or et Haut-Fait de compagnie : « Opportunistes ». Ajoutez l'Évènement de Ville 84 au paquet"
+    },
+    "fc-92": {
+        "name": "« Hallebarde » (Objet 068)",
     },
     "fc-93": {
         "name": "« Parchemin de Hâte » (Objet 159)"
@@ -306,7 +315,7 @@ export default {
         "name": "5 pièces d'or"
     },
     "jotl-8": {
-        "name": "Subissez 3 dégâts, gagnez EMPOISONNEMENT"
+        "name": "Subissez 3 dégâts, gagnez EMPOISONNEMENT {POISON}"
     },
     "jotl-9": {
         "name": "5 pièces d'or"
@@ -441,7 +450,7 @@ export default {
         "name": "« Curseblood Blade » (Objet 36)"
     },
     "cs-36": {
-        "name": "10 XP, gagnez {INVSIBLE}"
+        "name": "10 XP, gagnez {INVISIBLE}"
     },
     "cs-37": {
         "name": "« Draining Greaves » (Objet 15)"
@@ -485,6 +494,18 @@ export default {
     "cs-50": {
         "name": "« Bottled Moonlight » (Objet 18)"
     },
+    "cs-AA1-01": {
+        "name": "50 pièces d'or collectives",
+    },
+    "cs-AA2-02": {
+        "name": "«Poudre du Chaos» (Objet gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "«Grisly Boots» (Objet RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "«Serrated Edge» (Objet RM01)",
+    },
     "fh-1": {
         "name": "Gagnez quatre cartes Butin."
     },
@@ -495,16 +516,16 @@ export default {
         "name": "Gagnez un plan d'objet aléatoire."
     },
     "fh-4": {
-        "name": "Gagnez Sceptre du Crépuscule 200."
+        "name": "Gagnez « Sceptre du Crépuscule » (Objet 200)."
     },
     "fh-5": {
-        "name": "Gagnez Pince Sectionnée 204."
+        "name": "Gagnez « Pince Sectionnée » (Objet 204)."
     },
     "fh-6": {
-        "name": "Gagnez Poulaines Luxueuses 199."
+        "name": "Gagnez « Poulaines Luxueuses » (Objet 199)."
     },
     "fh-7": {
-        "name": "Gagnez Lecteur de Données 227."
+        "name": "Gagnez « Lecteur de Données » (Objet 227)."
     },
     "fh-8": {
         "name": "Gagnez trois cartes Butin."
@@ -522,7 +543,7 @@ export default {
         "name": "Vous trouvez les restes de Camilla et ses peintures d'une majestueuse créature cornue. Gagnez l'autocollant de campagne « Brummix » et ajoutez 99.1 au calendrier de la campagne dans trois semaines."
     },
     "fh-13": {
-        "name": "Gagnez Hameçon 207."
+        "name": "Gagnez « Hameçon » (Objet 207)."
     },
     "fh-14": {
         "name": "Gagnez un plan d'objet aléatoire."
@@ -531,7 +552,7 @@ export default {
         "name": "Débloquez un scénario annexe aléatoire."
     },
     "fh-16": {
-        "name": "Gagnez Carafe des Brumes 183."
+        "name": "Gagnez « Carafe des Brumes » (Objet 183)."
     },
     "fh-17": {
         "name": "Gagnez 3 Bois."
@@ -546,10 +567,10 @@ export default {
         "name": "Gagnez quatre cartes Butin."
     },
     "fh-21": {
-        "name": "Gagnez le plan de Détonateur 064."
+        "name": "Gagnez le plan de « Détonateur » (Objet 064)."
     },
     "fh-22": {
-        "name": "Gagnez le plan de Armure d'Écailles 068."
+        "name": "Gagnez le plan de « Armure d'Écailles » (Objet 068)."
     },
     "fh-23": {
         "name": "Débloquez un scénario annexe aléatoire."
@@ -561,7 +582,7 @@ export default {
         "name": "Gagnez 1 Capuchon-des-morts et 1 Fruit-de-feu."
     },
     "fh-26": {
-        "name": "Gagnez Paratonnerre 223."
+        "name": "Gagnez « Paratonnerre » (Objet 223)."
     },
     "fh-27": {
         "name": "Gagnez deux cartes Butin et {POISON}."
@@ -576,7 +597,7 @@ export default {
         "name": "Gagnez quatre cartes Butin."
     },
     "fh-31": {
-        "name": "Gagnez le plan de Balance Équilibrée 078."
+        "name": "Gagnez le plan de « Balance Équilibrée » (Objet 078)."
     },
     "fh-32": {
         "name": "Gagnez trois cartes Butin."
@@ -588,10 +609,10 @@ export default {
         "name": "Gagnez 1 ✔."
     },
     "fh-35": {
-        "name": "Gagnez Tige Extensible 228."
+        "name": "Gagnez « Tige Extensible » (Objet 228)."
     },
     "fh-36": {
-        "name": "Gagnez Boîte Noire 222."
+        "name": "Gagnez « Boîte Noire » (Objet 222)."
     },
     "fh-37": {
         "name": "Gagnez trois cartes Butin."
@@ -603,13 +624,13 @@ export default {
         "name": "Débloquez un scénario annexe aléatoire."
     },
     "fh-40": {
-        "name": "Gagnez le plan de Canon Chaotique 077."
+        "name": "Gagnez le plan de « Canon Chaotique » (Objet 077)."
     },
     "fh-41": {
-        "name": "Gagnez Fétiche Algox 225."
+        "name": "Gagnez « Fétiche Algox » (Objet 225)."
     },
     "fh-42": {
-        "name": "Gagnez Épée Gigantesque 206."
+        "name": "Gagnez « Épée Gigantesque » (Objet 206)."
     },
     "fh-43": {
         "name": "Gagnez quatre cartes Butin."
@@ -630,7 +651,7 @@ export default {
         "name": "Gagnez trois cartes Butin."
     },
     "fh-49": {
-        "name": "Gagnez le plan de Botte d'Os 071."
+        "name": "Gagnez le plan de « Botte d'Os » (Objet 071)."
     },
     "fh-50": {
         "name": "Gagnez Armure de Cuir Durci 017."
@@ -639,16 +660,16 @@ export default {
         "name": "Lisez 78.1."
     },
     "fh-52": {
-        "name": "Gagnez Clou de Titan 208."
+        "name": "Gagnez « Clou de Titan » (Objet 208)."
     },
     "fh-53": {
-        "name": "Gagnez Oeil du Cyclone 239."
+        "name": "Gagnez « Oeil du Cyclone » (Objet 239)."
     },
     "fh-54": {
         "name": "Un coffre au trésor ? Il n'y avait aucun coffre au trésor là-bas. Vous devriez peut-être ralentir sur la boisson."
     },
     "fh-55": {
-        "name": "Gagnez Harpon 205."
+        "name": "Gagnez « Harpon » (Objet 205)."
     },
     "fh-56": {
         "name": "Gagnez un plan d'objet aléatoire."
@@ -660,7 +681,7 @@ export default {
         "name": "Gagnez un plan d'objet aléatoire."
     },
     "fh-59": {
-        "name": "Gagnez le plan de Poupée de Magie Noire 081."
+        "name": "Gagnez le plan de « Poupée de Magie Noire » (Objet 081)."
     },
     "fh-60": {
         "name": "Gagnez trois cartes Butin."
@@ -693,13 +714,13 @@ export default {
         "name": "Gagnez le plan de Cube Mécanique 082 quand vous trouvez l'autre moitié de ce plan."
     },
     "fh-70": {
-        "name": "Gagnez le plan de Cor de Commandement 076."
+        "name": "Gagnez le plan de « Cor de Commandement » (Objet 076)."
     },
     "fh-71": {
         "name": "Gagnez quatre cartes Butin."
     },
     "fh-72": {
-        "name": "Gagnez le plan de Pierre Animée 080."
+        "name": "Gagnez le plan de « Pierre Animée » (Objet 080)."
     },
     "fh-73": {
         "name": "Gagnez un plan d'objet aléatoire."
@@ -717,7 +738,7 @@ export default {
         "name": "Gagnez trois cartes Butin."
     },
     "fh-78": {
-        "name": "Gagnez Poulaines Luxueuses 199."
+        "name": "Gagnez « Poulaines Luxueuses » (Objet 199)."
     },
     "fh-79": {
         "name": "Gagnez 10 XP."
@@ -726,16 +747,16 @@ export default {
         "name": "Gagnez 15 XP."
     },
     "fh-81": {
-        "name": "Gagnez Bras d'Émancipé 226."
+        "name": "Gagnez « Bras d'Émancipé » (Objet 226)."
     },
     "fh-82": {
-        "name": "Gagnez le plan de Bâton de Chêne 072."
+        "name": "Gagnez le plan de « Bâton de Chêne » (Objet 072)."
     },
     "fh-83": {
-        "name": "Gagnez Tricorne 195."
+        "name": "Gagnez « Tricorne » (Objet 195)."
     },
     "fh-84": {
-        "name": "Gagnez Surin de Glace 221."
+        "name": "Gagnez « Surin de Glace » (Objet 221)."
     },
     "fh-85": {
         "name": "Gagnez 10 pièces d'or."
@@ -900,7 +921,7 @@ export default {
         "name": "1 ✔"
     },
     "gh2-54": {
-        "name": "15 pièces d'or et « Anneau d'Acier » (Objet 102)"
+        "name": "« Anneau d'Acier » (Objet 102), ou 15 pièces d'or si un personnage l'a apporté dans le scénario"
     },
     "gh2-55": {
         "name": "20 XP"

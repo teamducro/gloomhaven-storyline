@@ -223,7 +223,7 @@ export default {
         "name": "Gloomhaven Battlements A",
         "rewards": [
             "30 gold each",
-            "5 reputation",
+            "-5 reputation",
             "-2 prosperity",
             "Add City Event 79 to the deck"
         ],
@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Add City Event SoX3 to the deck",
-            "Choose only one of the following: “Frigid Blade” (Item 077), “Wand of Frost” (Item 083) or “Wave Crest” (Item 111)"
+            [
+                "Add City Event SoX3 to the deck",
+                "“Frigid Blade” (Item 077)"
+            ],
+            [
+                "Add City Event SoX3 to the deck",
+                "“Wand of Frost” (Item 083)"
+            ],
+            [
+                "Add City Event SoX3 to the deck",
+                "“Wave Crest” (Item 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "Choose to gain one of the following sets: “Telescopic Lens” (Item 059) and “Ancient Drill” (Item 112), OR “Curious Gear” (Item 125) and “Remote Spider” (Item 126)"
+            [
+                "“Telescopic Lens” (Item 059)"
+            ],
+            [
+                "“Telescopic Lens” (Item 059)",
+                "“Ancient Drill” (Item 112)"
+            ],
+            [
+                "“Curious Gear” (Item 125)",
+                "“Remote Spider” (Item 126)"
+            ],
+            [
+                "“Ancient Drill” (Item 112)"
+            ],
+            [
+                "“Curious Gear” (Item 125)"
+            ],
+            [
+                "“Remote Spider” (Item 126)"
+            ]
         ],
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 gold each",
-                "5 experience each"
+                "5 experience each",
+                "“Rift Device” (Item 162)"
             ],
             [
                 "25 collective gold",
@@ -1066,6 +1096,9 @@ export default {
     },
     "jotl-8": {
         "name": "Hidden Tumor",
+        "rewards": [
+            "20 experience each"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "Gain 1 ✔ each"
+            "Gain 2 ✔ each"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "Gain 3 collective {LUMBER}",
-            "Gain 3 collective {METAL}",
+            "Gain 3 collective {HIDE}",
             "Gain “Converging Lenses” (Item 67) blueprint"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "Gain 10 gold each",
+            "Gain 10 experience each",
             "Gain 2 collective {METAL}"
         ]
     },
@@ -2216,12 +2249,12 @@ export default {
             [
                 "Gain 10 collective gold",
                 "Gain 2 collective {LUMBER}",
-                "Gain “Tri-Corner Hat” 195"
+                "Gain “Tri-Corner Hat” (Item 195)"
             ],
             [
                 "Gain 10 collective gold",
                 "Gain 2 collective {LUMBER}",
-                "Gain “Tri-Corner Hat” 195",
+                "Gain “Tri-Corner Hat” (Item 195)",
                 "Gain 1 prosperity"
             ]
         ]
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 experience each",
-            "+1 prosperity"
+            "10 experience each"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "“Protect and Serve” personal quest",
         "rewards": [
-            "“Blazing Boots” (Item 90)",
             "+1 reputation"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "“Protect and Serve” personal quest",
         "rewards": [
             "Unlock Envelope {BM}",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "“Natural Selection” personal quest",
         "rewards": [
             "Unlock Envelope {LU}"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (Item 41)"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "“At All Costs” personal quest",
         "rewards": [
+            "“At All Costs” quest complete",
+            "Open envelope {AA}",
             "“Rockspine Bulwark” (Item AA01)"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "“The Weight of Failure” personal quest",
         "rewards": [
+            "“The Weight of failure” quest complete",
+            "Open envelope {AA}",
             "“Ghostshimmer Honey” (Item AA02)"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "“Ingenious Inventor” quest complete",
                 "Open envelope {QA}",
-                "“Steam Piston Hammer” design (Item QA02)",
-                "“Spider Climb Gloves” design (Item QA03)"
+                "Add “Steam Piston Hammer” and “Spider Climb Gloves” to the random item design deck"
             ],
             [
                 "“Ingenious Inventor” quest complete",
                 "Open envelope {QA}",
-                "Gain one of the following: “Steam Piston Hammer” (Item QA02) OR “Spider Climb Gloves” (Item QA03)",
-                "Add a copy of the chosen item to the city's available supply",
-                "Add the other item to the random item design deck"
+                "Gain “Steam Piston Hammer” (Item QA02)",
+                "Add a copy of it to the city's available supply",
+                "Add “Spider Climb Gloves” to the random item design deck"
             ],
             [
                 "“Ingenious Inventor” quest complete",
@@ -2881,6 +2915,13 @@ export default {
                 "“Spider Climb Gloves” (Item QA03)",
                 "Add copies to the city's available supply"
             ],
+            [
+                "“Ingenious Inventor” quest complete",
+                "Open envelope {QA}",
+                "Gain “Spider Climb Gloves” (Item QA03)",
+                "Add a copy of it to the city's available supply",
+                "Add “Steam Piston Hammer” to the random item design deck"
+            ]
         ]
     },
     "cs-QA2": {
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "“Brutal Enforcer” personal quest",
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "Add city event C-55 to the deck",
                 "Add road event R-37 to the deck",
                 "Add road event R-38 to the deck",
-                "Open envelope “Merchant's Guild”"
+                "Open envelope “Merchant's Guild”",
+                "Merchant's Guild: Reputation above 12 unlocked"
             ],
             [
                 "+1 prosperity",
@@ -3185,7 +3227,8 @@ export default {
                 "Add city event C-53 to the deck",
                 "Add city event C-56 to the deck",
                 "Add road event R-38 to the deck",
-                "Open envelope “Military”"
+                "Open envelope “Military”",
+                "Military: Reputation above 12 unlocked"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "20 experience each",
                 "2 ✔ each",
                 "-1 Military reputation",
-                "Add city event C-38 to the deck",
+                "Add city event C-39 to the deck",
                 "Add road event R-32 to the deck"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "20 experience each",
                 "2 ✔ each",
                 "-1 Military reputation",
-                "Add city event C-38 to the deck",
+                "Add city event C-39 to the deck",
                 "Add road event R-32 to the deck"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "1 ✔ each",
             "Gain “Scepter of Xorn” (Item 147)",
             "Add road event R-39 to the deck",
-            "Add city event C-66 to the deck"
+            "Add city event C-66 to the deck",
+            "Personal quest 05 complete"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "Add city event C-55 to the deck",
             "Add city event C-56 to the deck",
             "Add road event R-36 to the deck",
-            "Open envelope “Demons”"
+            "Open envelope “Demons”",
+            "Demons: Reputation above 12 unlocked"
         ]
     },
     "gh2-102": {

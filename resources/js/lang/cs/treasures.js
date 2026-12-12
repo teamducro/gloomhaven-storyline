@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Nalezen kryptogram (viz kniha příběhů, strana 121)"
     },
+    "gh-SoX1-A": {
+        "name": "Získáváš 10 zlaťáků.",
+    },
+    "gh-SoX1-B": {
+        "name": "Získáváš „Sacrificial Robes“ (předmět 102).",
+    },
     "fc-76": {
         "name": "Utrpíš 3 zranění, získáš {WOUND} a 10 zlaťáků."
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Zpřístupni sólový scénář Věštkyně {DR} „Forecast of the Inevitable“ (viz strana 25 hlavní knihy)."
     },
     "fc-87": {
-        "name": "Utrpíš 2 zranění, získáš Prokletí a 15 zlaťáků."
+        "name": "Utrpíš 2 zranění, získáš {CURSE} a 15 zlaťáků."
     },
     "fc-88": {
         "name": "Získáváš 1 ✓."
@@ -271,6 +277,9 @@ export default {
     },
     "fc-91": {
         "name": "Získáváš 30 zlaťáků a úspěch družiny „Opportunists“. Přidej do balíčku městskou událost 84."
+    },
+    "fc-92": {
+        "name": "„Halberd“ (předmět 068)",
     },
     "fc-93": {
         "name": "„Scroll of Haste“ (předmět 159)"
@@ -306,7 +315,7 @@ export default {
         "name": "Získáváš 5 zlaťáků."
     },
     "jotl-8": {
-        "name": "Utrpíš 3 zranění, získáš {POISON,"
+        "name": "Utrpíš 3 zranění, získáš {POISON}"
     },
     "jotl-9": {
         "name": "Získáváš 5 zlaťáků."
@@ -441,7 +450,7 @@ export default {
         "name": "„Curseblood Blade“ (předmět 36)"
     },
     "cs-36": {
-        "name": "Získáváš 10 zkušeností a {INVSIBLE}."
+        "name": "Získáváš 10 zkušeností a {INVISIBLE}."
     },
     "cs-37": {
         "name": "„Draining Greaves“ (předmět 15)"
@@ -485,6 +494,18 @@ export default {
     "cs-50": {
         "name": "„Bottled Moonlight“ (předmět 18)"
     },
+    "cs-AA1-01": {
+        "name": "50 zlaťáků společně",
+    },
+    "cs-AA2-02": {
+        "name": "„Doom Powder“ (předmět gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "„Grisly Boots“ (předmět RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "„Serrated Edge“ (předmět RM01)",
+    },
     "fh-1": {
         "name": "Získáváš čtyři karty kořisti."
     },
@@ -495,16 +516,16 @@ export default {
         "name": "Získáváš náhodný nákres předmětu."
     },
     "fh-4": {
-        "name": "Získáváš Soumračné žezlo 200."
+        "name": "Získáváš „Soumračné žezlo“ (předmět 200)."
     },
     "fh-5": {
-        "name": "Získáváš Useknuté klepeto 204."
+        "name": "Získáváš „Useknuté klepeto“ (předmět 204)."
     },
     "fh-6": {
-        "name": "Získáváš Výstřední boty 199."
+        "name": "Získáváš „Výstřední boty“ (předmět 199)."
     },
     "fh-7": {
-        "name": "Získáváš Datové úložiště 227."
+        "name": "Získáváš „Datové úložiště“ (předmět 227)."
     },
     "fh-8": {
         "name": "Získáváš tři karty kořisti."
@@ -522,7 +543,7 @@ export default {
         "name": "Najdeš Kaméliiny pozůstatky spolu s malbami majestátní rohaté stvůry. Získáte samolepku kampaně „Brummix“ a přidejte oddíl 99.1 do kalendáře za tři týdny."
     },
     "fh-13": {
-        "name": "Získáváš Rybářský háček 207."
+        "name": "Získáváš „Rybářský háček“ (předmět 207)."
     },
     "fh-14": {
         "name": "Získáváš náhodný nákres předmětu."
@@ -531,7 +552,7 @@ export default {
         "name": "Zpřístupni náhodný vedlejší scénář."
     },
     "fh-16": {
-        "name": "Získáváš Mlžnou karafu 183."
+        "name": "Získáváš „Mlžná karafa“ (předmět 183)."
     },
     "fh-17": {
         "name": "Získáváš 3 dřeva."
@@ -546,10 +567,10 @@ export default {
         "name": "Získáváš čtyři karty kořisti."
     },
     "fh-21": {
-        "name": "Získáváš nákres Detonátoru 064."
+        "name": "Získáváš nákres „Detonátor“ (předmět 064)."
     },
     "fh-22": {
-        "name": "Získáváš nákres Šupinové zbroje 068."
+        "name": "Získáváš nákres „Šupinová zbroj“ (předmět 068)."
     },
     "fh-23": {
         "name": "Zpřístupni náhodný vedlejší scénář."
@@ -561,7 +582,7 @@ export default {
         "name": "Získáváš 1 smrtničku a 1 ohňovoce."
     },
     "fh-26": {
-        "name": "Získáváš Bleskové žezlo 223."
+        "name": "Získáváš „Bleskové žezlo“ (předmět 223)."
     },
     "fh-27": {
         "name": "Získáváš dvě karty kořisti a utržíš {POISON}."
@@ -576,7 +597,7 @@ export default {
         "name": "Získáváš čtyři karty kořisti."
     },
     "fh-31": {
-        "name": "Získáváš nákres Vyvážených vah 078."
+        "name": "Získáváš nákres „Vyvážené váhy“ (předmět 078)."
     },
     "fh-32": {
         "name": "Získáváš tři karty kořisti."
@@ -588,10 +609,10 @@ export default {
         "name": "Získáváš 1 ✔."
     },
     "fh-35": {
-        "name": "Získáváš Teleskopickou hůl 228."
+        "name": "Získáváš „Teleskopická hůl“ (předmět 228)."
     },
     "fh-36": {
-        "name": "Získáváš Černou skříňku 222."
+        "name": "Získáváš „Černá skříňka“ (předmět 222)."
     },
     "fh-37": {
         "name": "Získáváš tři karty kořisti."
@@ -603,13 +624,13 @@ export default {
         "name": "Zpřístupni náhodný vedlejší scénář."
     },
     "fh-40": {
-        "name": "Získáváš nákres Ručnice chaosu 077."
+        "name": "Získáváš nákres „Ručnice chaosu“ (předmět 077)."
     },
     "fh-41": {
-        "name": "Získáváš Algoxskou řezbu 225."
+        "name": "Získáváš „Algoxská řezba“ (předmět 225)."
     },
     "fh-42": {
-        "name": "Získáváš Obří meč 206."
+        "name": "Získáváš „Obří meč“ (předmět 206)."
     },
     "fh-43": {
         "name": "Získáváš čtyři karty kořisti."
@@ -630,7 +651,7 @@ export default {
         "name": "Získáváš tři karty kořisti."
     },
     "fh-49": {
-        "name": "Získáváš nákres Kostěných bot 071"
+        "name": "Získáváš nákres „Kostěné boty“ (předmět 071)"
     },
     "fh-50": {
         "name": "Získáváš Tvrzenou koženou zbroj 017."
@@ -639,16 +660,16 @@ export default {
         "name": "Přečti oddíl 78.1."
     },
     "fh-52": {
-        "name": "Získáváš Titánský hřeb 208."
+        "name": "Získáváš „Titánský hřeb“ (předmět 208)."
     },
     "fh-53": {
-        "name": "Získáváš Oko bouře 239."
+        "name": "Získáváš „Oko bouře“ (předmět 239)."
     },
     "fh-54": {
         "name": "Poklad? Žádný poklad nevidíš. Možná je na čase omezit pití."
     },
     "fh-55": {
-        "name": "Získáváš Harpunu 205."
+        "name": "Získáváš „Harpuna“ (předmět 205)."
     },
     "fh-56": {
         "name": "Získáváš náhodný nákres předmětu."
@@ -660,7 +681,7 @@ export default {
         "name": "Získáváš náhodný nákres předmětu."
     },
     "fh-59": {
-        "name": "Získáváš nákres Přenesené bolesti 081."
+        "name": "Získáváš nákres „Přenesená bolest“ (předmět 081)."
     },
     "fh-60": {
         "name": "Získáváš tři karty kořisti."
@@ -693,13 +714,13 @@ export default {
         "name": "Až získáš druhou část tohoto nákresu, získáš nákres Mechanické kostky 082."
     },
     "fh-70": {
-        "name": "Získáváš nákres Rohu příkazů 076."
+        "name": "Získáváš nákres „Roh příkazů“ (předmět 076)."
     },
     "fh-71": {
         "name": "Získáváš čtyři karty kořisti."
     },
     "fh-72": {
-        "name": "Získáváš nákres Živoucího kamene 080."
+        "name": "Získáváš nákres „Živoucí kámen“ (předmět 080)."
     },
     "fh-73": {
         "name": "Získáváš náhodný nákres předmětu."
@@ -717,7 +738,7 @@ export default {
         "name": "Získáváš tři karty kořisti."
     },
     "fh-78": {
-        "name": "Získáváš Výstřední boty 199."
+        "name": "Získáváš „Výstřední boty“ (předmět 199)."
     },
     "fh-79": {
         "name": "Získáváš 10 zkušeností."
@@ -726,16 +747,16 @@ export default {
         "name": "Získáváš 15 zkušeností."
     },
     "fh-81": {
-        "name": "Získáváš Paži Nespoutaného 226."
+        "name": "Získáváš „Paže Nespoutaného“ (předmět 226)."
     },
     "fh-82": {
-        "name": "Získáváš nákres Dubové hole 072."
+        "name": "Získáváš nákres „Dubová hůl“ (předmět 072)."
     },
     "fh-83": {
-        "name": "Získáváš Třírohý klobouk 195."
+        "name": "Získáváš „Třírohý klobouk“ (předmět 195)."
     },
     "fh-84": {
-        "name": "Získáváš Ledový kord 221."
+        "name": "Získáváš „Ledový kord“ (předmět 221)."
     },
     "fh-85": {
         "name": "Získáváš 10 peněz."
@@ -900,7 +921,7 @@ export default {
         "name": "Získáváš 1 ✔."
     },
     "gh2-54": {
-        "name": "Získáváš 15 zlaťáků a „Steel Ring“ (předmět 102)."
+        "name": "Získáváš „Steel Ring“ (předmět 102), nebo 15 zlaťáků, pokud ho některá postava přinesla do scénáře."
     },
     "gh2-55": {
         "name": "Získáváš 20 zkušeností."

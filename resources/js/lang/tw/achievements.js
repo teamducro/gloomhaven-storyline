@@ -185,6 +185,9 @@ export default {
     "gh-PO": {
         "name": "Opportunists"
     },
+    "gh-PAS": {
+        "name": "保險箱"
+    },
     "gh-GKIP": {
         "name": "Knowledge is Power"
     },

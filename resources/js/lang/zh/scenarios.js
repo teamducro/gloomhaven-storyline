@@ -223,7 +223,7 @@ export default {
         "name": "幽暗港城垛 A",
         "rewards": [
             "每人获得30金币",
-            "声望+5",
+            "声望-5",
             "繁荣-2",
             "将城市事件79加入牌库"
         ],
@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "将城市事件SoX3加入牌库",
-            "从以下道具中只选择一件：“寒冰之刃”（道具 077）、“Wand of Frost”（道具 083）或“波峰项链”（道具 111）"
+            [
+                "将城市事件SoX3加入牌库",
+                "“寒冰之刃”（道具 077）"
+            ],
+            [
+                "将城市事件SoX3加入牌库",
+                "“Wand of Frost”（道具 083）"
+            ],
+            [
+                "将城市事件SoX3加入牌库",
+                "“波峰项链”（道具 111）"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "选择获得以下其中一组：“望远镜”（道具 059）和“远古钻头”（道具 112），或“怪异齿轮”（道具 125）和“Remote Spider”（道具 126）"
+            [
+                "“望远镜”（道具 059）"
+            ],
+            [
+                "“望远镜”（道具 059）",
+                "“远古钻头”（道具 112）"
+            ],
+            [
+                "“怪异齿轮”（道具 125）",
+                "“Remote Spider”（道具 126）"
+            ],
+            [
+                "“远古钻头”（道具 112）"
+            ],
+            [
+                "“怪异齿轮”（道具 125）"
+            ],
+            [
+                "“Remote Spider”（道具 126）"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "每人获得10金币",
-                "每人获得5经验"
+                "每人获得5经验",
+                "“Rift Device”（道具 162）"
             ],
             [
                 "共同获得25金币",
@@ -1065,7 +1095,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Hidden Tumor"
+        "name": "Hidden Tumor",
+        "rewards": [
+            "每人获得20经验"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "幽魂墓室",
         "rewards": [
-            "每人获得1 ✔"
+            "每人获得2 ✔"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "死亡一英里",
         "rewards": [
             "共同获得3个{LUMBER}",
-            "共同获得3个{METAL}",
+            "共同获得3个{HIDE}",
             "获得“会聚透镜”设计图（道具 67）"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "暴雪孤岛",
         "rewards": [
-            "每人获得10金币",
+            "每人获得10经验",
             "共同获得2个{METAL}"
         ]
     },
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "每人获得10经验",
-            "繁荣+1"
+            "每人获得10经验"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "“Protect and Serve”个人任务",
         "rewards": [
-            "“Blazing Boots”（道具 90）",
             "声望+1"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "“Protect and Serve”个人任务",
         "rewards": [
             "解锁信封{BM}",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "“Natural Selection”个人任务",
         "rewards": [
             "解锁信封{LU}"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation”（道具 41）"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "“At All Costs”个人任务",
         "rewards": [
+            "“At All Costs”任务完成",
+            "打开信封{AA}",
             "“Rockspine Bulwark”（道具 AA01）"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "“The Weight of failure”个人任务",
         "rewards": [
+            "“The Weight of failure”任务完成",
+            "打开信封{AA}",
             "“Ghostshimmer Honey”（道具 AA02）"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "“Ingenious Inventor”任务完成",
                 "打开信封{QA}",
-                "“Steam Piston Hammer”设计图（道具 QA02）",
-                "“Spider Climb Gloves”设计图（道具 QA03）"
+                "将“Steam Piston Hammer”和“Spider Climb Gloves”加入随机道具设计图牌库"
             ],
             [
                 "“Ingenious Inventor”任务完成",
                 "打开信封{QA}",
-                "获得以下其中一件：“Steam Piston Hammer”（道具 QA02）或“Spider Climb Gloves”（道具 QA03）",
-                "将所选道具的一份副本加入城市的可用库存",
-                "将另一件道具加入随机道具设计图牌库"
+                "获得“Steam Piston Hammer”（道具 QA02）",
+                "将其一份副本加入城市的可用库存",
+                "将“Spider Climb Gloves”加入随机道具设计图牌库"
             ],
             [
                 "“Ingenious Inventor”任务完成",
@@ -2880,6 +2914,13 @@ export default {
                 "“Steam Piston Hammer”（道具 QA02）",
                 "“Spider Climb Gloves”（道具 QA03）",
                 "将副本加入城市的可用库存"
+            ],
+            [
+                "“Ingenious Inventor”任务完成",
+                "打开信封{QA}",
+                "获得“Spider Climb Gloves”（道具 QA03）",
+                "将其一份副本加入城市的可用库存",
+                "将“Steam Piston Hammer”加入随机道具设计图牌库"
             ]
         ]
     },
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "“Brutal Enforcer”个人任务"
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "将城市事件C-55加入牌库",
                 "将道路事件R-37加入牌库",
                 "将道路事件R-38加入牌库",
-                "打开信封“商人公会”"
+                "打开信封“商人公会”",
+                "商人公会: 已解锁12以上的声望"
             ],
             [
                 "繁荣+1",
@@ -3185,7 +3227,8 @@ export default {
                 "将城市事件C-53加入牌库",
                 "将城市事件C-56加入牌库",
                 "将道路事件R-38加入牌库",
-                "打开信封“军方”"
+                "打开信封“军方”",
+                "军方: 已解锁12以上的声望"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "每人获得20经验",
                 "每人获得2 ✔",
                 "军方声望-1",
-                "将城市事件C-38加入牌库",
+                "将城市事件C-39加入牌库",
                 "将道路事件R-32加入牌库"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "每人获得20经验",
                 "每人获得2 ✔",
                 "军方声望-1",
-                "将城市事件C-38加入牌库",
+                "将城市事件C-39加入牌库",
                 "将道路事件R-32加入牌库"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "每人获得1 ✔",
             "获得“索恩的法杖”（道具 147）",
             "将道路事件R-39加入牌库",
-            "将城市事件C-66加入牌库"
+            "将城市事件C-66加入牌库",
+            "个人任务05完成"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "将城市事件C-55加入牌库",
             "将城市事件C-56加入牌库",
             "将道路事件R-36加入牌库",
-            "打开信封“恶魔”"
+            "打开信封“恶魔”",
+            "恶魔: 已解锁12以上的声望"
         ]
     },
     "gh2-102": {

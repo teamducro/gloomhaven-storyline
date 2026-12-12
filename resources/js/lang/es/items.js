@@ -973,7 +973,7 @@ export default {
     },
     "jotl-28": {
         "name": "Mantón pulgoso",
-        "source": "Recompensa de {SCENARIO 8}\nRecompensa de {SCENARIO 12}",
+        "source": "Recompensa de {SCENARIO 11}\nRecompensa de {SCENARIO 12}",
         "desc": "Se considera que tienes iniciativa 99 a efectos de atención de los enemigos.",
         "faq": "En realidad, el objeto no cambia la iniciativa de un personaje, por lo que no afecta a la iniciativa de sus invocaciones. Solo cambia cómo tratan los monstruos al personaje al determinar su atención."
     },

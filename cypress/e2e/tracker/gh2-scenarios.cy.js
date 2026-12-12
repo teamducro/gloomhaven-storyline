@@ -103,4 +103,28 @@ describe('GH2 scenarios', () => {
         cy.get('#scenario-content').contains('Investigation');
         cy.get('#scenario-content').should('not.contain', 'Military Outpost');
     });
+
+    it('unlocks Plane of Night after Ancient Cistern', () => {
+        cy.visit('/tracker?states=1_c-2_c-3_c-4_c-6_c-11_c-19_c-26_c-101_c-36_c-37_c-41_c');
+        state(45).should('eq', 'incomplete');
+        state(54).should('eq', 'hidden');
+    });
+
+    it('unlocks The Void once the three End of Corruption scenarios are complete', () => {
+        cy.visit('/tracker?states=1_c-2_c-3_c-4_c-6_c-11_c-19_c-26_c-101_c-36_c-37_c-41_c-45_c-46_c-47_c-48_c-49_c-50_c-51_c');
+        state(54).should('eq', 'required');
+        complete('#52 Shadow Weald');
+        state(54).should('eq', 'incomplete');
+    });
+
+    it('unlocks Chasing Secrets\' follow-up 44 once 40 and 43 are complete', () => {
+        cy.visit('/tracker?states=1_c-2_c-3_c-5_c');
+        complete('#28 Temple of the Seer', 'Section 76.4');
+        complete('#39 Vibrant Grotto');
+        complete('#40 Wetlands Ambush');
+        complete('#42 Secluded Valley');
+        state(44).should('eq', 'required');
+        complete('#43 Chasing Secrets', 'Section 80.3');
+        state(44).should('eq', 'incomplete');
+    });
 });

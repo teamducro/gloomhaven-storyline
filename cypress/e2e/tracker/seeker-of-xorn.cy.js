@@ -150,11 +150,44 @@ describe('Seeker of Xorn bonus content', () => {
         cy.get('td').contains('#SoX1 Nobles’ Crypt').click({scrollBehavior: 'center'});
         cy.get('#scenario-content label').contains('Complete').click();
         cy.contains('Add City Event SoX2 to the deck');
+
+        // And looting treasure B unlocks the Sacrificial Robes
+        cy.get('#treasure-SoX1-B').parent().click();
+        cy.get('#scenario-content').contains('Gain “Sacrificial Robes” (Item 102)');
+        storedSheet().its('itemDesigns.102').should('equal', true);
         utilities.closeModel();
 
         cy.get('#scenarios').contains('#SoX2 Flooded Crypt').should('not.exist');
         utilities.scenarios().then((scenarios) => {
             expect(scenarios.firstWhere('id', 'SoX1').state).to.equal('complete');
+        });
+    });
+
+    it('It unlocks only the item chosen in Flooded Crypt', () => {
+        // Given the pack is enabled and Flooded Crypt is unlocked
+        utilities.enableGame('sox');
+        chooseSeekerOfXorn();
+        cy.window().then((win) => {
+            const campaignData = JSON.parse(win.localStorage.getItem(win.app.campaignId));
+            campaignData['achievement-GWB'] = {awarded: true, count: 1, lost: false};
+            win.localStorage.setItem(win.app.campaignId, JSON.stringify(campaignData));
+        });
+        cy.reload();
+        cy.visit('/tracker/#/achievements');
+        cy.get('button').contains('add').click();
+        cy.get('input[name=achievement-to-add]').type('Flooded');
+        cy.get('li').contains('Flooded Crypt').click();
+
+        // When it is completed choosing the Wand of Frost
+        cy.visit('/tracker/#/scenarios');
+        cy.get('td').contains('#SoX2 Flooded Crypt').click({scrollBehavior: 'center'});
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label').contains('“Wand of Frost”').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').click();
+
+        // Then only the wand is unlocked
+        storedSheet().its('itemDesigns').should((designs) => {
+            expect([77, 83, 111].filter(id => designs[id])).deep.eq([83]);
         });
     });
 });

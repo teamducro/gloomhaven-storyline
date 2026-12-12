@@ -224,6 +224,12 @@ export default {
     "gh-75": {
         "name": "Criptograma encontrado (Veja a página 121 do livro de cenários)"
     },
+    "gh-SoX1-A": {
+        "name": "Ganhe 10 moedas de ouro",
+    },
+    "gh-SoX1-B": {
+        "name": "Ganhe a “Mantos Sacrificiais” (Item 102)",
+    },
     "fc-76": {
         "name": "Sofra 3 de dano, receba {WOUND} e 10 moedas de ouro"
     },
@@ -258,7 +264,7 @@ export default {
         "name": "Desbloqueie o cenário solo da Vidente {DR}, “Forecast of the Inevitable” (veja a página 25 do livro principal)"
     },
     "fc-87": {
-        "name": "Sofra 2 de dano, receba MALDIÇÃO e 15 moedas de ouro"
+        "name": "Sofra 2 de dano, receba {CURSE} e 15 moedas de ouro"
     },
     "fc-88": {
         "name": "Ganhe 1 ✓"
@@ -271,6 +277,9 @@ export default {
     },
     "fc-91": {
         "name": "Ganhe 30 moedas de ouro e a conquista do grupo “Opportunists”. Adicionem o Evento de Cidade 84 ao baralho"
+    },
+    "fc-92": {
+        "name": "“Alabarda” (Item 068)",
     },
     "fc-93": {
         "name": "“Scroll of Haste” (Item 159)"
@@ -306,7 +315,7 @@ export default {
         "name": "Ganhe 5 moedas de ouro"
     },
     "jotl-8": {
-        "name": "Sofra 3 de dano, receba {POISON,"
+        "name": "Sofra 3 de dano, receba {POISON}"
     },
     "jotl-9": {
         "name": "Ganhe 5 moedas de ouro"
@@ -441,7 +450,7 @@ export default {
         "name": "“Curseblood Blade” (Item 36)"
     },
     "cs-36": {
-        "name": "10 de experiência, receba {INVSIBLE}"
+        "name": "10 de experiência, receba {INVISIBLE}"
     },
     "cs-37": {
         "name": "“Draining Greaves” (Item 15)"
@@ -485,6 +494,18 @@ export default {
     "cs-50": {
         "name": "“Bottled Moonlight” (Item 18)"
     },
+    "cs-AA1-01": {
+        "name": "50 moedas de ouro coletivas",
+    },
+    "cs-AA2-02": {
+        "name": "“Pó da Perdição” (Item gh-62)",
+    },
+    "cs-RM1-01": {
+        "name": "“Grisly Boots” (Item RM02)",
+    },
+    "cs-RM3-02": {
+        "name": "“Serrated Edge” (Item RM01)",
+    },
     "fh-1": {
         "name": "Ganhe quatro cartas de saque."
     },
@@ -495,16 +516,16 @@ export default {
         "name": "Ganhe um projeto de item aleatório."
     },
     "fh-4": {
-        "name": "Ganhe o Eventide Scepter 200."
+        "name": "Ganhe o “Eventide Scepter” (Item 200)."
     },
     "fh-5": {
-        "name": "Ganhe a Severed Claw 204."
+        "name": "Ganhe a “Severed Claw” (Item 204)."
     },
     "fh-6": {
-        "name": "Ganhe os Opulent Shoes 199."
+        "name": "Ganhe os “Opulent Shoes” (Item 199)."
     },
     "fh-7": {
-        "name": "Ganhe a Data Drive 227."
+        "name": "Ganhe a “Data Drive” (Item 227)."
     },
     "fh-8": {
         "name": "Ganhe três cartas de saque."
@@ -522,7 +543,7 @@ export default {
         "name": "Você encontra os restos mortais de Camilla e suas pinturas de uma majestosa criatura com chifres. Ganhe o adesivo de campanha “Brummix” e adicione a seção 99.1 ao calendário da campanha em três semanas."
     },
     "fh-13": {
-        "name": "Ganhe Fishhook 207."
+        "name": "Ganhe “Fishhook” (Item 207)."
     },
     "fh-14": {
         "name": "Ganhe um projeto de item aleatório."
@@ -531,7 +552,7 @@ export default {
         "name": "Desbloqueie um cenário secundário aleatório."
     },
     "fh-16": {
-        "name": "Ganhe o Decanter of Mists 183."
+        "name": "Ganhe o “Decanter of Mists” (Item 183)."
     },
     "fh-17": {
         "name": "Ganhe 3 de Madeira."
@@ -546,10 +567,10 @@ export default {
         "name": "Ganhe quatro cartas de saque."
     },
     "fh-21": {
-        "name": "Ganhe o projeto de Detonator 064."
+        "name": "Ganhe o projeto de “Detonator” (Item 064)."
     },
     "fh-22": {
-        "name": "Ganhe o projeto de Scaled Armor 068."
+        "name": "Ganhe o projeto de “Scaled Armor” (Item 068)."
     },
     "fh-23": {
         "name": "Desbloqueie um cenário secundário aleatório."
@@ -561,7 +582,7 @@ export default {
         "name": "Ganhe 1 Cogumelo-cadáver e 1 Fruta-chama."
     },
     "fh-26": {
-        "name": "Ganhe o Lightning Rod 223."
+        "name": "Ganhe o “Lightning Rod” (Item 223)."
     },
     "fh-27": {
         "name": "Ganhe duas cartas de saque e {POISON}."
@@ -576,7 +597,7 @@ export default {
         "name": "Ganhe quatro cartas de saque."
     },
     "fh-31": {
-        "name": "Ganhe o projeto de Balanced Scales 078."
+        "name": "Ganhe o projeto de “Balanced Scales” (Item 078)."
     },
     "fh-32": {
         "name": "Ganhe três cartas de saque."
@@ -588,10 +609,10 @@ export default {
         "name": "Ganhe 1 ✔."
     },
     "fh-35": {
-        "name": "Ganhe a Extendable Pole 228."
+        "name": "Ganhe a “Extendable Pole” (Item 228)."
     },
     "fh-36": {
-        "name": "Ganhe a Black Box 222."
+        "name": "Ganhe a “Black Box” (Item 222)."
     },
     "fh-37": {
         "name": "Ganhe três cartas de saque."
@@ -603,13 +624,13 @@ export default {
         "name": "Desbloqueie um cenário secundário aleatório."
     },
     "fh-40": {
-        "name": "Ganhe o projeto de Chaos Cannon 077."
+        "name": "Ganhe o projeto de “Chaos Cannon” (Item 077)."
     },
     "fh-41": {
-        "name": "Ganhe o Algox Carving 225."
+        "name": "Ganhe o “Algox Carving” (Item 225)."
     },
     "fh-42": {
-        "name": "Ganhe a Giant Sword 206."
+        "name": "Ganhe a “Giant Sword” (Item 206)."
     },
     "fh-43": {
         "name": "Ganhe quatro cartas de saque."
@@ -630,7 +651,7 @@ export default {
         "name": "Ganhe três cartas de saque."
     },
     "fh-49": {
-        "name": "Ganhe o projeto de Bone Boots 071"
+        "name": "Ganhe o projeto de “Bone Boots” (Item 071)"
     },
     "fh-50": {
         "name": "Ganhe a Cured Leather Armor 017."
@@ -639,16 +660,16 @@ export default {
         "name": "Leia 78.1."
     },
     "fh-52": {
-        "name": "Ganhe o Titan Nail 208."
+        "name": "Ganhe o “Titan Nail” (Item 208)."
     },
     "fh-53": {
-        "name": "Ganhe o Eye of the Storm 239."
+        "name": "Ganhe o “Eye of the Storm” (Item 239)."
     },
     "fh-54": {
         "name": "Baú do tesouro? Não havia nenhum baú do tesouro ali. Talvez você devesse pegar mais leve na bebida."
     },
     "fh-55": {
-        "name": "Ganhe o Harpoon 205."
+        "name": "Ganhe o “Harpoon” (Item 205)."
     },
     "fh-56": {
         "name": "Ganhe um projeto de item aleatório."
@@ -660,7 +681,7 @@ export default {
         "name": "Ganhe um projeto de item aleatório."
     },
     "fh-59": {
-        "name": "Ganhe o projeto de Pain Simulacrum 081."
+        "name": "Ganhe o projeto de “Pain Simulacrum” (Item 081)."
     },
     "fh-60": {
         "name": "Ganhe três cartas de saque."
@@ -693,13 +714,13 @@ export default {
         "name": "Ganhe o projeto de Mechanical Cube 082 quando encontrar a outra metade deste projeto."
     },
     "fh-70": {
-        "name": "Ganhe o projeto de Horn of Command 076."
+        "name": "Ganhe o projeto de “Horn of Command” (Item 076)."
     },
     "fh-71": {
         "name": "Ganhe quatro cartas de saque."
     },
     "fh-72": {
-        "name": "Ganhe o projeto de Living Stone 080."
+        "name": "Ganhe o projeto de “Living Stone” (Item 080)."
     },
     "fh-73": {
         "name": "Ganhe um projeto de item aleatório."
@@ -717,7 +738,7 @@ export default {
         "name": "Ganhe três cartas de saque."
     },
     "fh-78": {
-        "name": "Ganhe os Opulent Shoes 199."
+        "name": "Ganhe os “Opulent Shoes” (Item 199)."
     },
     "fh-79": {
         "name": "Ganhe 10 de experiência."
@@ -726,16 +747,16 @@ export default {
         "name": "Ganhe 15 de experiência."
     },
     "fh-81": {
-        "name": "Ganhe o Unfettered Arm 226."
+        "name": "Ganhe o “Unfettered Arm” (Item 226)."
     },
     "fh-82": {
-        "name": "Ganhe o projeto de Oak Staff 072."
+        "name": "Ganhe o projeto de “Oak Staff” (Item 072)."
     },
     "fh-83": {
-        "name": "Ganhe o Tri-Corner Hat 195."
+        "name": "Ganhe o “Tri-Corner Hat” (Item 195)."
     },
     "fh-84": {
-        "name": "Ganhe o Ice Shiv 221."
+        "name": "Ganhe o “Ice Shiv” (Item 221)."
     },
     "fh-85": {
         "name": "Ganhe 10 moedas."
@@ -900,7 +921,7 @@ export default {
         "name": "Ganhe 1 ✔"
     },
     "gh2-54": {
-        "name": "Ganhe 15 moedas de ouro e o “Anel de Aço” (Item 102)"
+        "name": "Ganhe o “Anel de Aço” (Item 102), ou 15 moedas de ouro se um personagem o trouxe para o cenário"
     },
     "gh2-55": {
         "name": "Ganhe 20 de experiência"

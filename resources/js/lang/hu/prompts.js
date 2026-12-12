@@ -19,10 +19,14 @@ export default {
         "text": "Eloltottátok a lángokat, és elűztétek a betolakodókat. Hány feljegyzést sikerült megmenteni?"
     },
     "shiftingGears": {
-        "1": "Minden ellenség meghalt.",
-        "2": "???",
+        "1": "Minden ellenség meghalt: „Telescopic Lens”",
+        "2": "???: „Telescopic Lens” és „Ancient Drill”",
+        "3": "???: „Curious Gear” és „Remote Spider”",
+        "4": "Minden ellenség meghalt: „Ancient Drill”",
+        "5": "Minden ellenség meghalt: „Curious Gear”",
+        "6": "Minden ellenség meghalt: „Remote Spider”",
         "title": "Bastian műhelye",
-        "text": "Sikerült megölni minden ellenséget?"
+        "text": "Sikerült megölni minden ellenséget? Válasszátok ki, melyik felszerelést szerzitek meg."
     },
     "searchPiecesOfAnArtifact": {
         "1": "Minden ellenség meghalt.",
@@ -63,10 +67,18 @@ export default {
     },
     "capstoneTest": {
         "1": "Egy nevesített ellenséget megöltetek",
-        "2": "Két nevesített ellenséget megöltetek",
+        "2": "Két nevesített ellenséget megöltetek: tartsátok meg: „Steam Piston Hammer”",
         "3": "Három nevesített ellenséget megöltetek",
+        "4": "Két nevesített ellenséget megöltetek: tartsátok meg: „Spider Climb Gloves”",
         "title": "Teszteljétek a Power Modulatort",
         "text": "Hány nevesített ellenséget sikerült megölni a kimerülésetek előtt?"
+    },
+    "floodedCrypt": {
+        "1": "„Frigid Blade”",
+        "2": "„Wand of Frost”",
+        "3": "„Wave Crest”",
+        "title": "Flooded Crypt",
+        "text": "Csak az alábbi felszerelések egyikét válasszátok."
     },
     "unseenPlight": {
         "1": "Megöltétek a Guttermaw-t, és megszereztétek a Guttermaw's Bounty eredményt",

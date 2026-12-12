@@ -15,7 +15,8 @@ class PersonalQuest {
         this.requiredBuildingLevel = data.required_building_level;
         this.requiredProsperity = data.required_prosperity;
         // Deep copy: progress is mutated in place and the imported JSON is shared by every instance
-        this.progress = _.cloneDeep(data.progress);
+        // A goal with `games` only applies in those campaigns (ConQuests' chaos demons exist in GH2 and FH); it's last, so stored indexes don't shift
+        this.progress = _.cloneDeep(data.progress).filter(part => !part.games || part.games.includes(app.game));
         this.card = new Card('Q-' + this.id, game);
         // Store already unlocked building so that subsequent validations don't unlock the alt. building
         this.unlockedBuilding = data.unlockedBuilding;
@@ -48,6 +49,9 @@ class PersonalQuest {
 
     applyProgress(progress = []) {
         for (const key in progress) {
+            if (!this.progress[key]) {
+                continue;
+            }
             const current = this.progress[key].value;
             // Data length wins: quests may have gained checkboxes since progress was stored
             this.progress[key].value = Array.isArray(current) && Array.isArray(progress[key])

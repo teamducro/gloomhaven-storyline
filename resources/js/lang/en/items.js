@@ -973,7 +973,7 @@ export default {
     },
     "jotl-28": {
         "name": "Flea-Bitten Shawl",
-        "source": "Reward from {SCENARIO 8}\nReward from {SCENARIO 12}",
+        "source": "Reward from {SCENARIO 11}\nReward from {SCENARIO 12}",
         "desc": "You are considered to have an initiative of 99 for the purpose of enemy focusing.",
         "faq": "The item does not actually change a character's initiative so it doesn't affect their summons' initiative. It only changes how monster's treat the character during focus evaluation."
     },

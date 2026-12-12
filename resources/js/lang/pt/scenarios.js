@@ -223,7 +223,7 @@ export default {
         "name": "Ameias de Gloomhaven A",
         "rewards": [
             "30 moedas de ouro para cada personagem",
-            "5 de reputação",
+            "-5 de reputação",
             "-2 de prosperidade",
             "Adiciona o Evento de Cidade 79 ao baralho"
         ],
@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Adiciona o Evento de Cidade SoX3 ao baralho",
-            "Escolhe apenas um dos seguintes: “Lâmina Gélida” (Item 077), “Varinha de Gelo” (Item 083) ou “Crista da Onda” (Item 111)"
+            [
+                "Adiciona o Evento de Cidade SoX3 ao baralho",
+                "“Lâmina Gélida” (Item 077)"
+            ],
+            [
+                "Adiciona o Evento de Cidade SoX3 ao baralho",
+                "“Varinha de Gelo” (Item 083)"
+            ],
+            [
+                "Adiciona o Evento de Cidade SoX3 ao baralho",
+                "“Crista da Onda” (Item 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "Escolhe ganhar um dos seguintes conjuntos: “Lente Telescópica” (Item 059) e “Broca Ancestral” (Item 112), OU “Engrenagem Curiosa” (Item 125) e “Aranha Remota” (Item 126)"
+            [
+                "“Lente Telescópica” (Item 059)"
+            ],
+            [
+                "“Lente Telescópica” (Item 059)",
+                "“Broca Ancestral” (Item 112)"
+            ],
+            [
+                "“Engrenagem Curiosa” (Item 125)",
+                "“Aranha Remota” (Item 126)"
+            ],
+            [
+                "“Broca Ancestral” (Item 112)"
+            ],
+            [
+                "“Engrenagem Curiosa” (Item 125)"
+            ],
+            [
+                "“Aranha Remota” (Item 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 moedas de ouro para cada personagem",
-                "5 pontos de experiência para cada personagem"
+                "5 pontos de experiência para cada personagem",
+                "“Rift Device” (Item 162)"
             ],
             [
                 "25 moedas de ouro coletivas",
@@ -1065,7 +1095,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Hidden Tumor"
+        "name": "Hidden Tumor",
+        "rewards": [
+            "20 pontos de experiência para cada personagem"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "Ganha 1 ✔ para cada personagem"
+            "Ganha 2 ✔ para cada personagem"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "Ganha 3 {LUMBER} coletivos",
-            "Ganha 3 {METAL} coletivos",
+            "Ganha 3 {HIDE} coletivos",
             "Ganha o projeto de “Converging Lenses” (Item 67)"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "Ganha 10 moedas de ouro para cada personagem",
+            "Ganha 10 pontos de experiência para cada personagem",
             "Ganha 2 {METAL} coletivos"
         ]
     },
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 pontos de experiência para cada personagem",
-            "+1 de prosperidade"
+            "10 pontos de experiência para cada personagem"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Missão pessoal “Protect and Serve”",
         "rewards": [
-            "“Blazing Boots” (Item 90)",
             "+1 de reputação"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Missão pessoal “Protect and Serve”",
         "rewards": [
             "Desbloqueia o envelope {BM}",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Missão pessoal “Natural Selection”",
         "rewards": [
             "Desbloqueia o envelope {LU}"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (Item 41)"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Missão pessoal “At All Costs”",
         "rewards": [
+            "Missão “At All Costs” concluída",
+            "Abre o envelope {AA}",
             "“Rockspine Bulwark” (Item AA01)"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Missão pessoal “The Weight of Failure”",
         "rewards": [
+            "Missão “The Weight of failure” concluída",
+            "Abre o envelope {AA}",
             "“Ghostshimmer Honey” (Item AA02)"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "Missão “Ingenious Inventor” concluída",
                 "Abre o envelope {QA}",
-                "Tipo “Steam Piston Hammer” (Item QA02)",
-                "Tipo “Spider Climb Gloves” (Item QA03)"
+                "Adiciona “Steam Piston Hammer” e “Spider Climb Gloves” ao baralho de tipos de item aleatórios"
             ],
             [
                 "Missão “Ingenious Inventor” concluída",
                 "Abre o envelope {QA}",
-                "Ganha um dos seguintes: “Steam Piston Hammer” (Item QA02) OU “Spider Climb Gloves” (Item QA03)",
-                "Adiciona uma cópia do item escolhido ao suprimento disponível da cidade",
-                "Adiciona o outro item ao baralho de tipos de item aleatórios"
+                "Ganha “Steam Piston Hammer” (Item QA02)",
+                "Adiciona uma cópia dele ao suprimento disponível da cidade",
+                "Adiciona “Spider Climb Gloves” ao baralho de tipos de item aleatórios"
             ],
             [
                 "Missão “Ingenious Inventor” concluída",
@@ -2880,6 +2914,13 @@ export default {
                 "“Steam Piston Hammer” (Item QA02)",
                 "“Spider Climb Gloves” (Item QA03)",
                 "Adiciona cópias ao suprimento disponível da cidade"
+            ],
+            [
+                "Missão “Ingenious Inventor” concluída",
+                "Abre o envelope {QA}",
+                "Ganha “Spider Climb Gloves” (Item QA03)",
+                "Adiciona uma cópia dele ao suprimento disponível da cidade",
+                "Adiciona “Steam Piston Hammer” ao baralho de tipos de item aleatórios"
             ]
         ]
     },
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Missão pessoal “Brutal Enforcer”"
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "Adiciona o Evento de Cidade C-55 ao baralho",
                 "Adiciona o Evento de Estrada R-37 ao baralho",
                 "Adiciona o Evento de Estrada R-38 ao baralho",
-                "Abre o envelope “Guilda Mercantil”"
+                "Abre o envelope “Guilda Mercantil”",
+                "Guilda Mercantil: Reputação acima de 12 desbloqueada"
             ],
             [
                 "+1 de prosperidade",
@@ -3185,7 +3227,8 @@ export default {
                 "Adiciona o Evento de Cidade C-53 ao baralho",
                 "Adiciona o Evento de Cidade C-56 ao baralho",
                 "Adiciona o Evento de Estrada R-38 ao baralho",
-                "Abre o envelope “Militar”"
+                "Abre o envelope “Militar”",
+                "Militar: Reputação acima de 12 desbloqueada"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "20 pontos de experiência para cada personagem",
                 "2 ✔ para cada personagem",
                 "-1 de reputação com os Militares",
-                "Adiciona o Evento de Cidade C-38 ao baralho",
+                "Adiciona o Evento de Cidade C-39 ao baralho",
                 "Adiciona o Evento de Estrada R-32 ao baralho"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "20 pontos de experiência para cada personagem",
                 "2 ✔ para cada personagem",
                 "-1 de reputação com os Militares",
-                "Adiciona o Evento de Cidade C-38 ao baralho",
+                "Adiciona o Evento de Cidade C-39 ao baralho",
                 "Adiciona o Evento de Estrada R-32 ao baralho"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "1 ✔ para cada personagem",
             "Ganha “Scepter of Xorn” (Item 147)",
             "Adiciona o Evento de Estrada R-39 ao baralho",
-            "Adiciona o Evento de Cidade C-66 ao baralho"
+            "Adiciona o Evento de Cidade C-66 ao baralho",
+            "Missão pessoal 05 concluída"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "Adiciona o Evento de Cidade C-55 ao baralho",
             "Adiciona o Evento de Cidade C-56 ao baralho",
             "Adiciona o Evento de Estrada R-36 ao baralho",
-            "Abre o envelope “Demónios”"
+            "Abre o envelope “Demónios”",
+            "Demónios: Reputação acima de 12 desbloqueada"
         ]
     },
     "gh2-102": {
