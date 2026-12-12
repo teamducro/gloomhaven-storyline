@@ -31,7 +31,7 @@ class Overlay {
 
     set name(name) {
         // Only allow the Boat to have its name changed
-        if (this.game == 'fh' && this.id == 'A' && this._name !== name) {
+        if (this.game === 'fh' && this.id === 'A' && this._name !== name) {
             this._name = name;
             this.store();
         }
@@ -39,7 +39,7 @@ class Overlay {
 
     get name() {
         // Return the stored name for the Boat, and the translation for everything else
-        if (this.game == 'fh' && this.id == 'A') {
+        if (this.game === 'fh' && this.id === 'A') {
             return this._name;
         }
         return this._name ? this.$tPrefix('name') : '';

@@ -13,10 +13,10 @@ A failure means the change breaks a project rule; fix the code, not the test:
 - Persisted format (`storage` snapshot): a removed or renamed stored field loses existing campaigns. Keep reading the old format or migrate it, then update the snapshot. A new field only needs adding to the snapshot.
 - Layering: logic that `services`, `models`, `repositories` or `validators` need lives there, and components import it, never the reverse.
 - Boundaries: game JSON is read through `services/GameData.js`, `axios` stays in `services/`, storage goes through `store`; the local layers (`models`, `repositories`, `validators`) and the API layers (`apiModels`, `apiRepositories`) don't import each other and stay out of the DOM.
-- Code: no `debugger` or `console.log`, no `$parent`/`$forceUpdate`, no unused component.
+- Code: `===`/`!==` (a comparison with `null` may be loose), no `debugger` or `console.log`, no `$parent`/`$forceUpdate`, no unused component or module, no empty `catch` block (handle the error, or say in a comment why it is safe to ignore).
 - Bus: subscribe with `this.$listen(event, callback)`; every event needs both an emitter and a listener.
 - Game data: fix the reference in `resources/js/games/{game}.json`.
 - Translations: a `$t` key missing from `lang/en`, or a locale whose keys, `{TOKEN}`s or `|` count differ from English. Add the key in English to every locale (see the translations rule).
 - Icons: add the icon to the font subset (see the icons rule).
-- Components: file names are unique, because they register globally by name; use them without importing. Options API with object props, every `$emit` declared in `emits`.
+- Components: file names are unique, because they register globally by name; use them without importing. Options API with object props, every `$emit` declared in `emits`. Every `setInterval` and `document`/`window` listener has its own cleanup, normally in `unmounted()`, no `v-html` (use `{{ }}` or a component; if it must be HTML, escape what is interpolated and add the file to the test's `allowed` list with the reason).
 - UI: outside `components/elements/`, form fields are element components (`<text-field>`, `<number-field>`, `<select-field>` (native), `<material-select>`, `<checkbox>`, `<radio>`, `<autocomplete>`, `<notes>`; a missing kind becomes a new element) and every `<button>` has the `mdc-button` or `mdc-icon-button` class (add `mdc-button--white` for a button that reads as content, like a name).

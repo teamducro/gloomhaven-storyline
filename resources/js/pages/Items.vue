@@ -104,7 +104,7 @@
                 </dropdown>
             </div>
 
-            <div v-if="costModifier != 0" class="my-4">
+            <div v-if="costModifier !== 0" class="my-4">
                 <h2 class="mb-2">{{ $t('Shop modifier') }}:
                     <span>{{ costModifier }} {{ $t('Gold') }}</span>
                 </h2>
@@ -340,7 +340,7 @@ export default {
             this.$bus.$emit('open-item', {item});
         },
         getResourceCost(cost) {
-            return Object.entries(cost).map(([k, v]) => k == 'item' ? v.map(i => `{ITEM}${i}`).join('<br>') : `{${k.toUpperCase()}}` + (v > 1 ? ` x ${v}` : '')).join('<br>');
+            return Object.entries(cost).map(([k, v]) => k === 'item' ? v.map(i => `{ITEM}${i}`).join('<br>') : `{${k.toUpperCase()}}` + (v > 1 ? ` x ${v}` : '')).join('<br>');
         },
         getCostAsValue(cost) {
             if (!cost) {
@@ -350,7 +350,7 @@ export default {
                 return cost;
             }
             // Craftable items sell for (each resource or item used to craft) x2, x4 because purchasable items are sold for half their value
-            return Object.entries({...cost}).reduce((sum, [k, v]) => sum + (k == 'item' ? v.length : v), 0) * 4;
+            return Object.entries({...cost}).reduce((sum, [k, v]) => sum + (k === 'item' ? v.length : v), 0) * 4;
         },
         sortCosts(a, b) {
             return this.getCostAsValue(a.cost) - this.getCostAsValue(b.cost);

@@ -64,11 +64,15 @@ export default {
         }
     },
     mounted() {
-        document.addEventListener('scroll', () => {
-            this.fixedHeader = window.scrollY > 10;
-        });
+        document.addEventListener('scroll', this.onScroll);
+    },
+    unmounted() {
+        document.removeEventListener('scroll', this.onScroll);
     },
     methods: {
+        onScroll() {
+            this.fixedHeader = window.scrollY > 10;
+        },
         toggleMenu() {
             this.menuVisible = !this.menuVisible;
         }

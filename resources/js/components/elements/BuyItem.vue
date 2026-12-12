@@ -137,7 +137,7 @@ export default {
             // Check resources to craft the item.
             if (isNaN(this.item.cost)) {
                 return Object.entries(this.item.cost).every(([k, v]) => {
-                    if (k == 'item') {
+                    if (k === 'item') {
                         return v.every(i => this.character.items[this.appData.game + '-' + i]);
                     } else {
                         return this.character.resources[k] >= v;
@@ -156,7 +156,7 @@ export default {
                 return 0;
             }
             if (isNaN(this.item.cost)) {
-                return Object.entries(this.item.cost).reduce((sum, [k, v]) => sum + (k == 'item' ? v.length : v), 0) * 2;
+                return Object.entries(this.item.cost).reduce((sum, [k, v]) => sum + (k === 'item' ? v.length : v), 0) * 2;
             }
             return Math.floor(this.item.cost / 2);
         }
@@ -170,7 +170,7 @@ export default {
                 // Remove resources to craft it
                 else if (isNaN(this.item.cost)) {
                     for (let [k, v] of Object.entries(this.item.cost)) {
-                        if (k == 'item') {
+                        if (k === 'item') {
                             for (let itemId of v) {
                                 this.character.items[this.appData.game + '-' + itemId] = false;
                             }
