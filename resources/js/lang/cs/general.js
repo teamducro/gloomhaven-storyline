@@ -205,7 +205,7 @@ export default {
         "reset": "Obnovit odkaz",
         "reset-done": "Odkaz byl obnoven, sdílejte nový odkaz se členy své družiny.",
         "read-only": "Jen pro čtení",
-        "existing": "Tento odkaz už byl sdílen a nelze ho znovu zobrazit. Vytvořte nový odkaz, abyste ho mohli znovu sdílet. Členové družiny, kteří se už připojili, si přístup ponechají.",
+        "existing": "Tento odkaz už byl sdílen a nelze ho znovu zobrazit. Vytvořte nový odkaz, abyste ho mohli znovu sdílet: starý odkaz přestane fungovat, ale členové družiny, kteří se už připojili, si přístup ponechají.",
         "new-link": "Vytvořit nový odkaz",
         "share-description": "Připoj se k mé kampani"
     },

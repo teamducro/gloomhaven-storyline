@@ -205,7 +205,7 @@ export default {
         "reset": "Réinitialiser le lien",
         "reset-done": "Lien réinitialisé, partagez le nouveau lien avec les membres de votre compagnie.",
         "read-only": "Lecture seule",
-        "existing": "Ce lien a déjà été partagé et ne peut plus être affiché. Créez un nouveau lien pour le partager à nouveau. Les membres du groupe qui ont déjà rejoint la campagne gardent leur accès.",
+        "existing": "Ce lien a déjà été partagé et ne peut plus être affiché. Créez un nouveau lien pour le partager à nouveau : l'ancien lien ne fonctionnera plus, mais les membres de votre compagnie qui ont déjà rejoint la campagne conservent leur accès.",
         "new-link": "Créer un nouveau lien",
         "share-description": "Rejoignez ma campagne"
     },

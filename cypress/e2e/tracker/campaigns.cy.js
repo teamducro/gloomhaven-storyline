@@ -562,8 +562,8 @@ describe('Campaigns', () => {
         });
 
         describe('Share links', () => {
-            const editLink = {id: 1, read_only: false, token: 'EditToken0123456789abcdefghijkl'};
-            const readOnlyLink = {id: 2, read_only: true, token: 'ReadToken0123456789abcdefghijkl'};
+            const editLink = {id: 1, read_only: false, token: 'EditToken0123456789abcdefghijkl', fingerprint: 'aaaa1111'};
+            const readOnlyLink = {id: 2, read_only: true, token: 'ReadToken0123456789abcdefghijkl', fingerprint: 'bbbb2222'};
 
             function openShareModal(links) {
                 cy.intercept('GET', '**/stories/7/links', {body: {data: links}}).as('links');
@@ -647,7 +647,7 @@ describe('Campaigns', () => {
                 // Given the share modal for links created earlier, whose tokens the server no longer has
                 cy.intercept('POST', '**/stories/7/links/2/reset', req => {
                     expect(req.body).to.deep.equal({keep_sessions: true});
-                    req.reply({body: {data: {...readOnlyLink, token: 'NewRead0123456789abcdefghijklm'}}});
+                    req.reply({body: {data: {...readOnlyLink, token: 'NewRead0123456789abcdefghijklm', fingerprint: 'eeee5555'}}});
                 }).as('replace');
                 openShareModal([{...editLink, token: null}, {...readOnlyLink, token: null}]);
 
@@ -696,11 +696,28 @@ describe('Campaigns', () => {
                 cy.get('.mdc-dialog--open .share-link-existing').should('not.exist');
             });
 
+            it('It does not show a remembered link that was reset elsewhere', () => {
+                // Given the owner saw the newly created edit link
+                openShareModal([editLink]);
+                cy.get('.mdc-dialog--open .share-link-url').should('have.text', editUrl());
+
+                // When the link was reset on another device and the owner reopens the modal
+                cy.intercept('GET', '**/stories/7/links', {body: {data: [{...editLink, token: null, fingerprint: 'cccc3333'}]}}).as('linksAgain');
+                cy.get('.mdc-dialog--open').type('{esc}');
+                cy.get('.mdc-dialog--open').should('not.exist');
+                cy.contains('li', 'Doomed').contains('Share').click();
+                cy.wait('@linksAgain');
+
+                // Then it says the link can't be shown instead of showing the dead one
+                cy.get('.mdc-dialog--open .share-link-existing').should('exist');
+                cy.get('.mdc-dialog--open .share-link-url').should('not.exist');
+            });
+
             it('It resets an existing link that can no longer be shown, signing everyone out', () => {
                 // Given the share modal for an edit link created earlier
                 cy.intercept('POST', '**/stories/7/links/1/reset', req => {
                     expect(req.body).to.deep.equal({keep_sessions: false});
-                    req.reply({body: {data: {...editLink, token: 'NewToken0123456789abcdefghijkl'}}});
+                    req.reply({body: {data: {...editLink, token: 'NewToken0123456789abcdefghijkl', fingerprint: 'dddd4444'}}});
                 }).as('reset');
                 openShareModal([{...editLink, token: null}]);
 

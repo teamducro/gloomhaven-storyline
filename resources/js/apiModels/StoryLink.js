@@ -8,6 +8,7 @@ class StoryLink extends Model {
         this.id;
         this.read_only;
         this.token;
+        this.fingerprint;
 
         this.map(properties);
     }
