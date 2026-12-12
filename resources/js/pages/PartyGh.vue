@@ -29,7 +29,7 @@
             <div class="w-full mt-8">
                 <h2>{{ $t('Prosperity Items') }}</h2>
                 <ul class="flex flex-row flex-wrap -mx-2">
-                    <li v-for="(items, index) in prosperityItems" class="flex items-center">
+                    <li v-for="(items, index) in prosperityItems" :key="index" class="flex items-center">
                         <checkbox group="items"
                                   :disabled="true"
                                   :checked="prosperity > index"

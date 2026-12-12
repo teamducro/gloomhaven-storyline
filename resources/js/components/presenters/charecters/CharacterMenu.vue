@@ -8,7 +8,7 @@
                     {{ $t(sheetLabel) }}
                 </option>
                 <optgroup :label="$t('Characters')">
-                    <template v-for="character in orderedCharacters">
+                    <template v-for="character in orderedCharacters" :key="character.uuid">
                         <option :value="character.uuid">
                             {{
                                 character.name === character.characterName
@@ -23,7 +23,7 @@
                 </optgroup>
                 <optgroup v-if="!isLocalCampaign && Object.keys(sheet.archivedCharacters).length"
                           :label="$t('Retired')">
-                    <option v-for="character in sheet.archivedCharacters" :value="character.uuid">
+                    <option v-for="character in sheet.archivedCharacters" :key="character.uuid" :value="character.uuid">
                         {{ character.name === character.characterName ? $t(character.characterName) : character.name }}
                     </option>
                 </optgroup>

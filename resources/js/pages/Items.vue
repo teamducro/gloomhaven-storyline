@@ -36,7 +36,7 @@
                     <div class="w-full">
                         <h2>{{ $t('{game} Items', {game: $t(sheet.game)}) }}</h2>
                         <ul v-if="Object.keys(undrawnRandomIds).length" class="flex flex-row flex-wrap my-2">
-                            <li v-for="(ids, type) in undrawnRandomIds" class="mr-4 mb-2">
+                            <li v-for="(ids, type) in undrawnRandomIds" :key="type" class="mr-4 mb-2">
                                 <button :id="'draw-random-' + type" @click="drawRandomItem(ids)"
                                         :disabled="!ids.length"
                                         class="mdc-button mdc-button--raised">
@@ -47,7 +47,7 @@
                             </li>
                         </ul>
                         <ul class="flex flex-row flex-wrap -mx-2">
-                            <li v-for="(checked, item) in sheet.itemDesigns"
+                            <li v-for="(checked, item) in sheet.itemDesigns" :key="item"
                                 class="flex items-center">
                                 <checkbox group="items"
                                           :checked="checked"
@@ -72,7 +72,7 @@
 
                             <template v-if="sheet.crossGameItemsEnabled">
                                 <ul v-if="currentGame !== 'fh'">
-                                    <template v-for="code in Object.keys(sheet.crossGameItems)">
+                                    <template v-for="code in Object.keys(sheet.crossGameItems)" :key="code">
                                         <li v-if="code !== currentGame">
                                             <checkbox-with-label :id="code+'-items'"
                                                                 :label="$t(code)"
@@ -82,11 +82,11 @@
                                     </template>
                                 </ul>
                                 <template v-else>
-                                    <template v-for="gameId in Object.keys(sheet.crossGameItems)">
+                                    <template v-for="gameId in Object.keys(sheet.crossGameItems)" :key="gameId">
                                         <template v-if="Object.keys(sheet.crossGameItems[gameId]).length !== 0">
                                             <h2 class="ml-2">{{ $t('{game} Items', {game: $t(gameId)}) }}</h2>
                                             <ul class="flex flex-row flex-wrap">
-                                                <li v-for="code in Object.keys(sheet.crossGameItems[gameId])"
+                                                <li v-for="code in Object.keys(sheet.crossGameItems[gameId])" :key="code"
                                                     class="flex items-center">
                                                     <checkbox group="items"
                                                               v-model:checked="sheet.crossGameItems[gameId][code]"
@@ -121,7 +121,7 @@
 
                 <div>
                     <ul class="flex">
-                        <li v-for="filter in filters"
+                        <li v-for="filter in filters" :key="filter"
                             class="p-2 cursor-pointer rounded-full"
                             :class="{'bg-black2-75' : selectedFilter === filter}"
                             @click="applyFilter(filter)">

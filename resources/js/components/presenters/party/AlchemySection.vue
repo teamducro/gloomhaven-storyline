@@ -1,15 +1,15 @@
 <template>
     <div v-if="alchemist">
-        <template v-for="chart in charts">
+        <template v-for="chart in charts" :key="chart.title">
             <div v-if="alchemist.level >= chart.level" class="flex flex-wrap">
                 <div>
                     <h2 class="my-4">{{ $t(chart.title) }}</h2>
                     <div class="grid gap-4" :style="{gridTemplateColumns: 'repeat('+chart.chart[0].length+', minmax(0, 1fr))'}">
-                        <template v-for="row in chart.chart">
-                            <template v-for="cell in row">
+                        <template v-for="(row, rowIndex) in chart.chart" :key="rowIndex">
+                            <template v-for="(cell, cellIndex) in row" :key="cellIndex">
                                 <span v-if="cell === ''"/>
                                 <div v-else-if="cell === 'any'" class="relative">
-                                    <div v-for="(resource, index) in resources">
+                                    <div v-for="(resource, index) in resources" :key="resource">
                                         <inline-svg :src="'resources/'+resource"
                                                     class="absolute w-full left-0 transition-opacity duration-500"
                                                     :class="[index === anyIndex ? 'opacity-100' : 'opacity-0']"/>
@@ -36,10 +36,10 @@
                         <span v-if="brewingCell" class="inline-flex">
                             <add-links-and-icons v-if="brewingCell.ingredients" :text="brewingCell.ingredients" class="inline-flex"/>
                             <template v-if="!brewingCell.ingredients">
-                                <template v-for="(count, resource) in brewingCell.item.cost">
+                                <template v-for="(count, resource) in brewingCell.item.cost" :key="resource">
                                     <inline-svg  v-if="resource !== 'any'" :src="'resources/'+resource"/>
                                     <div v-if="resource === 'any'" class="relative">
-                                        <div v-for="(resource, index) in resources">
+                                        <div v-for="(resource, index) in resources" :key="resource">
                                             <inline-svg :src="'resources/'+resource"
                                                         class="absolute w-full left-0 transition-opacity duration-500"
                                                         :class="[index === anyIndex ? 'opacity-100' : 'opacity-0']"/>

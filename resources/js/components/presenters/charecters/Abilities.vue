@@ -47,8 +47,8 @@
                     </template>
 
                     <ul class="mdc-deprecated-list overflow-y-auto" aria-hidden="true" aria-orientation="vertical" tabindex="-1">
-                        <template v-for="sort in sortByTypes">
-                            <template v-for="direction in [true, false]">
+                        <template v-for="sort in sortByTypes" :key="sort">
+                            <template v-for="direction in [true, false]" :key="direction">
                                 <li class="mdc-deprecated-list-item cursor-pointer"
                                     :class="{'mdc-deprecated-list-item--activated': prefs.sortBy === sort && prefs.asc === direction}"
                                     @click="applySort(sort, direction)">

@@ -8,7 +8,7 @@
         <p class="text-base">{{ $t('integrations.text') }}</p>
 
         <ul>
-            <li v-for="(label, code) in integrations">
+            <li v-for="(label, code) in integrations" :key="code">
                 <checkbox-with-label :id="code + '-integration'"
                                      :label="$t(label)"
                                      v-model:checked="enabled[code]"

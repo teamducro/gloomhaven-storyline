@@ -4,7 +4,7 @@
             <template #content>
                 <div v-if="deck" class="w-full h-full flex flex-col outline-hidden">
                     <ul class="grid grid-cols-2 xs:grid-cols-3 gap-4 mt-2">
-                        <li v-for="(card, i) in deck" class="relative">
+                        <li v-for="(card, i) in deck" :key="i" class="relative">
                             <card-stack v-if="!card.label" :src="card.image" :count="card.count"/>
                             <div v-else class="rounded-lg bg-dark-gray2-75 border border-white2-25 p-3 flex items-center justify-center text-center"
                                  style="aspect-ratio: 3 / 2">

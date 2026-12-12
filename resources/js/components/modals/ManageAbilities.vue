@@ -13,7 +13,7 @@
 
                     <template v-if="abilities.isNotEmpty()">
                         <div class="grid gap-2 grid-cols-2 xs:grid-cols-3 my-4">
-                            <template v-for="level in character.level">
+                            <template v-for="level in character.level" :key="level">
                                 <div v-if="level > 1" :class="'slot-'+level">
                                     <h3 class="text-white text-xl text-center">{{ level }}</h3>
                                     <div v-if="!character.abilityPerLevel[level]"

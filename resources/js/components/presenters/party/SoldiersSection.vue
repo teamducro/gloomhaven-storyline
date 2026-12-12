@@ -8,7 +8,7 @@
                       v-model:value="sheet.soldiers"/>
         </div>
         <div class="flex flex-col">
-            <div v-for="(soldiers, lvl) in soldiersPerLvl" class="flex items-center">
+            <div v-for="(soldiers, lvl) in soldiersPerLvl" :key="lvl" class="flex items-center">
                 <span class="font-title inline-block w-2">{{ lvl + 1 }}</span>
                 <div class="flex flex-row flex-wrap">
                     <checkbox v-for="s in soldiers" style="transform: scale(0.7)" class="-m-1"

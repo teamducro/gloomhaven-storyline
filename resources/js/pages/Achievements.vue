@@ -23,7 +23,7 @@
 
                         <ul v-if="!achievementsToAdd.isEmpty()" class="mdc-deprecated-list" aria-hidden="true"
                             aria-orientation="vertical" tabindex="-1">
-                            <li v-for="achievement in achievementsToAdd"
+                            <li v-for="achievement in achievementsToAdd" :key="achievement.id"
                                 class="mdc-deprecated-list-item cursor-pointer" @click="addAchievement(achievement)">
                                 <span class="mdc-deprecated-list-item__ripple"></span>
                                 <span class="mdc-deprecated-list-item__text">{{ $t(achievement.name) }}</span>

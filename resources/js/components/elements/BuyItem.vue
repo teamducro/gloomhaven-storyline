@@ -15,7 +15,7 @@
             <div class="relative pb-2 mb-4 border-b border-white2-25">
                 <select id="character-select" name="character-select" v-model="selected"
                         class="block w-full bg-transparent absolute opacity-0 text-md -ml-1">
-                    <option v-for="character in characters.items" :selected="selected === character.uuid"
+                    <option v-for="character in characters.items" :key="character.uuid" :selected="selected === character.uuid"
                             :value="character.uuid">
                         {{ character.name }}
                     </option>

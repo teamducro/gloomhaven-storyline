@@ -1,7 +1,7 @@
 <template>
     <span>
-        <template class="w-full requirements-list" v-for="(condition, conditionIndex) in conditionsFiltered">
-            <div class="w-full" v-for="(requirement, requirementIndex) in condition.requirements">
+        <template class="w-full requirements-list" v-for="(condition, conditionIndex) in conditionsFiltered" :key="conditionIndex">
+            <div class="w-full" v-for="(requirement, requirementIndex) in condition.requirements" :key="requirementIndex">
                 <span class="flex items-center">
                     <i v-if="(conditionsFiltered.length > 1 || condition.requirements.length > 1) && requirementNotMet(requirement)"
                        class="material-icons outlined text-incomplete text-lg mr-1">error</i>

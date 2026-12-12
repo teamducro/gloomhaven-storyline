@@ -9,7 +9,7 @@
         </div>
         <div class="flex flex-wrap">
             <div class="flex flex-col items-center justify-end"
-                 v-for="p in max">
+                 v-for="p in max" :key="p">
                 <span class="font-title -mb-1" v-if="breaks.get(p)">{{ breaks.get(p) }}</span>
                 <checkbox :style="!breaks.get(p) ? 'transform: scale(0.7)' : ''"
                           class="-m-1" :id="'p-'+p" group="prosperity"

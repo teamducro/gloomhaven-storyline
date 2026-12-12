@@ -25,7 +25,7 @@
 
             <div v-if="patrons.length" class="flow-root mt-6">
                 <ul class="-my-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                    <li v-for="patron in filteredPatrons" class="py-4 border-b border-gray-300 relative">
+                    <li v-for="(patron, index) in filteredPatrons" :key="index" class="py-4 border-b border-gray-300 relative">
                         <div class="flex items-center px-4">
                             <span v-if="patron.is_gold" class="absolute top-0 left-0">
                                 <span class="text-patreon material-icons">star</span>

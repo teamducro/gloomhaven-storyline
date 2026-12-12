@@ -26,7 +26,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr v-for="(log, i) in logs"
+                    <tr v-for="(log, i) in logs" :key="i"
                         :class="{'bg-black2-25': i % 2 !== 0}">
                         <td class="px-4 py-2 text-sm font-bold text-white">
                             {{ log.version }}

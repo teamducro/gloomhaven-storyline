@@ -43,7 +43,7 @@
                                     <div
                                         class="bg-gray-800 flex-1 flex flex-col justify-between border-t-2 border-gray-50 p-6 bg-gray-50 sm:p-10 lg:p-6 xl:p-10">
                                         <ul class="-mt-4">
-                                            <li v-for="(isPro, feature) in features.free" class="mt-4 flex items-start">
+                                            <li v-for="(isPro, feature) in features.free" :key="feature" class="mt-4 flex items-start">
                                                 <div class="shrink-0">
                                                     <inline-svg src="icons/checkmark"></inline-svg>
                                                 </div>
@@ -99,7 +99,7 @@
                                 <div
                                     class="bg-gray-900 border-t-2 border-gray-50 rounded-b-lg pt-10 pb-8 px-6 bg-gray-50 sm:px-10 sm:py-10">
                                     <ul class="-mt-4">
-                                        <li v-for="(isPro, feature) in (game === 'fh' ? features.frosthaven : features.gloomhaven)"
+                                        <li v-for="(isPro, feature) in (game === 'fh' ? features.frosthaven : features.gloomhaven)" :key="feature"
                                             class="mt-4 flex items-start">
                                             <div class="shrink-0">
                                                 <inline-svg src="icons/checkmark"></inline-svg>
@@ -152,7 +152,7 @@
                                     <div
                                         class="bg-gray-800 flex-1 flex flex-col justify-between border-t-2 border-gray-50 p-6 bg-gray-50 sm:p-10 lg:p-6 xl:p-10">
                                         <ul class="-mt-4">
-                                            <li v-for="(isPro, feature) in (game === 'fh' ? features.gloomhaven : features.frosthaven)"
+                                            <li v-for="(isPro, feature) in (game === 'fh' ? features.gloomhaven : features.frosthaven)" :key="feature"
                                                 class="mt-4 flex items-start">
                                                 <div class="shrink-0">
                                                     <inline-svg src="icons/checkmark"></inline-svg>

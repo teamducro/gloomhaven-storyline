@@ -30,7 +30,7 @@
                     <div class="flex relative p-0">
                         <div class="corner-bottom-left"></div>
                         <div class="corner-bottom-right"></div>
-                        <span v-for="index in 3" class="rounded-full border block h-1.5 w-1.5 m-1"
+                        <span v-for="index in 3" :key="index" class="rounded-full border block h-1.5 w-1.5 m-1"
                               :class="{
                             'bg-white border-transparent': index <= scenario.complexity,
                             'border-white2-25': index > scenario.complexity
@@ -167,8 +167,8 @@
                             </ul>
                         </div>
 
-                        <template id="achievements" v-for="(x, is_global) in achievements">
-                            <template v-for="(y, is_awarded) in x">
+                        <template id="achievements" v-for="(x, is_global) in achievements" :key="is_global">
+                            <template v-for="(y, is_awarded) in x" :key="is_awarded">
                                 <div class="my-2 flex flex-col items-start"
                                      v-if="!y.isEmpty()">
                                     <h2 class="text-white">
@@ -176,7 +176,7 @@
                                         {{ scenario.game === 'fh' ? '' : (is_global ? $t('Global') : $t('Party')) }}
                                         {{ $t('Achievement', y.count()) }}
                                     </h2>
-                                    <div v-for="achievement in y"
+                                    <div v-for="achievement in y" :key="achievement.id"
                                          class="flex items-center">
                                         <button type="button"
                                                 class="mdc-button normal-case -ml-2"
@@ -195,7 +195,7 @@
                         <rewards :scenario="scenario"></rewards>
 
                         <div class="mb-3 flex flex-col items-start">
-                            <template v-for="(quest, index) in quests">
+                            <template v-for="(quest, index) in quests" :key="index">
                                 <button class="mdc-button normal-case -ml-2"
                                         @click="toggleQuest(index)">
                                     <span class="mdc-button__ripple"></span>

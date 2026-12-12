@@ -429,7 +429,7 @@ test('v-html stays where its content is trusted', () => {
 });
 
 // Every node of a template with its parent, through Vue's own parser: tags span lines and attributes hold a `>`.
-const TEXT = 2, ATTRIBUTE = 6;
+const TEXT = 2, ATTRIBUTE = 6, DIRECTIVE = 7;
 const templateNodes = file => {
     const nodes = [];
     const walk = (node, parent) => {
@@ -441,6 +441,18 @@ const templateNodes = file => {
 
     return nodes;
 };
+
+test('every v-for has a key', () => {
+    const directive = (node, name) => (node.props || []).find(prop => prop.type === DIRECTIVE && prop.name === name);
+    const hasKey = node => node.props.some(prop => prop.name === 'key' || (prop.name === 'bind' && prop.arg?.content === 'key'));
+    // A `<template v-for v-slot>` builds slots, not elements: nothing to key.
+    const found = vue.flatMap(file => templateNodes(file)
+        .filter(([node]) => directive(node, 'for') && !directive(node, 'slot') && !hasKey(node))
+        .map(([node]) => `${file}:${node.loc.start.line}: <${node.tag} ${directive(node, 'for').loc.source}>`));
+
+    assert.deepEqual(found, [], 'add :key with what identifies the item (an id, the key of the object); the index only when '
+        + 'the list never reorders or the items can repeat. On a <template v-for> the key goes on the template');
+});
 
 test('template text goes through $t', () => {
     // Snapshot: the marketing site and the pages around the purchase are English only.
