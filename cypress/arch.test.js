@@ -277,6 +277,11 @@ const banned = {
         /['"][^'"]*\/(models|repositories|validators)\//, 'let a service or the component bring the two together'],
     'the local and the api layers stay out of the DOM': [inLayer('models', 'repositories', 'validators', 'apiModels', 'apiRepositories'),
         /\bdocument\.|\bwindow\.(?!app\b)/, 'DOM work belongs in a component or a service'],
+    // Snapshot: the cloud sync and the achievement reminder still do; nothing else may start.
+    'the local and the api layers leave toasts and translating to their caller': [
+        file => inLayer('models', 'repositories', 'validators', 'apiModels', 'apiRepositories')(file)
+            && !['apiRepositories/StoryRepository.js', 'repositories/AchievementRepository.js'].includes(file),
+        /\$bus\b|\$tc?\(/, 'return the result or the translation key (`$tPrefix`) and let the component or service toast and translate'],
     'components use the Options API': [file => file.endsWith('.vue'), /<script setup|\bsetup\s*\(|\bprops:\s*\[/,
         'Options API, with props declared as an object'],
     'no debugging leftovers': [() => true, /\bdebugger\b|console\.(log|debug|info)\(/, 'remove it (console.error is fine)'],
