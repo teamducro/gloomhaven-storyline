@@ -2,7 +2,7 @@
     <div class="mb-4">
         <h2 class="mb-2">{{ $t('Perks') }}</h2>
         <div class="mb-4">
-            <div class="flex" v-for="(perkDescription, perkIndex) in character.perkDescriptions">
+            <div class="flex" v-for="(perkDescription, perkIndex) in character.perkDescriptions" :key="perkIndex">
                 <div :key="'perk-'+perkIndex"
                      class="perk-checkboxes" :class="{'checkbox-groups': perkDescription.linked}">
                     <template v-for="(perk, index) in perks[perkIndex]" :key="index">
@@ -19,7 +19,7 @@
         </div>
         <h2 class="mb-2">{{ $t('Battle Goals') }}</h2>
         <div class="flex flex-wrap max-w-xs">
-            <template v-for="groupIndex in [0, 3, 6, 9, 12, 15]">
+            <template v-for="groupIndex in [0, 3, 6, 9, 12, 15]" :key="groupIndex">
                 <div class="flex items-center">
                     <checkbox v-for="index in [1, 2, 3]" :key="'check'+(groupIndex+index)" group="checks"
                               :style="index < 3 ? 'transform: scale(0.7)' : ''"

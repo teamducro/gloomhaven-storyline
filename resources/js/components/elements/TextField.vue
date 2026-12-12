@@ -2,8 +2,8 @@
     <div class="text-field-container">
         <label class="flex-1 mdc-text-field mdc-text-field--filled" ref="field">
             <span class="mdc-text-field__ripple"></span>
-            <input class="mdc-text-field__input" :aria-labelledby="id" :disabled="isDisabled"
-                   type="text" :name="id" :value="text" @change="textChanged">
+            <input class="mdc-text-field__input" :aria-labelledby="id" :disabled="isDisabled" :readonly="readonly"
+                   type="text" :name="id" :value="text" @input="textInput" @change="textChanged">
             <span class="mdc-floating-label" :id="id"
                   :class="{'mdc-floating-label--float-above': text.length}">{{ label }}</span>
             <span class="mdc-line-ripple"></span>
@@ -37,6 +37,10 @@ export default {
             type: Boolean,
             default: false
         },
+        readonly: {
+            type: Boolean,
+            default: false
+        },
         autoDisable: {
             type: Boolean,
             default: true
@@ -66,9 +70,11 @@ export default {
         }
     },
     methods: {
-        textChanged(e) {
+        textInput(e) {
             this.text = e.target.value;
-            this.validateText();
+        },
+        textChanged() {
+            this.$emit('change', this.text);
         },
         validateText() {
             if (this.text && this.max && this.text.length > this.max) {
@@ -77,8 +83,10 @@ export default {
 
             if (this.text !== this.value) {
                 this.$emit('update:value', this.text);
-                this.$emit('change', this.text);
             }
+        },
+        focus() {
+            this.field.focus();
         },
         refresh() {
             if (this.field) {

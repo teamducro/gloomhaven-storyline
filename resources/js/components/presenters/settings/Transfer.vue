@@ -30,38 +30,12 @@
                 </div>
                 <span class="material-icons">forward</span>
                 <div class="mt-4 md:mx-4 md:mt-1">
-                    <div class="copy-switch mdc-select mdc-select--filled w-full">
-                        <div class="mdc-select__anchor w-full" role="button" aria-haspopup="listbox" aria-expanded="false">
-                            <span class="mdc-select__ripple"></span>
-                            <span class="mdc-select__selected-text-container">
-                                <span class="mdc-select__selected-text"></span>
-                            </span>
-                            <select-dropdown-icon></select-dropdown-icon>
-                            <span class="mdc-floating-label mdc-floating-label--float-above">
-                                {{ $t('Transfer to') }}
-                            </span>
-                            <div class="mdc-line-ripple"></div>
-                        </div>
-
-                        <div class="mdc-select__menu mdc-menu mdc-menu-surface overflow-visible"
-                             style="min-width: 240px">
-                            <ul class="mdc-deprecated-list" role="listbox">
-                                <li role="option" class="mdc-deprecated-list-item cursor-pointer whitespace-nowrap"
-                                    data-value="local">
-                                    <span class="mdc-deprecated-list-item__ripple"></span>
-                                    <span class="mdc-deprecated-list-item__text">{{ $t('local') }}</span>
-                                    <span class="ml-4 mt-1 cloud-off"></span>
-                                </li>
-                                <li role="option" v-for="(story) in stories.items"
-                                    :key="story.campaignId" :data-value="story.campaignId"
-                                    class="mdc-deprecated-list-item cursor-pointer whitespace-nowrap flex items-center">
-                                    <span class="mdc-deprecated-list-item__ripple"></span>
-                                    <span class="mdc-deprecated-list-item__text">{{ story.name }}</span>
-                                    <span class="ml-4 mt-1 cloud-on"></span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
+                    <material-select class="copy-switch" :label="$t('Transfer to')" :options="targets"
+                                     v-model="target">
+                        <template #after="{option}">
+                            <span class="ml-4 mt-1" :class="option.value === 'local' ? 'cloud-off' : 'cloud-on'"></span>
+                        </template>
+                    </material-select>
                 </div>
                 <div>
                     <button @click.stop="transfer" type="button" class="mt-4 mb-6 mdc-button mdc-button--raised">
@@ -76,7 +50,6 @@
 </template>
 
 <script>
-import {MDCSelect} from "@material/select/component";
 import StoryRepository from "../../../repositories/StoryRepository";
 
 export default {
@@ -87,7 +60,7 @@ export default {
             stories: collect(),
             campaignId: null,
             story: null,
-            select: null,
+            target: '',
             hasMultipleStories: null,
             storyRepository: new StoryRepository,
         }
@@ -95,6 +68,10 @@ export default {
     computed: {
         canTransfer() {
             return this.hasMultipleStories && !this.appData.read_only;
+        },
+        targets() {
+            return [{value: 'local', label: this.$t('local')}]
+                .concat(this.stories.items.map(story => ({value: story.campaignId, label: story.name})));
         },
     },
     mounted() {
@@ -110,26 +87,16 @@ export default {
 
             await this.$nextTick();
 
-            if (!this.canTransfer) {
-                // The v-if removed the select's element; a new one needs a new MDCSelect.
-                this.select?.destroy();
-                this.select = null;
-            } else {
+            if (this.canTransfer) {
                 this.$refs['campaign-switch'].applyData();
-
-                if (!this.select) {
-                    this.select = new MDCSelect(c('.copy-switch')[0]);
-                } else {
-                    this.select.layoutOptions();
-                }
             }
         },
         async transfer() {
-            if (this.select.value === '' || this.campaignId === this.select.value) {
+            if (this.target === '' || this.campaignId === this.target) {
                 return;
             }
 
-            this.$bus.$emit('open-transfer-modal', this.select.value);
+            this.$bus.$emit('open-transfer-modal', this.target);
         }
     }
 }

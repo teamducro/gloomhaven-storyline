@@ -56,7 +56,7 @@ export default {
     },
     computed: {
         wallDefense() {
-            return this.overlayRepository.where(o => o._name == 'Wall' && o.present).count() * 5;
+            return this.overlayRepository.where(o => o._name === 'Wall' && o.present).count() * 5;
         }
     },
     watch: {

@@ -25,8 +25,8 @@ _Avoid_: expansion, game
 **Campaign**: one group's playthrough, holding progress for every game it plays.
 _Avoid_: story, save
 
-**Local campaign**: kept on one device only. **Shared campaign**: synced to the server, joined with a **campaign code** (short-lived, optionally read-only). A **patron** (Patreon supporter) can have several shared campaigns and is the only one who can delete one.
-_Avoid_: story, story code, cloud/pro campaign
+**Local campaign**: kept on one device only. **Shared campaign**: synced to the server, joined with a **share link** (long-lived, optionally read-only). A **patron** (Patreon supporter) can have several shared campaigns and is the only one who can delete one.
+_Avoid_: story, story code, campaign code, cloud/pro campaign
 
 **Party sheet**: town and party progress in Gloomhaven (+ Forgotten Circles), Jaws of the Lion, Crimson Scales.
 **Campaign sheet**: its replacement in Frosthaven and Gloomhaven 2nd Edition.
@@ -72,6 +72,9 @@ _Avoid_: prompt, prompt choice
 
 **Story summary** (tracker): recap of a storyline arc so far.
 _Avoid_: quest, preceding events
+
+**Diary** (tracker): the dated log of everything the campaign did (completions, unlocks, achievements, prosperity, characters, items, draws, buildings) plus the players' notes. **Diary chapter**: a completed scenario and everything after it until the next completion. **Baseline**: the one entry listing a campaign's progress from before its diary started.
+_Avoid_: chapter (the storyline group), log, history (that's the event history)
 
 **Storyline**: the flowchart of a game's scenarios and how they unlock each other.
 

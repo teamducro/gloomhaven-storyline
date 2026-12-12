@@ -28,6 +28,7 @@ import checkHasMouse from "./services/app/checkHasMouse";
 import checkOrientation from "./services/app/checkOrientation";
 import polyfills from "./services/app/polyfills";
 import TreasureValidator from "./validators/TreasureValidator";
+import Diary from "./services/Diary";
 import {createApp, markRaw} from 'vue';
 import setInitialLanguage from "./services/app/setInitialLanguage";
 import {gsap} from "gsap";
@@ -137,6 +138,7 @@ const vueApp = createApp({
             scenarioValidator: markRaw(new ScenarioValidator),
             treasureValidator: markRaw(new TreasureValidator),
             storySyncer: markRaw(new StorySyncer),
+            diary: markRaw(new Diary),
             offlineChecker: markRaw(new OfflineChecker(this.$bus))
         }
     },
@@ -167,17 +169,21 @@ const vueApp = createApp({
     },
     methods: {
         async campaignsChanged(shouldSync = true) {
-            const results = await Promise.allSettled([
-                this.fetchAchievements(),
-                this.fetchScenarios(shouldSync),
-                this.fetchItems(),
-                this.fetchBuildings(),
-                this.fetchOverlays(),
-            ]);
-            results.filter(result => result.status === 'rejected')
-                .forEach(result => this.reportBootError(result.reason));
+            // Defaults and validations written while loading aren't the player's doing
+            await this.diary.quietly(async () => {
+                const results = await Promise.allSettled([
+                    this.fetchAchievements(),
+                    this.fetchScenarios(shouldSync),
+                    this.fetchItems(),
+                    this.fetchBuildings(),
+                    this.fetchOverlays(),
+                ]);
+                results.filter(result => result.status === 'rejected')
+                    .forEach(result => this.reportBootError(result.reason));
 
-            this.story = this.stories.firstWhere('campaignId', this.campaignId);
+                this.story = this.stories.firstWhere('campaignId', this.campaignId);
+            });
+            this.diary.ensureBaseline(this.game);
             this.$bus.$emit('campaigns-changed');
         },
         async fetchAchievements() {
@@ -250,13 +256,18 @@ const vueApp = createApp({
             await this.switchCampaign(this.campaignId);
         },
         async switchCampaign(campaignId, shouldFetch = false) {
+            // Store what's pending under the campaign it happened in, before the id changes.
+            this.diary.flush();
             await flushSync();
             this.campaignId = campaignId;
             store.set('campaignId', this.campaignId);
             await this.loadCampaignData(shouldFetch);
             await this.campaignsChanged();
         },
-        async loadCampaignData(shouldFetch = false) {
+        loadCampaignData(shouldFetch = false) {
+            return this.diary.quietly(() => this.readCampaignData(shouldFetch));
+        },
+        async readCampaignData(shouldFetch) {
             this.campaignId = store.get('campaignId') || 'local';
 
             if (shouldFetch) {
@@ -352,17 +363,41 @@ Object.entries(components)
 // Before Sentry, which wraps the errorHandler set here.
 registerGlobals(vueApp);
 
+// The ?join= token is a credential; strip the query string from anything Sentry records.
+const stripQuery = url => url.replace(/\?[^#]*/, '');
+
 if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
     Sentry.init({
         app: vueApp,
         dsn: import.meta.env.MIX_SENTRY_DSN,
         release: 'gloomhaven-storyline@' + __APP_VERSION__,
         logErrors: false,
+        // Component props (JoinSharedCampaign, ShareIcons) carry the token.
+        attachProps: false,
         // Noise from in-app browsers, extensions and the browser's own service worker updates, not from our code.
         ignoreErrors: ['Java object is gone', 'runtime.sendMessage', 'Failed to update the ServiceWorker'],
         denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//],
+        beforeBreadcrumb: breadcrumb => {
+            if (typeof breadcrumb.message === 'string') {
+                breadcrumb.message = stripQuery(breadcrumb.message);
+            }
+            for (const key of ['from', 'to', 'url']) {
+                if (typeof breadcrumb.data?.[key] === 'string') {
+                    breadcrumb.data[key] = stripQuery(breadcrumb.data[key]);
+                }
+            }
+            return breadcrumb;
+        },
         // Offline requests are expected (offline-first, sync retries); online, a Network Error means the API is unreachable.
-        beforeSend: (event, hint) => navigator.onLine === false && hint.originalException?.message === 'Network Error' ? null : event,
+        beforeSend: (event, hint) => {
+            if (navigator.onLine === false && hint.originalException?.message === 'Network Error') {
+                return null;
+            }
+            if (event.request?.url) {
+                event.request.url = stripQuery(event.request.url);
+            }
+            return event;
+        },
     });
 }
 

@@ -8,6 +8,7 @@ import mpJson from '../games/mp.json'
 import cqJson from '../games/cq.json'
 import {Game} from "../models/Game";
 import store from "store/dist/store.modern";
+import deviceSettings from "./DeviceSettings";
 import {markRaw} from "vue";
 
 const files = {
@@ -67,6 +68,12 @@ export default class GameData {
         return this.includedIn()[game] || game
     }
 
+    // False only for a purchasable game the story doesn't include; free games are always available.
+    isAvailableIn(game, story) {
+        const accessGame = this.accessGame(game)
+        return !(this.purchasable().includes(accessGame) && !story?.games?.includes(accessGame))
+    }
+
     free() {
         return this.games().filter(game => !this.purchasable().includes(this.accessGame(game)))
     }
@@ -76,7 +83,7 @@ export default class GameData {
     }
 
     enabledCrossovers() {
-        const enabled = store.get('gamesEnabled', {})
+        const enabled = deviceSettings.gamesEnabled.get()
         return this.crossover().filter(game => game in enabled ? enabled[game] : this.enabledByDefault(game))
     }
 

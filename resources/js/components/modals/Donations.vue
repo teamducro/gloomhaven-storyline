@@ -9,7 +9,7 @@
 
         <transition name="modal">
             <div v-if="isOpen"
-                 class="bg-white rounded-lg px-4 pt-5 pb-4 overflow-hidden shadow-xl transform transition-all sm:max-w-sm sm:w-full sm:p-6"
+                 class="relative bg-white rounded-lg px-4 pt-5 pb-4 overflow-hidden shadow-xl transform transition-all sm:max-w-sm sm:w-full sm:p-6"
                  role="dialog" aria-modal="true" aria-labelledby="modal-headline">
                 <div>
                     <div class="mx-auto flex items-center justify-center w-full">
@@ -33,7 +33,7 @@
                       <span class="flex flex-col w-full rounded-md shadow-xs">
                           <router-link to="/campaigns">
                               <button type="submit" @click="close"
-                                      class="w-full rounded-md border border-transparent p-2 bg-blue-600 font-medium text-white shadow-xs hover:bg-blue-500 focus:outline-hidden focus:border-blue-700 focus:shadow-outline-blue transition ease-in-out duration-150">
+                                      class="mdc-button mdc-button--raised w-full">
                               {{ $t('Read more') }}
                               </button>
                           </router-link>
@@ -47,7 +47,7 @@
     </div>
 </template>
 <script>
-import store from "store/dist/store.modern";
+import deviceSettings from "../../services/DeviceSettings";
 import Helpers from "../../services/Helpers";
 
 export default {
@@ -80,11 +80,11 @@ export default {
                 return false;
             }
 
-            let count = store.get('donations') || 0;
+            let count = deviceSettings.donationVisits.get();
             if (count > this.timesWithoutDonations) {
                 count = 0;
             }
-            store.set('donations', count + 1);
+            deviceSettings.donationVisits.set(count + 1);
 
             return (count === this.timesWithoutDonations);
         }

@@ -17,17 +17,6 @@
                     App
                 </a>
 
-                <!--
-                <div class="block xs:hidden ml-auto pr-4">
-                    <button id="nav-toggle" class="flex items-center p-1"
-                            :class="{'text-gray-50 hover:text-gray-600': !fixedHeader, 'text-gray-900 hover:text-gray-500': fixedHeader || menuVisible}"
-                            @click="toggleMenu">
-                        <svg class="fill-current h-6 w-6" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><title>Menu</title>
-                            <path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"/>
-                        </svg>
-                    </button>
-                </div>
-                -->
             </div>
 
             <div
@@ -75,11 +64,15 @@ export default {
         }
     },
     mounted() {
-        document.addEventListener('scroll', () => {
-            this.fixedHeader = window.scrollY > 10;
-        });
+        document.addEventListener('scroll', this.onScroll);
+    },
+    unmounted() {
+        document.removeEventListener('scroll', this.onScroll);
     },
     methods: {
+        onScroll() {
+            this.fixedHeader = window.scrollY > 10;
+        },
         toggleMenu() {
             this.menuVisible = !this.menuVisible;
         }

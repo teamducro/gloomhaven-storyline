@@ -15,6 +15,18 @@ jobs:
         with:
           node-version: '22'
 
+      # The template rules parse with vue/compiler-sfc.
+      - name: Cache node_modules
+        id: node-modules-cache
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+
+      - name: Install dependencies
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit --no-fund
+
       - name: Run architecture tests
         run: npm run test:arch
 

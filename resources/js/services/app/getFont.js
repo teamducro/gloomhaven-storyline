@@ -1,15 +1,15 @@
-import store from "store/dist/store.modern";
+import deviceSettings from "../DeviceSettings";
 
 const titleFont = 'Pirata One';
 
 export function readFontSettings() {
-    const settings = store.get('font');
+    const settings = deviceSettings.font.get();
     if (typeof settings === 'object') {
         return settings;
     }
 
     const defaults = {current: 'Nyala', headers: false, storyline: false};
-    store.set('font', defaults);
+    deviceSettings.font.set(defaults);
 
     return defaults;
 }

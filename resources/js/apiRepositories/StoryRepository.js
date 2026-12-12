@@ -15,7 +15,17 @@ export default class StoryRepository extends ApiRepository {
         let promises = [];
 
         storyResponses.each(async (response) => {
-            promises.push(this.updateStoryIfNeeded(response, token));
+            // Before any push, so a rejoin after a reset survives a failed push (the local copy still holds the revoked token).
+            // A read-only link goes after it: the push of newer local edits needs the old, writable access.
+            const afterPush = token && response.read_only === true;
+            if (token && !afterPush) {
+                this.storeAccess(response, token);
+            }
+            promises.push(this.updateStoryIfNeeded(response, token).finally(() => {
+                if (afterPush) {
+                    this.storeAccess(response, token);
+                }
+            }));
         });
 
         await Promise.all(promises);
@@ -78,6 +88,11 @@ export default class StoryRepository extends ApiRepository {
                     return;
                 }
 
+                if (this.isRevoked(e, story)) {
+                    this.notifyRevoked(story);
+                    return;
+                }
+
                 // The API refuses writes from outdated builds; the local progress stays and is sent by the new build.
                 if (e.response?.status === 426) {
                     unsynced.add(story.id);
@@ -98,7 +113,7 @@ export default class StoryRepository extends ApiRepository {
                 let message = 'Failed to save progress, try again later.';
 
                 if (e.response && e.response.status === 403 && e.response.data.message.includes('expired')) {
-                    message = e.response.data.message + ' <a class="link" href="/tracker/#/campaigns">Click here</a>';
+                    message = _.escape(e.response.data.message) + ' <a class="link" href="/tracker/#/campaigns">Click here</a>';
                 }
 
                 window.app.$bus.$emit('toast', message, false);
@@ -125,6 +140,10 @@ export default class StoryRepository extends ApiRepository {
             if (this.isDeleted(e)) {
                 this.removeDeleted(story);
                 return null;
+            }
+            if (this.isRevoked(e, story)) {
+                this.notifyRevoked(story);
+                return story;
             }
             throw e;
         }
@@ -159,6 +178,14 @@ export default class StoryRepository extends ApiRepository {
         this.storeCampaignData(remoteStory);
 
         return remoteStory;
+    }
+
+    // Keeps the local copy's data but takes over the token and mode the server granted.
+    storeAccess(response, token) {
+        store.set('stories', collect(store.get('stories', [])).map(story => story.id === response.id
+            ? {...story, token, read_only: response.read_only ?? story.read_only}
+            : story
+        ).toArray());
     }
 
     // Replaces the local copy with the server's, without pushing a newer local copy first.
@@ -221,6 +248,18 @@ export default class StoryRepository extends ApiRepository {
         retryDelay = Math.min(retryDelay * 2, 60000);
     }
 
+    // The owner reset the link this player joined with.
+    isRevoked(e, story) {
+        return !!story.token && e.response?.status === 401;
+    }
+
+    // Local data stays; nothing is retried, the player needs the new link.
+    notifyRevoked(story) {
+        unsynced.delete(story.id);
+        clearTimeout(retries.get(story.id));
+        window.app.$bus.$emit('toast', window.app.$t('access-revoked'), false);
+    }
+
     isDeleted(e) {
         return e.response?.status === 404 && /^No query results for model \[App\\Models\\Story\]/.test(e.response.data?.message);
     }
@@ -270,6 +309,9 @@ export default class StoryRepository extends ApiRepository {
         }
         if (key.startsWith('campaign-')) {
             return window.app.$t('the Campaign Sheet');
+        }
+        if (key.startsWith('diary-')) {
+            return window.app.$t('diary.the-diary');
         }
         if (key.startsWith('character-')) {
             return window.app.campaignData[key]?.name || window.app.$t('a character');

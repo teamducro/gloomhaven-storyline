@@ -1,7 +1,7 @@
 <template>
     <modal ref="modal" :title="$t('Transfer')">
         <template v-slot:content>
-            <p>Are you sure you want to transfer all campaign data from {{ fromName }} to {{ toName }}?</p>
+            <p>{{ $t('transfer.confirm', {from: fromName, to: toName}) }}</p>
         </template>
         <template v-slot:buttons>
             <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="no">

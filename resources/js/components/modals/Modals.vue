@@ -4,12 +4,13 @@
         <achievement/>
         <share/>
         <ghs-export/>
-        <share-campaign-code/>
+        <share-campaign-link/>
         <reset/>
         <donations/>
         <toast/>
         <confirm-transfer/>
         <building-modal/>
+        <compare-items-modal/>
         <item-modal/>
         <event-card/>
         <default-card-modal/>

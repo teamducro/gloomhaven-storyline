@@ -15,13 +15,8 @@
             <campaign-badge class="pt-4 flex justify-end sm:hidden" :story="story"></campaign-badge>
 
             <div>
-                <label class="w-full mt-4 mdc-text-field mdc-text-field--filled" ref="campaign-name">
-                    <span class="mdc-text-field__ripple"></span>
-                    <input class="mdc-text-field__input" :aria-labelledby="'name-label'+story.id"
-                           v-model="name" type="text" name="name" @keyup="changeName" @input="changeName">
-                    <span class="mdc-floating-label" :id="'name-label'+story.id">Campaign name</span>
-                    <span class="mdc-line-ripple"></span>
-                </label>
+                <text-field class="flex mt-4" :id="'name-label'+story.id" :label="$t('Campaign name')" :auto-disable="false"
+                            v-model:value="name" @update:value="changeName"/>
             </div>
         </template>
     </modal>
@@ -29,14 +24,12 @@
 
 <script>
 import StoryRepository from "../../apiRepositories/StoryRepository";
-import {MDCTextField} from "@material/textfield/component";
 
 export default {
     data() {
         return {
             story: null,
             storyRepository: new StoryRepository,
-            nameField: null,
             name: null,
             errors: null,
         }
@@ -60,8 +53,6 @@ export default {
             this.story = story;
             this.name = this.story.name;
             this.$refs['modal'].open();
-            await this.$nextTick();
-            this.nameField = new MDCTextField(this.$refs['campaign-name']);
         }
     }
 }

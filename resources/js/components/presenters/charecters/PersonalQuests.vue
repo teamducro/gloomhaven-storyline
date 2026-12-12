@@ -23,7 +23,7 @@
 
             <button @click="random" :disabled="appData.read_only" class="mdc-button origin-left transform scale-90 mdc-button--raised">
                 <span class="mdc-button__ripple"></span>
-                <i class="material-icons mdc-button__icon">launch</i>
+                <i class="material-icons mdc-button__icon">casino</i>
                 <span class="mdc-button__label">{{ $t('Draw') }}</span>
             </button>
         </div>
@@ -32,7 +32,7 @@
             <div class="flex flex-col">
                 <h3 class="mt-2">{{ quest.number }} {{ $t(quest.name) }}</h3>
 
-                <div v-for="(part, partIndex) in quest.progress">
+                <div v-for="(part, partIndex) in quest.progress" :key="partIndex">
                     <add-links-and-icons class="mt-2 children-inline"
                                          :text="$t(quest.translatedProgress+'.'+partIndex)"/>
                     <div v-if="part.type === 'checkbox'">

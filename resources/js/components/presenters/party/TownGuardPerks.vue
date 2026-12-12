@@ -2,7 +2,7 @@
     <div>
         <h2 class="mb-2 md:ml-2">{{ $t('Town Guard Perks') }}</h2>
         <div class="flex flex-wrap max-w-xs">
-            <template v-for="groupIndex in [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42]">
+            <template v-for="groupIndex in [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42]" :key="groupIndex">
                 <div class="flex items-center">
                     <checkbox v-for="index in [1, 2, 3]" :key="'check'+(groupIndex+index)" group="checks"
                               :style="index < 3 ? 'transform: scale(0.7)' : ''"
@@ -13,9 +13,9 @@
             </template>
         </div>
         <table class="my-4">
-            <tr v-for="(perkDescription, perkIndex) in sheet.perkDescriptions">
+            <tr v-for="(perkDescription, perkIndex) in sheet.perkDescriptions" :key="perkIndex">
                 <td :key="'perk-'+perkIndex" class="">
-                    <template v-for="(perk, index) in perks[perkIndex]">
+                    <template v-for="(perk, index) in perks[perkIndex]" :key="index">
                         <div v-if="index < perkDescription.count"
                              class="flex items-center mr-2">
                             <checkbox

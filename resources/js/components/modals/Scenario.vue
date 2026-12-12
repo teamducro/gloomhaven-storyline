@@ -30,7 +30,7 @@
                     <div class="flex relative p-0">
                         <div class="corner-bottom-left"></div>
                         <div class="corner-bottom-right"></div>
-                        <span v-for="index in 3" class="rounded-full border block h-1.5 w-1.5 m-1"
+                        <span v-for="index in 3" :key="index" class="rounded-full border block h-1.5 w-1.5 m-1"
                               :class="{
                             'bg-white border-transparent': index <= scenario.complexity,
                             'border-white2-25': index > scenario.complexity
@@ -167,8 +167,8 @@
                             </ul>
                         </div>
 
-                        <template id="achievements" v-for="(x, is_global) in achievements">
-                            <template v-for="(y, is_awarded) in x">
+                        <template id="achievements" v-for="(x, is_global) in achievements" :key="is_global">
+                            <template v-for="(y, is_awarded) in x" :key="is_awarded">
                                 <div class="my-2 flex flex-col items-start"
                                      v-if="!y.isEmpty()">
                                     <h2 class="text-white">
@@ -176,7 +176,7 @@
                                         {{ scenario.game === 'fh' ? '' : (is_global ? $t('Global') : $t('Party')) }}
                                         {{ $t('Achievement', y.count()) }}
                                     </h2>
-                                    <div v-for="achievement in y"
+                                    <div v-for="achievement in y" :key="achievement.id"
                                          class="flex items-center">
                                         <button type="button"
                                                 class="mdc-button normal-case -ml-2"
@@ -195,7 +195,7 @@
                         <rewards :scenario="scenario"></rewards>
 
                         <div class="mb-3 flex flex-col items-start">
-                            <template v-for="(quest, index) in quests">
+                            <template v-for="(quest, index) in quests" :key="index">
                                 <button class="mdc-button normal-case -ml-2"
                                         @click="toggleQuest(index)">
                                     <span class="mdc-button__ripple"></span>
@@ -238,7 +238,7 @@
                                 <ul v-if="monstersVisible" class="flex flex-wrap gap-x-4 gap-y-2">
                                     <li v-for="monster in scenario.monsters" :key="monster">
                                         <button v-if="hasMonsterImage(monster)" type="button"
-                                                class="flex items-center gap-2 text-left hover:underline"
+                                                class="mdc-button mdc-button--white normal-case flex items-center gap-2 text-left"
                                                 @click="openMonster(monster)">
                                             <monster-icon :game="scenario.game" :monster="monster"/>
                                             {{ $t('monsters.' + monster) }}
@@ -265,24 +265,9 @@
                                 </i>
                             </button>
 
-                            <transition-expand
-                                 :duration="{ enter: 500, leave: 800 }"
-                                @after-enter="notesEntered"
-                                @leave="notesLeft">
-                                <div v-if="notesIsOpen" ref="notes"
-                                     class="mdc-text-field mdc-text-field--outlined mdc-text-field--textarea w-full">
-                                    <span class="mdc-text-field__resizer">
-                                        <textarea id="notes" @change="noteChanged" v-model="scenario.notes" :disabled="appData.read_only"
-                                                  class="mdc-text-field__input" rows="4" cols="40"></textarea>
-                                    </span>
-                                    <div class="mdc-notched-outline">
-                                        <div class="mdc-notched-outline__leading"></div>
-                                        <div class="mdc-notched-outline__notch">
-                                            <label for="notes" class="mdc-floating-label">{{ $t('Notes') }}</label>
-                                        </div>
-                                        <div class="mdc-notched-outline__trailing"></div>
-                                    </div>
-                                </div>
+                            <transition-expand :duration="{ enter: 500, leave: 800 }">
+                                <notes v-if="notesIsOpen" id="notes" :label="$t('Notes')" :is-local-campaign="false"
+                                       v-model:value="scenario.notes" @change="noteChanged"/>
                             </transition-expand>
                         </div>
 
@@ -294,7 +279,7 @@
                                     <i class="material-icons mdc-button__icon">menu_book</i>
                                     <span class="mdc-button__label">{{ $t('Pages') }}</span>
                                 </button>
-                                <a v-if="virtualBoardUrl && !scenario.solo && integrations['virtual-board'] !== false" :href="virtualBoardUrl" target="_blank">
+                                <a v-if="virtualBoardUrl && !scenario.solo && integrations['virtual-board'] !== false" :href="virtualBoardUrl" target="_blank" rel="noopener">
                                     <button class="mdc-button mdc-button--raised">
                                         <span class="mdc-button__ripple"></span>
                                         <i class="material-icons mdc-button__icon transform rotate-180">style</i>
@@ -354,7 +339,6 @@
 import ScenarioRepository from "../../repositories/ScenarioRepository";
 import AchievementRepository from "../../repositories/AchievementRepository";
 import ChoiceService from "../../services/ChoiceService";
-import {MDCTextField} from "@material/textfield/component";
 import {ScenarioState} from "../../models/ScenarioState";
 import PreloadImage from "../../services/PreloadImage";
 import MonsterImages from "../../services/MonsterImages";
@@ -363,7 +347,7 @@ import Cards from "../presenters/cards/Cards";
 import StorySyncer from "../../services/StorySyncer";
 
 import md5 from 'js-md5';
-import store from "store/dist/store.modern";
+import deviceSettings from "../../services/DeviceSettings";
 
 export default {
     inject: ['appData'],
@@ -378,7 +362,6 @@ export default {
             rollback: null,
             virtualBoardUrl: null,
             integrations: {},
-            notes: null,
             showNotes: false,
             notesIsOpen: false,
             scenarioRepository: new ScenarioRepository(),
@@ -459,15 +442,6 @@ export default {
                 this.$bus.$emit('scenarios-updated');
             }
         },
-        notesEntered() {
-            if (!this.notes && this.$refs['notes']) {
-                this.notes = new MDCTextField(this.$refs['notes']);
-            }
-        },
-        notesLeft() {
-            this.notes?.destroy();
-            this.notes = null;
-        },
         noteChanged() {
             this.scenario.store();
             this.storySyncer.store();
@@ -540,11 +514,10 @@ export default {
 
             this.scenario = scenario;
             this.setVirtualBoardUrl();
-            this.integrations = store.get('integrations', {});
+            this.integrations = deviceSettings.integrations.get();
             this.treasuresVisible = this.scenario.lootedAllTreasures;
             this.monstersVisible = false;
             this.rollback = null;
-            this.notesEntered();
 
             let questCount = this.questCount + this.scenario.cards.count();
             this.questExpand = new Array(questCount);
@@ -569,7 +542,6 @@ export default {
             this.showNotes = app.campaignId !== 'local';
         },
         close() {
-            this.notesLeft();
             this.$refs['modal'].close();
         },
         unsetScenario() {

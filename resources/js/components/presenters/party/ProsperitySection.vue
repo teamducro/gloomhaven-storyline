@@ -2,14 +2,14 @@
     <div class="w-full mt-8">
         <div class="mb-2 flex items-center">
             <slot name="title">
-                <h2>{{ $t(sheet.game == 'fh' ? 'Frosthaven Prosperity' : 'Gloomhaven Prosperity') }}</h2>
+                <h2>{{ $t(sheet.game === 'fh' ? 'Frosthaven Prosperity' : 'Gloomhaven Prosperity') }}</h2>
             </slot>
             <rollback :loading="loading" ref="rollback"
                       v-model:value="sheet.prosperityIndex"/>
         </div>
         <div class="flex flex-wrap">
             <div class="flex flex-col items-center justify-end"
-                 v-for="p in max">
+                 v-for="p in max" :key="p">
                 <span class="font-title -mb-1" v-if="breaks.get(p)">{{ breaks.get(p) }}</span>
                 <checkbox :style="!breaks.get(p) ? 'transform: scale(0.7)' : ''"
                           class="-m-1" :id="'p-'+p" group="prosperity"

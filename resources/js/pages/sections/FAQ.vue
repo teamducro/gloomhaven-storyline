@@ -20,7 +20,7 @@
 
             <div class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
                 <dl class="space-y-10 md:space-y-0 md:grid md:grid-cols-2 md:grid-rows-2 md:gap-x-8 md:gap-y-8">
-                    <div v-for="item in faq">
+                    <div v-for="(item, index) in faq" :key="index">
                         <dt class="text-lg leading-6 font-medium text-gray-800" v-html="item.q"/>
                         <dd class="mt-2 text-base text-gray-500" v-html="item.a"/>
                     </div>

@@ -3,7 +3,7 @@
         <template v-slot:content>
             <p>{{ $t('reset.text') }}</p>
             <p v-if="loggedIn && current">
-                All data will be lost for all users that do have access to: "{{ current.name }}".
+                {{ $t('reset.shared', {name: current.name}) }}
             </p>
         </template>
         <template v-slot:buttons>
@@ -44,7 +44,7 @@ export default {
         },
         async reset() {
             const campaignId = this.current ? this.current.campaignId : 'local';
-            this.resetService.reset(campaignId);
+            await this.resetService.reset(campaignId);
             await this.$nextTick();
             this.$bus.$emit('campaigns-changed');
         }

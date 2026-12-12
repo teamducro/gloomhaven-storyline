@@ -139,7 +139,7 @@ export default {
             return story.campaignId === this.campaignId;
         },
         share(story) {
-            this.$bus.$emit('open-share-campaign-code-modal', story);
+            this.$bus.$emit('open-share-campaign-link-modal', story);
         },
         unlink(story) {
             this.apiStoryRepository.remove(story);

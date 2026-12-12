@@ -20,7 +20,7 @@
 
                     <li role="separator" class="mdc-deprecated-list-divider my-2!"></li>
 
-                    <li v-for="state in states"
+                    <li v-for="state in states" :key="state"
                         class="mdc-deprecated-list-item cursor-pointer"
                         :class="{'mdc-deprecated-list-item--activated': stateFilter === state}"
                         @click="setStateFilter(state)">
@@ -43,7 +43,7 @@
                     <li v-if="regions.length" role="separator" class="mdc-deprecated-list-divider my-2!"></li>
 
                     <template v-if="scenarios && regions.length">
-                        <li v-for="region in regions"
+                        <li v-for="region in regions" :key="region.id"
                             class="mdc-deprecated-list-item cursor-pointer"
                             :class="{'mdc-deprecated-list-item--activated': regionFilter.includes(region.id)}"
                             @click="toggleRegionFilter(region.id)">
@@ -75,7 +75,7 @@
                             </autocomplete>
                         </li>
 
-                        <li v-for="monster in monsterFilter"
+                        <li v-for="monster in monsterFilter" :key="monster"
                             class="mdc-deprecated-list-item mdc-deprecated-list-item--activated cursor-pointer"
                             @click="removeMonsterFilter(monster)">
                             <span class="mdc-deprecated-list-item__ripple"></span>

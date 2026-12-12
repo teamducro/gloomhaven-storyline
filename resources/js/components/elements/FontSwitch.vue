@@ -1,30 +1,7 @@
 <template>
     <div>
-        <div ref="font-switch" class="font-switch mdc-select mdc-select--filled w-full mb-4">
-            <div class="mdc-select__anchor w-full" role="button" aria-haspopup="listbox" aria-expanded="false">
-                <span class="mdc-select__ripple"></span>
-                <span class="mdc-select__selected-text-container">
-                    <span class="mdc-select__selected-text">
-                        {{ fonts[settings.current] }}
-                    </span>
-                </span>
-                <select-dropdown-icon></select-dropdown-icon>
-                <span class="mdc-floating-label mdc-floating-label--float-above">{{ $t('Font') }}</span>
-                <div class="mdc-line-ripple"></div>
-            </div>
-
-            <div class="mdc-select__menu mdc-menu mdc-menu-surface demo-width-class" style="min-width: 240px">
-                <ul class="mdc-deprecated-list" role="listbox">
-                    <li role="option" v-for="(name, font) in fonts"
-                        :key="font" :data-value="font"
-                        class="mdc-deprecated-list-item cursor-pointer"
-                        :style="{'font-family': font}"
-                        :aria-selected="font === settings.current"
-                        :class="{'mdc-deprecated-list-item--selected': font === settings.current}"><span class="mdc-deprecated-list-item__ripple"></span><span class="mdc-deprecated-list-item__text">{{ name }}</span>
-                    </li>
-                </ul>
-            </div>
-        </div>
+        <material-select class="font-switch mb-4" :label="$t('Font')" :options="options"
+                         :model-value="settings.current" @update:model-value="selectFont"/>
         <checkbox-with-label id="font-apply-headers"
                              :label="$t('Apply font to headers')"
                              v-model:checked="settings.headers"
@@ -40,8 +17,7 @@
 
 <script>
 
-import store from "store/dist/store.modern";
-import {MDCSelect} from "@material/select/component";
+import deviceSettings from "../../services/DeviceSettings";
 import {applyFont, readFontSettings} from "../../services/app/getFont";
 
 export default {
@@ -65,28 +41,27 @@ export default {
     beforeMount() {
         this.init();
     },
-    mounted() {
-        this.select = new MDCSelect(this.$refs['font-switch']);
-        this.select.listen('MDCSelect:change', this.changeFont);
-    },
-    unmounted() {
-        this.select?.destroy()
+    computed: {
+        options() {
+            return Object.entries(this.fonts).map(([value, label]) => ({value, label, style: {'font-family': value}}));
+        },
     },
     methods: {
         open() {
             document.querySelector('.font-switch .mdc-select__anchor').click();
         },
-        changeFont() {
-            const font = this.select.value;
-
+        selectFont(font) {
             // Ignore invalid fonts
             if (!this.validateFont(font)) {
                 return;
             }
 
-            // Apply font and store it in local storage
             this.settings.current = font;
-            store.set('font', this.settings);
+            this.changeFont();
+        },
+        changeFont() {
+            // Apply font and store it in local storage
+            deviceSettings.font.set(this.settings);
             this.rerender();
         },
         init() {

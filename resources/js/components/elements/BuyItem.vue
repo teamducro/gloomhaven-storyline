@@ -1,7 +1,8 @@
 <template>
     <div>
         <p class="py-4">
-            {{ $t('Availability') }}: {{ availability }} / {{ item.count }}
+            <template v-if="ignoreItemStock">{{ $t('Owned') }}: {{ ownedCount }} / {{ item.count }}</template>
+            <template v-else>{{ $t('Availability') }}: {{ availability }} / {{ item.count }}</template>
             <template v-if="removedCount">
                 <br>{{ $t('Removed from game') }}: {{ removedCount }}
                 <button type="button" class="restore-item mdc-button ml-1 min-w-0! h-7! px-1! text-sm!" :disabled="appData.read_only" @click="restore">
@@ -14,7 +15,7 @@
             <div class="relative pb-2 mb-4 border-b border-white2-25">
                 <select id="character-select" name="character-select" v-model="selected"
                         class="block w-full bg-transparent absolute opacity-0 text-md -ml-1">
-                    <option v-for="character in characters.items" :selected="selected === character.uuid"
+                    <option v-for="character in characters.items" :key="character.uuid" :selected="selected === character.uuid"
                             :value="character.uuid">
                         {{ character.name }}
                     </option>
@@ -29,13 +30,13 @@
 
             <div class="flex flex-wrap gap-2">
                 <button v-if="!owns && this.item.cost" class="mdc-button mdc-button--raised"
-                        :disabled="appData.read_only || !hasEnoughGold || !availability" @click="buy">
+                        :disabled="appData.read_only || !hasEnoughGold || isOutOfStock" @click="buy">
                     <span class="mdc-button__ripple"></span>
                     <add-links-and-icons class="mr-2" :text="'{COINS}'"/>
                     <span class="mdc-button__label">{{ isNaN(cost) ? $t('Craft') : $t('Buy') }}</span>
                 </button>
                 <button v-if="!owns" class="mdc-button mdc-button--raised"
-                        :disabled="appData.read_only || !availability" @click="add">
+                        :disabled="appData.read_only || isOutOfStock" @click="add">
                     <span class="mdc-button__ripple"></span>
                     <i class="material-icons mdc-button__icon">add</i>
                     <span class="mdc-button__label">{{ $t('Add') }}</span>
@@ -59,13 +60,22 @@
                     <span class="mdc-button__label">{{ $t('Sacrifice') }}</span>
                 </button>
             </div>
+
+            <!-- Games are made for up to 4 characters, so the item stock runs out for larger parties. -->
+            <div v-if="!owns && isOutOfStock && characters.count() > 4 && !appData.read_only" class="sold-out-hint mt-4 text-sm">
+                <p>{{ $t('item-sold-out-large-party') }}</p>
+                <button type="button" class="ignore-item-stock mt-2 mdc-button origin-left transform scale-90 mdc-button--raised" @click="ignoreStock">
+                    <span class="mdc-button__ripple"></span>
+                    <span class="mdc-button__label">{{ $t('Ignore item stock') }}</span>
+                </button>
+            </div>
         </div>
     </div>
 </template>
 
 <script>
 import Item from "../../models/Item";
-import store from "store/dist/store.modern";
+import deviceSettings from "../../services/DeviceSettings";
 import StorySyncer from "../../services/StorySyncer";
 import SheetCalculations from "../../services/SheetCalculations";
 import SheetRepository from "../../repositories/SheetRepository";
@@ -87,6 +97,7 @@ export default {
             characters: collect({}),
             costModifier: 0,
             removedItems: {},
+            ignoreItemStock: false,
             sheetRepository: new SheetRepository(),
             storySyncer: new StorySyncer,
         }
@@ -104,10 +115,13 @@ export default {
             return null;
         },
         availability() {
-            return this.item.count - this.characters
-                .filter((character) => {
-                    return character.items[this.item.id] === true;
-                }).count() - this.removedCount
+            return this.item.count - this.ownedCount - this.removedCount
+        },
+        ownedCount() {
+            return this.characters.filter(character => character.items[this.item.id] === true).count();
+        },
+        isOutOfStock() {
+            return !this.ignoreItemStock && this.availability <= 0;
         },
         removedCount() {
             return this.removedItems[this.item.id] || 0;
@@ -123,7 +137,7 @@ export default {
             // Check resources to craft the item.
             if (isNaN(this.item.cost)) {
                 return Object.entries(this.item.cost).every(([k, v]) => {
-                    if (k == 'item') {
+                    if (k === 'item') {
                         return v.every(i => this.character.items[this.appData.game + '-' + i]);
                     } else {
                         return this.character.resources[k] >= v;
@@ -142,7 +156,7 @@ export default {
                 return 0;
             }
             if (isNaN(this.item.cost)) {
-                return Object.entries(this.item.cost).reduce((sum, [k, v]) => sum + (k == 'item' ? v.length : v), 0) * 2;
+                return Object.entries(this.item.cost).reduce((sum, [k, v]) => sum + (k === 'item' ? v.length : v), 0) * 2;
             }
             return Math.floor(this.item.cost / 2);
         }
@@ -156,7 +170,7 @@ export default {
                 // Remove resources to craft it
                 else if (isNaN(this.item.cost)) {
                     for (let [k, v] of Object.entries(this.item.cost)) {
-                        if (k == 'item') {
+                        if (k === 'item') {
                             for (let itemId of v) {
                                 this.character.items[this.appData.game + '-' + itemId] = false;
                             }
@@ -178,7 +192,7 @@ export default {
             this.remove();
         },
         add() {
-            if (this.availability) {
+            if (!this.isOutOfStock) {
                 this.character.items[this.item.id] = true;
                 this.store();
             }
@@ -191,6 +205,15 @@ export default {
         removeFromGame() {
             this.updateRemovedItems(1);
             this.remove();
+        },
+        ignoreStock() {
+            const sheet = this.sheetRepository.make(this.appData.game);
+            sheet.ignoreItemStock = true;
+            sheet.store();
+            this.storySyncer.store();
+            this.getCharacters();
+            this.$emit('change');
+            this.$bus.$emit('campaigns-changed');
         },
         restore() {
             this.updateRemovedItems(-1);
@@ -229,6 +252,7 @@ export default {
             const sheet = this.sheetRepository.make(this.appData.game);
             this.characters = collect(sheet.characters);
             this.removedItems = {...sheet.removedItems};
+            this.ignoreItemStock = sheet.ignoreItemStock;
             this.costModifier = this.calculateCostModifier(sheet.reputation, sheet.game);
         },
         store() {
@@ -241,7 +265,7 @@ export default {
             this.$bus.$emit('campaigns-changed');
         },
         readSelected() {
-            return store.get('selectedCharacter');
+            return deviceSettings.selectedCharacter.get();
         },
     }
 }

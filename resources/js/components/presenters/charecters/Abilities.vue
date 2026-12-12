@@ -47,8 +47,8 @@
                     </template>
 
                     <ul class="mdc-deprecated-list overflow-y-auto" aria-hidden="true" aria-orientation="vertical" tabindex="-1">
-                        <template v-for="sort in sortByTypes">
-                            <template v-for="direction in [true, false]">
+                        <template v-for="sort in sortByTypes" :key="sort">
+                            <template v-for="direction in [true, false]" :key="direction">
                                 <li class="mdc-deprecated-list-item cursor-pointer"
                                     :class="{'mdc-deprecated-list-item--activated': prefs.sortBy === sort && prefs.asc === direction}"
                                     @click="applySort(sort, direction)">
@@ -148,7 +148,7 @@
 import Character from "../../../models/Character";
 import AbilityRepository from "../../../repositories/AbilityRepository";
 import StorySyncer from "../../../services/StorySyncer";
-import store from "store/dist/store.modern";
+import deviceSettings from "../../../services/DeviceSettings";
 import Flip from "../../../mixins/Flip";
 
 export default {
@@ -241,10 +241,10 @@ export default {
     },
     methods: {
         readPrefs() {
-            return store.get('ability-prefs');
+            return deviceSettings.abilityPrefs.get();
         },
         storePrefs() {
-            store.set('ability-prefs', this.prefs);
+            deviceSettings.abilityPrefs.set(this.prefs);
         },
         async selected(code, checked) {
             if (checked) {

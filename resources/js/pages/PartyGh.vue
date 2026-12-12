@@ -29,7 +29,7 @@
             <div class="w-full mt-8">
                 <h2>{{ $t('Prosperity Items') }}</h2>
                 <ul class="flex flex-row flex-wrap -mx-2">
-                    <li v-for="(items, index) in prosperityItems" class="flex items-center">
+                    <li v-for="(items, index) in prosperityItems" :key="index" class="flex items-center">
                         <checkbox group="items"
                                   :disabled="true"
                                   :checked="prosperity > index"
@@ -61,7 +61,7 @@
                         <button @click="draw(checkedItems, 'C')" :disabled="appData.read_only || !checkedItems.length"
                                 class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
                             <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">launch</i>
+                            <i class="material-icons mdc-button__icon">casino</i>
                             <span class="mdc-button__label">{{ $t('Draw') }}</span>
                         </button>
                     </template>
@@ -79,7 +79,7 @@
                         <button @click="draw(checkedItems, 'R')" :disabled="appData.read_only || !checkedItems.length"
                                 class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
                             <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">launch</i>
+                            <i class="material-icons mdc-button__icon">casino</i>
                             <span class="mdc-button__label">{{ $t('Draw') }}</span>
                         </button>
                     </template>
@@ -98,7 +98,7 @@
                         <button @click="draw(checkedItems, 'RIFT')" :disabled="appData.read_only || !checkedItems.length"
                                 class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
                             <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">launch</i>
+                            <i class="material-icons mdc-button__icon">casino</i>
                             <span class="mdc-button__label">{{ $t('Draw') }}</span>
                         </button>
                     </template>

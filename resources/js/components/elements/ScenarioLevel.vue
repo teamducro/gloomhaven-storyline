@@ -4,7 +4,7 @@
             <p>{{ $t('Recommended scenario level') }}: <span class="font-title">{{ recommendedLevel }}</span></p>
             <div class="flex flex-wrap">
                 <div class="flex flex-col items-center justify-end"
-                     v-for="level in levels">
+                     v-for="level in levels" :key="level">
                     <label :for="'l-'+level" class="font-title -mb-1">{{ level }}</label>
                     <radio class="-m-1" :id="'l-'+level" group="level"
                            :key="'l-'+level+'-'+String(isChecked(level))"
@@ -18,7 +18,7 @@
         <table class="border-separate border-spacing-2 sm:ml-8 sm:-mt-2">
             <tbody>
                 <tr><td>{{ $t('Difficulty') }}</td><td>{{ difficulty }}</td></tr>
-                <tr v-for="row in calculateDifficultyTable(level, appData.game)">
+                <tr v-for="(row, index) in calculateDifficultyTable(level, appData.game)" :key="index">
                     <td>{{ row.label }}</td>
                     <td>{{ row.value }}</td>
                 </tr>
@@ -91,7 +91,7 @@ export default {
             this.$emit('change', toSave);
         },
         isChecked(level) {
-            return this.level == level;
+            return this.level === level;
         }
     }
 }

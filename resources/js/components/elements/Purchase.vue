@@ -48,7 +48,7 @@
                                       @change="(id, isChecked) => {changedGames(game, isChecked)}"></checkbox>
                         </td>
                         <td class="pr-2"><label :for="idPrefix+game">{{ $t(game) }}</label></td>
-                        <td><span class="font-title text-md text-white2-87">€4,99</span> / year</td>
+                        <td><span class="font-title text-md text-white2-87">€4,99</span> {{ $t('purchase.per_year') }}</td>
                     </tr>
                 </table>
 
@@ -205,7 +205,7 @@ export default {
 
             const response = await this.checkout.checkout(this.effectiveStoryId, this.games)
                 .catch(e => {
-                    this.error(e.response?.data?.message || e.message);
+                    this.error(_.escape(e.response?.data?.message || e.message));
                 });
 
             if (response) {
