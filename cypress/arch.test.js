@@ -67,6 +67,34 @@ const storage = {
     },
 };
 
+// The imports that are part of a cycle today, importer → imported. The list may only shrink.
+const cycles = {
+    'models/Building': ['repositories/ScenarioRepository'],
+    'models/CampaignSheet': ['models/Character', 'repositories/BuildingRepository', 'repositories/CharacterRepository'],
+    'models/Character': ['repositories/PersonalQuestRepository'],
+    'models/Scenario': ['repositories/ScenarioRepository'],
+    'models/Sheet': ['models/Character', 'repositories/AchievementRepository', 'repositories/CharacterRepository'],
+    'repositories/AchievementRepository': ['repositories/ScenarioRepository', 'repositories/SheetRepository',
+        'services/ScenarioCompletedService'],
+    'repositories/BuildingRepository': ['models/Building'],
+    'repositories/CharacterRepository': ['models/Character', 'repositories/SheetRepository', 'validators/PersonalQuestValidator'],
+    'repositories/OverlayRepository': ['validators/ScenarioValidator'],
+    'repositories/PersonalQuestRepository': ['repositories/BuildingRepository'],
+    'repositories/ScenarioRepository': ['models/Scenario', 'repositories/AchievementRepository', 'repositories/OverlayRepository',
+        'repositories/SheetRepository', 'services/ScenarioCompletedService', 'validators/ScenarioValidator'],
+    'repositories/SheetRepository': ['models/CampaignSheet', 'models/Sheet'],
+    'services/ChoiceService': ['repositories/AchievementRepository', 'repositories/ScenarioRepository'],
+    'services/QuestValidator': ['repositories/ScenarioRepository'],
+    'services/ScenarioCompletedService': ['repositories/AchievementRepository', 'repositories/ScenarioRepository'],
+    'services/StorySyncer': ['models/Building', 'models/CampaignSheet', 'models/Character', 'models/Scenario', 'models/Sheet'],
+    'validators/AchievementValidator': ['repositories/AchievementRepository', 'repositories/ScenarioRepository'],
+    'validators/PersonalQuestValidator': ['repositories/BuildingRepository', 'repositories/CharacterRepository',
+        'repositories/ScenarioRepository', 'validators/ScenarioValidator'],
+    'validators/ScenarioValidator': ['repositories/AchievementRepository', 'repositories/BuildingRepository',
+        'repositories/OverlayRepository', 'repositories/ScenarioRepository', 'repositories/SheetRepository',
+        'services/ChoiceService', 'services/QuestValidator', 'services/StorySyncer', 'validators/AchievementValidator'],
+};
+
 test('every game file has the same top-level keys', () => {
     Object.entries(games).forEach(([game, data]) => {
         assert.deepEqual(Object.keys(data), Object.keys(games.gh), `${game} keys`);
@@ -347,6 +375,24 @@ test('every module is imported', () => {
     const modules = sources.filter(file => file.endsWith('.js') && file.includes('/') && !/^(pages|components)\//.test(file));
 
     assert.deepEqual(modules.filter(file => !imported.has(file)), [], 'no file imports it by a relative path: delete it, or import it where it is needed');
+});
+
+test('no new import cycles', () => {
+    const imports = file => [...read(file).matchAll(/(?:from|^\s*import)\s+['"](\.[^'"]+)['"]/gm)]
+        .map(match => path.join(path.dirname(file), match[1]))
+        .map(target => ['', '.js', '.vue'].map(extension => target + extension).find(candidate => sources.includes(candidate)))
+        .filter(Boolean);
+    const graph = Object.fromEntries(sources.map(file => [file, imports(file)]));
+    const reaches = (from, to, seen = new Set()) => from === to
+        || (!seen.has(from) && !!seen.add(from) && graph[from].some(next => reaches(next, to, seen)));
+    const name = file => file.replace(/\.js$/, '');
+    const current = {};
+    sources.forEach(file => graph[file].filter(target => reaches(target, file))
+        .forEach(target => (current[name(file)] ??= []).push(name(target))));
+    Object.values(current).forEach(targets => targets.sort());
+
+    assert.deepEqual(current, cycles, 'a new import closes a cycle: move the shared logic to the lower layer, or pass the dependency in. '
+        + 'An import that left the cycle: remove it from `cycles` in this test');
 });
 
 test('no empty catch', () => {
