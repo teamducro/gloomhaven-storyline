@@ -1,4 +1,4 @@
-// Architecture rules, checked on the source and the game data without a build: `npm run test:arch`.
+// Architecture rules, checked on the source and the game data without a build (the template rules need node_modules): `npm run test:arch`.
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
