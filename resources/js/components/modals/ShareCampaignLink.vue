@@ -75,6 +75,9 @@ import QRCode from 'qrcode';
 import StoryLinkRepository from "../../apiRepositories/StoryLinkRepository";
 import Confirm from "../../mixins/Confirm";
 
+// The API returns a token only when it is created, so reopening the modal shows it until the page reloads.
+const knownTokens = {};
+
 export default {
     mixins: [Confirm],
     data() {
@@ -187,6 +190,13 @@ export default {
             }
         },
         async setLinks(links) {
+            for (const link of links) {
+                if (link.token) {
+                    knownTokens[link.id] = link.token;
+                } else {
+                    link.token = knownTokens[link.id] ?? null;
+                }
+            }
             this.links = links;
 
             for (const link of links.filter(link => link.token)) {

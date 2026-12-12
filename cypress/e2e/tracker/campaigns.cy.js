@@ -678,6 +678,24 @@ describe('Campaigns', () => {
                 cy.get('.mdc-dialog--open .share-link[data-read-only=false] .share-link-replace').should('exist');
             });
 
+            it('It still shows a created link after closing and reopening the modal', () => {
+                // Given the owner saw the newly created edit link
+                openShareModal([editLink]);
+                cy.get('.mdc-dialog--open .share-link-url').should('have.text', editUrl());
+
+                // When the owner closes and reopens the modal, and the server no longer returns the token
+                cy.intercept('GET', '**/stories/7/links', {body: {data: [{...editLink, token: null}]}}).as('linksAgain');
+                cy.get('.mdc-dialog--open').type('{esc}');
+                cy.get('.mdc-dialog--open').should('not.exist');
+                cy.contains('li', 'Doomed').contains('Share').click();
+                cy.wait('@linksAgain');
+
+                // Then the link and its QR code are still shown
+                cy.get('.mdc-dialog--open .share-link-url').should('have.text', editUrl());
+                cy.get('.mdc-dialog--open .qr-code').should('exist');
+                cy.get('.mdc-dialog--open .share-link-existing').should('not.exist');
+            });
+
             it('It resets an existing link that can no longer be shown, signing everyone out', () => {
                 // Given the share modal for an edit link created earlier
                 cy.intercept('POST', '**/stories/7/links/1/reset', req => {
