@@ -15,7 +15,7 @@
             <campaign-badge class="pt-4 flex justify-end sm:hidden" :story="story"></campaign-badge>
 
             <div>
-                <text-field class="flex mt-4" :id="'name-label'+story.id" label="Campaign name" :auto-disable="false"
+                <text-field class="flex mt-4" :id="'name-label'+story.id" :label="$t('Campaign name')" :auto-disable="false"
                             v-model:value="name" @update:value="changeName"/>
             </div>
         </template>

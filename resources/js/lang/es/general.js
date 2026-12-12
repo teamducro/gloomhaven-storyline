@@ -156,7 +156,8 @@ export default {
         "text": "¿Estás seguro de que deseas eliminar este personaje de forma permanente?"
     },
     "reset": {
-        "text": "¿Estás seguro de que quieres borrar todos los datos de los escenarios?"
+        "text": "¿Estás seguro de que quieres borrar todos los datos de los escenarios?",
+        "shared": "All data will be lost for all users that do have access to: \"{name}\"."
     },
     "purchase": {
         "new_text": "Vas a comprar una nueva licencia de campaña compartida, selecciona uno o más juegos.",
@@ -175,7 +176,8 @@ export default {
             "general": "¿Listo para una nueva aventura? Añádelo a tu licencia de campaña compartida actual."
         },
         "local": "O usa la versión local gratuita.",
-        "Go to local": "Ir a la versión local"
+        "Go to local": "Ir a la versión local",
+        "per_year": "/ year"
     },
     "share": "compartir",
     "share-modal": {
@@ -326,6 +328,10 @@ export default {
     "Selected Campaign": "Campaña seleccionada",
     "Selected Game": "Juego seleccionado",
     "Pro": "Pro",
+    "Campaign name": "Campaign name",
+    "Email": "Email",
+    "Tabs": "Tabs",
+    "Party sheet is in working progress.": "Party sheet is in working progress.",
     "Storyline": "Historia",
     "Map": "Mapa",
     "Scenario list": "Lista de escenarios",
@@ -349,7 +355,8 @@ export default {
         "warning": {
             "text": "Los datos de la campaña solo se pueden transferir si has comprado una campaña compartida.",
             "read-only": "La transferencia de datos de campaña no está disponible en modo de solo lectura."
-        }
+        },
+        "confirm": "Are you sure you want to transfer all campaign data from {from} to {to}?"
     },
     "integrations": {
         "title": "Integraciones",

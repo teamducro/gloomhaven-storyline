@@ -3,6 +3,7 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const {parse} = require('vue/compiler-sfc');
 
 const root = path.join(__dirname, '../resources/js');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -423,6 +424,38 @@ test('v-html stays where its content is trusted', () => {
     assert.deepEqual(vue.filter(file => !allowed.includes(file) && /\bv-html\b/.test(read(file))), [],
         'render it with {{ }} or a component such as <add-links-and-icons>; if it must be HTML, '
         + 'escape everything interpolated into it and add the file to `allowed` in this test with the reason');
+});
+
+// Every node of a template with its parent, through Vue's own parser: tags span lines and attributes hold a `>`.
+const TEXT = 2, ATTRIBUTE = 6;
+const templateNodes = file => {
+    const nodes = [];
+    const walk = (node, parent) => {
+        nodes.push([node, parent]);
+        (node.children || []).forEach(child => walk(child, node));
+    };
+    const template = parse(read(file)).descriptor.template;
+    if (template) walk(template.ast);
+
+    return nodes;
+};
+
+test('template text goes through $t', () => {
+    // Snapshot: the marketing site and the pages around the purchase are English only.
+    const english = /^pages\/(sections\/|(Home|Campaigns|Info)\.vue$)/;
+    const isText = text => /[A-Za-z]{2}/.test(text || '');
+    const isIcon = element => (element.props || [])
+        .some(prop => prop.type === ATTRIBUTE && prop.name === 'class' && /\bmaterial-icons\b/.test(prop.value?.content));
+    const at = (file, node) => `${file}:${node.loc.start.line}: ${node.loc.source.trim().replace(/\s+/g, ' ').slice(0, 60)}`;
+    const found = vue.filter(file => !english.test(file)).flatMap(file => templateNodes(file).flatMap(([node, parent]) => [
+        ...(node.type === TEXT && isText(node.content) && !isIcon(parent) ? [at(file, node)] : []),
+        ...(node.props || [])
+            .filter(prop => prop.type === ATTRIBUTE && ['label', 'placeholder', 'title', 'aria-label'].includes(prop.name)
+                && isText(prop.value?.content))
+            .map(prop => at(file, prop)),
+    ]));
+
+    assert.deepEqual(found, [], 'use {{ $t(\'key\') }} or :label="$t(\'key\')", with the key in lang/en and every other locale');
 });
 
 test('links that open a new tab have a rel', () => {

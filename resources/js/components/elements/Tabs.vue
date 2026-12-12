@@ -18,7 +18,7 @@
 
         <!-- Desktop tabs -->
         <div class="pb-2 border-b border-white2-25 hidden sm:inline-block">
-            <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+            <nav class="-mb-px flex space-x-8" :aria-label="$t('Tabs')">
                 <a v-for="(tab, index) in tabs" href="#" @click="select(tab, $event)"
                    class="group inline-flex items-center font-title text-md transition-colors"
                    :class="{'text-white': selected === tab, 'text-white2-50 hover:text-white2-75': selected !== tab}">

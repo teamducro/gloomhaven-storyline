@@ -156,7 +156,8 @@ export default {
         "text": "Biztos vagy benne, hogy véglegesen eltávolítod ezt a karaktert?"
     },
     "reset": {
-        "text": "Biztos, hogy törlöd az összes mentett küldetést?"
+        "text": "Biztos, hogy törlöd az összes mentett küldetést?",
+        "shared": "All data will be lost for all users that do have access to: \"{name}\"."
     },
     "purchase": {
         "new_text": "Egy új megosztott kampánylicencet vásárolsz, kérlek, válassz egy vagy több játékot.",
@@ -175,7 +176,8 @@ export default {
             "general": "Készen állsz egy új kalandra? Add hozzá a meglévő megosztott kampánylicencedhez."
         },
         "local": "Vagy használd az ingyenes helyi verziót helyette.",
-        "Go to local": "Helyi verzió"
+        "Go to local": "Helyi verzió",
+        "per_year": "/ year"
     },
     "share": "megosztás",
     "share-modal": {
@@ -326,6 +328,10 @@ export default {
     "Selected Campaign": "Választott kampány",
     "Selected Game": "Választott Játék",
     "Pro": "Pro",
+    "Campaign name": "Campaign name",
+    "Email": "Email",
+    "Tabs": "Tabs",
+    "Party sheet is in working progress.": "Party sheet is in working progress.",
     "Storyline": "Történetszál",
     "Map": "Térkép",
     "Scenario list": "Küldetés lista",
@@ -349,7 +355,8 @@ export default {
         "warning": {
             "text": "A kampányadatok csak akkor vihetők át, ha vásároltál megosztott kampányt.",
             "read-only": "A kampányadatok átvitele csak olvasás módban nem érhető el."
-        }
+        },
+        "confirm": "Are you sure you want to transfer all campaign data from {from} to {to}?"
     },
     "integrations": {
         "title": "Integrációk",

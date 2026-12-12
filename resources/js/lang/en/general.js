@@ -160,7 +160,8 @@ export default {
         "text": "Are you sure you want to permanently remove this character?"
     },
     "reset": {
-        "text": "Are you sure you want to remove all scenario data?"
+        "text": "Are you sure you want to remove all scenario data?",
+        "shared": "All data will be lost for all users that do have access to: \"{name}\"."
     },
     "purchase": {
         "new_text": "You are purchasing a new shared campaign license, please select one or more games.",
@@ -180,6 +181,7 @@ export default {
         },
         "local": "Or use the free local version instead.",
         "Go to local": "Go to local",
+        "per_year": "/ year"
     },
     "share": "share",
     "share-modal": {
@@ -330,6 +332,10 @@ export default {
     "Selected Campaign": "Selected Campaign",
     "Selected Game": "Selected Game",
     "Pro": "Pro",
+    "Campaign name": "Campaign name",
+    "Email": "Email",
+    "Tabs": "Tabs",
+    "Party sheet is in working progress.": "Party sheet is in working progress.",
     "Storyline": "Storyline",
     "Map": "Map",
     "Scenario list": "Scenario list",
@@ -353,7 +359,8 @@ export default {
         "warning": {
             "text": "Campaign data can only be transferred if you purchased a shared campaign.",
             "read-only": "Transfer campaign data is not available in read only mode."
-        }
+        },
+        "confirm": "Are you sure you want to transfer all campaign data from {from} to {to}?"
     },
     "integrations": {
         "title": "Integrations",

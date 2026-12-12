@@ -156,7 +156,8 @@ export default {
         "text": "Czy na pewno chcesz trwale usunąć tę postać?"
     },
     "reset": {
-        "text": "Czy na pewno chcesz usunąć wszystkie dane scenariusza?"
+        "text": "Czy na pewno chcesz usunąć wszystkie dane scenariusza?",
+        "shared": "All data will be lost for all users that do have access to: \"{name}\"."
     },
     "purchase": {
         "new_text": "Kupujesz nową licencję współdzielonej kampanii, wybierz jedną lub więcej gier.",
@@ -175,7 +176,8 @@ export default {
             "general": "Gotowy na nową przygodę? Dodaj ją do swojej istniejącej licencji współdzielonej kampanii."
         },
         "local": "Albo skorzystaj z darmowej wersji lokalnej.",
-        "Go to local": "Przejdź do wersji lokalnej"
+        "Go to local": "Przejdź do wersji lokalnej",
+        "per_year": "/ year"
     },
     "share": "udostępnić",
     "share-modal": {
@@ -326,6 +328,10 @@ export default {
     "Selected Campaign": "Wybrana kampania",
     "Selected Game": "Wybrana gra",
     "Pro": "Pro",
+    "Campaign name": "Campaign name",
+    "Email": "Email",
+    "Tabs": "Tabs",
+    "Party sheet is in working progress.": "Party sheet is in working progress.",
     "Storyline": "Fabuła",
     "Map": "Mapa",
     "Scenario list": "Lista scenariuszy",
@@ -349,7 +355,8 @@ export default {
         "warning": {
             "text": "Dane kampanii mogą być przeniesione tylko wtedy, gdy zakupiłeś współdzieloną kampanię.",
             "read-only": "Przenoszenie danych kampanii nie jest dostępne w trybie tylko do odczytu."
-        }
+        },
+        "confirm": "Are you sure you want to transfer all campaign data from {from} to {to}?"
     },
     "integrations": {
         "title": "Integracje",

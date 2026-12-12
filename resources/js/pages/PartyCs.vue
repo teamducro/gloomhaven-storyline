@@ -9,7 +9,7 @@
             />
             <h1 class="mt-4 text-xl">{{ campaignName }}</h1>
 
-            Party sheet is in working progress.
+            {{ $t('Party sheet is in working progress.') }}
 
             <reputation-section
                 ref="reputation"

@@ -156,7 +156,8 @@ export default {
         "text": "คุณแน่ใจหรือไม่ว่าต้องการลบตัวละครนี้อย่างถาวร?"
     },
     "reset": {
-        "text": "คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลสถานการณ์ทั้งหมด?"
+        "text": "คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลสถานการณ์ทั้งหมด?",
+        "shared": "All data will be lost for all users that do have access to: \"{name}\"."
     },
     "purchase": {
         "new_text": "คุณกำลังซื้อใบอนุญาตแคมเปญร่วมใหม่ โปรดเลือกหนึ่งเกมขึ้นไป",
@@ -175,7 +176,8 @@ export default {
             "general": "พร้อมสำหรับการผจญภัยครั้งใหม่หรือยัง? เพิ่มลงในใบอนุญาตแคมเปญร่วมที่มีอยู่ของคุณ"
         },
         "local": "หรือใช้เวอร์ชันในเครื่องฟรีแทน",
-        "Go to local": "ไปที่เวอร์ชันในเครื่อง"
+        "Go to local": "ไปที่เวอร์ชันในเครื่อง",
+        "per_year": "/ year"
     },
     "share": "แชร์",
     "share-modal": {
@@ -326,6 +328,10 @@ export default {
     "Selected Campaign": "แคมเปญที่เลือก",
     "Selected Game": "เกมที่เลือก",
     "Pro": "Pro",
+    "Campaign name": "Campaign name",
+    "Email": "Email",
+    "Tabs": "Tabs",
+    "Party sheet is in working progress.": "Party sheet is in working progress.",
     "Storyline": "เนื้อเรื่อง",
     "Map": "แผนที่",
     "Scenario list": "รายการสถานการณ์",
@@ -349,7 +355,8 @@ export default {
         "warning": {
             "text": "ย้ายข้อมูลแคมเปญได้เฉพาะเมื่อคุณซื้อแคมเปญร่วมแล้ว",
             "read-only": "ไม่สามารถย้ายข้อมูลแคมเปญในโหมดอ่านอย่างเดียว"
-        }
+        },
+        "confirm": "Are you sure you want to transfer all campaign data from {from} to {to}?"
     },
     "integrations": {
         "title": "การเชื่อมต่อ",
