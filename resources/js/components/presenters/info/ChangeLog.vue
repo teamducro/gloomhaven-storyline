@@ -156,6 +156,11 @@ export default {
                     description: 'Gloomhaven 2nd Edition, export to Gloomhaven Secretariat, monsters and official FAQ per scenario and improvements to event decks',
                     date: dayjs('2026-11-21')
                 },
+                {
+                    version: '4.1',
+                    description: 'Campaign diary and long-lived share links that also work in private windows',
+                    date: dayjs('2026-12-12')
+                },
             ].reverse()
         }
     },
