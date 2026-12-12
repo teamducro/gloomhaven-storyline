@@ -47,7 +47,7 @@
     </div>
 </template>
 <script>
-import store from "store/dist/store.modern";
+import deviceSettings from "../../services/DeviceSettings";
 import Helpers from "../../services/Helpers";
 
 export default {
@@ -80,11 +80,11 @@ export default {
                 return false;
             }
 
-            let count = store.get('donations') || 0;
+            let count = deviceSettings.donationVisits.get();
             if (count > this.timesWithoutDonations) {
                 count = 0;
             }
-            store.set('donations', count + 1);
+            deviceSettings.donationVisits.set(count + 1);
 
             return (count === this.timesWithoutDonations);
         }

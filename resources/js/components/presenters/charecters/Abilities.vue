@@ -148,7 +148,7 @@
 import Character from "../../../models/Character";
 import AbilityRepository from "../../../repositories/AbilityRepository";
 import StorySyncer from "../../../services/StorySyncer";
-import store from "store/dist/store.modern";
+import deviceSettings from "../../../services/DeviceSettings";
 import Flip from "../../../mixins/Flip";
 
 export default {
@@ -241,10 +241,10 @@ export default {
     },
     methods: {
         readPrefs() {
-            return store.get('ability-prefs');
+            return deviceSettings.abilityPrefs.get();
         },
         storePrefs() {
-            store.set('ability-prefs', this.prefs);
+            deviceSettings.abilityPrefs.set(this.prefs);
         },
         async selected(code, checked) {
             if (checked) {

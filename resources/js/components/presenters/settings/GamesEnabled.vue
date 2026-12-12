@@ -54,7 +54,7 @@
 <script>
 
 import GameData from "../../../services/GameData";
-import store from "store/dist/store.modern";
+import deviceSettings from "../../../services/DeviceSettings";
 
 import md5 from 'js-md5';
 import {Game} from "../../../models/Game";
@@ -105,7 +105,7 @@ export default {
             }
         },
         store() {
-            store.set('gamesEnabled', this.enabled);
+            deviceSettings.gamesEnabled.set(this.enabled);
             announceEnabledGames(this.enabled);
             this.checkDisabled();
         },

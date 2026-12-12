@@ -75,7 +75,7 @@
 
 <script>
 import Item from "../../models/Item";
-import store from "store/dist/store.modern";
+import deviceSettings from "../../services/DeviceSettings";
 import StorySyncer from "../../services/StorySyncer";
 import SheetCalculations from "../../services/SheetCalculations";
 import SheetRepository from "../../repositories/SheetRepository";
@@ -265,7 +265,7 @@ export default {
             this.$bus.$emit('campaigns-changed');
         },
         readSelected() {
-            return store.get('selectedCharacter');
+            return deviceSettings.selectedCharacter.get();
         },
     }
 }

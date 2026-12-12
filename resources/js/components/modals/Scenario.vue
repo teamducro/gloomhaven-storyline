@@ -347,7 +347,7 @@ import Cards from "../presenters/cards/Cards";
 import StorySyncer from "../../services/StorySyncer";
 
 import md5 from 'js-md5';
-import store from "store/dist/store.modern";
+import deviceSettings from "../../services/DeviceSettings";
 
 export default {
     inject: ['appData'],
@@ -514,7 +514,7 @@ export default {
 
             this.scenario = scenario;
             this.setVirtualBoardUrl();
-            this.integrations = store.get('integrations', {});
+            this.integrations = deviceSettings.integrations.get();
             this.treasuresVisible = this.scenario.lootedAllTreasures;
             this.monstersVisible = false;
             this.rollback = null;

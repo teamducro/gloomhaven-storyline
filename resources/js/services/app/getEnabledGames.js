@@ -1,10 +1,10 @@
-import store from "store/dist/store.modern";
+import deviceSettings from "../DeviceSettings";
 import GameData from "../GameData";
 import bus from "../EventBus";
 
 // The stored choice per game, falling back to the game's default.
 export function enabledGamesMap() {
-    const stored = store.get('gamesEnabled', {});
+    const stored = deviceSettings.gamesEnabled.get();
     const gameData = new GameData;
 
     return Object.fromEntries(gameData.games().map(code => [

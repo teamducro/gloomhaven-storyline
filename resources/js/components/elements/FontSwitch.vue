@@ -17,7 +17,7 @@
 
 <script>
 
-import store from "store/dist/store.modern";
+import deviceSettings from "../../services/DeviceSettings";
 import {applyFont, readFontSettings} from "../../services/app/getFont";
 
 export default {
@@ -61,7 +61,7 @@ export default {
         },
         changeFont() {
             // Apply font and store it in local storage
-            store.set('font', this.settings);
+            deviceSettings.font.set(this.settings);
             this.rerender();
         },
         init() {

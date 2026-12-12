@@ -8,7 +8,7 @@
 
 <script>
 import {loadLanguageAsync} from "../../services/I18n-setup";
-import store from "store/dist/store.modern";
+import deviceSettings from "../../services/DeviceSettings";
 import Helpers from "../../services/Helpers";
 import UserRepository from "../../apiRepositories/UserRepository";
 import {getInitialLanguage, languages} from "../../services/app/setInitialLanguage";
@@ -59,7 +59,7 @@ export default {
         changeLanguage(lang) {
             this.current = lang;
             loadLanguageAsync(this.current);
-            store.set('lang', this.current);
+            deviceSettings.language.set(this.current);
             this.updateUserLanguage();
         },
         setInitialLanguage() {

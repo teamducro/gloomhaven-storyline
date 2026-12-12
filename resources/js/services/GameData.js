@@ -8,6 +8,7 @@ import mpJson from '../games/mp.json'
 import cqJson from '../games/cq.json'
 import {Game} from "../models/Game";
 import store from "store/dist/store.modern";
+import deviceSettings from "./DeviceSettings";
 import {markRaw} from "vue";
 
 const files = {
@@ -82,7 +83,7 @@ export default class GameData {
     }
 
     enabledCrossovers() {
-        const enabled = store.get('gamesEnabled', {})
+        const enabled = deviceSettings.gamesEnabled.get()
         return this.crossover().filter(game => game in enabled ? enabled[game] : this.enabledByDefault(game))
     }
 

@@ -7,7 +7,7 @@ import UserRepository from "../apiRepositories/UserRepository";
 import AccessToken from "../services/AccessToken";
 import StoryRepository from "../apiRepositories/StoryRepository";
 import AuthRepository from "../apiRepositories/AuthRepository";
-import store from "store/dist/store.modern";
+import deviceSettings from "../services/DeviceSettings";
 
 export default {
     data() {
@@ -42,7 +42,7 @@ export default {
             });
         },
         async copyLocalToSharedCampaign(story) {
-            story.data = store.get('local') || {};
+            story.data = deviceSettings.localCampaign.get();
             this.storyRepository.storeStory(story);
             this.storyRepository.storeCampaignData(story);
             await this.storyRepository.update(story);
