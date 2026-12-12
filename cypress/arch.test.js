@@ -115,6 +115,15 @@ test('scenario references resolve', () => {
     assert.deepEqual(broken, []);
 });
 
+test('ability names are unique per class', () => {
+    // A character's cards and enhancements are stored by the code of the name; the id is not read. Mirrors Ability.code.
+    const names = Object.values(games).flatMap(data => Object.values(data.abilities || {})
+        .map(ability => `${ability.game} ${ability.character_id}: ${ability.name.replace(/['.]/g, '').toLowerCase()}`));
+
+    assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [],
+        'two cards of one class with the same name share their selection, enhancements and image: rename one in the game JSON');
+});
+
 test('every image the game data points to exists', () => {
     const img = path.join(__dirname, '../resources');
     // ponytail: mirrors slugify(), matches it on every current name; import slugify if a new name differs.

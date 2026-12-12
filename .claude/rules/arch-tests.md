@@ -15,7 +15,7 @@ A failure means the change breaks a project rule; fix the code, not the test:
 - Boundaries: game JSON is read through `services/GameData.js`, `axios` stays in `services/`, storage goes through `store`; the local layers (`models`, `repositories`, `validators`) and the API layers (`apiModels`, `apiRepositories`) don't import each other and stay out of the DOM.
 - Code: `===`/`!==` (a comparison with `null` may be loose), no `debugger` or `console.log`, no `$parent`/`$forceUpdate`, no unused component or module, no empty `catch` block (handle the error, or say in a comment why it is safe to ignore).
 - Bus: subscribe with `this.$listen(event, callback)`; every event needs both an emitter and a listener.
-- Game data: fix the reference in `resources/js/games/{game}.json`.
+- Game data: fix the reference in `resources/js/games/{game}.json`. A class has no two ability cards with the same name: the name's code is the key a character's cards and enhancements are stored under (the ability `id` is not read).
 - Translations: a `$t` key missing from `lang/en`, or a locale whose keys, `{TOKEN}`s or `|` count differ from English. Add the key in English to every locale (see the translations rule).
 - Icons: add the icon to the font subset (see the icons rule).
 - Components: file names are unique, because they register globally by name; use them without importing. Options API with object props, every `$emit` declared in `emits`. Every `setInterval` and `document`/`window` listener has its own cleanup, normally in `unmounted()`, no `v-html` (use `{{ }}` or a component; if it must be HTML, escape what is interpolated and add the file to the test's `allowed` list with the reason).
