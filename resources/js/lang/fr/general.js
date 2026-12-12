@@ -157,7 +157,7 @@ export default {
     },
     "reset": {
         "text": "Voulez-vous vraiment supprimer toutes les données de scénario?",
-        "shared": "All data will be lost for all users that do have access to: \"{name}\"."
+        "shared": "Toutes les données seront perdues pour tous les utilisateurs ayant accès à : \"{name}\"."
     },
     "purchase": {
         "new_text": "Vous achetez une nouvelle licence de campagne partagée, veuillez sélectionner un ou plusieurs jeux.",
@@ -177,7 +177,7 @@ export default {
         },
         "local": "Ou vous pouvez choisir de jouer à une campagne locale gratuite.",
         "Go to local": "Passer au local",
-        "per_year": "/ year"
+        "per_year": "/ an"
     },
     "share": "partager",
     "share-modal": {
@@ -328,10 +328,10 @@ export default {
     "Selected Campaign": "Campagne sélectionnée",
     "Selected Game": "Jeu sélectionné",
     "Pro": "Pro",
-    "Campaign name": "Campaign name",
-    "Email": "Email",
-    "Tabs": "Tabs",
-    "Party sheet is in working progress.": "Party sheet is in working progress.",
+    "Campaign name": "Nom de la campagne",
+    "Email": "E-mail",
+    "Tabs": "Onglets",
+    "Party sheet is in working progress.": "La Fiche de Compagnie est en cours de développement.",
     "Storyline": "Diagramme",
     "Map": "Carte",
     "Scenario list": "Liste des Scénarios",
@@ -356,7 +356,7 @@ export default {
             "text": "Les données de campagne ne peuvent être transférées que si vous avez acheté une campagne partagée.",
             "read-only": "Le transfert des données de campagne n'est pas disponible en lecture seule."
         },
-        "confirm": "Are you sure you want to transfer all campaign data from {from} to {to}?"
+        "confirm": "Voulez-vous vraiment transférer toutes les données de campagne de {from} vers {to} ?"
     },
     "integrations": {
         "title": "Intégrations",

@@ -157,7 +157,7 @@ export default {
     },
     "reset": {
         "text": "確定要移除所有劇本資料嗎？",
-        "shared": "All data will be lost for all users that do have access to: \"{name}\"."
+        "shared": "所有可存取「{name}」的使用者都將失去全部資料。"
     },
     "purchase": {
         "new_text": "你正在購買新的共享戰役授權，請選擇一款或多款遊戲。",
@@ -177,7 +177,7 @@ export default {
         },
         "local": "或改用免費的本機版本。",
         "Go to local": "前往本機",
-        "per_year": "/ year"
+        "per_year": "/ 年"
     },
     "share": "分享",
     "share-modal": {
@@ -328,10 +328,10 @@ export default {
     "Selected Campaign": "已選擇的戰役",
     "Selected Game": "已選擇的遊戲",
     "Pro": "專業版",
-    "Campaign name": "Campaign name",
-    "Email": "Email",
-    "Tabs": "Tabs",
-    "Party sheet is in working progress.": "Party sheet is in working progress.",
+    "Campaign name": "戰役名稱",
+    "Email": "電子郵件",
+    "Tabs": "分頁",
+    "Party sheet is in working progress.": "隊伍表仍在製作中。",
     "Storyline": "劇情",
     "Map": "地圖",
     "Scenario list": "劇本列表",
@@ -356,7 +356,7 @@ export default {
             "text": "只有購買共享戰役後才能轉移戰役資料。",
             "read-only": "唯讀模式下無法轉移戰役資料。"
         },
-        "confirm": "Are you sure you want to transfer all campaign data from {from} to {to}?"
+        "confirm": "確定要將所有戰役資料從 {from} 轉移到 {to} 嗎？"
     },
     "integrations": {
         "title": "整合",

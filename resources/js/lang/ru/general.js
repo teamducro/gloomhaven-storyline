@@ -157,7 +157,7 @@ export default {
     },
     "reset": {
         "text": "Вы уверены, что хотите обнулить все данные о пройденных сценариях?",
-        "shared": "All data will be lost for all users that do have access to: \"{name}\"."
+        "shared": "Все данные будут потеряны для всех пользователей, у которых есть доступ к: \"{name}\"."
     },
     "purchase": {
         "new_text": "Вы покупаете новую лицензию на общую кампанию. Выберите одну или несколько игр.",
@@ -177,7 +177,7 @@ export default {
         },
         "local": "Или воспользуйтесь бесплатной локальной версией.",
         "Go to local": "Перейти к локальной",
-        "per_year": "/ year"
+        "per_year": "/ год"
     },
     "share": "поделиться",
     "share-modal": {
@@ -328,10 +328,10 @@ export default {
     "Selected Campaign": "Выбранная кампания",
     "Selected Game": "Выбранная игра",
     "Pro": "Pro",
-    "Campaign name": "Campaign name",
-    "Email": "Email",
-    "Tabs": "Tabs",
-    "Party sheet is in working progress.": "Party sheet is in working progress.",
+    "Campaign name": "Название кампании",
+    "Email": "Эл. почта",
+    "Tabs": "Вкладки",
+    "Party sheet is in working progress.": "Бланк отряда ещё в разработке.",
     "Storyline": "Сюжет",
     "Map": "Карта",
     "Scenario list": "Список сценариев",
@@ -356,7 +356,7 @@ export default {
             "text": "Данные кампании можно переносить, только если вы приобрели общую кампанию.",
             "read-only": "Перенос данных кампании недоступен в режиме только для чтения."
         },
-        "confirm": "Are you sure you want to transfer all campaign data from {from} to {to}?"
+        "confirm": "Вы уверены, что хотите перенести все данные кампании из {from} в {to}?"
     },
     "integrations": {
         "title": "Интеграции",

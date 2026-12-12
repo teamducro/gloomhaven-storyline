@@ -157,7 +157,7 @@ export default {
     },
     "reset": {
         "text": "모든 시나리오 데이터를 정말 제거하겠습니까?",
-        "shared": "All data will be lost for all users that do have access to: \"{name}\"."
+        "shared": "\"{name}\"에 접근할 수 있는 모든 사용자의 데이터가 전부 사라집니다."
     },
     "purchase": {
         "new_text": "새 공유 캠페인 라이선스를 구입하려고 합니다. 게임을 하나 이상 선택해 주세요.",
@@ -177,7 +177,7 @@ export default {
         },
         "local": "또는 무료 로컬 버전을 대신 사용하세요.",
         "Go to local": "로컬로 이동",
-        "per_year": "/ year"
+        "per_year": "/ 년"
     },
     "share": "공유",
     "share-modal": {
@@ -328,10 +328,10 @@ export default {
     "Selected Campaign": "선택한 캠페인",
     "Selected Game": "선택한 게임",
     "Pro": "프로",
-    "Campaign name": "Campaign name",
-    "Email": "Email",
-    "Tabs": "Tabs",
-    "Party sheet is in working progress.": "Party sheet is in working progress.",
+    "Campaign name": "캠페인 이름",
+    "Email": "이메일",
+    "Tabs": "탭",
+    "Party sheet is in working progress.": "파티 기록지는 아직 작업 중입니다.",
     "Storyline": "스토리라인",
     "Map": "지도",
     "Scenario list": "시나리오 목록",
@@ -356,7 +356,7 @@ export default {
             "text": "캠페인 데이터는 공유 캠페인을 구입한 경우에만 이전할 수 있습니다.",
             "read-only": "읽기 전용 모드에서는 캠페인 데이터를 이전할 수 없습니다."
         },
-        "confirm": "Are you sure you want to transfer all campaign data from {from} to {to}?"
+        "confirm": "모든 캠페인 데이터를 {from}에서 {to}(으)로 정말 이전하겠습니까?"
     },
     "integrations": {
         "title": "연동",
