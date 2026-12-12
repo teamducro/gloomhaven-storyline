@@ -250,8 +250,8 @@ test('buttons are material buttons', () => {
     assert.deepEqual(buttons, [], 'give the <button> the mdc-button class (mdc-button--raised for a primary action) or mdc-icon-button');
 });
 
-// Comments removed, so a rule only sees code.
-const code = file => read(file).replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?<![:'"`\\])\/\/.*/g, '');
+// Comments removed, so a rule only sees code. A `/*` after a path character is a glob, not a comment.
+const code = file => read(file).replace(/(?<![\w*.\/])\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?<![:'"`\\])\/\/.*/g, '');
 const inLayer = (...layers) => file => layers.includes(file.split('/')[0]);
 const vue = sources.filter(file => file.endsWith('.vue'));
 
@@ -262,10 +262,10 @@ const banned = {
     'only services use axios': [file => !file.startsWith('services/'), /\baxios\b/, 'go through services/ApiClient.js'],
     'storage goes through store': [() => true, /\blocalStorage\./, 'use `store`, as the rest of the code does'],
     'the local and the api layers stay apart': [inLayer('models', 'repositories', 'validators'),
-        /from\s+['"][^'"]*\/api(Models|Repositories)\//, 'let a service or the component bring the two together'],
+        /['"][^'"]*\/api(Models|Repositories)\//, 'let a service or the component bring the two together'],
     'the api layers do not import the local layers': [inLayer('apiModels', 'apiRepositories'),
-        /from\s+['"][^'"]*\/(models|repositories|validators)\//, 'let a service or the component bring the two together'],
-    'models, repositories and validators stay out of the DOM': [inLayer('models', 'repositories', 'validators', 'apiModels'),
+        /['"][^'"]*\/(models|repositories|validators)\//, 'let a service or the component bring the two together'],
+    'models, repositories and validators stay out of the DOM': [inLayer('models', 'repositories', 'validators', 'apiModels', 'apiRepositories'),
         /\bdocument\.|\bwindow\.(?!app\b)/, 'DOM work belongs in a component or a service'],
     'components use the Options API': [file => file.endsWith('.vue'), /<script setup|\bsetup\s*\(|\bprops:\s*\[/,
         'Options API, with props declared as an object'],
@@ -299,8 +299,8 @@ test('every component is used', () => {
     const others = file => sources.filter(other => other !== file).map(other => contents[other]).concat(html);
     const unused = vue.filter(file => file.startsWith('components/')).filter(file => {
         const name = path.basename(file, '.vue');
-        // A tag, a `:is` name or an import.
-        const used = new RegExp(`<${kebab(name)}[\\s>/]|['"\`]${kebab(name)}['"\`]|/${name}\\.vue['"]`);
+        // A tag or an import.
+        const used = new RegExp(`<${kebab(name)}[\\s>/]|/${name}\\.vue['"]`);
 
         return !others(file).some(source => used.test(source));
     });
