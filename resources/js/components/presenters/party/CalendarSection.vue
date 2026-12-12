@@ -1,12 +1,12 @@
 <template>
     <div :key="hash" class="mt-4 bg-dark-background grid grid-cols-5 xs:grid-cols-10 md:grid-cols-20 gap-px">
-        <div v-for="week in weeks" class="outline-gray relative flex flex-col px-1 min-h-8"
+        <div v-for="week in weeks" :key="week" class="outline-gray relative flex flex-col px-1 min-h-8"
              :class="{
                 'cursor-pointer': !appData.read_only,
                 'bg-orange-1000': isSummer(week),
                 'bg-blue-1000': isWinter(week),
             }" @click="openWeek(week)">
-            <span class="flex items-center gap-1 p-1 text-sm" v-for="section in calendar.sections[week] || []">
+            <span class="flex items-center gap-1 p-1 text-sm" v-for="(section, index) in calendar.sections[week] || []" :key="index">
                 {{ section }}
             </span>
             <inline-svg v-if="calendar.week >= week" class="absolute w-6 text-white top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" src="icons/x"/>

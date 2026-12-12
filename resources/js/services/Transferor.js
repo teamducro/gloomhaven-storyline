@@ -1,4 +1,4 @@
-import store from "store/dist/store.modern";
+import deviceSettings from "./DeviceSettings";
 import StoryRepository from "../apiRepositories/StoryRepository";
 
 export default class Transferor {
@@ -11,7 +11,7 @@ export default class Transferor {
         }
         // copy to local campaign
         else {
-            store.set('local', app.campaignData);
+            deviceSettings.localCampaign.set(app.campaignData);
         }
     }
 

@@ -30,7 +30,7 @@
                     <div class="flex relative p-0">
                         <div class="corner-bottom-left"></div>
                         <div class="corner-bottom-right"></div>
-                        <span v-for="index in 3" class="rounded-full border block h-1.5 w-1.5 m-1"
+                        <span v-for="index in 3" :key="index" class="rounded-full border block h-1.5 w-1.5 m-1"
                               :class="{
                             'bg-white border-transparent': index <= scenario.complexity,
                             'border-white2-25': index > scenario.complexity
@@ -167,8 +167,8 @@
                             </ul>
                         </div>
 
-                        <template id="achievements" v-for="(x, is_global) in achievements">
-                            <template v-for="(y, is_awarded) in x">
+                        <template id="achievements" v-for="(x, is_global) in achievements" :key="is_global">
+                            <template v-for="(y, is_awarded) in x" :key="is_awarded">
                                 <div class="my-2 flex flex-col items-start"
                                      v-if="!y.isEmpty()">
                                     <h2 class="text-white">
@@ -176,7 +176,7 @@
                                         {{ scenario.game === 'fh' ? '' : (is_global ? $t('Global') : $t('Party')) }}
                                         {{ $t('Achievement', y.count()) }}
                                     </h2>
-                                    <div v-for="achievement in y"
+                                    <div v-for="achievement in y" :key="achievement.id"
                                          class="flex items-center">
                                         <button type="button"
                                                 class="mdc-button normal-case -ml-2"
@@ -195,7 +195,7 @@
                         <rewards :scenario="scenario"></rewards>
 
                         <div class="mb-3 flex flex-col items-start">
-                            <template v-for="(quest, index) in quests">
+                            <template v-for="(quest, index) in quests" :key="index">
                                 <button class="mdc-button normal-case -ml-2"
                                         @click="toggleQuest(index)">
                                     <span class="mdc-button__ripple"></span>
@@ -279,7 +279,7 @@
                                     <i class="material-icons mdc-button__icon">menu_book</i>
                                     <span class="mdc-button__label">{{ $t('Pages') }}</span>
                                 </button>
-                                <a v-if="virtualBoardUrl && !scenario.solo && integrations['virtual-board'] !== false" :href="virtualBoardUrl" target="_blank">
+                                <a v-if="virtualBoardUrl && !scenario.solo && integrations['virtual-board'] !== false" :href="virtualBoardUrl" target="_blank" rel="noopener">
                                     <button class="mdc-button mdc-button--raised">
                                         <span class="mdc-button__ripple"></span>
                                         <i class="material-icons mdc-button__icon transform rotate-180">style</i>
@@ -347,7 +347,7 @@ import Cards from "../presenters/cards/Cards";
 import StorySyncer from "../../services/StorySyncer";
 
 import md5 from 'js-md5';
-import store from "store/dist/store.modern";
+import deviceSettings from "../../services/DeviceSettings";
 
 export default {
     inject: ['appData'],
@@ -514,7 +514,7 @@ export default {
 
             this.scenario = scenario;
             this.setVirtualBoardUrl();
-            this.integrations = store.get('integrations', {});
+            this.integrations = deviceSettings.integrations.get();
             this.treasuresVisible = this.scenario.lootedAllTreasures;
             this.monstersVisible = false;
             this.rollback = null;

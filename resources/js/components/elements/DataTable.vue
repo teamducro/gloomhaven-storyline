@@ -3,7 +3,7 @@
         <table class="min-w-full divide-y">
             <thead class="bg-dark-gray2-75">
             <tr>
-                <th v-for="column in columns" scope="col"
+                <th v-for="column in columns" :key="column.id" scope="col"
                     class="px-1 py-2 md:p-3 text-left text-xs font-medium text-white uppercase tracking-wider"
                     :class="headClasses(column)"
                     @click="sortBy(column.id, $event)">

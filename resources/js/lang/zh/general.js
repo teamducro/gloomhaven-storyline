@@ -156,7 +156,8 @@ export default {
         "text": "确定要永久移除这名角色吗？"
     },
     "reset": {
-        "text": "确定要移除所有剧本数据吗？"
+        "text": "确定要移除所有剧本数据吗？",
+        "shared": "所有可访问“{name}”的用户都将失去全部数据。"
     },
     "purchase": {
         "new_text": "你正在购买新的共享战役许可，请选择一个或多个游戏。",
@@ -175,7 +176,8 @@ export default {
             "general": "准备好开启新的冒险了吗？将它添加到你现有的共享战役许可中。"
         },
         "local": "或者改用免费的本地版本。",
-        "Go to local": "前往本地战役"
+        "Go to local": "前往本地战役",
+        "per_year": "/ 年"
     },
     "share": "分享",
     "share-modal": {
@@ -326,6 +328,10 @@ export default {
     "Selected Campaign": "所选战役",
     "Selected Game": "所选游戏",
     "Pro": "专业版",
+    "Campaign name": "战役名称",
+    "Email": "电子邮箱",
+    "Tabs": "标签页",
+    "Party sheet is in working progress.": "队伍面板仍在制作中。",
     "Storyline": "剧情",
     "Map": "地图",
     "Scenario list": "剧本列表",
@@ -349,7 +355,8 @@ export default {
         "warning": {
             "text": "只有购买了共享战役，才能转移战役数据。",
             "read-only": "只读模式下无法转移战役数据。"
-        }
+        },
+        "confirm": "确定要将所有战役数据从 {from} 转移到 {to} 吗？"
     },
     "integrations": {
         "title": "集成",

@@ -10,7 +10,7 @@
                         @change="changedWeek"/>
 
                     <ul v-if="calendar.sections[week] && calendar.sections[week].length" class="my-4 list-none" :key="'list-'+hash">
-                        <li v-for="(section, index) in calendar.sections[week]">
+                        <li v-for="(section, index) in calendar.sections[week]" :key="index">
                             <button type="button" class="mdc-button mdc-button--white normal-case"
                                     :disabled="appData.read_only" @click.stop="removeSection(index)">
                                 <inline-svg class="w-3 mr-2 inline-block" src="icons/book"/>

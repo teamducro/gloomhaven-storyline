@@ -42,7 +42,7 @@
                                 <div class="flex items-center gap-2">
                                     <enhancement-icon :type="type" :size="20"/>
                                     <select-field id="enhancement-type" v-model="type" class="flex-1">
-                                        <option v-for="option in typeOptions" :value="option">
+                                        <option v-for="option in typeOptions" :key="option" :value="option">
                                             {{ enhancementDisplayLabel(option) }}
                                         </option>
                                     </select-field>

@@ -11,7 +11,7 @@
         </p>
 
         <ul :key="listKey">
-            <li v-for="code in games.filter(code => code !== Game.gh2 && !packs.includes(code))">
+            <li v-for="code in games.filter(code => code !== Game.gh2 && !packs.includes(code))" :key="code">
                 <checkbox-with-label :id="code+'-enabled'"
                                      :label="$t(code)"
                                      v-model:checked="enabled[code]"
@@ -40,7 +40,7 @@
 
         <h2 class="text-xl mt-4 mb-2">{{ $t('games-enabled.packs') }}</h2>
         <ul :key="listKey + '-packs'" id="packs-enabled">
-            <li v-for="code in packs">
+            <li v-for="code in packs" :key="code">
                 <checkbox-with-label :id="code+'-enabled'"
                                      :label="$t(code)"
                                      v-model:checked="enabled[code]"
@@ -54,7 +54,7 @@
 <script>
 
 import GameData from "../../../services/GameData";
-import store from "store/dist/store.modern";
+import deviceSettings from "../../../services/DeviceSettings";
 
 import md5 from 'js-md5';
 import {Game} from "../../../models/Game";
@@ -105,7 +105,7 @@ export default {
             }
         },
         store() {
-            store.set('gamesEnabled', this.enabled);
+            deviceSettings.gamesEnabled.set(this.enabled);
             announceEnabledGames(this.enabled);
             this.checkDisabled();
         },

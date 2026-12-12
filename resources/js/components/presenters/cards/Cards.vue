@@ -1,6 +1,6 @@
 <template>
     <div>
-        <template v-for="(card, index) in cards">
+        <template v-for="(card, index) in cards" :key="index">
             <button class="mdc-button normal-case -ml-2"
                     @click="toggle(index)">
                 <span class="mdc-button__ripple"></span>

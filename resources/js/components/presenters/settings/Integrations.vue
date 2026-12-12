@@ -8,7 +8,7 @@
         <p class="text-base">{{ $t('integrations.text') }}</p>
 
         <ul>
-            <li v-for="(label, code) in integrations">
+            <li v-for="(label, code) in integrations" :key="code">
                 <checkbox-with-label :id="code + '-integration'"
                                      :label="$t(label)"
                                      v-model:checked="enabled[code]"
@@ -20,12 +20,12 @@
 </template>
 
 <script>
-import store from "store/dist/store.modern";
+import deviceSettings from "../../../services/DeviceSettings";
 
 export default {
     inject: ['appData'],
     data() {
-        const stored = store.get('integrations', {});
+        const stored = deviceSettings.integrations.get();
         const integrations = {'virtual-board': 'integrations.virtual-board', 'ghs': 'ghs-export.button'};
         if (!['gh', 'fc'].includes(this.appData.game)) {
             delete integrations['virtual-board'];
@@ -39,7 +39,7 @@ export default {
     },
     methods: {
         store() {
-            store.set('integrations', {...store.get('integrations', {}), ...this.enabled});
+            deviceSettings.integrations.set({...deviceSettings.integrations.get(), ...this.enabled});
         }
     }
 }

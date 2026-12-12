@@ -48,7 +48,7 @@
                                       @change="(id, isChecked) => {changedGames(game, isChecked)}"></checkbox>
                         </td>
                         <td class="pr-2"><label :for="idPrefix+game">{{ $t(game) }}</label></td>
-                        <td><span class="font-title text-md text-white2-87">€4,99</span> / year</td>
+                        <td><span class="font-title text-md text-white2-87">€4,99</span> {{ $t('purchase.per_year') }}</td>
                     </tr>
                 </table>
 

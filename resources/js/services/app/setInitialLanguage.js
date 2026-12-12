@@ -1,4 +1,5 @@
 import store from "store/dist/store.modern";
+import deviceSettings from "../DeviceSettings";
 import {loadLanguageAsync} from "../I18n-setup";
 
 export const languages = {
@@ -20,14 +21,14 @@ export const languages = {
 };
 
 export function getInitialLanguage() {
-    let lang = store.get('lang');
+    let lang = deviceSettings.language.get();
 
     // 'pt' used to be Brazilian Portuguese, before European Portuguese was added.
     if (!store.get('ptSplit')) {
         store.set('ptSplit', true);
         if (lang === 'pt') {
             lang = 'br';
-            store.set('lang', lang);
+            deviceSettings.language.set(lang);
         }
     }
 
@@ -35,7 +36,7 @@ export function getInitialLanguage() {
         const locale = browserLanguage(navigator.language);
         if (languages.hasOwnProperty(locale)) {
             lang = locale;
-            store.set('lang', lang);
+            deviceSettings.language.set(lang);
         }
     }
 

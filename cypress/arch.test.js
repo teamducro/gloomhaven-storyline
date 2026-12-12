@@ -1,8 +1,9 @@
-// Architecture rules, checked on the source and the game data without a build: `npm run test:arch`.
+// Architecture rules, checked on the source and the game data without a build (the template rules need node_modules): `npm run test:arch`.
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const {parse} = require('vue/compiler-sfc');
 
 const root = path.join(__dirname, '../resources/js');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -67,6 +68,34 @@ const storage = {
     },
 };
 
+// The imports that are part of a cycle today, importer → imported. The list may only shrink.
+const cycles = {
+    'models/Building': ['repositories/ScenarioRepository'],
+    'models/CampaignSheet': ['models/Character', 'repositories/BuildingRepository', 'repositories/CharacterRepository'],
+    'models/Character': ['repositories/PersonalQuestRepository'],
+    'models/Scenario': ['repositories/ScenarioRepository'],
+    'models/Sheet': ['models/Character', 'repositories/AchievementRepository', 'repositories/CharacterRepository'],
+    'repositories/AchievementRepository': ['repositories/ScenarioRepository', 'repositories/SheetRepository',
+        'services/ScenarioCompletedService'],
+    'repositories/BuildingRepository': ['models/Building'],
+    'repositories/CharacterRepository': ['models/Character', 'repositories/SheetRepository', 'validators/PersonalQuestValidator'],
+    'repositories/OverlayRepository': ['validators/ScenarioValidator'],
+    'repositories/PersonalQuestRepository': ['repositories/BuildingRepository'],
+    'repositories/ScenarioRepository': ['models/Scenario', 'repositories/AchievementRepository', 'repositories/OverlayRepository',
+        'repositories/SheetRepository', 'services/ScenarioCompletedService', 'validators/ScenarioValidator'],
+    'repositories/SheetRepository': ['models/CampaignSheet', 'models/Sheet'],
+    'services/ChoiceService': ['repositories/AchievementRepository', 'repositories/ScenarioRepository'],
+    'services/QuestValidator': ['repositories/ScenarioRepository'],
+    'services/ScenarioCompletedService': ['repositories/AchievementRepository', 'repositories/ScenarioRepository'],
+    'services/StorySyncer': ['models/Building', 'models/CampaignSheet', 'models/Character', 'models/Scenario', 'models/Sheet'],
+    'validators/AchievementValidator': ['repositories/AchievementRepository', 'repositories/ScenarioRepository'],
+    'validators/PersonalQuestValidator': ['repositories/BuildingRepository', 'repositories/CharacterRepository',
+        'repositories/ScenarioRepository', 'validators/ScenarioValidator'],
+    'validators/ScenarioValidator': ['repositories/AchievementRepository', 'repositories/BuildingRepository',
+        'repositories/OverlayRepository', 'repositories/ScenarioRepository', 'repositories/SheetRepository',
+        'services/ChoiceService', 'services/QuestValidator', 'services/StorySyncer', 'validators/AchievementValidator'],
+};
+
 test('every game file has the same top-level keys', () => {
     Object.entries(games).forEach(([game, data]) => {
         assert.deepEqual(Object.keys(data), Object.keys(games.gh), `${game} keys`);
@@ -113,6 +142,15 @@ test('scenario references resolve', () => {
     });
 
     assert.deepEqual(broken, []);
+});
+
+test('ability names are unique per class', () => {
+    // A character's cards and enhancements are stored by the code of the name; the id is not read. Mirrors Ability.code.
+    const names = Object.values(games).flatMap(data => Object.values(data.abilities || {})
+        .map(ability => `${ability.game} ${ability.character_id}: ${ability.name.replace(/['.]/g, '').toLowerCase()}`));
+
+    assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [],
+        'two cards of one class with the same name share their selection, enhancements and image: rename one in the game JSON');
 });
 
 test('every image the game data points to exists', () => {
@@ -262,12 +300,19 @@ const banned = {
         'add a method to services/GameData.js'],
     'only services use axios': [file => !file.startsWith('services/'), /\baxios\b/, 'go through services/ApiClient.js'],
     'storage goes through store': [() => true, /\blocalStorage\./, 'use `store` (store/dist/store.modern), as models/Storable.js does'],
+    'components and pages leave storage to the services': [inLayer('components', 'pages'), /store\/dist\/store/,
+        'read and write it through services/DeviceSettings.js, which names the storage key'],
     'the local and the api layers stay apart': [inLayer('models', 'repositories', 'validators'),
         /['"][^'"]*\/api(Models|Repositories)\//, 'let a service or the component bring the two together'],
     'the api layers do not import the local layers': [inLayer('apiModels', 'apiRepositories'),
         /['"][^'"]*\/(models|repositories|validators)\//, 'let a service or the component bring the two together'],
     'the local and the api layers stay out of the DOM': [inLayer('models', 'repositories', 'validators', 'apiModels', 'apiRepositories'),
         /\bdocument\.|\bwindow\.(?!app\b)/, 'DOM work belongs in a component or a service'],
+    // Snapshot: the cloud sync and the achievement reminder still do; nothing else may start.
+    'the local and the api layers leave toasts and translating to their caller': [
+        file => inLayer('models', 'repositories', 'validators', 'apiModels', 'apiRepositories')(file)
+            && !['apiRepositories/StoryRepository.js', 'repositories/AchievementRepository.js'].includes(file),
+        /\$bus\b|\$tc?\(/, 'return the result or the translation key (`$tPrefix`) and let the component or service toast and translate'],
     'components use the Options API': [file => file.endsWith('.vue'), /<script setup|\bsetup\s*\(|\bprops:\s*\[/,
         'Options API, with props declared as an object'],
     'no debugging leftovers': [() => true, /\bdebugger\b|console\.(log|debug|info)\(/, 'remove it (console.error is fine)'],
@@ -335,6 +380,24 @@ test('every module is imported', () => {
     assert.deepEqual(modules.filter(file => !imported.has(file)), [], 'no file imports it by a relative path: delete it, or import it where it is needed');
 });
 
+test('no new import cycles', () => {
+    const imports = file => [...read(file).matchAll(/(?:from|^\s*import)\s+['"](\.[^'"]+)['"]/gm)]
+        .map(match => path.join(path.dirname(file), match[1]))
+        .map(target => ['', '.js', '.vue'].map(extension => target + extension).find(candidate => sources.includes(candidate)))
+        .filter(Boolean);
+    const graph = Object.fromEntries(sources.map(file => [file, imports(file)]));
+    const reaches = (from, to, seen = new Set()) => from === to
+        || (!seen.has(from) && !!seen.add(from) && graph[from].some(next => reaches(next, to, seen)));
+    const name = file => file.replace(/\.js$/, '');
+    const current = {};
+    sources.forEach(file => graph[file].filter(target => reaches(target, file))
+        .forEach(target => (current[name(file)] ??= []).push(name(target))));
+    Object.values(current).forEach(targets => targets.sort());
+
+    assert.deepEqual(current, cycles, 'a new import closes a cycle: move the shared logic to the lower layer, or pass the dependency in. '
+        + 'An import that left the cycle: remove it from `cycles` in this test');
+});
+
 test('no empty catch', () => {
     // Only the try/catch block: a promise's `.catch(() => {})` has no body to explain itself in.
     const empty = sources.filter(file => /catch\s*(\([^)]*\))?\s*\{\s*\}/.test(read(file)));
@@ -363,6 +426,59 @@ test('v-html stays where its content is trusted', () => {
     assert.deepEqual(vue.filter(file => !allowed.includes(file) && /\bv-html\b/.test(read(file))), [],
         'render it with {{ }} or a component such as <add-links-and-icons>; if it must be HTML, '
         + 'escape everything interpolated into it and add the file to `allowed` in this test with the reason');
+});
+
+// Every node of a template with its parent, through Vue's own parser: tags span lines and attributes hold a `>`.
+const TEXT = 2, ATTRIBUTE = 6, DIRECTIVE = 7;
+const templateNodes = file => {
+    const nodes = [];
+    const walk = (node, parent) => {
+        nodes.push([node, parent]);
+        (node.children || []).forEach(child => walk(child, node));
+    };
+    const template = parse(read(file)).descriptor.template;
+    if (template) walk(template.ast);
+
+    return nodes;
+};
+
+test('every v-for has a key', () => {
+    const directive = (node, name) => (node.props || []).find(prop => prop.type === DIRECTIVE && prop.name === name);
+    const hasKey = node => node.props.some(prop => prop.name === 'key' || (prop.name === 'bind' && prop.arg?.content === 'key'));
+    // A `<template v-for v-slot>` builds slots, not elements: nothing to key.
+    const found = vue.flatMap(file => templateNodes(file)
+        .filter(([node]) => directive(node, 'for') && !directive(node, 'slot') && !hasKey(node))
+        .map(([node]) => `${file}:${node.loc.start.line}: <${node.tag} ${directive(node, 'for').loc.source}>`));
+
+    assert.deepEqual(found, [], 'add :key with what identifies the item (an id, the key of the object); the index only when '
+        + 'the list never reorders or the items can repeat. On a <template v-for> the key goes on the template');
+});
+
+test('template text goes through $t', () => {
+    // Snapshot: the marketing site and the pages around the purchase are English only.
+    const english = /^pages\/(sections\/|(Home|Campaigns|Info)\.vue$)/;
+    const isText = text => /[A-Za-z]{2}/.test(text || '');
+    const isIcon = element => (element.props || [])
+        .some(prop => prop.type === ATTRIBUTE && prop.name === 'class' && /\bmaterial-icons\b/.test(prop.value?.content));
+    const at = (file, node) => `${file}:${node.loc.start.line}: ${node.loc.source.trim().replace(/\s+/g, ' ').slice(0, 60)}`;
+    const found = vue.filter(file => !english.test(file)).flatMap(file => templateNodes(file).flatMap(([node, parent]) => [
+        ...(node.type === TEXT && isText(node.content) && !isIcon(parent) ? [at(file, node)] : []),
+        ...(node.props || [])
+            .filter(prop => prop.type === ATTRIBUTE && ['label', 'placeholder', 'title', 'aria-label'].includes(prop.name)
+                && isText(prop.value?.content))
+            .map(prop => at(file, prop)),
+    ]));
+
+    assert.deepEqual(found, [], 'use {{ $t(\'key\') }} or :label="$t(\'key\')", with the key in lang/en and every other locale');
+});
+
+test('links that open a new tab have a rel', () => {
+    const tags = file => code(file).match(/<a\b(?:"[^"]*"|'[^']*'|[^'">])*>/g) || [];
+    const found = vue.flatMap(file => tags(file)
+        .filter(tag => /target="_blank"/.test(tag) && !/\brel="[^"]*no(opener|referrer)/.test(tag))
+        .map(tag => `${file}: ${tag.replace(/\s+/g, ' ')}`));
+
+    assert.deepEqual(found, [], 'add rel="noopener" (or "noreferrer"), so the opened page gets no handle on this one');
 });
 
 test('every material icon is in the font subset', () => {

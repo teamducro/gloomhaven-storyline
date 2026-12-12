@@ -302,7 +302,7 @@ import Character from "../models/Character";
 import CharacterRepository from "../repositories/CharacterRepository";
 import ItemRepository from "../repositories/ItemRepository";
 import Ability from "../models/Ability";
-import store from "store/dist/store.modern";
+import deviceSettings from "../services/DeviceSettings";
 import ScenarioRepository from "../repositories/ScenarioRepository";
 import BuildingRepository from "../repositories/BuildingRepository";
 import ItemAvailability from "../services/ItemAvailability";
@@ -558,10 +558,10 @@ export default {
             }
         },
         storeSelected() {
-            store.set('selectedCharacter', this.selected);
+            deviceSettings.selectedCharacter.set(this.selected);
         },
         readSelected() {
-            return store.get('selectedCharacter');
+            return deviceSettings.selectedCharacter.get();
         },
         itemFilterClosure(query) {
             // This allows to find items based on id or their name.

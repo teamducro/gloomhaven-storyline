@@ -4,9 +4,9 @@
             <ul>
                 <li v-if="message">{{ message }}</li>
                 <template v-if="errors">
-                    <template v-for="(messages, key) in errors">
+                    <template v-for="(messages, key) in errors" :key="key">
                         <template v-if="field == null || key === field">
-                            <li v-for="error in messages">
+                            <li v-for="(error, index) in messages" :key="index">
                                 {{ error }}
                             </li>
                         </template>

@@ -3,7 +3,7 @@
         <template v-slot:content>
             <p>{{ $t('reset.text') }}</p>
             <p v-if="loggedIn && current">
-                All data will be lost for all users that do have access to: "{{ current.name }}".
+                {{ $t('reset.shared', {name: current.name}) }}
             </p>
         </template>
         <template v-slot:buttons>

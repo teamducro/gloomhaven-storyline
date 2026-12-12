@@ -4,7 +4,7 @@
         <div class="relative sm:hidden pb-2 mb-4 border-b border-white2-25">
             <select :id="id" :name="id" @change="mobileSelect"
                     class="block w-full bg-transparent absolute opacity-0 font-title text-md -ml-1">
-                <option v-for="tab in tabs" :selected="selected === tab" :value="tab">{{ tab }}</option>
+                <option v-for="tab in tabs" :key="tab" :selected="selected === tab" :value="tab">{{ tab }}</option>
             </select>
             <label v-if="selected" :for="id" class="flex items-center">
                 <span v-if="icons[tabs.indexOf(selected)]" class="material-icons !text-md mr-2"
@@ -18,8 +18,8 @@
 
         <!-- Desktop tabs -->
         <div class="pb-2 border-b border-white2-25 hidden sm:inline-block">
-            <nav class="-mb-px flex space-x-8" aria-label="Tabs">
-                <a v-for="(tab, index) in tabs" href="#" @click="select(tab, $event)"
+            <nav class="-mb-px flex space-x-8" :aria-label="$t('Tabs')">
+                <a v-for="(tab, index) in tabs" :key="tab" href="#" @click="select(tab, $event)"
                    class="group inline-flex items-center font-title text-md transition-colors"
                    :class="{'text-white': selected === tab, 'text-white2-50 hover:text-white2-75': selected !== tab}">
                         <span v-if="icons[index]" class="material-icons !text-md mr-2"

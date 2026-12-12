@@ -156,7 +156,8 @@ export default {
         "text": "Opravdu chcete tohoto hrdinu trvale odstranit?"
     },
     "reset": {
-        "text": "Opravdu chcete odstranit všechna data scénářů?"
+        "text": "Opravdu chcete odstranit všechna data scénářů?",
+        "shared": "Všechna data budou ztracena pro všechny uživatele, kteří mají přístup k: \"{name}\"."
     },
     "purchase": {
         "new_text": "Kupujete novou licenci sdílené kampaně, vyberte prosím jednu nebo více her.",
@@ -175,7 +176,8 @@ export default {
             "general": "Jste připraveni na nové dobrodružství? Přidejte jej ke své stávající licenci sdílené kampaně."
         },
         "local": "Nebo místo toho použijte bezplatnou lokální verzi.",
-        "Go to local": "Přejít na lokální"
+        "Go to local": "Přejít na lokální",
+        "per_year": "/ rok"
     },
     "share": "sdílet",
     "share-modal": {
@@ -326,6 +328,10 @@ export default {
     "Selected Campaign": "Vybraná kampaň",
     "Selected Game": "Vybraná hra",
     "Pro": "Pro",
+    "Campaign name": "Název kampaně",
+    "Email": "E-mail",
+    "Tabs": "Záložky",
+    "Party sheet is in working progress.": "Na deníku družiny se ještě pracuje.",
     "Storyline": "Příběh",
     "Map": "Mapa",
     "Scenario list": "Seznam scénářů",
@@ -349,7 +355,8 @@ export default {
         "warning": {
             "text": "Data kampaně lze přenášet pouze v případě, že jste zakoupili sdílenou kampaň.",
             "read-only": "Přenos dat kampaně není v režimu pouze pro čtení dostupný."
-        }
+        },
+        "confirm": "Opravdu chcete přenést všechna data kampaně z {from} do {to}?"
     },
     "integrations": {
         "title": "Integrace",
