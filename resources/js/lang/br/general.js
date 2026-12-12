@@ -205,6 +205,8 @@ export default {
         "reset": "Redefinir link",
         "reset-done": "Link redefinido, compartilhe o novo link com os membros do seu grupo.",
         "read-only": "Somente leitura",
+        "existing": "Este link já foi compartilhado e não pode ser mostrado novamente. Crie um novo link para compartilhá-lo de novo. Os membros do grupo que já entraram mantêm o acesso.",
+        "new-link": "Criar novo link",
         "share-description": "Entre na minha campanha"
     },
     "campaign page": {

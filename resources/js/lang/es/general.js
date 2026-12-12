@@ -205,6 +205,8 @@ export default {
         "reset": "Restablecer enlace",
         "reset-done": "Enlace restablecido, comparte el nuevo enlace con los miembros de tu grupo.",
         "read-only": "Solo lectura",
+        "existing": "Este enlace ya se compartió y no se puede volver a mostrar. Crea un enlace nuevo para compartirlo otra vez. Los miembros del grupo que ya se unieron conservan el acceso.",
+        "new-link": "Crear enlace nuevo",
         "share-description": "Únete a mi campaña"
     },
     "campaign page": {

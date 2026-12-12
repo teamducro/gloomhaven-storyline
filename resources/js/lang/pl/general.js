@@ -205,6 +205,8 @@ export default {
         "reset": "Zresetuj link",
         "reset-done": "Link został zresetowany, udostępnij nowy link członkom drużyny.",
         "read-only": "Tylko do odczytu",
+        "existing": "Ten link został już udostępniony i nie można go ponownie wyświetlić. Utwórz nowy link, aby udostępnić go ponownie. Członkowie drużyny, którzy już dołączyli, zachowają dostęp.",
+        "new-link": "Utwórz nowy link",
         "share-description": "Dołącz do mojej kampanii"
     },
     "campaign page": {

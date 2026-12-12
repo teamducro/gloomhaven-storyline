@@ -209,6 +209,8 @@ export default {
         "reset": "Reset link",
         "reset-done": "Link reset, share the new link with your party members.",
         "read-only": "Read only",
+        "existing": "This link was shared before and can't be shown again. Create a new link to share it again. Party members who already joined keep access.",
+        "new-link": "Create new link",
         "share-description": "Join my campaign"
     },
     "campaign page": {

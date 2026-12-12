@@ -205,6 +205,8 @@ export default {
         "reset": "Hivatkozás visszaállítása",
         "reset-done": "A hivatkozás visszaállítva, oszd meg az újat a csapattársaiddal.",
         "read-only": "Csak olvasható",
+        "existing": "Ezt a hivatkozást már megosztottad, és nem jeleníthető meg újra. Hozz létre új hivatkozást, hogy újra megoszthasd. A csapattagok, akik már csatlakoztak, megtartják a hozzáférésüket.",
+        "new-link": "Új hivatkozás létrehozása",
         "share-description": "Csatlakozz a kampányomhoz"
     },
     "campaign page": {

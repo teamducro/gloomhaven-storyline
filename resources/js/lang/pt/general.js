@@ -205,6 +205,8 @@ export default {
         "reset": "Repor link",
         "reset-done": "Link reposto, partilha o novo link com os membros do grupo.",
         "read-only": "Só de leitura",
+        "existing": "Este link já foi partilhado e não pode ser mostrado novamente. Crie um novo link para o partilhar outra vez. Os membros do grupo que já entraram mantêm o acesso.",
+        "new-link": "Criar novo link",
         "share-description": "Junta-te à minha campanha"
     },
     "campaign page": {

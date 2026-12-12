@@ -205,6 +205,8 @@ export default {
         "reset": "Link zurücksetzen",
         "reset-done": "Link zurückgesetzt, teile den neuen Link mit deinen Gruppenmitgliedern.",
         "read-only": "Nur lesen",
+        "existing": "Dieser Link wurde bereits geteilt und kann nicht erneut angezeigt werden. Erstelle einen neuen Link, um ihn wieder zu teilen. Gruppenmitglieder, die bereits beigetreten sind, behalten ihren Zugang.",
+        "new-link": "Neuen Link erstellen",
         "share-description": "Tritt meiner Kampagne bei"
     },
     "campaign page": {

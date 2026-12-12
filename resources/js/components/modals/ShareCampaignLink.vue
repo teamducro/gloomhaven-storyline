@@ -15,7 +15,23 @@
                     <h3 class="font-bold mb-2">
                         {{ shownLink.read_only ? $t('share-campaign-link.read-only-title') : $t('share-campaign-link.edit-title') }}
                     </h3>
-                    <div class="flex items-center flex-col sm:flex-row">
+                    <!-- Only the hash is stored, so an existing link is shown again by replacing it. -->
+                    <div v-if="!shownLink.token" class="share-link-existing">
+                        <p class="mb-3">{{ $t('share-campaign-link.existing') }}</p>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                            <button type="button" class="share-link-replace mdc-button mdc-button--raised" :disabled="busy"
+                                    @click="resetLink(shownLink, true)">
+                                <span class="mdc-button__ripple"></span>
+                                <span class="mdc-button__label">{{ $t('share-campaign-link.new-link') }}</span>
+                            </button>
+                            <button type="button" class="share-link-reset mdc-button" :disabled="busy"
+                                    @click="confirmReset(shownLink)">
+                                <span class="mdc-button__ripple"></span>
+                                <span class="mdc-button__label">{{ $t('share-campaign-link.reset') }}</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div v-else class="flex items-center flex-col sm:flex-row">
                         <img v-if="qrCodes[shownLink.token]" :src="qrCodes[shownLink.token]" class="qr-code bg-white rounded shrink-0"
                              width="160" height="160" alt="QR code">
                         <div class="w-full sm:w-auto sm:flex-1 min-w-0 mt-3 sm:mt-0 sm:ml-4">
@@ -149,16 +165,18 @@ export default {
                 () => this.resetLink(link)
             );
         },
-        async resetLink(link) {
+        async resetLink(link, keepSessions = false) {
             this.busy = true;
             const story = this.story;
             try {
-                const fresh = await this.linkRepository.reset(story, link);
+                const fresh = await this.linkRepository.reset(story, link, keepSessions);
                 if (this.story?.id !== story.id) {
                     return;
                 }
                 await this.setLinks(this.links.map(l => l.id === fresh.id ? fresh : l));
-                this.$bus.$emit('toast', this.$t('share-campaign-link.reset-done'));
+                if (!keepSessions) {
+                    this.$bus.$emit('toast', this.$t('share-campaign-link.reset-done'));
+                }
             } catch {
                 if (this.story?.id !== story.id) {
                     return;
@@ -171,7 +189,7 @@ export default {
         async setLinks(links) {
             this.links = links;
 
-            for (const link of links) {
+            for (const link of links.filter(link => link.token)) {
                 try {
                     this.qrCodes[link.token] ??= await QRCode.toDataURL(link.url(), {margin: 1, width: 320});
                 } catch {

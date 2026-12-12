@@ -205,6 +205,8 @@ export default {
         "reset": "重置链接",
         "reset-done": "链接已重置，请将新链接分享给你的队友。",
         "read-only": "只读",
+        "existing": "此链接之前已分享过，无法再次显示。请创建新链接以再次分享。已加入的队伍成员仍可继续访问。",
+        "new-link": "创建新链接",
         "share-description": "加入我的战役"
     },
     "campaign page": {

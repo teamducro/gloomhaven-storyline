@@ -14,8 +14,8 @@ export default class StoryLinkRepository extends ApiRepository {
         return new StoryLink(response.data.data);
     }
 
-    async reset(story, link) {
-        const response = await this.api.post(`stories/${story.id}/links/${link.id}/reset`);
+    async reset(story, link, keepSessions = false) {
+        const response = await this.api.post(`stories/${story.id}/links/${link.id}/reset`, {keep_sessions: keepSessions});
 
         return new StoryLink(response.data.data);
     }

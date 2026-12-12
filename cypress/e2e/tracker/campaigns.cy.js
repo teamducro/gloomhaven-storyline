@@ -643,6 +643,66 @@ describe('Campaigns', () => {
                 cy.get('.mdc-dialog--open .share-link-url').should('have.text', Cypress.config('baseUrl') + '/tracker/?join=NewToken0123456789abcdefghijkl#/campaigns');
             });
 
+            it('It replaces an existing link that can no longer be shown, keeping who already joined', () => {
+                // Given the share modal for links created earlier, whose tokens the server no longer has
+                cy.intercept('POST', '**/stories/7/links/2/reset', req => {
+                    expect(req.body).to.deep.equal({keep_sessions: true});
+                    req.reply({body: {data: {...readOnlyLink, token: 'NewRead0123456789abcdefghijklm'}}});
+                }).as('replace');
+                openShareModal([{...editLink, token: null}, {...readOnlyLink, token: null}]);
+
+                // When the owner shows the read-only link
+                cy.get('.mdc-dialog--open #read-only').check({force: true});
+
+                // Then it says the link exists but can't be shown, without a link, QR code or share icons
+                cy.get('.mdc-dialog--open .share-link[data-read-only=true]').within(() => {
+                    cy.contains('This link was shared before and can\'t be shown again.');
+                    cy.get('.share-link-reset').should('exist');
+                    cy.get('.share-link-url, .qr-code, a[href^="sms:"]').should('not.exist');
+                });
+
+                // When the owner creates a new link
+                cy.get('.mdc-dialog--open .share-link-replace').click();
+
+                // Then the new link is shown with its QR code and share icons, without asking or a reset toast
+                cy.wait('@replace');
+                cy.get('.mdc-dialog--open .share-link[data-read-only=true]').within(() => {
+                    cy.get('.share-link-url').should('have.text', Cypress.config('baseUrl') + '/tracker/?join=NewRead0123456789abcdefghijklm#/campaigns');
+                    cy.get('.qr-code').should('have.attr', 'src').and('match', /^data:image\/png;base64,/);
+                    cy.get('a[href^="sms:"]').should('exist');
+                });
+                cy.get('.toast').should('not.exist');
+
+                // And the edit link still can't be shown
+                cy.get('.mdc-dialog--open #read-only').uncheck({force: true});
+                cy.get('.mdc-dialog--open .share-link[data-read-only=false] .share-link-replace').should('exist');
+            });
+
+            it('It resets an existing link that can no longer be shown, signing everyone out', () => {
+                // Given the share modal for an edit link created earlier
+                cy.intercept('POST', '**/stories/7/links/1/reset', req => {
+                    expect(req.body).to.deep.equal({keep_sessions: false});
+                    req.reply({body: {data: {...editLink, token: 'NewToken0123456789abcdefghijkl'}}});
+                }).as('reset');
+                openShareModal([{...editLink, token: null}]);
+
+                // When the owner resets it and confirms
+                cy.get('.mdc-dialog--open .share-link-reset').click();
+                cy.contains('.mdc-dialog--open', 'The old link stops working');
+                cy.contains('.mdc-dialog--open button', 'Confirm').click();
+
+                // Then the new link is shown with its QR code and share icons, and the reset toast appears
+                cy.wait('@reset');
+                cy.get('.toast').contains(/^Link reset, share the new link with your party members\.$/);
+                cy.get('.mdc-dialog--open .share-link').within(() => {
+                    cy.get('.share-link-existing').should('not.exist');
+                    cy.get('.share-link-url').should('have.text', Cypress.config('baseUrl') + '/tracker/?join=NewToken0123456789abcdefghijkl#/campaigns');
+                    cy.get('.qr-code').should('have.attr', 'src').and('match', /^data:image\/png;base64,/);
+                    cy.get('img[alt]').not('.qr-code').then(icons => [...icons].map(icon => icon.alt))
+                        .should('deep.equal', ['whatsapp', 'email', 'messages']);
+                });
+            });
+
             it('It keeps the link and shows a toast when resetting fails', () => {
                 // Given the server refuses the reset
                 cy.intercept('POST', '**/stories/7/links/1/reset', {statusCode: 500}).as('reset');

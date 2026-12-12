@@ -205,6 +205,8 @@ export default {
         "reset": "Reimposta link",
         "reset-done": "Link reimpostato, condividi il nuovo link con i membri del tuo gruppo.",
         "read-only": "Sola lettura",
+        "existing": "Questo link è già stato condiviso e non può essere mostrato di nuovo. Crea un nuovo link per condividerlo ancora. I membri del gruppo che si sono già uniti mantengono l'accesso.",
+        "new-link": "Crea nuovo link",
         "share-description": "Unisciti alla mia campagna"
     },
     "campaign page": {
