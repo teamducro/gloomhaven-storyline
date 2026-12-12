@@ -301,7 +301,7 @@ const banned = {
     'only services use axios': [file => !file.startsWith('services/'), /\baxios\b/, 'go through services/ApiClient.js'],
     'storage goes through store': [() => true, /\blocalStorage\./, 'use `store` (store/dist/store.modern), as models/Storable.js does'],
     'components and pages leave storage to the services': [inLayer('components', 'pages'), /store\/dist\/store/,
-        'read and write it through services/DeviceSettings.js, where each storage key is named once'],
+        'read and write it through services/DeviceSettings.js, which names the storage key'],
     'the local and the api layers stay apart': [inLayer('models', 'repositories', 'validators'),
         /['"][^'"]*\/api(Models|Repositories)\//, 'let a service or the component bring the two together'],
     'the api layers do not import the local layers': [inLayer('apiModels', 'apiRepositories'),

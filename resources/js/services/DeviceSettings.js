@@ -5,7 +5,8 @@ const setting = (key, fallback) => ({
     set: value => store.set(key, value),
 });
 
-// What this device remembers outside the campaign. Each storage key is named here, once.
+// What components and pages read or write in storage; their keys are named here.
+// ponytail: the session keys (token, user, stories, campaignId) and the 'local' writes of the sync still name their own.
 export default {
     font: setting('font'),
     language: setting('lang'),
