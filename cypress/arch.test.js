@@ -250,8 +250,9 @@ test('buttons are material buttons', () => {
     assert.deepEqual(buttons, [], 'give the <button> the mdc-button class (mdc-button--raised for a primary action) or mdc-icon-button');
 });
 
-// Comments removed, so a rule only sees code. A `/*` after a path character is a glob, not a comment.
-const code = file => read(file).replace(/(?<![\w*.\/])\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?<![:'"`\\])\/\/.*/g, '');
+// Comments blanked, so a rule only sees code and line numbers stay right. A `/*` after a path character is a glob, not a comment.
+const code = file => read(file).replace(/(?<![\w*.\/])\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?<![:'"`\\])\/\/.*/g,
+    comment => comment.replace(/[^\n]/g, ''));
 const inLayer = (...layers) => file => layers.includes(file.split('/')[0]);
 const vue = sources.filter(file => file.endsWith('.vue'));
 
@@ -260,12 +261,12 @@ const banned = {
     'game data is read through GameData': [file => file !== 'services/GameData.js', /games\/\w+\.json/,
         'add a method to services/GameData.js'],
     'only services use axios': [file => !file.startsWith('services/'), /\baxios\b/, 'go through services/ApiClient.js'],
-    'storage goes through store': [() => true, /\blocalStorage\./, 'use `store`, as the rest of the code does'],
+    'storage goes through store': [() => true, /\blocalStorage\./, 'use `store` (store/dist/store.modern), as models/Storable.js does'],
     'the local and the api layers stay apart': [inLayer('models', 'repositories', 'validators'),
         /['"][^'"]*\/api(Models|Repositories)\//, 'let a service or the component bring the two together'],
     'the api layers do not import the local layers': [inLayer('apiModels', 'apiRepositories'),
         /['"][^'"]*\/(models|repositories|validators)\//, 'let a service or the component bring the two together'],
-    'models, repositories and validators stay out of the DOM': [inLayer('models', 'repositories', 'validators', 'apiModels', 'apiRepositories'),
+    'the local and the api layers stay out of the DOM': [inLayer('models', 'repositories', 'validators', 'apiModels', 'apiRepositories'),
         /\bdocument\.|\bwindow\.(?!app\b)/, 'DOM work belongs in a component or a service'],
     'components use the Options API': [file => file.endsWith('.vue'), /<script setup|\bsetup\s*\(|\bprops:\s*\[/,
         'Options API, with props declared as an object'],
@@ -274,7 +275,14 @@ const banned = {
 };
 
 Object.entries(banned).forEach(([name, [applies, pattern, fix]]) => test(name, () => {
-    assert.deepEqual(sources.filter(applies).filter(file => pattern.test(code(file))), [], fix);
+    const found = sources.filter(applies).flatMap(file => {
+        const source = code(file);
+
+        return [...source.matchAll(new RegExp(pattern, 'g'))]
+            .map(match => `${file}:${source.slice(0, match.index).split('\n').length}: ${match[0]}`);
+    });
+
+    assert.deepEqual(found, [], fix);
 }));
 
 test('every component event is declared in emits', () => {
@@ -287,7 +295,7 @@ test('every component event is declared in emits', () => {
             .map(match => `${file}: ${match[1]}`);
     });
 
-    assert.deepEqual(undeclared, [], 'an undeclared event also lands on the root element as a native listener');
+    assert.deepEqual(undeclared, [], 'add the event to the `emits: [...]` of the component; undeclared, it also lands on the root element as a native listener');
 });
 
 test('every component is used', () => {
