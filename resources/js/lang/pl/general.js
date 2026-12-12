@@ -747,7 +747,6 @@ export default {
         "earlier": "Pokaż wcześniejsze rozdziały",
         "add-note": "Dodaj notatkę",
         "note": "Notatka",
-        "edit-note": "Edytuj notatkę",
         "date": "Data",
         "save": "Zapisz",
         "cancel": "Anuluj",

@@ -747,7 +747,6 @@ export default {
         "earlier": "이전 장 보기",
         "add-note": "메모 추가",
         "note": "메모",
-        "edit-note": "메모 편집",
         "date": "날짜",
         "save": "저장",
         "cancel": "취소",

@@ -197,13 +197,6 @@ export default class Diary {
         return entry;
     }
 
-    // A note of the player's own, written today.
-    addNote(game, text) {
-        const now = Date.now();
-        new DiaryEntry({id: uuidv4(), game: this.diaryGame(game), date: now, created: now, updated: now, text}).store();
-        this.changed();
-    }
-
     // A completion moving to another day takes along what its scenario gave later in its chapter; the rest stays.
     takeAlong(entry) {
         const entries = this.entries(entry.game).filter(other => !other.baseline);

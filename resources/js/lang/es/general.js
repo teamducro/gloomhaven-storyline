@@ -747,7 +747,6 @@ export default {
         "earlier": "Mostrar capítulos anteriores",
         "add-note": "Añadir nota",
         "note": "Nota",
-        "edit-note": "Editar nota",
         "date": "Fecha",
         "save": "Guardar",
         "cancel": "Cancelar",

@@ -52,8 +52,9 @@ describe('Story summaries', () => {
         // In Cypress the drawer stays open after navigating and covers the page
         cy.reload();
         cy.get('[data-test=diary-chapter-edit]').click();
+        cy.get('[data-test=diary-chapter-edit]').should('not.exist');
         cy.get('[data-test=diary-edit] textarea').type('Black Barrow cleared on the second try');
-        cy.get('[data-test=diary-edit] button[type=submit]').click();
+        cy.get('[data-test=diary-save]').click();
 
         // Then scenario 1 starts a chapter with what it caused and its note, and the undone completion is gone
         cy.get('#diary .chapter').should('have.length', 1).first().within(() => {
@@ -69,17 +70,6 @@ describe('Story summaries', () => {
             cy.get('[data-test=diary-note]').should('have.text', 'Black Barrow cleared on the second try');
         });
         cy.get('#diary').should('not.contain.text', 'Completed #2');
-
-        // When a note of the players' own is written
-        cy.get('[data-test=diary-add-note]').click();
-        cy.get('[data-test=diary-note-form] textarea').type('Next time: the Spellweaver');
-        cy.get('[data-test=diary-note-form] button[type=submit]').click();
-
-        // Then it follows in scenario 1's chapter
-        cy.get('#diary .chapter').should('have.length', 1).first().find('[data-test=diary-text]').should('have.text', 'Next time: the Spellweaver');
-        // Only the note has an edit button of its own: the scenario's entry is edited from the chapter heading
-        cy.contains('[data-test=diary-line]', 'Next time: the Spellweaver').find('[data-test=diary-line-edit]').should('exist');
-        cy.get('[data-test=diary-line-edit]').should('have.length', 1);
 
         // When notes are hidden in the filter
         cy.get('[data-test=diary-filter]').click();
@@ -209,7 +199,7 @@ describe('Story summaries', () => {
         cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-chapter-edit]').click();
         cy.contains('[data-test=diary-edit-lines] li', 'First Steps').find('[data-test=diary-move]').should('not.exist');
         cy.contains('[data-test=diary-edit-lines] li', 'Prosperity').find('[data-test=diary-move]').should('not.exist');
-        cy.get('[data-test=diary-delete]').click();
+        cy.contains('[data-test=diary-edit]', 'Completed #1 Black Barrow').find('[data-test=diary-delete]').click();
         cy.get('.mdc-dialog--open').should('contain.text', 'Delete chapter #1 Black Barrow?')
             .and('contain.text', 'Its 4 lines go back to “The campaign so far”.');
         cy.get('.mdc-dialog--open [data-mdc-dialog-action=yes]').click();
@@ -272,11 +262,16 @@ describe('Story summaries', () => {
         })));
         cy.visit('/tracker/#/diary');
         cy.reload();
+        // The later part is on the chapter's day: it only shows its time
+        cy.get('[data-test=diary-time]').eq(1).should('have.text', new Date(later).toLocaleString(undefined, {hour: '2-digit', minute: '2-digit'}));
 
         // When its chapter moves to 1 September
         cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-chapter-edit]').click();
+        // Both parts of the chapter open, with one Save for them
+        cy.get('[data-test=diary-edit]').should('have.length', 2);
+        cy.get('[data-test=diary-save]').should('have.length', 1);
         cy.get('[data-test=diary-edit] input[type=date]').first().type('2026-09-01');
-        cy.get('[data-test=diary-edit] button[type=submit]').click();
+        cy.get('[data-test=diary-save]').click();
 
         // Then the treasure and achievement moved along, and prosperity stayed on its own day
         cy.window().then(win => {

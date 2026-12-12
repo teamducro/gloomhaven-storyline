@@ -763,7 +763,6 @@ export default {
         "earlier": "Show earlier chapters",
         "add-note": "Add note",
         "note": "Note",
-        "edit-note": "Edit note",
         "date": "Date",
         "save": "Save",
         "cancel": "Cancel",

@@ -747,7 +747,6 @@ export default {
         "earlier": "显示更早的章节",
         "add-note": "添加备注",
         "note": "备注",
-        "edit-note": "编辑备注",
         "date": "日期",
         "save": "保存",
         "cancel": "取消",

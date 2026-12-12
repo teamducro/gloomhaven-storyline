@@ -747,7 +747,6 @@ export default {
         "earlier": "แสดงบทก่อนหน้า",
         "add-note": "เพิ่มโน้ต",
         "note": "โน้ต",
-        "edit-note": "แก้ไขโน้ต",
         "date": "วันที่",
         "save": "บันทึก",
         "cancel": "ยกเลิก",

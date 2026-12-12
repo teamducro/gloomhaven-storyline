@@ -1,8 +1,8 @@
 <template>
-    <article class="diary-line relative flex flex-col sm:flex-row gap-x-3 gap-y-1 py-2 border-b border-gray-600" data-test="diary-line">
+    <article class="diary-line flex flex-col sm:flex-row gap-x-3 gap-y-1 py-2 border-b border-gray-600" data-test="diary-line">
         <!-- The baseline has no moment of its own: on phones it gets the full width -->
         <span v-if="entry.baseline" class="hidden sm:block w-24 shrink-0"></span>
-        <span v-else class="text-sm text-white2-50 whitespace-nowrap sm:w-24 shrink-0">{{ formatTime(entry.date) }}</span>
+        <span v-else class="text-sm text-white2-50 whitespace-nowrap sm:w-24 shrink-0" data-test="diary-time">{{ formatTime(entry.date) }}</span>
 
         <div class="flex-1 min-w-0">
             <template v-if="!editing">
@@ -16,7 +16,7 @@
                             <li v-for="(change, index) in changes" :key="index"><change-text v-bind="describe(change, changes[index - 1])"/></li>
                         </ul>
                     </collapse>
-                    <button v-if="!appData.read_only" type="button" class="mdc-button shrink-0" data-test="diary-baseline-edit" @click="edit">
+                    <button v-if="!appData.read_only" type="button" class="mdc-button shrink-0" data-test="diary-baseline-edit" @click="$emit('edit')">
                         <span class="mdc-button__ripple"></span>
                         <i class="material-icons mdc-button__icon" aria-hidden="true">edit</i>
                         <span class="mdc-button__label">{{ $t('diary.edit') }}</span>
@@ -31,7 +31,7 @@
                 <p v-if="entry.note && showNote" class="italic mt-1 whitespace-pre-line" data-test="diary-note">{{ entry.note }}</p>
             </template>
 
-            <form v-else data-test="diary-edit" @submit.prevent="save">
+            <form v-else data-test="diary-edit" @submit.prevent="$emit('save')">
                 <label v-if="!entry.baseline" class="block text-sm mb-1">
                     {{ $t('diary.date') }}
                     <date-field v-model="date" required :max="today" class="ml-2"/>
@@ -67,17 +67,9 @@
                     </li>
                 </ul>
                 <text-area v-model="text" rows="2" :placeholder="$t(entry.text ? 'diary.note' : 'diary.add-note')"/>
-                <div class="flex flex-wrap gap-2 mt-1">
-                    <button type="submit" class="mdc-button mdc-button--raised">
-                        <span class="mdc-button__ripple"></span>
-                        <span class="mdc-button__label">{{ $t('diary.save') }}</span>
-                    </button>
-                    <button type="button" class="mdc-button" @click="editing = false">
-                        <span class="mdc-button__ripple"></span>
-                        <span class="mdc-button__label">{{ $t('diary.cancel') }}</span>
-                    </button>
-                    <!-- The baseline holds what's left to sort: it can't be deleted -->
-                    <button v-if="!entry.baseline" type="button" class="mdc-button ml-auto" data-test="diary-delete" @click="remove">
+                <!-- Save and Cancel are the chapter's, for all its parts; the baseline holds what's left to sort: it can't be deleted -->
+                <div v-if="!entry.baseline" class="flex justify-end mt-1">
+                    <button type="button" class="mdc-button" data-test="diary-delete" @click="remove">
                         <span class="mdc-button__ripple"></span>
                         <i class="material-icons mdc-button__icon" aria-hidden="true">delete</i>
                         <span class="mdc-button__label">{{ $t('diary.delete') }}</span>
@@ -85,9 +77,6 @@
                 </div>
             </form>
         </div>
-        <!-- A chapter's first entry and the baseline have their Edit beside their heading -->
-        <button v-if="!editing && !entry.baseline && !headed && !appData.read_only" type="button" data-test="diary-line-edit"
-                class="mdc-icon-button material-icons text-primary absolute top-0 right-0 sm:static sm:self-start sm:-my-2" :title="$t('diary.edit')" @click="edit">edit</button>
     </article>
 </template>
 
@@ -150,20 +139,31 @@ export default {
         changes: Array,
         showNote: {type: Boolean, default: true},
         targets: {type: Array, default: () => []},
-        // Its chapter heading has the Edit button for it.
-        headed: {type: Boolean, default: false},
+        // Its chapter's day: a part on that day only shows its time.
+        day: {type: Number, default: null},
+        // Its chapter is open in the editor: all its parts at once, with one Save and Cancel.
+        editing: {type: Boolean, default: false},
     },
     data() {
         return {
-            editing: false,
             date: '',
             initialDate: '',
             text: '',
+            initialText: '',
             // The day typed per scenario in the baseline, until it's split off.
             splitDates: {},
             // Local, like the date fields: no chapter in the future.
             today: dayjs().format('YYYY-MM-DD'),
         }
+    },
+    emits: ['edit', 'save'],
+    watch: {
+        editing(value) {
+            if (value) {
+                this.date = this.initialDate = dayjs(this.entry.date).format('YYYY-MM-DD');
+                this.text = this.initialText = this.entry.text ?? this.entry.note ?? '';
+            }
+        },
     },
     computed: {
         // The scenario whose completion in this entry gave an achievement.
@@ -178,11 +178,6 @@ export default {
         },
     },
     methods: {
-        edit() {
-            this.date = this.initialDate = dayjs(this.entry.date).format('YYYY-MM-DD');
-            this.text = this.entry.text ?? this.entry.note ?? '';
-            this.editing = true;
-        },
         // Keeps what's typed in the form without closing it, so a move or split doesn't lose it.
         apply() {
             // The field holds the day only: keep the time of day, but never past now.
@@ -194,6 +189,7 @@ export default {
                 this.entry.date = date;
                 this.initialDate = this.date;
             }
+            this.initialText = this.text;
             // A custom note is its text; any other entry gets a note beside its changes.
             if (this.entry.text) {
                 this.entry.text = this.text.trim() || this.entry.text;
@@ -201,9 +197,12 @@ export default {
                 this.entry.note = this.text.trim() || undefined;
             }
         },
+        // Saved with its chapter; an untouched part isn't stored again, another part's date change may have taken lines from it.
         save() {
+            if (this.date === this.initialDate && this.text === this.initialText) {
+                return;
+            }
             this.apply();
-            this.editing = false;
             app.diary.update(this.entry);
         },
         changeKey(change) {
@@ -259,7 +258,6 @@ export default {
                 note: this.entry.split || this.entry.text ? null : this.$t('diary.delete-note'),
                 confirmLabel: this.$t('diary.delete-confirm'),
                 callback: () => {
-                    this.editing = false;
                     app.diary.remove(this.entry);
                 },
             });
@@ -402,7 +400,9 @@ export default {
             return `${this.$t(card.translatedType)} #${card.id}`;
         },
         formatTime(date) {
-            return new Date(date).toLocaleString(undefined, {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+            const sameDay = this.day && new Date(this.day).toDateString() === new Date(date).toDateString();
+
+            return new Date(date).toLocaleString(undefined, {...(sameDay ? {} : {day: 'numeric', month: 'short'}), hour: '2-digit', minute: '2-digit'});
         },
     }
 }

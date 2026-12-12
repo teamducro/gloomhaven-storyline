@@ -31,28 +31,6 @@
             </dropdown>
         </div>
 
-        <!-- Beside the filter; on phones the tab select needs that room, so above the diary -->
-        <div v-if="!appData.read_only && !writing" class="flex justify-end mb-2 sm:mb-0 sm:absolute sm:top-2 sm:right-14 sm:z-5">
-            <button type="button" class="mdc-button" data-test="diary-add-note" @click="writing = true">
-                <span class="mdc-button__ripple"></span>
-                <i class="material-icons mdc-button__icon" aria-hidden="true">add</i>
-                <span class="mdc-button__label">{{ $t('diary.add-note') }}</span>
-            </button>
-        </div>
-        <form v-if="writing" class="mb-6" data-test="diary-note-form" @submit.prevent="addNote">
-            <text-area v-model="note" rows="3" required :placeholder="$t('diary.add-note')"/>
-            <div class="flex gap-2 mt-1">
-                <button type="submit" class="mdc-button mdc-button--raised">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('diary.save') }}</span>
-                </button>
-                <button type="button" class="mdc-button" @click="writing = false">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('diary.cancel') }}</span>
-                </button>
-            </div>
-        </form>
-
         <p v-if="!chapters.length">{{ $t('diary.empty') }}</p>
 
         <section v-for="chapter in shownChapters" :key="chapter.key" class="chapter mb-8">
@@ -61,8 +39,8 @@
                     {{ chapter.title }}
                     <span v-if="chapter.date && !chapter.entry?.baseline" class="text-sm text-white2-50 ml-2">{{ formatDay(chapter.date) }}</span>
                 </h2>
-                <button v-if="!appData.read_only && chapter.entry && !chapter.entry.baseline && chapter.entries.includes(chapter.entry)"
-                        type="button" class="mdc-button" data-test="diary-chapter-edit" @click="lines[chapter.entry.id]?.edit()">
+                <button v-if="!appData.read_only && chapter.entries.length && !chapter.entry?.baseline && editing !== chapter.key"
+                        type="button" class="mdc-button" data-test="diary-chapter-edit" @click="editing = chapter.key">
                     <span class="mdc-button__ripple"></span>
                     <i class="material-icons mdc-button__icon" aria-hidden="true">edit</i>
                     <span class="mdc-button__label">{{ $t('diary.edit') }}</span>
@@ -70,7 +48,17 @@
             </div>
             <diary-line v-for="entry in chapter.entries" :key="entry.id" :ref="line => lines[entry.id] = line" :entry="entry"
                         :changes="visibleChanges(entry)" :show-note="!hidden.includes('notes')" :targets="targets"
-                        :headed="entry === chapter.entry"/>
+                        :day="chapter.date" :editing="editing === chapter.key" @edit="editing = chapter.key" @save="save(chapter)"/>
+            <div v-if="editing === chapter.key" class="flex gap-2 mt-2">
+                <button type="button" class="mdc-button mdc-button--raised" data-test="diary-save" @click="save(chapter)">
+                    <span class="mdc-button__ripple"></span>
+                    <span class="mdc-button__label">{{ $t('diary.save') }}</span>
+                </button>
+                <button type="button" class="mdc-button" data-test="diary-cancel" @click="editing = null">
+                    <span class="mdc-button__ripple"></span>
+                    <span class="mdc-button__label">{{ $t('diary.cancel') }}</span>
+                </button>
+            </div>
         </section>
 
         <button v-if="chapters.length > limit" type="button" class="mdc-button" data-test="diary-earlier"
@@ -95,12 +83,12 @@ export default {
             categoryNames,
             limit: pageSize,
             pageSize,
-            writing: false,
-            note: '',
+            // The chapter open in the editor, all its parts at once.
+            editing: null,
         }
     },
     created() {
-        // The lines by entry, so a chapter heading can open its first line for editing.
+        // The lines by entry, so the chapter's Save can save each of them.
         this.lines = {};
     },
     computed: {
@@ -157,12 +145,9 @@ export default {
             app.diary.flush();
             this.entries = app.diary.entries(this.appData.game);
         },
-        addNote() {
-            if (this.note.trim()) {
-                app.diary.addNote(this.appData.game, this.note.trim());
-            }
-            this.note = '';
-            this.writing = false;
+        save(chapter) {
+            chapter.entries.forEach(entry => this.lines[entry.id]?.save());
+            this.editing = null;
         },
         visibleChanges(entry) {
             return entry.changes.filter(change => !this.hidden.includes(app.diary.category(change)));

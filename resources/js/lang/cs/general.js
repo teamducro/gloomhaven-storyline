@@ -747,7 +747,6 @@ export default {
         "earlier": "Zobrazit dřívější kapitoly",
         "add-note": "Přidat poznámku",
         "note": "Poznámka",
-        "edit-note": "Upravit poznámku",
         "date": "Datum",
         "save": "Uložit",
         "cancel": "Zrušit",

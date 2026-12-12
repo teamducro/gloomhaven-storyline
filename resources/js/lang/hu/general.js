@@ -747,7 +747,6 @@ export default {
         "earlier": "Korábbi fejezetek megjelenítése",
         "add-note": "Jegyzet hozzáadása",
         "note": "Jegyzet",
-        "edit-note": "Jegyzet szerkesztése",
         "date": "Dátum",
         "save": "Mentés",
         "cancel": "Mégse",

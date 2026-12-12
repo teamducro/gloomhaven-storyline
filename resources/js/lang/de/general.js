@@ -747,7 +747,6 @@ export default {
         "earlier": "Frühere Kapitel anzeigen",
         "add-note": "Notiz hinzufügen",
         "note": "Notiz",
-        "edit-note": "Notiz editieren",
         "date": "Datum",
         "save": "Speichern",
         "cancel": "Abbrechen",
