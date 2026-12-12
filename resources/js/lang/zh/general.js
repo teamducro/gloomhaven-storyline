@@ -193,15 +193,22 @@ export default {
         "title": "导出到 Gloomhaven Secretariat"
     },
     "Download": "下载",
-    "share-campaign-code": {
-        "1": "将以下战役代码分享给你的队友，即可在所有设备间同步进度！",
-        "2": "有效期至",
-        "3": "该代码的有效期为一周。",
-        "4": "启用后，使用此代码的用户将无法编辑剧情。",
+    "share-campaign-link": {
         "not-allowed": "你不是该战役的所有者，无法将其分享给他人。",
-        "failed": "无法创建战役代码，请稍后重试。"
+        "failed": "无法更新分享链接，请稍后再试。",
+        "1": "将此链接分享给你的队友，让他们可以访问这个战役，并在你所有的设备上同步进度！",
+        "2": "只要战役授权有效，链接就能使用，在隐私窗口中也一样。重置链接会使其失效，并登出所有通过该链接加入的人。",
+        "reset-confirm": "要重置此链接吗？旧链接将失效，所有通过它加入的人都会被登出。",
+        "edit-title": "加入并编辑的链接",
+        "read-only-title": "只读链接",
+        "copy": "复制",
+        "reset": "重置链接",
+        "reset-done": "链接已重置，请将新链接分享给你的队友。",
+        "read-only": "只读",
+        "existing": "此链接之前已分享过，无法再次显示。请创建新链接以再次分享：旧链接将失效，但已加入的队友仍可继续访问。",
+        "new-link": "创建新链接",
+        "share-description": "加入我的战役"
     },
-    "Read only mode": "只读模式",
     "campaign page": {
         "local desc": "本地战役是你的免费战役，它存储在你的设备上，成员之间无法自动同步。"
     },
@@ -245,7 +252,6 @@ export default {
     "German": "德语",
     "Spanish": "西班牙语",
     "Campaigns": "战役",
-    "Campaign code": "战役代码",
     "Buy shared campaign": "购买新的共享战役",
     "Renew shared campaign": "续订共享战役",
     "Add shared campaign": "添加共享战役",
@@ -281,8 +287,6 @@ export default {
     "Version": "版本",
     "Description": "说明",
     "Release date": "发布日期",
-    "Received a campaign code?": "收到了战役代码？",
-    "Add Campaign": "添加战役",
     "Your campaign has been synced!": "你的战役已同步！",
     "sync-conflict": "同一时刻被其他人更新，已保留对方的更改：{resources}",
     "update-required": "此版本的应用已过时，无法再保存到共享战役。请关闭应用的所有标签页，然后重新打开以完成更新。",
@@ -310,6 +314,7 @@ export default {
     "Reload from server": "从服务器重新加载",
     "reload-campaign-confirm": "要用服务器上的版本替换此设备上的“{name}”副本吗？尚未同步的更改将会丢失。",
     "reload-campaign-failed": "从服务器加载战役失败，请稍后重试。",
+    "access-revoked": "你对此战役的访问权限已被撤销，请向战役所有者索取新链接。",
     "boot-error": "此战役未能完整加载。请前往“设置”进行恢复。",
     "campaign-deleted": "“{name}”已被其所有者删除，并已从此设备中移除。",
     "campaign-deleted-keep": "在此设备上保留一份副本作为本地战役？这将替换当前的本地战役。",

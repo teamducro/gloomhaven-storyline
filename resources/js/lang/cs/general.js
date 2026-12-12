@@ -193,15 +193,22 @@ export default {
         "title": "Export do Gloomhaven Secretariat"
     },
     "Download": "Stáhnout",
-    "share-campaign-code": {
-        "1": "Sdílejte následující kód kampaně se členy své družiny, abyste umožnili synchronizaci postupu na všech zařízeních!",
-        "2": "Platné do",
-        "3": "Kód je platný jeden týden.",
-        "4": "Pokud je tato volba zapnutá, uživatelé používající tento kód nebudou moci upravovat příběh.",
+    "share-campaign-link": {
         "not-allowed": "Nejste vlastníkem této kampaně, nemůžete ji sdílet s ostatními.",
-        "failed": "Kód kampaně se nepodařilo vytvořit, zkuste to později."
+        "failed": "Odkaz ke sdílení se nepodařilo aktualizovat, zkuste to později.",
+        "1": "Sdílejte tento odkaz se členy své družiny, aby získali přístup k této kampani, a zapněte synchronizaci postupu na všech svých zařízeních!",
+        "2": "Odkaz funguje, dokud platí licence kampaně, i v anonymních oknech. Obnovení odkazu ho zruší a odhlásí všechny, kdo se jím připojili.",
+        "reset-confirm": "Obnovit tento odkaz? Starý odkaz přestane fungovat a všichni, kdo se jím připojili, budou odhlášeni.",
+        "edit-title": "Odkaz pro připojení a úpravy",
+        "read-only-title": "Odkaz jen pro čtení",
+        "copy": "Kopírovat",
+        "reset": "Obnovit odkaz",
+        "reset-done": "Odkaz byl obnoven, sdílejte nový odkaz se členy své družiny.",
+        "read-only": "Jen pro čtení",
+        "existing": "Tento odkaz už byl sdílen a nelze ho znovu zobrazit. Vytvořte nový odkaz, abyste ho mohli znovu sdílet: starý odkaz přestane fungovat, ale členové družiny, kteří se už připojili, si přístup ponechají.",
+        "new-link": "Vytvořit nový odkaz",
+        "share-description": "Připoj se k mé kampani"
     },
-    "Read only mode": "Režim pouze pro čtení",
     "campaign page": {
         "local desc": "Lokální kampaň je vaše bezplatná kampaň, je uložena ve vašem zařízení a nelze ji mezi členy automaticky synchronizovat."
     },
@@ -245,7 +252,6 @@ export default {
     "German": "Němčina",
     "Spanish": "Španělština",
     "Campaigns": "Kampaně",
-    "Campaign code": "Kód kampaně",
     "Buy shared campaign": "Koupit novou sdílenou kampaň",
     "Renew shared campaign": "Obnovit sdílenou kampaň",
     "Add shared campaign": "Přidat sdílenou kampaň",
@@ -281,8 +287,6 @@ export default {
     "Version": "Verze",
     "Description": "Popis",
     "Release date": "Datum vydání",
-    "Received a campaign code?": "Obdrželi jste kód kampaně?",
-    "Add Campaign": "Přidat kampaň",
     "Your campaign has been synced!": "Vaše kampaň byla synchronizována!",
     "sync-conflict": "Někdo jiný provedl aktualizaci ve stejný okamžik, jeho změna byla zachována: {resources}",
     "update-required": "Tato verze aplikace je zastaralá a už nemůže ukládat do sdílené kampaně. Zavřete všechny karty s aplikací a otevřete ji znovu, aby se aktualizovala.",
@@ -310,6 +314,7 @@ export default {
     "Reload from server": "Načíst znovu ze serveru",
     "reload-campaign-confirm": "Nahradit kopii „{name}“ v tomto zařízení verzí ze serveru? Změny, které ještě nebyly synchronizovány, budou ztraceny.",
     "reload-campaign-failed": "Načtení kampaně ze serveru se nezdařilo, zkuste to později.",
+    "access-revoked": "Váš přístup k této kampani byl zrušen, požádejte vlastníka kampaně o nový odkaz.",
     "boot-error": "Tuto kampaň se nepodařilo načíst celou. Obnovit ji můžete v Nastavení.",
     "campaign-deleted": "„{name}“ byla smazána svým vlastníkem a byla odstraněna z tohoto zařízení.",
     "campaign-deleted-keep": "Ponechat kopii jako lokální kampaň v tomto zařízení? Nahradí to současnou lokální kampaň.",

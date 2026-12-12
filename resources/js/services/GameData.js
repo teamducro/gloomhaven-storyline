@@ -67,6 +67,12 @@ export default class GameData {
         return this.includedIn()[game] || game
     }
 
+    // False only for a purchasable game the story doesn't include; free games are always available.
+    isAvailableIn(game, story) {
+        const accessGame = this.accessGame(game)
+        return !(this.purchasable().includes(accessGame) && !story?.games?.includes(accessGame))
+    }
+
     free() {
         return this.games().filter(game => !this.purchasable().includes(this.accessGame(game)))
     }

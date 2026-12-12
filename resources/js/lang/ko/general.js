@@ -193,15 +193,22 @@ export default {
         "title": "Gloomhaven Secretariat로 내보내기"
     },
     "Download": "다운로드",
-    "share-campaign-code": {
-        "1": "다음 캠페인 코드를 파티원들과 공유하여 모든 기기에서 진행 상황을 동기화하세요!",
-        "2": "유효 기간",
-        "3": "이 코드는 일주일 동안 유효합니다.",
-        "4": "활성화하면 이 코드를 사용하는 사용자는 스토리라인을 편집할 수 없습니다.",
+    "share-campaign-link": {
         "not-allowed": "이 캠페인의 소유자가 아니므로 다른 사람과 공유할 수 없습니다.",
-        "failed": "캠페인 코드를 만들지 못했습니다. 나중에 다시 시도해 주세요."
+        "failed": "공유 링크를 업데이트하지 못했습니다. 나중에 다시 시도해 주세요.",
+        "1": "이 링크를 파티원들과 공유하면 이 캠페인에 접근하고 모든 기기에서 진행 상황을 동기화할 수 있습니다!",
+        "2": "링크는 캠페인 라이선스가 유지되는 동안 작동하며, 시크릿 창에서도 사용할 수 있습니다. 링크를 초기화하면 해당 링크가 중지되고, 그 링크로 참여한 모든 사람이 로그아웃됩니다.",
+        "reset-confirm": "이 링크를 초기화할까요? 이전 링크는 더 이상 작동하지 않으며, 그 링크로 참여한 모든 사람이 로그아웃됩니다.",
+        "edit-title": "참여 및 편집 링크",
+        "read-only-title": "읽기 전용 링크",
+        "copy": "복사",
+        "reset": "링크 초기화",
+        "reset-done": "링크가 초기화되었습니다. 새 링크를 파티원들과 공유하세요.",
+        "read-only": "읽기 전용",
+        "existing": "이 링크는 이미 공유되어 다시 표시할 수 없습니다. 다시 공유하려면 새 링크를 만드세요. 이전 링크는 더 이상 작동하지 않지만, 이미 참여한 파티원은 계속 접근할 수 있습니다.",
+        "new-link": "새 링크 만들기",
+        "share-description": "내 캠페인에 참여하세요"
     },
-    "Read only mode": "읽기 전용 모드",
     "campaign page": {
         "local desc": "로컬 캠페인은 무료 캠페인으로, 기기에 저장되며 구성원 간에 자동으로 동기화할 수 없습니다."
     },
@@ -245,7 +252,6 @@ export default {
     "German": "독일어",
     "Spanish": "스페인어",
     "Campaigns": "캠페인",
-    "Campaign code": "캠페인 코드",
     "Buy shared campaign": "새 공유 캠페인 구입",
     "Renew shared campaign": "공유 캠페인 갱신",
     "Add shared campaign": "공유 캠페인 추가",
@@ -281,8 +287,6 @@ export default {
     "Version": "버전",
     "Description": "설명",
     "Release date": "출시일",
-    "Received a campaign code?": "캠페인 코드를 받으셨나요?",
-    "Add Campaign": "캠페인 추가",
     "Your campaign has been synced!": "캠페인이 동기화되었습니다!",
     "sync-conflict": "동시에 다른 사람이 수정했으며, 그 사람의 변경이 유지되었습니다: {resources}",
     "update-required": "이 버전의 앱은 오래되어 더 이상 공유 캠페인에 저장할 수 없습니다. 앱의 모든 탭을 닫고 다시 열어 업데이트해 주세요.",
@@ -310,6 +314,7 @@ export default {
     "Reload from server": "서버에서 다시 불러오기",
     "reload-campaign-confirm": "이 기기의 \"{name}\" 사본을 서버의 사본으로 교체하시겠습니까? 아직 동기화되지 않은 변경 사항은 사라집니다.",
     "reload-campaign-failed": "서버에서 캠페인을 불러오지 못했습니다. 나중에 다시 시도해 주세요.",
+    "access-revoked": "이 캠페인에 대한 접근 권한이 취소되었습니다. 캠페인 소유자에게 새 링크를 요청하세요.",
     "boot-error": "이 캠페인을 완전히 불러오지 못했습니다. 설정에서 복원하세요.",
     "campaign-deleted": "\"{name}\"이(가) 소유자에 의해 삭제되어 이 기기에서 제거되었습니다.",
     "campaign-deleted-keep": "이 기기에 사본을 로컬 캠페인으로 보관하시겠습니까? 현재 로컬 캠페인이 대체됩니다.",

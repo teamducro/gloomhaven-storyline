@@ -293,7 +293,7 @@ export default {
             if (app.campaignId === 'local') {
                 this.$bus.$emit('open-share-modal');
             } else {
-                this.$bus.$emit('open-share-campaign-code-modal', this.storyRepository.current());
+                this.$bus.$emit('open-share-campaign-link-modal', this.storyRepository.current());
             }
         }
     }

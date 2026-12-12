@@ -193,15 +193,22 @@ export default {
         "title": "Exporter vers Gloomhaven Secretariat"
     },
     "Download": "Télécharger",
-    "share-campaign-code": {
-        "1": "Partagez le code de campagne suivant avec les membres de votre groupe pour activer la synchronisation des progrès sur tous vos appareils !",
-        "2": "Valide jusqu'au",
-        "3": "Le code est valide pendant une semaine.",
-        "4": "Une fois activé, les utilisateurs qui utilisent ce code ne pourront pas modifier l'histoire.",
+    "share-campaign-link": {
         "not-allowed": "Vous n'êtes pas le propriétaire de cette campagne, vous ne pouvez pas la partager avec d'autres.",
-        "failed": "Impossible de créer un code de campagne, réessayez plus tard."
+        "failed": "Impossible de mettre à jour le lien de partage, réessayez plus tard.",
+        "1": "Partagez ce lien avec les membres de votre compagnie pour leur donner accès à cette campagne et activer la synchronisation de la progression sur tous vos appareils !",
+        "2": "Le lien fonctionne tant que la licence de la campagne est valide, y compris en navigation privée. Réinitialiser un lien le désactive et déconnecte tous ceux qui l'ont utilisé pour rejoindre la campagne.",
+        "reset-confirm": "Réinitialiser ce lien ? L'ancien lien ne fonctionnera plus et tous ceux qui l'ont utilisé pour rejoindre la campagne seront déconnectés.",
+        "edit-title": "Lien pour rejoindre et modifier",
+        "read-only-title": "Lien en lecture seule",
+        "copy": "Copier",
+        "reset": "Réinitialiser le lien",
+        "reset-done": "Lien réinitialisé, partagez le nouveau lien avec les membres de votre compagnie.",
+        "read-only": "Lecture seule",
+        "existing": "Ce lien a déjà été partagé et ne peut plus être affiché. Créez un nouveau lien pour le partager à nouveau : l'ancien lien ne fonctionnera plus, mais les membres de votre compagnie qui ont déjà rejoint la campagne conservent leur accès.",
+        "new-link": "Créer un nouveau lien",
+        "share-description": "Rejoignez ma campagne"
     },
-    "Read only mode": "Mode lecture seule",
     "campaign page": {
         "local desc": "La campagne locale est votre campagne gratuite, elle est stockée sur votre appareil et ne peut pas être synchronisée automatiquement avec les autres membres."
     },
@@ -245,7 +252,6 @@ export default {
     "German": "Allemand",
     "Spanish": "Espagnol",
     "Campaigns": "Campagnes",
-    "Campaign code": "Code de campagne",
     "Buy shared campaign": "Acheter une campagne partagée",
     "Renew shared campaign": "Renouveler une campagne partagée",
     "Add shared campaign": "Ajouter une campagne partagée",
@@ -281,8 +287,6 @@ export default {
     "Version": "Version",
     "Description": "Description",
     "Release date": "Date de sortie",
-    "Received a campaign code?": "Vous avez reçu un code de campagne ?",
-    "Add Campaign": "Ajouter une campagne",
     "Your campaign has been synced!": "Votre campagne a été synchronisée !",
     "sync-conflict": "Mis à jour par quelqu'un d'autre au même moment, sa modification a été conservée : {resources}",
     "update-required": "Cette version de l'application est obsolète et ne peut plus enregistrer dans la campagne partagée. Fermez tous les onglets de l'application, puis rouvrez-la pour la mettre à jour.",
@@ -310,6 +314,7 @@ export default {
     "Reload from server": "Recharger depuis le serveur",
     "reload-campaign-confirm": "Remplacer la copie de « {name} » sur cet appareil par celle du serveur ? Les modifications non encore synchronisées seront perdues.",
     "reload-campaign-failed": "Échec du chargement de la campagne depuis le serveur, réessayez plus tard.",
+    "access-revoked": "Votre accès à cette campagne a été révoqué, demandez le nouveau lien au propriétaire de la campagne.",
     "boot-error": "Cette campagne n'a pas pu être chargée entièrement. Rendez-vous dans les Paramètres pour la restaurer.",
     "campaign-deleted": "« {name} » a été supprimée par son propriétaire et retirée de cet appareil.",
     "campaign-deleted-keep": "Conserver une copie comme campagne locale sur cet appareil ? Cela remplace la campagne locale actuelle.",

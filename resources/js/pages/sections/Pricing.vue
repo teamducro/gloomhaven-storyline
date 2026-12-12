@@ -190,11 +190,6 @@
                     Licenses aren't renewed automatically.
                 </p>
 
-                <p class="mt-3 max-w-4xl mx-auto text-base leading-7 text-gray-200 sm:mt-5 sm:text-lg sm:leading-8">
-                    <a :href="appUrl+'?received-a-campaign-code#/campaigns'" class="underline">
-                        Received a campaign code? Click here!
-                    </a>
-                </p>
             </div>
         </div>
 

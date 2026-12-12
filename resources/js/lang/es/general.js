@@ -193,15 +193,22 @@ export default {
         "title": "Exportar a Gloomhaven Secretariat"
     },
     "Download": "Descargar",
-    "share-campaign-code": {
-        "1": "¡Comparte el siguiente código de campaña con los miembros de tu grupo para sincronizar el progreso en todos vuestros dispositivos!",
-        "2": "Válido hasta",
-        "3": "El código es válido durante una semana.",
-        "4": "Cuando está activado, los usuarios que usen este código no podrán editar la historia.",
+    "share-campaign-link": {
         "not-allowed": "No eres el propietario de esta campaña, no puedes compartirla con otros.",
-        "failed": "No se pudo crear un código de campaña, inténtalo de nuevo más tarde."
+        "failed": "No se pudo actualizar el enlace para compartir, inténtalo de nuevo más tarde.",
+        "1": "Comparte este enlace con los miembros de tu grupo para darles acceso a esta campaña y activar la sincronización del progreso en todos tus dispositivos.",
+        "2": "El enlace funciona mientras la licencia de la campaña esté vigente, también en ventanas privadas. Restablecer un enlace lo desactiva y cierra la sesión de todos los que se unieron con él.",
+        "reset-confirm": "¿Restablecer este enlace? El enlace anterior deja de funcionar y se cierra la sesión de todos los que se unieron con él.",
+        "edit-title": "Enlace para unirse y editar",
+        "read-only-title": "Enlace de solo lectura",
+        "copy": "Copiar",
+        "reset": "Restablecer enlace",
+        "reset-done": "Enlace restablecido, comparte el nuevo enlace con los miembros de tu grupo.",
+        "read-only": "Solo lectura",
+        "existing": "Este enlace ya se compartió y no se puede volver a mostrar. Crea un enlace nuevo para compartirlo otra vez: el enlace anterior deja de funcionar, pero los miembros del grupo que ya se unieron conservan el acceso.",
+        "new-link": "Crear enlace nuevo",
+        "share-description": "Únete a mi campaña"
     },
-    "Read only mode": "Modo de solo lectura",
     "campaign page": {
         "local desc": "La campaña local es tu campaña gratuita, se almacena en tu dispositivo y no se puede sincronizar automáticamente entre miembros."
     },
@@ -245,7 +252,6 @@ export default {
     "German": "Alemán",
     "Spanish": "Español",
     "Campaigns": "Campañas",
-    "Campaign code": "Código de campaña",
     "Buy shared campaign": "Comprar nueva campaña compartida",
     "Renew shared campaign": "Renovar campaña compartida",
     "Add shared campaign": "Añadir campaña compartida",
@@ -281,8 +287,6 @@ export default {
     "Version": "Versión",
     "Description": "Descripción",
     "Release date": "Fecha de lanzamiento",
-    "Received a campaign code?": "¿Has recibido un código de campaña?",
-    "Add Campaign": "Agregar campaña",
     "Your campaign has been synced!": "¡Tu campaña se ha sincronizado!",
     "sync-conflict": "Alguien más lo ha actualizado en el mismo momento, se ha conservado su cambio: {resources}",
     "update-required": "Esta versión de la app está desactualizada y ya no puede guardar en la campaña compartida. Cierra todas las pestañas de la app y ábrela de nuevo para actualizarla.",
@@ -310,6 +314,7 @@ export default {
     "Reload from server": "Recargar desde el servidor",
     "reload-campaign-confirm": "¿Reemplazar la copia de \"{name}\" de este dispositivo por la del servidor? Los cambios que aún no se hayan sincronizado se perderán.",
     "reload-campaign-failed": "No se pudo cargar la campaña desde el servidor, inténtalo de nuevo más tarde.",
+    "access-revoked": "Tu acceso a esta campaña fue revocado, pide el nuevo enlace al propietario de la campaña.",
     "boot-error": "Esta campaña no se pudo cargar por completo. Ve a Ajustes para restaurarla.",
     "campaign-deleted": "\"{name}\" ha sido eliminada por su propietario y se ha quitado de este dispositivo.",
     "campaign-deleted-keep": "¿Conservar una copia como campaña local en este dispositivo? Esto reemplaza la campaña local actual.",

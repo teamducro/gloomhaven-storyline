@@ -193,15 +193,22 @@ export default {
         "title": "Eksport do Gloomhaven Secretariat"
     },
     "Download": "Pobierz",
-    "share-campaign-code": {
-        "1": "Udostępnij poniższy kod kampanii członkom drużyny, aby umożliwić synchronizację postępów na wszystkich urządzeniach!",
-        "2": "Ważne do",
-        "3": "Kod jest ważny przez tydzień.",
-        "4": "Gdy ta opcja jest włączona, użytkownicy korzystający z tego kodu nie będą mogli edytować fabuły.",
+    "share-campaign-link": {
         "not-allowed": "Nie jesteś właścicielem tej kampanii, nie możesz udostępniać jej innym.",
-        "failed": "Nie udało się utworzyć kodu kampanii, spróbuj ponownie później."
+        "failed": "Nie udało się zaktualizować linku do udostępniania, spróbuj ponownie później.",
+        "1": "Udostępnij ten link członkom drużyny, aby dać im dostęp do tej kampanii i włączyć synchronizację postępów na wszystkich Twoich urządzeniach!",
+        "2": "Link działa, dopóki trwa licencja kampanii, także w oknach prywatnych. Zresetowanie linku wyłącza go i wylogowuje wszystkich, którzy dołączyli za jego pomocą.",
+        "reset-confirm": "Zresetować ten link? Stary link przestanie działać, a wszyscy, którzy dołączyli za jego pomocą, zostaną wylogowani.",
+        "edit-title": "Link do dołączenia i edycji",
+        "read-only-title": "Link tylko do odczytu",
+        "copy": "Kopiuj",
+        "reset": "Zresetuj link",
+        "reset-done": "Link został zresetowany, udostępnij nowy link członkom drużyny.",
+        "read-only": "Tylko do odczytu",
+        "existing": "Ten link został już udostępniony i nie można go ponownie wyświetlić. Utwórz nowy link, aby udostępnić go ponownie: stary link przestanie działać, ale członkowie drużyny, którzy już dołączyli, zachowają dostęp.",
+        "new-link": "Utwórz nowy link",
+        "share-description": "Dołącz do mojej kampanii"
     },
-    "Read only mode": "Tryb tylko do odczytu",
     "campaign page": {
         "local desc": "Kampania lokalna jest Twoją darmową kampanią, jest przechowywana na Twoim urządzeniu i nie może być automatycznie synchronizowana między członkami."
     },
@@ -245,7 +252,6 @@ export default {
     "German": "Niemiecki",
     "Spanish": "Hiszpański",
     "Campaigns": "Kampanie",
-    "Campaign code": "Kod kampanii",
     "Buy shared campaign": "Zakup nowej współdzielonej kampanii",
     "Renew shared campaign": "Odnów współdzieloną kampanię",
     "Add shared campaign": "Dodaj współdzieloną kampanię",
@@ -281,8 +287,6 @@ export default {
     "Version": "Wersja",
     "Description": "Opis",
     "Release date": "Data wydania",
-    "Received a campaign code?": "Otrzymałeś kod kampanii?",
-    "Add Campaign": "Dodaj kampanię",
     "Your campaign has been synced!": "Twoja kampania została zsynchronizowana!",
     "sync-conflict": "Ktoś inny zaktualizował to w tej samej chwili, jego zmiana została zachowana: {resources}",
     "update-required": "Ta wersja aplikacji jest nieaktualna i nie może już zapisywać w udostępnionej kampanii. Zamknij wszystkie karty aplikacji i otwórz ją ponownie, aby ją zaktualizować.",
@@ -310,6 +314,7 @@ export default {
     "Reload from server": "Wczytaj ponownie z serwera",
     "reload-campaign-confirm": "Zastąpić kopię „{name}” na tym urządzeniu wersją z serwera? Zmiany, które nie zostały jeszcze zsynchronizowane, zostaną utracone.",
     "reload-campaign-failed": "Nie udało się wczytać kampanii z serwera, spróbuj ponownie później.",
+    "access-revoked": "Twój dostęp do tej kampanii został odwołany, poproś właściciela kampanii o nowy link.",
     "boot-error": "Nie udało się w pełni wczytać tej kampanii. Możesz ją przywrócić w Ustawieniach.",
     "campaign-deleted": "„{name}” została usunięta przez właściciela i usunięta z tego urządzenia.",
     "campaign-deleted-keep": "Zachować kopię jako lokalną kampanię na tym urządzeniu? Zastąpi to obecną lokalną kampanię.",

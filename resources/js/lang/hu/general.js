@@ -193,15 +193,22 @@ export default {
         "title": "Exportálás a Gloomhaven Secretariatba"
     },
     "Download": "Letöltés",
-    "share-campaign-code": {
-        "1": "Oszd meg az alábbi kampánykódot a csapattársaiddal, hogy szinkronizáltan frissüljön minden eszközön!",
-        "2": "Érvényes eddig:",
-        "3": "A kód egy hétig érvényes.",
-        "4": "Ha engedélyezed, nem tudják módosítani a történetszálat azok akikkel megosztottad.",
+    "share-campaign-link": {
         "not-allowed": "Ennek a kampánynak nem te vagy a tulajdonosa, nem tudod másokkal megosztani.",
-        "failed": "A kampány kód létrehozása sikertelen, próbáld újra később."
+        "failed": "Nem sikerült frissíteni a megosztási hivatkozást, próbáld újra később.",
+        "1": "Oszd meg ezt a hivatkozást a csapattársaiddal, hogy hozzáférjenek ehhez a kampányhoz, és az előrehaladás minden eszközödön szinkronizálódjon!",
+        "2": "A hivatkozás addig működik, amíg a kampány licence érvényes, privát ablakokban is. A hivatkozás visszaállítása megszünteti azt, és kijelentkezteti mindenkit, aki ezzel csatlakozott.",
+        "reset-confirm": "Visszaállítod ezt a hivatkozást? A régi hivatkozás nem fog működni, és mindenki kijelentkezik, aki ezzel csatlakozott.",
+        "edit-title": "Hivatkozás csatlakozáshoz és szerkesztéshez",
+        "read-only-title": "Csak olvasható hivatkozás",
+        "copy": "Másolás",
+        "reset": "Hivatkozás visszaállítása",
+        "reset-done": "A hivatkozás visszaállítva, oszd meg az újat a csapattársaiddal.",
+        "read-only": "Csak olvasható",
+        "existing": "Ezt a hivatkozást már megosztottad, és nem jeleníthető meg újra. Hozz létre új hivatkozást, hogy újra megoszthasd: a régi hivatkozás nem fog működni, de a már csatlakozott csapattársaid hozzáférése megmarad.",
+        "new-link": "Új hivatkozás létrehozása",
+        "share-description": "Csatlakozz a kampányomhoz"
     },
-    "Read only mode": "Csak olvasás mód",
     "campaign page": {
         "local desc": "A helyi kampány ingyenes, az eszközödön van tárolva és nem fog szinkronizálni a csapattársaid eszközeivel."
     },
@@ -245,7 +252,6 @@ export default {
     "German": "Német",
     "Spanish": "Spanyol",
     "Campaigns": "Kampányok",
-    "Campaign code": "Kampány kód",
     "Buy shared campaign": "Vásárolj új megosztott kampányt",
     "Renew shared campaign": "Megosztott kampány megújítása",
     "Add shared campaign": "Adj hozzá egy megosztott kampányt",
@@ -281,8 +287,6 @@ export default {
     "Version": "Verzió",
     "Description": "Leírás",
     "Release date": "Megjelenés dátuma",
-    "Received a campaign code?": "Kaptál egy kampány kódot?",
-    "Add Campaign": "Kampány hozzáadása",
     "Your campaign has been synced!": "Kampányod szinkronizálva",
     "sync-conflict": "Valaki más ugyanabban a pillanatban frissítette, az ő módosítása maradt meg: {resources}",
     "update-required": "Az alkalmazás ezen verziója elavult, és már nem tud menteni a megosztott kampányba. Zárd be az alkalmazás összes lapját, majd nyisd meg újra a frissítéshez.",
@@ -310,6 +314,7 @@ export default {
     "Reload from server": "Újratöltés a szerverről",
     "reload-campaign-confirm": "Lecseréled a(z) \"{name}\" kampány ezen az eszközön lévő másolatát a szerveren lévőre? A még nem szinkronizált módosítások elvesznek.",
     "reload-campaign-failed": "A kampány betöltése a szerverről sikertelen, próbáld újra később.",
+    "access-revoked": "A hozzáférésed ehhez a kampányhoz vissza lett vonva, kérd el az új hivatkozást a kampány tulajdonosától.",
     "boot-error": "Ezt a kampányt nem sikerült teljesen betölteni. A Beállítások oldalon visszaállíthatod.",
     "campaign-deleted": "A(z) \"{name}\" kampányt a tulajdonosa törölte, és eltávolítottuk erről az eszközről.",
     "campaign-deleted-keep": "Megtartasz egy másolatot helyi kampányként ezen az eszközön? Ez felülírja a jelenlegi helyi kampányt.",

@@ -69,8 +69,7 @@ export default {
             this.games = enabledGames.filter(code => !hidden.includes(code))
         },
         isNotAvailable(code) {
-            const accessGame = this.gameData.accessGame(code)
-            return this.story && this.gameData.purchasable().includes(accessGame) && !this.story?.games?.includes(accessGame)
+            return this.story && !this.gameData.isAvailableIn(code, this.story)
         },
         selected(code) {
             // The game is not purchased yet; current stays, so the select keeps showing it

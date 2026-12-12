@@ -4,7 +4,7 @@
         <achievement/>
         <share/>
         <ghs-export/>
-        <share-campaign-code/>
+        <share-campaign-link/>
         <reset/>
         <donations/>
         <toast/>

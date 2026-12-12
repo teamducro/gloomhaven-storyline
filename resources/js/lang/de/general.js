@@ -193,15 +193,22 @@ export default {
         "title": "Nach Gloomhaven Secretariat exportieren"
     },
     "Download": "Herunterladen",
-    "share-campaign-code": {
-        "1": "Teile den folgenden Kampagnencode mit deinen Gruppenmitgliedern, um den Fortschritt auf allen Geräten zu synchronisieren!",
-        "2": "Gültig bis",
-        "3": "Der Code ist eine Woche lang gültig.",
-        "4": "Wenn aktiviert, können Nutzer, die diesen Code verwenden, die Storyline nicht bearbeiten.",
+    "share-campaign-link": {
         "not-allowed": "Du bist nicht der Besitzer dieser Kampagne und kannst sie nicht mit anderen teilen.",
-        "failed": "Der Kampagnencode konnte nicht erstellt werden, versuche es später erneut."
+        "failed": "Der Teilen-Link konnte nicht aktualisiert werden, versuche es später erneut.",
+        "1": "Teile diesen Link mit deinen Gruppenmitgliedern, damit sie Zugriff auf diese Kampagne erhalten und der Fortschritt auf allen deinen Geräten synchronisiert wird!",
+        "2": "Der Link funktioniert, solange die Lizenz der Kampagne läuft, auch in privaten Fenstern. Wird ein Link zurückgesetzt, funktioniert er nicht mehr und alle, die damit beigetreten sind, werden abgemeldet.",
+        "reset-confirm": "Diesen Link zurücksetzen? Der alte Link funktioniert nicht mehr und alle, die damit beigetreten sind, werden abgemeldet.",
+        "edit-title": "Link zum Beitreten und Bearbeiten",
+        "read-only-title": "Nur-Lesen-Link",
+        "copy": "Kopieren",
+        "reset": "Link zurücksetzen",
+        "reset-done": "Link zurückgesetzt, teile den neuen Link mit deinen Gruppenmitgliedern.",
+        "read-only": "Nur lesen",
+        "existing": "Dieser Link wurde bereits geteilt und kann nicht erneut angezeigt werden. Erstelle einen neuen Link, um ihn wieder zu teilen: Der alte Link funktioniert dann nicht mehr, aber Gruppenmitglieder, die bereits beigetreten sind, behalten ihren Zugriff.",
+        "new-link": "Neuen Link erstellen",
+        "share-description": "Tritt meiner Kampagne bei"
     },
-    "Read only mode": "Nur-Lesen-Modus",
     "campaign page": {
         "local desc": "Die lokale Kampagne ist deine Gratis-Kampagne und wird auf deinem lokalen Endgerät gespeichert. Du kannst sie nicht automatisch mit deinen Gruppenmitgliedern synchronisieren."
     },
@@ -245,7 +252,6 @@ export default {
     "German": "Deutsch",
     "Spanish": "Spanisch",
     "Campaigns": "Kampagnen",
-    "Campaign code": "Kampagnencode",
     "Buy shared campaign": "Kaufe eine neue teilbare Kampagne",
     "Renew shared campaign": "Teilbare Kampagne verlängern",
     "Add shared campaign": "Füge eine teilbare Kampagne hinzu",
@@ -281,8 +287,6 @@ export default {
     "Version": "Version",
     "Description": "Beschreibung",
     "Release date": "Datum der Veröffentlichung",
-    "Received a campaign code?": "Hast du einen Kampagnen-Code erhalten?",
-    "Add Campaign": "Kampagne hinzufügen",
     "Your campaign has been synced!": "Deine Kampagne wurde synchronisiert!",
     "sync-conflict": "Gleichzeitig von jemand anderem aktualisiert, dessen Änderung wurde beibehalten: {resources}",
     "update-required": "Diese Version der App ist veraltet und kann nicht mehr in der geteilten Kampagne speichern. Schließe alle Tabs der App und öffne sie erneut, um sie zu aktualisieren.",
@@ -310,6 +314,7 @@ export default {
     "Reload from server": "Vom Server neu laden",
     "reload-campaign-confirm": "Die Kopie von \"{name}\" auf diesem Gerät durch die auf dem Server ersetzen? Noch nicht synchronisierte Änderungen gehen verloren.",
     "reload-campaign-failed": "Die Kampagne konnte nicht vom Server geladen werden, versuche es später erneut.",
+    "access-revoked": "Dein Zugriff auf diese Kampagne wurde widerrufen, frage den Besitzer der Kampagne nach dem neuen Link.",
     "boot-error": "Diese Kampagne konnte nicht vollständig geladen werden. In den Einstellungen kannst du sie wiederherstellen.",
     "campaign-deleted": "\"{name}\" wurde vom Besitzer gelöscht und von diesem Gerät entfernt.",
     "campaign-deleted-keep": "Eine Kopie als lokale Kampagne auf diesem Gerät behalten? Dies ersetzt die aktuelle lokale Kampagne.",

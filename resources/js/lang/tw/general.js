@@ -193,15 +193,22 @@ export default {
         "title": "匯出到 Gloomhaven Secretariat"
     },
     "Download": "下載",
-    "share-campaign-code": {
-        "1": "與你的隊伍成員分享以下戰役代碼，即可在所有裝置之間同步進度！",
-        "2": "有效期限至",
-        "3": "此代碼的有效期限為一週。",
-        "4": "啟用後，使用此代碼的使用者將無法編輯劇情。",
+    "share-campaign-link": {
         "not-allowed": "你不是此戰役的擁有者，無法與他人分享。",
-        "failed": "無法建立戰役代碼，請稍後再試。"
+        "failed": "無法更新分享連結，請稍後再試。",
+        "1": "將此連結分享給你的隊伍成員，讓他們可以存取這個戰役，並在你所有的裝置上同步進度！",
+        "2": "只要戰役授權有效，連結就能使用，在私密視窗中也一樣。重設連結會使其失效，並登出所有透過該連結加入的人。",
+        "reset-confirm": "要重設此連結嗎？舊連結將失效，所有透過它加入的人都會被登出。",
+        "edit-title": "加入並編輯的連結",
+        "read-only-title": "唯讀連結",
+        "copy": "複製",
+        "reset": "重設連結",
+        "reset-done": "連結已重設，請將新連結分享給你的隊伍成員。",
+        "read-only": "唯讀",
+        "existing": "此連結先前已分享過，無法再次顯示。請建立新連結以再次分享：舊連結將失效，但已加入的隊伍成員仍可繼續存取。",
+        "new-link": "建立新連結",
+        "share-description": "加入我的戰役"
     },
-    "Read only mode": "唯讀模式",
     "campaign page": {
         "local desc": "本機戰役是你的免費戰役，儲存在你的裝置上，無法在成員之間自動同步。"
     },
@@ -245,7 +252,6 @@ export default {
     "German": "德文",
     "Spanish": "西班牙文",
     "Campaigns": "戰役",
-    "Campaign code": "戰役代碼",
     "Buy shared campaign": "購買新的共享戰役",
     "Renew shared campaign": "續訂共享戰役",
     "Add shared campaign": "新增共享戰役",
@@ -281,8 +287,6 @@ export default {
     "Version": "版本",
     "Description": "說明",
     "Release date": "發行日期",
-    "Received a campaign code?": "收到戰役代碼了嗎？",
-    "Add Campaign": "新增戰役",
     "Your campaign has been synced!": "你的戰役已同步！",
     "sync-conflict": "同一時間被其他人更新，已保留對方的變更：{resources}",
     "update-required": "此版本的應用程式已過時，無法再儲存至共享戰役。請關閉應用程式的所有分頁，然後重新開啟以進行更新。",
@@ -310,6 +314,7 @@ export default {
     "Reload from server": "從伺服器重新載入",
     "reload-campaign-confirm": "要以伺服器上的版本取代此裝置上的「{name}」副本嗎？尚未同步的變更將會遺失。",
     "reload-campaign-failed": "從伺服器載入戰役失敗，請稍後再試。",
+    "access-revoked": "你對此戰役的存取權已被撤銷，請向戰役擁有者索取新連結。",
     "boot-error": "此戰役無法完整載入。請前往「設定」還原。",
     "campaign-deleted": "「{name}」已被其擁有者刪除，並已從此裝置移除。",
     "campaign-deleted-keep": "在此裝置上保留一份副本作為本機戰役？這將取代目前的本機戰役。",

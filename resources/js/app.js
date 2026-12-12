@@ -352,17 +352,41 @@ Object.entries(components)
 // Before Sentry, which wraps the errorHandler set here.
 registerGlobals(vueApp);
 
+// The ?join= token is a credential; strip the query string from anything Sentry records.
+const stripQuery = url => url.replace(/\?[^#]*/, '');
+
 if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
     Sentry.init({
         app: vueApp,
         dsn: import.meta.env.MIX_SENTRY_DSN,
         release: 'gloomhaven-storyline@' + __APP_VERSION__,
         logErrors: false,
+        // Component props (JoinSharedCampaign, ShareIcons) carry the token.
+        attachProps: false,
         // Noise from in-app browsers, extensions and the browser's own service worker updates, not from our code.
         ignoreErrors: ['Java object is gone', 'runtime.sendMessage', 'Failed to update the ServiceWorker'],
         denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//],
+        beforeBreadcrumb: breadcrumb => {
+            if (typeof breadcrumb.message === 'string') {
+                breadcrumb.message = stripQuery(breadcrumb.message);
+            }
+            for (const key of ['from', 'to', 'url']) {
+                if (typeof breadcrumb.data?.[key] === 'string') {
+                    breadcrumb.data[key] = stripQuery(breadcrumb.data[key]);
+                }
+            }
+            return breadcrumb;
+        },
         // Offline requests are expected (offline-first, sync retries); online, a Network Error means the API is unreachable.
-        beforeSend: (event, hint) => navigator.onLine === false && hint.originalException?.message === 'Network Error' ? null : event,
+        beforeSend: (event, hint) => {
+            if (navigator.onLine === false && hint.originalException?.message === 'Network Error') {
+                return null;
+            }
+            if (event.request?.url) {
+                event.request.url = stripQuery(event.request.url);
+            }
+            return event;
+        },
     });
 }
 

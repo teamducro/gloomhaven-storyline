@@ -13,9 +13,9 @@ Read the reference for every game your change touches: [gh](references/gh.md) (+
 
 | Glossary | Code |
 |---|---|
-| Game | `models/Game.js`: `gh gh2 fh fc jotl cs mp cq` (`fc`, `mp`, `cq` aren't Games); current: `app.game` |
+| Game | `models/Game.js`: `gh gh2 fh fc jotl cs mp cq` (`fc`, `mp`, `cq` aren't Games); current: `app.game`; `GameData.isAvailableIn(game, story)`: free games (jotl, cs) are always available, `story.games` lists only purchasable gh, fh |
 | Campaign | localStorage blob `app.campaignId` / `app.campaignData`; local = `'local'` |
-| Shared campaign / code | `apiModels/Story.js` (`campaignId = '_' + story.id`, `app.story`) / `StoryCode.js` |
+| Shared campaign / share link | `apiModels/Story.js` (`campaignId = '_' + story.id`, `app.story`) / `StoryLink.js` |
 | Party sheet | `models/Sheet.js` (gh, fc, jotl, cs) |
 | Campaign sheet | FH `models/CampaignSheet.js`; GH2 `Sheet.js` |
 | Party | `sheet.characters` (uuid → class id) |
