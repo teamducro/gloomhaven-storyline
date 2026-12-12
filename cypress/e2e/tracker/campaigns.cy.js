@@ -890,7 +890,8 @@ describe('Campaigns', () => {
             // Given the API refuses this version
             cy.intercept('PUT', '**/stories/8', {statusCode: 426, body: {message: 'Upgrade Required'}}).as('updateStory');
             let loads = 0;
-            cy.on('window:load', (win) => win.location.pathname.startsWith('/tracker') && loads++);
+            // The sync can reload before the first page's load event, which then never fires: count page starts.
+            cy.on('window:before:load', (win) => win.location.pathname.startsWith('/tracker') && loads++);
 
             // When the local progress is synced
             visitWithNewerLocalProgress();

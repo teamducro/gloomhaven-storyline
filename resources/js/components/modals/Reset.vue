@@ -44,7 +44,7 @@ export default {
         },
         async reset() {
             const campaignId = this.current ? this.current.campaignId : 'local';
-            this.resetService.reset(campaignId);
+            await this.resetService.reset(campaignId);
             await this.$nextTick();
             this.$bus.$emit('campaigns-changed');
         }

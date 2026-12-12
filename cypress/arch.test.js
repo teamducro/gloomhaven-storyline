@@ -51,6 +51,7 @@ const storage = {
         fields: ['uuid', 'id', 'version', 'hash', 'name', 'level', 'xp', 'gold', 'retirements', 'items', 'resources', 'notes',
             'checks', 'masteries', 'perks', 'quest', 'abilities', 'abilityPerLevel', 'milestone', 'sortOrder'],
     },
+    DiaryEntry: {keys: ['diary-'], fields: ['version', 'hash', 'game', 'date', 'created', 'updated', 'changes', 'text', 'note', 'baseline', 'split']},
     Overlay: {keys: ['overlay-'], fields: ['version', 'hash', 'name', 'present']},
     Scenario: {
         keys: ['scenario-'],

@@ -310,6 +310,9 @@ export default class StoryRepository extends ApiRepository {
         if (key.startsWith('campaign-')) {
             return window.app.$t('the Campaign Sheet');
         }
+        if (key.startsWith('diary-')) {
+            return window.app.$t('diary.the-diary');
+        }
         if (key.startsWith('character-')) {
             return window.app.campaignData[key]?.name || window.app.$t('a character');
         }

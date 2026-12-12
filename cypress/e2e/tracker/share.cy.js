@@ -1,4 +1,5 @@
 import utilities from "../utilities";
+import LZString from "lz-string";
 
 describe('Share', () => {
 
@@ -48,7 +49,10 @@ describe('Share', () => {
 
     it('It shows an error message for a truncated or corrupt link', () => {
         const party = 'N4RozgjARAXKDGALAdgVwDboDQmVKOADvGpjmAC4gCWOFA2gLoC+OAhgOYDCASrKGzD0oAcV4BZKC3ZiekuCDYB3EBBzwA9mpDoQABlbhECRG3qqc2q5Zv6ce+47vOHLp672McAEwh7-ONTewFAA7NAwdmEATLBRoQDMcQ5hACzJWGEArBlhAGy5oaGFAByFAJy5JXpVEVElsZEpJUlNmSXpbVAlOV0lBX3FfWV9lV3lNeN1KeWNUeWt853zvfqGeABiGhoABABCbABOBCCE1HlZOIfRrqjmHu6PLizMQA';
-        [party.slice(0, party.length / 2), 'invalid', 'garbage', 'zzzz'].forEach((data) => {
+        // Readable, but not a campaign this app wrote: a model that isn't an object, a diary entry without a list of changes
+        const malformed = [{sheet: 'notes'}, {sheet: {notes: 'Shared'}, diary: [['gh', '1', '1', '1', 'changes', '', '', 0, 0]]}]
+            .map(campaign => LZString.compressToEncodedURIComponent(JSON.stringify(campaign)));
+        [party.slice(0, party.length / 2), 'invalid', 'garbage', 'zzzz', ...malformed].forEach((data) => {
             // Given a local campaign with progress
             cy.visit('/tracker/#/story');
             cy.window().then(win => win.localStorage.setItem('local', JSON.stringify({sheet: {notes: 'My campaign'}})));

@@ -38,10 +38,11 @@ Read the reference for every game your change touches: [gh](references/gh.md) (+
 | Item design | `sheet.itemDesigns` |
 | FH vehicle, wall, town feature, world sticker | `models/Overlay.js` |
 | Brew | `AlchemySection.unlock()` |
+| Diary / diary chapter | `services/Diary.js` diffs every `Storable.store()` into entries (`DiaryChanges.js`), silent inside `app.diary.quietly()` (loading, syncing, resetting); shown in `CampaignDiary.vue` |
 
 ## Storage
 
-- One blob holds **every** game. Keys from each model's `key()`: `scenario-{game}-{id}`, `achievement-{id}` / `achievementgroup-{id}` (not game-scoped, hence GH2 `G2`/`P2` ids), `sheet` (gh **and** fc) / `sheet-{game}`, `campaign-fh`, `character-{uuid}`, `building-{game}-{id}`, `overlay-{game}-{id}`.
+- One blob holds **every** game. Keys from each model's `key()`: `scenario-{game}-{id}`, `achievement-{id}` / `achievementgroup-{id}` (not game-scoped, hence GH2 `G2`/`P2` ids), `sheet` (gh **and** fc) / `sheet-{game}`, `campaign-fh`, `character-{uuid}`, `building-{game}-{id}`, `overlay-{game}-{id}`, `diary-{uuid}` / `diary-baseline-{game}` (`models/DiaryEntry.js`).
 - Current/enabled games are **device** settings (`store 'game'`, `'gamesEnabled'`); the Gloomhaven edition (gh or gh2) is per campaign (`sheet.edition`), survives a reset.
 - `StorySyncer` runs after each validation; newer `updated_at` wins on load; Echo channel `story.{id}`. Share links overwrite the local campaign; `Reseter` wipes all games.
 

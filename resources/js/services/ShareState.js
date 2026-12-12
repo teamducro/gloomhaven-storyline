@@ -6,6 +6,7 @@ import Helpers from "./Helpers";
 import Reseter from "./Reseter";
 import ChoiceService from "./ChoiceService";
 import LZString from "lz-string";
+import {v4 as uuidv4} from 'uuid';
 import store from "store/dist/store.modern";
 
 
@@ -127,7 +128,7 @@ export default class ShareState {
     }
 
     encode() {
-        let input = JSON.stringify(app.campaignData);
+        let input = JSON.stringify(this.packDiary(app.campaignData));
 
         collect(this.encodeMap()).each((replace, search) => {
             const regEx = new RegExp(search, 'g');
@@ -136,6 +137,52 @@ export default class ShareState {
         const compressed = LZString.compressToEncodedURIComponent(input);
 
         return compressed;
+    }
+
+    // Each diary entry as one short array: a uuid, version and hash per entry would make long campaigns' links too long to paste.
+    packDiary(campaignData) {
+        const data = {};
+        const diary = [];
+        Object.entries(campaignData).forEach(([key, value]) => {
+            if (!key.startsWith('diary-')) {
+                data[key] = value;
+            } else if (value) {
+                const time = ms => (ms || 0).toString(36);
+                diary.push([value.game, time(value.date), time(value.created), time(value.updated), value.changes || [], value.text || '', value.note || '', value.baseline ? 1 : 0, value.split ? 1 : 0]);
+            }
+        });
+        if (diary.length) {
+            data.diary = diary;
+        }
+
+        return data;
+    }
+
+    unpackDiary(decoded) {
+        const {diary, ...data} = decoded;
+        (Array.isArray(diary) ? diary : []).forEach(([game, date, created, updated, changes, text, note, baseline, split]) => {
+            data['diary-' + (baseline ? 'baseline-' + game : uuidv4())] = _.pickBy({
+                game, date: parseInt(date, 36), created: parseInt(created, 36), updated: parseInt(updated, 36),
+                changes: changes?.length ? changes : null, text, note, baseline: baseline ? true : null, split: split ? true : null,
+            }, value => value !== null && value !== '');
+        });
+
+        return data;
+    }
+
+    // Only a campaign of the shape this app writes is imported, all of it or nothing: every model an object (or a
+    // tombstone or migration flag), every diary entry a row with a list of changes.
+    isCampaign(decoded) {
+        const isObject = value => !!value && typeof value === 'object' && !Array.isArray(value);
+        if (!isObject(decoded)) {
+            return false;
+        }
+        const {diary = [], ...models} = decoded;
+
+        return Object.values(models).every(value => value === null || typeof value === 'boolean' || isObject(value))
+            && Array.isArray(diary)
+            && diary.every(row => Array.isArray(row) && typeof row[0] === 'string' && Array.isArray(row[4])
+                && row[4].every(change => isObject(change) && typeof change.t === 'string'));
     }
 
     // False for a truncated or corrupt link.
@@ -152,7 +199,7 @@ export default class ShareState {
             });
 
             const decoded = JSON.parse(decompressed);
-            return decoded && typeof decoded === 'object' && !Array.isArray(decoded) ? decoded : false;
+            return this.isCampaign(decoded) ? this.unpackDiary(decoded) : false;
         } catch {
             return false;
         }

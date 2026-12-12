@@ -113,12 +113,14 @@ export default class CharacterRepository {
     // Retiring adds the class's retirement events and keeps its quest's scenarios.
     // Pro campaigns archive the character, local campaigns remove it.
     retireCharacter(sheet, character, archive) {
+        app.diary.mark({t: 'retired', s: character.uuid, n: character.name, c: character.id, v: true});
         this.applyRetirement(sheet, character);
         this.archiveOrRemove(sheet, character, archive);
     }
 
     // Abandoning adds no events and locks the scenarios its personal quest unlocked again; completed ones stay (FAQ 3.2).
     abandonCharacter(sheet, character, archive) {
+        app.diary.mark({t: 'abandoned', s: character.uuid, n: character.name, c: character.id, v: true});
         if (character.quest instanceof PersonalQuest) {
             new PersonalQuestValidator().lockScenarios(character.quest, sheet);
             character.quest.resetProgress();

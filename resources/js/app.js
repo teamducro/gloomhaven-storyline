@@ -28,6 +28,7 @@ import checkHasMouse from "./services/app/checkHasMouse";
 import checkOrientation from "./services/app/checkOrientation";
 import polyfills from "./services/app/polyfills";
 import TreasureValidator from "./validators/TreasureValidator";
+import Diary from "./services/Diary";
 import {createApp, markRaw} from 'vue';
 import setInitialLanguage from "./services/app/setInitialLanguage";
 import {gsap} from "gsap";
@@ -137,6 +138,7 @@ const vueApp = createApp({
             scenarioValidator: markRaw(new ScenarioValidator),
             treasureValidator: markRaw(new TreasureValidator),
             storySyncer: markRaw(new StorySyncer),
+            diary: markRaw(new Diary),
             offlineChecker: markRaw(new OfflineChecker(this.$bus))
         }
     },
@@ -167,17 +169,21 @@ const vueApp = createApp({
     },
     methods: {
         async campaignsChanged(shouldSync = true) {
-            const results = await Promise.allSettled([
-                this.fetchAchievements(),
-                this.fetchScenarios(shouldSync),
-                this.fetchItems(),
-                this.fetchBuildings(),
-                this.fetchOverlays(),
-            ]);
-            results.filter(result => result.status === 'rejected')
-                .forEach(result => this.reportBootError(result.reason));
+            // Defaults and validations written while loading aren't the player's doing
+            await this.diary.quietly(async () => {
+                const results = await Promise.allSettled([
+                    this.fetchAchievements(),
+                    this.fetchScenarios(shouldSync),
+                    this.fetchItems(),
+                    this.fetchBuildings(),
+                    this.fetchOverlays(),
+                ]);
+                results.filter(result => result.status === 'rejected')
+                    .forEach(result => this.reportBootError(result.reason));
 
-            this.story = this.stories.firstWhere('campaignId', this.campaignId);
+                this.story = this.stories.firstWhere('campaignId', this.campaignId);
+            });
+            this.diary.ensureBaseline(this.game);
             this.$bus.$emit('campaigns-changed');
         },
         async fetchAchievements() {
@@ -250,13 +256,18 @@ const vueApp = createApp({
             await this.switchCampaign(this.campaignId);
         },
         async switchCampaign(campaignId, shouldFetch = false) {
+            // Store what's pending under the campaign it happened in, before the id changes.
+            this.diary.flush();
             await flushSync();
             this.campaignId = campaignId;
             store.set('campaignId', this.campaignId);
             await this.loadCampaignData(shouldFetch);
             await this.campaignsChanged();
         },
-        async loadCampaignData(shouldFetch = false) {
+        loadCampaignData(shouldFetch = false) {
+            return this.diary.quietly(() => this.readCampaignData(shouldFetch));
+        },
+        async readCampaignData(shouldFetch) {
             this.campaignId = store.get('campaignId') || 'local';
 
             if (shouldFetch) {

@@ -73,6 +73,9 @@ _Avoid_: prompt, prompt choice
 **Story summary** (tracker): recap of a storyline arc so far.
 _Avoid_: quest, preceding events
 
+**Diary** (tracker): the dated log of everything the campaign did (completions, unlocks, achievements, prosperity, characters, items, draws, buildings) plus the players' notes. **Diary chapter**: a completed scenario and everything after it until the next completion. **Baseline**: the one entry listing a campaign's progress from before its diary started.
+_Avoid_: chapter (the storyline group), log, history (that's the event history)
+
 **Storyline**: the flowchart of a game's scenarios and how they unlock each other.
 
 ### Achievements
