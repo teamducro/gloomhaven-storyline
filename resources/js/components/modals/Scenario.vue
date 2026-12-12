@@ -279,7 +279,7 @@
                                     <i class="material-icons mdc-button__icon">menu_book</i>
                                     <span class="mdc-button__label">{{ $t('Pages') }}</span>
                                 </button>
-                                <a v-if="virtualBoardUrl && !scenario.solo && integrations['virtual-board'] !== false" :href="virtualBoardUrl" target="_blank">
+                                <a v-if="virtualBoardUrl && !scenario.solo && integrations['virtual-board'] !== false" :href="virtualBoardUrl" target="_blank" rel="noopener">
                                     <button class="mdc-button mdc-button--raised">
                                         <span class="mdc-button__ripple"></span>
                                         <i class="material-icons mdc-button__icon transform rotate-180">style</i>

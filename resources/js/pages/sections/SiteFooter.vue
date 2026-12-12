@@ -11,7 +11,7 @@
                 </a>
                 <p class="text-xs">
                     {{ $t(game) }} and all related properties and assets are owned by
-                    <a class="link text-white" target="_blank" href="https://www.cephalofair.com">Cephalofair Games</a>
+                    <a class="link text-white" target="_blank" rel="noopener" href="https://www.cephalofair.com">Cephalofair Games</a>
                 </p>
             </div>
 
@@ -23,7 +23,7 @@
                     </li>
                     <li>
                         <a href="https://github.com/teamducro/gloomhaven-storyline"
-                           target="_blank"
+                           target="_blank" rel="noopener"
                            class="link text-white p-2">GitHub</a>
                     </li>
                     <li>

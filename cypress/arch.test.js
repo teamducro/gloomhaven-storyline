@@ -379,6 +379,15 @@ test('v-html stays where its content is trusted', () => {
         + 'escape everything interpolated into it and add the file to `allowed` in this test with the reason');
 });
 
+test('links that open a new tab have a rel', () => {
+    const tags = file => code(file).match(/<a\b(?:"[^"]*"|'[^']*'|[^'">])*>/g) || [];
+    const found = vue.flatMap(file => tags(file)
+        .filter(tag => /target="_blank"/.test(tag) && !/\brel="[^"]*no(opener|referrer)/.test(tag))
+        .map(tag => `${file}: ${tag.replace(/\s+/g, ' ')}`));
+
+    assert.deepEqual(found, [], 'add rel="noopener" (or "noreferrer"), so the opened page gets no handle on this one');
+});
+
 test('every material icon is in the font subset', () => {
     const fonts = fs.readFileSync(path.join(__dirname, '../resources/sass/_fonts.scss'), 'utf8');
     const subset = fonts.match(/icon_names=([\w,]+)/)[1].split(',');
