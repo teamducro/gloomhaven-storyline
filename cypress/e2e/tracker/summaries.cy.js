@@ -151,7 +151,7 @@ describe('Story summaries', () => {
 
         // When the baseline is opened for editing and scenario 1 gets its own chapter on 1 September
         cy.get('[data-test=diary-line] [aria-haspopup]').first().click();
-        cy.get('[data-test=diary-baseline-edit]').click();
+        cy.contains('#diary .chapter h2', 'The campaign so far').closest('.chapter').find('[data-test=diary-chapter-edit]').click();
         cy.get('[data-test=diary-edit-lines] li').should('have.length', 6);
         cy.get('[data-test=diary-edit-lines] a, [data-test=diary-edit-lines] button.complete').should('not.exist');
         cy.contains('[data-test=diary-edit-lines] li', 'Looted treasure 7').find('[data-test=diary-move]').should('not.exist');

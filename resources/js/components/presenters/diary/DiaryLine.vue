@@ -7,21 +7,14 @@
         <div class="flex-1 min-w-0">
             <template v-if="!editing">
                 <p v-if="entry.text" class="whitespace-pre-line" data-test="diary-text">{{ entry.text }}</p>
-                <div v-else-if="entry.baseline" class="flex items-start gap-2">
-                    <collapse class="flex-1 min-w-0">
-                        <template #trigger>
-                            <span class="font-bold">{{ $t('diary.baseline-text') }} ({{ changes.length }})</span>
-                        </template>
-                        <ul class="mt-1 text-sm">
-                            <li v-for="(change, index) in changes" :key="index"><change-text v-bind="describe(change, changes[index - 1])"/></li>
-                        </ul>
-                    </collapse>
-                    <button v-if="!appData.read_only" type="button" class="mdc-button shrink-0" data-test="diary-baseline-edit" @click="$emit('edit')">
-                        <span class="mdc-button__ripple"></span>
-                        <i class="material-icons mdc-button__icon" aria-hidden="true">edit</i>
-                        <span class="mdc-button__label">{{ $t('diary.edit') }}</span>
-                    </button>
-                </div>
+                <collapse v-else-if="entry.baseline">
+                    <template #trigger>
+                        <span class="font-bold">{{ $t('diary.baseline-text') }} ({{ changes.length }})</span>
+                    </template>
+                    <ul class="mt-1 text-sm">
+                        <li v-for="(change, index) in changes" :key="index"><change-text v-bind="describe(change, changes[index - 1])"/></li>
+                    </ul>
+                </collapse>
                 <template v-else>
                     <p v-if="changes.length" class="font-bold"><change-text v-bind="describe(changes[0])"/></p>
                     <ul v-if="changes.length > 1" class="text-sm text-white2-75">
@@ -156,7 +149,7 @@ export default {
             today: dayjs().format('YYYY-MM-DD'),
         }
     },
-    emits: ['edit', 'save'],
+    emits: ['save'],
     watch: {
         editing(value) {
             if (value) {

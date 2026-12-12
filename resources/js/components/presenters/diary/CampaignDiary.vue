@@ -39,7 +39,7 @@
                     {{ chapter.title }}
                     <span v-if="chapter.date && !chapter.entry?.baseline" class="text-sm text-white2-50 ml-2">{{ formatDay(chapter.date) }}</span>
                 </h2>
-                <button v-if="!appData.read_only && chapter.entries.length && !chapter.entry?.baseline && editing !== chapter.key"
+                <button v-if="!appData.read_only && chapter.entries.length && editing !== chapter.key"
                         type="button" class="mdc-button" data-test="diary-chapter-edit" @click="editing = chapter.key">
                     <span class="mdc-button__ripple"></span>
                     <i class="material-icons mdc-button__icon" aria-hidden="true">edit</i>
@@ -48,7 +48,7 @@
             </div>
             <diary-line v-for="entry in chapter.entries" :key="entry.id" :ref="line => lines[entry.id] = line" :entry="entry"
                         :changes="visibleChanges(entry)" :show-note="!hidden.includes('notes')" :targets="targets"
-                        :day="chapter.date" :editing="editing === chapter.key" @edit="editing = chapter.key" @save="save(chapter)"/>
+                        :day="chapter.date" :editing="editing === chapter.key" @save="save(chapter)"/>
             <div v-if="editing === chapter.key" class="flex gap-2 mt-2">
                 <button type="button" class="mdc-button mdc-button--raised" data-test="diary-save" @click="save(chapter)">
                     <span class="mdc-button__ripple"></span>
