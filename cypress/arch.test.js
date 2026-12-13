@@ -3,7 +3,7 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {parse} = require('vue/compiler-sfc');
+const {parse, babelParse} = require('vue/compiler-sfc');
 
 const root = path.join(__dirname, '../resources/js');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -417,6 +417,53 @@ test('components clean up their timers and listeners', () => {
     });
 
     assert.deepEqual(leaks, [], 'keep the timer id or the handler on `this` and clear or remove it in unmounted()');
+});
+
+test('components translate with window.app.$t once they await', () => {
+    // vue-i18n deletes these from a component when it unmounts, which can happen while a request is pending.
+    const isComponentI18n = node => node.type === 'MemberExpression' && node.object.type === 'ThisExpression'
+        && /^\$(t|tc|te|tm|rt|d|n)$/.test(node.property.name);
+    const isFunction = node => /Function|Method/.test(node.type);
+    const isDeferred = node => node.type === 'CallExpression' && (
+        ['then', 'catch', 'finally'].includes(node.callee.property?.name)
+        || ['setTimeout', 'requestAnimationFrame'].includes(node.callee.name));
+
+    const offenders = vue.flatMap(file => {
+        const script = parse(read(file)).descriptor.script;
+        if (!script) {
+            return [];
+        }
+        const found = [];
+        // `deferred`: inside a promise or timer callback; `fn.awaited`: after an await in the same function.
+        const walk = (node, deferred, fn) => {
+            if (isComponentI18n(node) && (deferred || fn.awaited)) {
+                found.push(`${file}:${script.loc.start.line + node.loc.start.line - 1}`);
+            }
+            if (isFunction(node)) {
+                const own = {awaited: false};
+                [...node.params, node.body].forEach(child => walk(child, deferred, own));
+                return;
+            }
+            if (isDeferred(node)) {
+                walk(node.callee, deferred, fn);
+                node.arguments.forEach(arg => walk(arg, deferred || isFunction(arg), fn));
+                return;
+            }
+            Object.entries(node).filter(([key]) => key !== 'loc')
+                .flatMap(([, value]) => Array.isArray(value) ? value : [value])
+                .filter(child => typeof child?.type === 'string')
+                .forEach(child => walk(child, deferred, fn));
+            if (node.type === 'AwaitExpression') {
+                fn.awaited = true;
+            }
+        };
+        walk(babelParse(script.content, {sourceType: 'module'}).program, false, {awaited: false});
+
+        return found;
+    });
+
+    assert.deepEqual(offenders, [], 'vue-i18n removes this.$t (and $tc, $te, $d, …) when the component unmounts, which can happen while it awaits: '
+        + 'after an await or in a then/catch/finally/timer callback call window.app.$t (window.app.$tc, …) instead; keep this.$t in sync code');
 });
 
 test('v-html stays where its content is trusted', () => {
