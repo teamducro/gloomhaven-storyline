@@ -87,6 +87,25 @@ describe('Campaigns', () => {
             });
         });
 
+        it('It joins the shared campaign when the player leaves the page before it loads', () => {
+            // Given the campaigns reply is held back until the player has left the page
+            let release;
+            utilities.startServer();
+            cy.intercept('POST', '**/login/story-link', {body: {access_token: 'link-token'}}).as('storyLink');
+            cy.intercept('GET', '**/stories', req => new Promise(resolve => release = resolve).then(() => req.reply({body: {data: [joined]}}))).as('stories');
+            cy.intercept('GET', '**/stories/9', {body: joined});
+
+            // When the player opens the link and goes to the party page before the campaigns arrive
+            cy.visit('/tracker/?join=AbC123xyz#/campaigns');
+            cy.wait('@storyLink');
+            cy.window().then(win => win.location.hash = '#/party');
+            cy.get('#join-shared-campaign').should('not.exist').then(() => release());
+
+            // Then the campaign is still selected, without an uncaught error
+            cy.wait('@stories');
+            cy.window().its('app.campaignId').should('eq', '_9');
+        });
+
         it('It keeps the new token when rejoining after a reset with a newer local copy', () => {
             // Given a local copy edited after the server's, still holding the revoked token
             const remote = {...joined, updated_at: '2026-01-01T00:00:00Z', read_only: false};
