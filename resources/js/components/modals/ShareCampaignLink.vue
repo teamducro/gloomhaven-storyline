@@ -175,7 +175,7 @@ export default {
                 }
                 await this.setLinks(this.links.map(l => l.id === fresh.id ? fresh : l));
                 if (!keepSessions) {
-                    this.$bus.$emit('toast', this.$t('share-campaign-link.reset-done'));
+                    this.$bus.$emit('toast', window.app.$t('share-campaign-link.reset-done'));
                 }
             } catch {
                 if (this.story?.id !== story.id) {
