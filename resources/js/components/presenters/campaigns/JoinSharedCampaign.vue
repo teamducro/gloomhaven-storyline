@@ -56,7 +56,7 @@ export default {
 
             request.then(response => this.selectCampaign(response.data)).catch(e => {
                 const data = e.response?.data;
-                this.errors = data?.message ? data : {message: this.$t('reload-campaign-failed')};
+                this.errors = data?.message ? data : {message: window.app.$t('reload-campaign-failed')};
                 this.$scrollTo("#join-shared-campaign");
             }).finally(() => {
                 this.sending = false;
@@ -68,7 +68,7 @@ export default {
                 const story = stories.firstWhere('token', data.access_token);
                 this.storyRepository.storeCampaignData(story);
                 this.$bus.$emit('campaign-selected', story.campaignId);
-                this.$bus.$emit('toast', this.$t('Your campaign has been synced!'));
+                this.$bus.$emit('toast', window.app.$t('Your campaign has been synced!'));
 
                 // The campaign may not include the game the player came from (e.g. a Frosthaven-only campaign joined from Gloomhaven)
                 const wanted = this.gameData.validate(this.game) ? this.game : window.app.game;
