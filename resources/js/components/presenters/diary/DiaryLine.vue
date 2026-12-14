@@ -393,9 +393,17 @@ export default {
             return `${this.$t(card.translatedType)} #${card.id}`;
         },
         formatTime(date) {
-            const sameDay = this.day && new Date(this.day).toDateString() === new Date(date).toDateString();
+            const moment = new Date(date);
+            const sameDay = this.day && new Date(this.day).toDateString() === moment.toDateString();
+            const year = moment.getFullYear() === new Date().getFullYear() ? {} : {year: 'numeric'};
+            const options = {
+                ...(sameDay ? {} : {day: 'numeric', month: 'short', ...year}),
+                // A split chapter is dated by its day only: its noon is made up.
+                ...(this.entry.split ? {} : {hour: '2-digit', minute: '2-digit'}),
+            };
 
-            return new Date(date).toLocaleString(undefined, {...(sameDay ? {} : {day: 'numeric', month: 'short'}), hour: '2-digit', minute: '2-digit'});
+            // Empty options would print the full date and time.
+            return _.isEmpty(options) ? '' : moment.toLocaleString(undefined, options);
         },
     }
 }

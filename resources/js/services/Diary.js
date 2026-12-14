@@ -169,7 +169,7 @@ export default class Diary {
         this.changed();
     }
 
-    // A split chapter's lines go back to the baseline instead of out of the diary; the baseline itself stays.
+    // A split chapter's lines and note go back to the baseline instead of out of the diary; the baseline itself stays.
     remove(entry) {
         if (entry.baseline) {
             return;
@@ -177,6 +177,9 @@ export default class Diary {
         const baseline = entry.split && this.baseline(entry.game);
         if (baseline) {
             baseline.changes.push(...entry.changes);
+            if (entry.note) {
+                baseline.note = [baseline.note, entry.note].filter(Boolean).join('\n');
+            }
             baseline.store();
         }
         entry.delete();
