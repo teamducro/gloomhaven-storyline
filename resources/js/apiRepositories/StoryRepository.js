@@ -191,8 +191,12 @@ export default class StoryRepository extends ApiRepository {
     // Replaces the local copy with the server's, without pushing a newer local copy first.
     async reload(story) {
         const response = await this.api.withToken(story.token).get('stories/' + story.id);
+        const replaced = this.replaceStory(response.data);
+        if (!replaced) {
+            throw new Error(`Campaign ${story.id} was removed from this device.`);
+        }
 
-        return this.replaceStory(response.data);
+        return replaced;
     }
 
     // Returns null when the campaign was removed from this device meanwhile, so it isn't added back.

@@ -957,6 +957,7 @@ describe('Campaigns', () => {
             // Then one PUT holds the last state
             cy.wait('@put').then(({request}) => expect(notesOf(request)).to.eq('abc'));
             cy.get('.toast').contains('Progress saved!');
+            cy.get('@put.all').should('have.length', 1);
         });
 
         [423, 429, 500].forEach((status) => {
@@ -988,6 +989,7 @@ describe('Campaigns', () => {
             cy.wait('@put');
             cy.get('.toast').contains('Failed to save progress');
             cy.wait(3000); // longer than the first retry delay (2 s), to show none follows
+            cy.get('@put.all').should('have.length', 1);
         });
 
         it('It keeps an unsynced edit when another device saves', () => {
@@ -1010,7 +1012,7 @@ describe('Campaigns', () => {
             // Given a shared campaign the player unlinked
             const shared = {...story, is_shared: true};
             cy.intercept('GET', '**/stories/1', {body: shared});
-            cy.intercept('PUT', '**/stories/1', {body: shared}).as('put');
+            cy.intercept('PUT', '**/stories/1', {body: shared});
             cy.visit('/tracker/#/campaigns', {
                 onBeforeLoad: (win) => {
                     win.localStorage.setItem('campaignId', JSON.stringify('_1'));
@@ -1018,7 +1020,8 @@ describe('Campaigns', () => {
                     win.Echo = {private: () => ({listen: (event, callback) => win.storyUpdated = callback})};
                 }
             });
-            cy.wait('@put');
+            // The boot sync marks it unsynced until saved, and unsynced campaigns skip updates.
+            cy.get('.toast').contains('Progress saved!');
             cy.contains('Unlink').click();
             cy.window().its('app.campaignId').should('eq', 'local');
             cy.window().then((win) => cy.spy(win.app.storyRepository, 'replaceStory').as('replaceStory'));
@@ -1026,8 +1029,8 @@ describe('Campaigns', () => {
             // When another device saves it
             cy.window().then((win) => win.storyUpdated({story: {...shared, data: {sheet: {notes: 'Remote'}}}}));
 
-            // Then it is not stored again
-            cy.get('@replaceStory').should('have.been.called');
+            // Then it is not stored again (the old code threw here)
+            cy.get('@replaceStory').should('have.returned', null);
             cy.window().then((win) => {
                 expect(JSON.parse(win.localStorage.getItem('stories'))).to.deep.equal([]);
                 expect(win.localStorage.getItem('_1')).to.equal(null);
