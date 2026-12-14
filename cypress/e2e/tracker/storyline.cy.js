@@ -583,6 +583,24 @@ describe('Storyline', () => {
         'achievement-GKIP2': {awarded: true, count: 1, lost: false},
     };
     const gpa = () => utilities.achievements().then((achievements) => achievements.firstWhere('id', 'GPA').count);
+
+    it('It shows the Forgotten Circles 100 summary of the secret library for its second item set', () => {
+        // Given 100 completed with the secret library's second item set
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData({
+            ...fcChain,
+            'scenario-fc-100': {state: 'complete', promptChoice: 3, choice: '106,107'},
+        });
+        cy.visit('/tracker/#/story');
+
+        // When its summary is opened
+        utilities.openScenario(100);
+        cy.get('#scenario-content').contains('Summary').click();
+
+        // Then it tells of the tomb
+        cy.get('#scenario-content').contains('found the tomb');
+    });
     const gpoa = () => utilities.achievements().then((achievements) => achievements.firstWhere('id', 'GPOA').count);
 
     it('It keeps Forgotten Circles scenario 114 while two "A Peril Averted" remain after an undo', () => {

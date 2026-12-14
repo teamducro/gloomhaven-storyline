@@ -94,14 +94,6 @@ class ChoiceService {
                     }
                 });
 
-            case 'floodedCrypt':
-                return new PromptConfig(scenario, {
-                    options: 3,
-                    callback: (value) => {
-                        this.setChoice(scenario, value);
-                    }
-                });
-
             case 'aftershocks':
                 return new PromptConfig(scenario, {
                     options: 2,
@@ -120,14 +112,6 @@ class ChoiceService {
                             this.scenarioRepository.setHidden(105);
                         }
 
-                        this.setChoice(scenario, value);
-                    }
-                });
-
-            case 'bloodyWar':
-                return new PromptConfig(scenario, {
-                    options: 3,
-                    callback: (value) => {
                         this.setChoice(scenario, value);
                     }
                 });
@@ -202,6 +186,8 @@ class ChoiceService {
                     }
                 });
             
+            case 'floodedCrypt':
+            case 'bloodyWar':
             case 'mindtheifsWill':
             case 'embellismentsCompleted':
                 return new PromptConfig(scenario, {
