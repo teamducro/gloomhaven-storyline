@@ -195,8 +195,12 @@ export default class StoryRepository extends ApiRepository {
         return this.replaceStory(response.data);
     }
 
+    // Returns null when the campaign was removed from this device meanwhile, so it isn't added back.
     replaceStory(story) {
         const oldStory = this.getStory(story.id);
+        if (!oldStory) {
+            return null;
+        }
         story.token = oldStory.token;
         story.is_shared = oldStory.is_shared;
         this.storeStory(story, oldStory.token);
