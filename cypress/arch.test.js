@@ -244,6 +244,12 @@ test('components subscribe to the bus with $listen', () => {
     assert.deepEqual(offenders, [], '$listen unsubscribes when the component unmounts');
 });
 
+test('components create tooltips with $tippy', () => {
+    const offenders = sources.filter(file => file.endsWith('.vue') && /from\s*['"]tippy\.js['"]/.test(read(file)));
+
+    assert.deepEqual(offenders, [], 'this.$tippy(targets, props) destroys the tooltip when the component unmounts; one that is showing would stay on screen');
+});
+
 test('every bus event has an emitter and a listener', () => {
     const events = pattern => new Set(sources.flatMap(file => [...read(file).matchAll(pattern)].map(match => match[1])));
     const emitted = events(/bus\.\$emit\(\s*'([^']+)'/gi);

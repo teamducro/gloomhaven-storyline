@@ -15,7 +15,6 @@
 </template>
 
 <script>
-    import tippy from 'tippy.js';
     import ShareState from "../../services/ShareState";
 
     export default {
@@ -43,7 +42,7 @@
                     return;
                 }
 
-                this.copyTippy = tippy('.copied', {
+                this.copyTippy = this.$tippy('.copied', {
                     trigger: 'click',
                     content: this.$t('Copied'),
                     onShown(tippy) {
