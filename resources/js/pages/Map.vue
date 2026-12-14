@@ -87,7 +87,6 @@
 import panzoom from "panzoom";
 import Hammer from 'hammerjs';
 import {markRaw} from "vue";
-import tippy from "tippy.js";
 import GameData from "../services/GameData";
 import {Game} from "../models/Game";
 
@@ -203,7 +202,7 @@ export default {
                 this.scenarios.each((scenario) => {
                     let s = document.getElementById('s' + scenario.id);
                     if (s && app.hasMouse && scenario.isVisible() && !s.classList.contains('tippy')) {
-                        tippy(s, {
+                        this.$tippy(s, {
                             content: scenario.number + ' ' + this.$t(scenario.name)
                         });
                         s.classList.add('tippy');

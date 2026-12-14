@@ -552,4 +552,20 @@ describe('Storyline', () => {
         utilities.completeScenario(107);
         utilities.isNodeHidden(112);
     });
+
+    it('It removes a scenario tooltip when the storyline is left', () => {
+        // Given the tooltip of scenario 1 shows
+        cy.visit('/tracker');
+        utilities.isNodeIncomplete(1);
+        cy.get('body').trigger('mousemove');
+        cy.get('#node1').trigger('mouseenter');
+        cy.get('.tippy-content').should('have.text', '#1 Black Barrow');
+
+        // When the storyline is left without moving the mouse, as the back button does
+        cy.window().then(win => win.app.$router.push('/info'));
+
+        // Then the tooltip is gone
+        cy.location('hash').should('eq', '#/info');
+        cy.get('.tippy-box').should('not.exist');
+    });
 });

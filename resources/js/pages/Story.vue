@@ -14,7 +14,6 @@
 import zoom from "../services/Zoom";
 import {ScenarioState} from "../models/ScenarioState";
 import ScenarioRepository from "../repositories/ScenarioRepository";
-import tippy from 'tippy.js';
 import GetCampaignName from "../services/GetCampaignName";
 import GameData from "../services/GameData";
 
@@ -163,7 +162,7 @@ export default {
 
                 // Show tooltip on hover
                 if (app.hasMouse && scenario.isVisible() && !$node.hasClass('has-tippy')) {
-                    tippy($node[0], {
+                    this.$tippy($node[0], {
                         content: scenario.number + ' ' + this.$t(scenario.name)
                     });
                     $node.addClass('has-tippy');

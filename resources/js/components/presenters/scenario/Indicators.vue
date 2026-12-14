@@ -17,14 +17,13 @@
     </span>
 </template>
 <script>
-
-import tippy from 'tippy.js';
 import Scenario from '../../../models/Scenario';
 import {Requirement} from '../../../models/Requirement';
 import OverlayRepository from "../../../repositories/OverlayRepository";
 import requirements from "./Requirements.vue";
 import SheetRepository from "../../../repositories/SheetRepository";
 import SheetCalculations from "../../../services/SheetCalculations";
+
 export default {
     mixins: [SheetCalculations],
     inject: ['appData'],
@@ -79,7 +78,7 @@ export default {
             }
             table += '</table>';
 
-            tippy($el, {
+            this.$tippy($el, {
                 content: table,
                 allowHTML: true,
             });
