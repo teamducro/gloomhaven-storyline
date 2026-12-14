@@ -38,8 +38,9 @@ export default function registerGlobals(app) {
     app.config.globalProperties.$tippy = function (targets, props) {
         const created = tippy(targets, props);
         // A re-render can take a tooltip's element out of the page while the component lives on.
-        const kept = (tooltips.get(this) || []).filter(instance => instance.reference.isConnected || instance.destroy());
-        tooltips.set(this, kept.filter(instance => !instance.state.isDestroyed).concat(created));
+        const kept = (tooltips.get(this) || [])
+            .filter(instance => !instance.state.isDestroyed && (instance.reference.isConnected || instance.destroy()));
+        tooltips.set(this, kept.concat(created));
 
         return created;
     };

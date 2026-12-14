@@ -245,7 +245,7 @@ test('components subscribe to the bus with $listen', () => {
 });
 
 test('components create tooltips with $tippy', () => {
-    const offenders = sources.filter(file => file.endsWith('.vue') && /from\s*['"]tippy\.js['"]/.test(read(file)));
+    const offenders = sources.filter(file => file !== 'services/app/registerGlobals.js' && /['"]tippy\.js['"]/.test(read(file)));
 
     assert.deepEqual(offenders, [], 'this.$tippy(targets, props) destroys the tooltip when the component unmounts; one that is showing would stay on screen');
 });
