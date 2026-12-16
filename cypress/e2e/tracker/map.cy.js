@@ -45,4 +45,44 @@ describe('Map', () => {
         cy.get('#map #s1').should('have.length', 1);
         cy.get('@consoleError').should('not.have.been.called');
     });
+
+    it('It shows a Jaws of the Lion scenario with two map locations when neither scenario leading to it is complete', () => {
+        // Given scenario 9 (map location after 7 or 8) is unlocked by hand, with 7 and 8 still incomplete
+        utilities.enableGame('jotl');
+        utilities.switchGame('jotl');
+        cy.visit('/tracker/#/story');
+        cy.window().then((win) => {
+            win.app.scenarios.firstWhere('id', 9).state = 'incomplete';
+            cy.spy(win.console, 'error').as('consoleError');
+        });
+
+        // When
+        cy.visit('/tracker/#/map');
+
+        // Then it sits at its location after scenario 7
+        cy.get('#map #s9').should('have.length', 1);
+        cy.window().then((win) => {
+            const scenario = win.app.scenarios.firstWhere('id', 9);
+            expect(scenario.coordinates).to.deep.equal(scenario._coordinates['7']);
+        });
+        cy.get('@consoleError').should('not.have.been.called');
+    });
+
+    it('It switches from Jaws of the Lion to Frosthaven with a scenario with two map locations', () => {
+        // Given scenario 7 is complete, so scenario 9 shows at its location after 7
+        utilities.enableGame('fh');
+        utilities.enableGame('jotl');
+        utilities.switchGame('jotl');
+        cy.visit('/tracker?states=1_c-2_c-3_c-4_c-5_c-6_c-7_c');
+        cy.visit('/tracker/#/map');
+        cy.get('#map #s9').should('have.length', 1);
+        cy.window().then((win) => cy.spy(win.console, 'error').as('consoleError'));
+
+        // When switching to Frosthaven, whose scenario 7 is not complete (without the reload of utilities.switchGame)
+        utilities.switchGame('fh', false);
+
+        // Then the Frosthaven map shows without errors
+        cy.get('#map #s1').should('have.length', 1);
+        cy.get('@consoleError').should('not.have.been.called');
+    });
 });
