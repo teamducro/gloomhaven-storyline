@@ -44,7 +44,7 @@
         "postcss": "^8.5.27",
         "sass": "^1.107.1",
         "tailwindcss": "^4.3.4",
-        "vite": "^8.3.5",
+        "vite": "^8.4.4",
         "vue": "^3.5.44"
     },
     "dependencies": {
