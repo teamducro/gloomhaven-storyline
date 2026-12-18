@@ -124,7 +124,7 @@ export default class Diary {
     ensureBaseline(game) {
         game = this.diaryGame(game);
         const id = 'baseline-' + game;
-        if (app.story?.read_only || ('diary-' + id) in app.campaignData) {
+        if (app.story?.read_only || app.campaignData['diary-' + id]) {
             return;
         }
 
@@ -169,13 +169,17 @@ export default class Diary {
         this.changed();
     }
 
-    // A split chapter's lines go back to the baseline instead of out of the diary; the baseline itself stays.
+    // A split chapter's lines go back to the baseline instead of out of the diary, its note on its completion for the next split; the baseline itself stays.
     remove(entry) {
         if (entry.baseline) {
             return;
         }
         const baseline = entry.split && this.baseline(entry.game);
         if (baseline) {
+            const completion = entry.note && entry.changes.find(isCompletion);
+            if (completion) {
+                completion.note = entry.note;
+            }
             baseline.changes.push(...entry.changes);
             baseline.store();
         }
@@ -190,6 +194,11 @@ export default class Diary {
             id: uuidv4(), game: baseline.game, date, created: date, updated: date, split: true,
             changes: _.remove(baseline.changes, change => (change.t === 'scenario' && String(change.s) === String(scenarioId)) || belongs(change)),
         });
+        const completion = entry.changes.find(change => isCompletion(change) && change.note);
+        if (completion) {
+            entry.note = completion.note;
+            delete completion.note;
+        }
         entry.store();
         baseline.store();
         this.changed();

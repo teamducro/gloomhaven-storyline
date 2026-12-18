@@ -3,7 +3,8 @@ import md5 from "js-md5";
 // Versionable models, can be applied on storable models.
 export default {
     increaseVersion() {
-        this.version = (this.version || 0) + 1;
+        // A reset leaves a floor: what starts again has to be newer than the server's copy from before it.
+        this.version = Math.max(this.version || 0, app.campaignData.floor_version || 0) + 1;
         this.hash = this.makeHash();
     },
 

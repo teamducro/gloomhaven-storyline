@@ -19,10 +19,14 @@ export default {
         "text": "Vous avez éteint les flammes et chassé les intrus. Combien de registres avez-vous pu sauver ?"
     },
     "shiftingGears": {
-        "1": "Tous les ennemis sont éliminés.",
-        "2": "???",
+        "1": "Tous les ennemis sont éliminés : « Longue-vue Télescopique »",
+        "2": "??? : « Longue-vue Télescopique » et « Ancienne Chignole »",
+        "3": "??? : « Rouage Curieux » et « Araignée Mécanique »",
+        "4": "Tous les ennemis sont éliminés : « Ancienne Chignole »",
+        "5": "Tous les ennemis sont éliminés : « Rouage Curieux »",
+        "6": "Tous les ennemis sont éliminés : « Araignée Mécanique »",
         "title": "L'atelier de Bastian",
-        "text": "Avez-vous réussi à éliminer tous les ennemis ?"
+        "text": "Avez-vous réussi à éliminer tous les ennemis ? Choisissez l'objet que vous gagnez."
     },
     "searchPiecesOfAnArtifact": {
         "1": "Tous les ennemis sont éliminés.",
@@ -63,10 +67,18 @@ export default {
     },
     "capstoneTest": {
         "1": "Un ennemi nommé est éliminé",
-        "2": "Deux ennemis nommés sont éliminés",
+        "2": "Deux ennemis nommés sont éliminés : gardez « Steam Piston Hammer »",
         "3": "Trois ennemis nommés sont éliminés",
+        "4": "Deux ennemis nommés sont éliminés : gardez « Spider Climb Gloves »",
         "title": "Testez votre Power Modulator",
         "text": "Combien d'ennemis nommés avez-vous pu éliminer avant d'être épuisés ?"
+    },
+    "floodedCrypt": {
+        "1": "« Lame Glacée »",
+        "2": "« Baguette de Glace »",
+        "3": "« Crête des Vagues »",
+        "title": "Flooded Crypt",
+        "text": "Choisissez un seul des objets suivants."
     },
     "unseenPlight": {
         "1": "Vous avez tué la Gueule d'Égout et réclamé la Prime de la Gueule d'Égout",

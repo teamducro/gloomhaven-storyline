@@ -671,4 +671,20 @@ describe('Character', () => {
         cy.contains('Perks');
     });
 
+    it('It lets the page scroll again when it is left with a modal open', () => {
+        // Given the retire modal of a character is open
+        cy.visit('/tracker/#/characters');
+        utilities.openCharacter();
+        cy.get('button').contains('Retire').click();
+        cy.get('.mdc-dialog.mdc-dialog--open').should('exist');
+        cy.get('body').should('have.class', 'mdc-dialog-scroll-lock');
+
+        // When the page is left, as the back button does
+        cy.window().then(win => win.app.$router.push('/info'));
+
+        // Then the scroll lock is gone with the modal
+        cy.location('hash').should('eq', '#/info');
+        cy.get('body').should('not.have.class', 'mdc-dialog-scroll-lock');
+    });
+
 });

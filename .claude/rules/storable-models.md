@@ -13,3 +13,4 @@ What a `Storable` model stores is a contract with every existing campaign, on th
 - `valuesToStore()` drops `null`, `''` and empty arrays, so a stored value can come back as its default.
 - `delete()` writes `null` under the key (a tombstone the server needs); don't remove the key.
 - `Versionable` models carry `version` and `hash`; `StorySyncer` bumps them, models don't.
+- The blob also holds values that are no model: `null` tombstones (removed once pushed) and the top-level number `floor_version` a reset leaves. Code that walks `app.campaignData` skips both.

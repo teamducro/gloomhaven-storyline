@@ -52,4 +52,86 @@ describe('Crimson Scales scenarios', () => {
         cy.get('.mdc-dialog--open').contains('Blood of the Oozes');
         cy.get('#scenario-content').contains('Reward').should('not.exist');
     });
+
+    it('It enables enhancements with the "Accomplished Mercenaries" party achievement', () => {
+        // Given a Crimson Scales campaign without enhancements
+        cy.window().its('app.campaignData').should((data) => expect(data['sheet-cs']?.enhancementsEnabled).not.eq(true));
+
+        // When "Accomplished Mercenaries" is added on the Achievements page
+        cy.visit('/tracker/#/achievements');
+        cy.get('button').contains('add').click();
+        cy.get('input[name=achievement-to-add]').type('accomplished');
+        cy.get('li').contains('Accomplished Mercenaries').click();
+
+        // Then enhancements are enabled
+        cy.window().its('app.campaignData').its('sheet-cs').its('enhancementsEnabled').should('eq', true);
+    });
+
+    it('It does not count a looted treasure that moved to another scenario', () => {
+        // Given a campaign looted treasure 6 in scenario 16, where it was listed before it moved to scenario 17
+        cy.window().then((win) => {
+            const campaignData = JSON.parse(win.localStorage.getItem(win.app.campaignId));
+            campaignData['scenario-cs-16'] = {state: 'incomplete', treasures: [6]};
+            win.localStorage.setItem(win.app.campaignId, JSON.stringify(campaignData));
+        });
+
+        // When the campaign is loaded
+        cy.reload();
+
+        // Then scenario 16 does not count as fully looted: its own treasure 34 is still there
+        utilities.scenarios().then((scenarios) => {
+            const scenario = scenarios.firstWhere('id', 16);
+            expect(scenario.treasures).deep.eq([34]);
+            expect(scenario.unlockedTreasures).deep.eq([6]);
+            expect(scenario.lootedAllTreasures).eq(false);
+        });
+    });
+
+    it('It unlocks Sinking Kingpin and the treasure item of Mind Your Manners', () => {
+        // Given add-on scenario RM1 is unlocked
+        cy.window().then((win) => {
+            const campaignData = JSON.parse(win.localStorage.getItem(win.app.campaignId));
+            campaignData['scenario-cs-RM1'] = {state: 'incomplete'};
+            win.localStorage.setItem(win.app.campaignId, JSON.stringify(campaignData));
+        });
+        cy.reload();
+        utilities.scenarios().then((scenarios) => expect(scenarios.firstWhere('id', 'RM2').state).eq('hidden'));
+
+        // When it is completed
+        cy.visit('/tracker/#/scenarios');
+        cy.get('td').contains('Mind Your Manners').click({scrollBehavior: 'center'});
+        cy.get('#scenario-content label').contains('Complete').click();
+        utilities.closeModel();
+
+        // Then RM2 is unlocked
+        utilities.scenarios().then((scenarios) => expect(scenarios.firstWhere('id', 'RM2').state).eq('incomplete'));
+
+        // When its treasure is looted
+        cy.get('td').contains('Mind Your Manners').click({scrollBehavior: 'center'});
+        cy.get('#treasure-RM1-01').parent().click();
+
+        // Then the treasure shows the Grisly Boots and unlocks their design
+        cy.get('#scenario-content').contains('“Grisly Boots” (Item RM02)');
+        cy.window().its('app.campaignData.sheet-cs.itemDesigns').should('deep.eq', {rm02: true});
+    });
+
+    it('It unlocks only the item kept after two kills in Capstone Test', () => {
+        // Given add-on scenario QA1 is unlocked
+        cy.window().then((win) => {
+            const campaignData = JSON.parse(win.localStorage.getItem(win.app.campaignId));
+            campaignData['scenario-cs-QA1'] = {state: 'incomplete'};
+            win.localStorage.setItem(win.app.campaignId, JSON.stringify(campaignData));
+        });
+        cy.reload();
+
+        // When it is completed with two kills, keeping the Spider Climb Gloves
+        cy.visit('/tracker/#/scenarios');
+        cy.get('td').contains('Capstone Test').click({scrollBehavior: 'center'});
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label').contains('keep “Spider Climb Gloves”').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').click();
+
+        // Then only the gloves are unlocked
+        cy.window().its('app.campaignData.sheet-cs.itemDesigns').should('deep.eq', {qa03: true});
+    });
 });

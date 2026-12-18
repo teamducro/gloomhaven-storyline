@@ -1,6 +1,8 @@
+import tippy from "tippy.js";
 import bus from "../EventBus";
 
 const listeners = new WeakMap;
+const tooltips = new WeakMap;
 
 // Replaces vue-clipboard2 (v-clipboard:copy) and vue-scrollto ($scrollTo), and keeps Vue 2 behaviour.
 export default function registerGlobals(app) {
@@ -32,9 +34,20 @@ export default function registerGlobals(app) {
         bus.$on(event, callback);
         listeners.set(this, [...(listeners.get(this) || []), [event, callback]]);
     };
+    // Tooltip that ends with the component: one that is showing would otherwise stay on screen.
+    app.config.globalProperties.$tippy = function (targets, props) {
+        const created = tippy(targets, props);
+        // A re-render can take a tooltip's element out of the page while the component lives on.
+        const kept = (tooltips.get(this) || [])
+            .filter(instance => !instance.state.isDestroyed && (instance.reference.isConnected || instance.destroy()));
+        tooltips.set(this, kept.concat(created));
+
+        return created;
+    };
     app.mixin({
         beforeUnmount() {
             listeners.get(this)?.forEach(([event, callback]) => bus.$off(event, callback));
+            tooltips.get(this)?.forEach(instance => instance.destroy());
         },
     });
 }

@@ -6,14 +6,15 @@ import {Game} from "../models/Game";
 
 export default class PersonalQuestRepository {
 
-    fetch(game) {
+    // campaignGame: the game of the sheet the quest is held in; a ConQuests card (game "cq") differs per campaign
+    fetch(game, campaignGame = game) {
         return collect(this.gameData.personalQuests(game)).map((quest) => {
-            return new PersonalQuest(quest, game);
+            return new PersonalQuest(quest, game, campaignGame);
         });
     }
 
-    find(id, game) {
-        return this.fetch(game).firstWhere('id', id);
+    find(id, game, campaignGame = game) {
+        return this.fetch(game, campaignGame).firstWhere('id', id);
     }
     
     unlockedQuests(game, sheet) {
@@ -34,11 +35,11 @@ export default class PersonalQuestRepository {
         }
         const prosperity = SheetCalculations.methods.calculateProsperity(sheet.effectiveProsperityIndex, game);
 
-        return this.fetch(Game.cq).filter(quest => prosperity >= quest.requiredProsperity);
+        return this.fetch(Game.cq, game).filter(quest => prosperity >= quest.requiredProsperity);
     }
 
-    make(questData) {
-        const quest = this.find(questData.id, questData.game);
+    make(questData, campaignGame = app.game) {
+        const quest = this.find(questData.id, questData.game, campaignGame);
         quest.applyProgress(questData.progress);
         quest.unlockedBuilding = questData.unlockedBuilding;
 

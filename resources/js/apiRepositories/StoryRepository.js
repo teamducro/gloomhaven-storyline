@@ -73,6 +73,7 @@ export default class StoryRepository extends ApiRepository {
                     storyResponse.token = story.token;
                 }
                 this.storeStory(storyResponse);
+                this.forgetDeleted(story);
 
                 // Toast has a single slot, so report all conflicts at once. Escape: Toast renders the message as HTML.
                 const conflicts = [...new Set((storyResponse.conflicted_keys || []).map(key => _.escape(this.describeConflictedKey(key))))];
@@ -118,6 +119,19 @@ export default class StoryRepository extends ApiRepository {
 
                 window.app.$bus.$emit('toast', message, false);
             });
+    }
+
+    // The server has deleted what was sent as null: sending it again later would delete what another device made since.
+    forgetDeleted(story) {
+        const deleted = Object.keys(story.data || {}).filter(key => story.data[key] === null);
+        const isDeleted = (value, key) => value === null && deleted.includes(key);
+        const stored = store.get(story.campaignId);
+        if (stored && deleted.length) {
+            store.set(story.campaignId, _.omitBy(stored, isDeleted));
+        }
+        if (window.app.campaignId === story.campaignId) {
+            window.app.campaignData = _.omitBy(window.app.campaignData, isDeleted);
+        }
     }
 
     async sharedStories() {
@@ -191,12 +205,20 @@ export default class StoryRepository extends ApiRepository {
     // Replaces the local copy with the server's, without pushing a newer local copy first.
     async reload(story) {
         const response = await this.api.withToken(story.token).get('stories/' + story.id);
+        const replaced = this.replaceStory(response.data);
+        if (!replaced) {
+            throw new Error(`Campaign ${story.id} was removed from this device.`);
+        }
 
-        return this.replaceStory(response.data);
+        return replaced;
     }
 
+    // Returns null when the campaign was removed from this device meanwhile, so it isn't added back.
     replaceStory(story) {
         const oldStory = this.getStory(story.id);
+        if (!oldStory) {
+            return null;
+        }
         story.token = oldStory.token;
         story.is_shared = oldStory.is_shared;
         this.storeStory(story, oldStory.token);

@@ -774,7 +774,8 @@ export default {
             "Éliminez deux Démons de Givre apparus de cette façon.",
             "Éliminez deux Démons de la Nuit apparus de cette façon.",
             "Éliminez deux Démons du Soleil apparus de cette façon.",
-            "Éliminez deux Démons du Vent apparus de cette façon."
+            "Éliminez deux Démons du Vent apparus de cette façon.",
+            "Éliminez deux Démons du Chaos apparus de cette façon."
         ]
     },
     "cq-cq02": {

@@ -85,6 +85,11 @@ export default {
             this.$emit('closed', action);
         });
     },
+    unmounted() {
+        // destroy() alone leaves the body scroll lock of an open dialog behind.
+        this.modal.close();
+        this.modal.destroy();
+    },
     methods: {
         open() {
             this.modal.open();

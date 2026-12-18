@@ -223,7 +223,7 @@ export default {
         "name": "Városfal A",
         "rewards": [
             "30 arany mindenkinek",
-            "5 hírnév",
+            "-5 hírnév",
             "-2 Városfejlettség",
             "Adjátok a 79-es Városi eseményt a paklihoz"
         ],
@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Add a SoX3 városi eseményt a pakliba",
-            "Csak az egyiket válaszd: „Frigid Blade” (Felszerelés 077), „Wand of Frost” (Felszerelés 083) vagy „Wave Crest” (Felszerelés 111)"
+            [
+                "Add a SoX3 városi eseményt a pakliba",
+                "„Frigid Blade” (Felszerelés 077)"
+            ],
+            [
+                "Add a SoX3 városi eseményt a pakliba",
+                "„Wand of Frost” (Felszerelés 083)"
+            ],
+            [
+                "Add a SoX3 városi eseményt a pakliba",
+                "„Wave Crest” (Felszerelés 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "Válaszd az alábbi készletek egyikét: „Telescopic Lens” (Felszerelés 059) és „Ancient Drill” (Felszerelés 112), VAGY „Curious Gear” (Felszerelés 125) és „Remote Spider” (Felszerelés 126)"
+            [
+                "„Telescopic Lens” (Felszerelés 059)"
+            ],
+            [
+                "„Telescopic Lens” (Felszerelés 059)",
+                "„Ancient Drill” (Felszerelés 112)"
+            ],
+            [
+                "„Curious Gear” (Felszerelés 125)",
+                "„Remote Spider” (Felszerelés 126)"
+            ],
+            [
+                "„Ancient Drill” (Felszerelés 112)"
+            ],
+            [
+                "„Curious Gear” (Felszerelés 125)"
+            ],
+            [
+                "„Remote Spider” (Felszerelés 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 arany mindenkinek",
-                "5 tapasztalati pont mindenkinek"
+                "5 tapasztalati pont mindenkinek",
+                "„Rift Device” (Felszerelés 162)"
             ],
             [
                 "25 arany közösen",
@@ -1065,7 +1095,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Hidden Tumor"
+        "name": "Hidden Tumor",
+        "rewards": [
+            "20 tapasztalati pont mindenkinek"
+        ]
     },
     "jotl-9": {
         "name": "Explosive Evolution",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "1 ✔ mindenkinek"
+            "2 ✔ mindenkinek"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "Szerezzetek 3 közös {LUMBER} erőforrást",
-            "Szerezzetek 3 közös {METAL} erőforrást",
+            "Szerezzetek 3 közös {HIDE} erőforrást",
             "Szerezd meg: „Converging Lenses” Tervrajz (Felszerelés 67)"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "10 arany mindenkinek",
+            "10 tapasztalati pont mindenkinek",
             "Szerezzetek 2 közös {METAL} erőforrást"
         ]
     },
@@ -2216,12 +2249,12 @@ export default {
             [
                 "10 arany közösen",
                 "Szerezzetek 2 közös {LUMBER} erőforrást",
-                "Szerezd meg: „Tri-Corner Hat” 195"
+                "Szerezd meg: „Tri-Corner Hat” (Felszerelés 195)"
             ],
             [
                 "10 arany közösen",
                 "Szerezzetek 2 közös {LUMBER} erőforrást",
-                "Szerezd meg: „Tri-Corner Hat” 195",
+                "Szerezd meg: „Tri-Corner Hat” (Felszerelés 195)",
                 "+1 Városfejlettség"
             ]
         ]
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 tapasztalati pont mindenkinek",
-            "+1 Városfejlettség"
+            "10 tapasztalati pont mindenkinek"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "„Protect and Serve” életcél",
         "rewards": [
-            "„Blazing Boots” (Felszerelés 90)",
             "+1 hírnév"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "„Protect and Serve” életcél",
         "rewards": [
             "Old fel a {BM} borítékot",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "„Natural Selection” életcél",
         "rewards": [
             "Old fel a {LU} borítékot"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "„Spirit Libation” (Felszerelés 41)"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "„At All Costs” életcél",
         "rewards": [
+            "„At All Costs” életcél teljesítve",
+            "Nyisd ki az alábbi borítékot: {AA}",
             "„Rockspine Bulwark” (Felszerelés AA01)"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "„The Weight of Failure” életcél",
         "rewards": [
+            "„The Weight of failure” életcél teljesítve",
+            "Nyisd ki az alábbi borítékot: {AA}",
             "„Ghostshimmer Honey” (Felszerelés AA02)"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "„Ingenious Inventor” életcél teljesítve",
                 "Nyisd ki az alábbi borítékot: {QA}",
-                "„Steam Piston Hammer” Tervrajz (Felszerelés QA02)",
-                "„Spider Climb Gloves” Tervrajz (Felszerelés QA03)"
+                "Add hozzá a véletlenszerű felszerelés-tervrajzok pakliához: „Steam Piston Hammer” és „Spider Climb Gloves”"
             ],
             [
                 "„Ingenious Inventor” életcél teljesítve",
                 "Nyisd ki az alábbi borítékot: {QA}",
-                "Szerezd meg az alábbiak egyikét: „Steam Piston Hammer” (Felszerelés QA02) VAGY „Spider Climb Gloves” (Felszerelés QA03)",
-                "Add hozzá a választott felszerelés egy másolatát a város elérhető készletéhez",
-                "Add hozzá a másik felszerelést a véletlenszerű felszerelés-tervrajzok pakliához"
+                "Szerezd meg: „Steam Piston Hammer” (Felszerelés QA02)",
+                "Add hozzá egy másolatát a város elérhető készletéhez",
+                "Add hozzá a véletlenszerű felszerelés-tervrajzok pakliához: „Spider Climb Gloves”"
             ],
             [
                 "„Ingenious Inventor” életcél teljesítve",
@@ -2880,6 +2914,13 @@ export default {
                 "„Steam Piston Hammer” (Felszerelés QA02)",
                 "„Spider Climb Gloves” (Felszerelés QA03)",
                 "Add hozzá a másolatokat a város elérhető készletéhez"
+            ],
+            [
+                "„Ingenious Inventor” életcél teljesítve",
+                "Nyisd ki az alábbi borítékot: {QA}",
+                "Szerezd meg: „Spider Climb Gloves” (Felszerelés QA03)",
+                "Add hozzá egy másolatát a város elérhető készletéhez",
+                "Add hozzá a véletlenszerű felszerelés-tervrajzok pakliához: „Steam Piston Hammer”"
             ]
         ]
     },
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "„Brutal Enforcer” életcél"
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "Add a C-55 városi eseményt a pakliba",
                 "Add az R-37 úti eseményt a pakliba",
                 "Add az R-38 úti eseményt a pakliba",
-                "Nyisd ki a „Merchant's Guild” borítékot"
+                "Nyisd ki a „Merchant's Guild” borítékot",
+                "Kereskedők Céhe: A 12 feletti hírnév feloldva"
             ],
             [
                 "+1 Városfejlettség",
@@ -3185,7 +3227,8 @@ export default {
                 "Add a C-53 városi eseményt a pakliba",
                 "Add a C-56 városi eseményt a pakliba",
                 "Add az R-38 úti eseményt a pakliba",
-                "Nyisd ki a „Military” borítékot"
+                "Nyisd ki a „Military” borítékot",
+                "Katonaság: A 12 feletti hírnév feloldva"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "20 tapasztalati pont mindenkinek",
                 "2 ✔ mindenkinek",
                 "-1 Katonai hírnév",
-                "Add a C-38 városi eseményt a pakliba",
+                "Add a C-39 városi eseményt a pakliba",
                 "Add az R-32 úti eseményt a pakliba"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "20 tapasztalati pont mindenkinek",
                 "2 ✔ mindenkinek",
                 "-1 Katonai hírnév",
-                "Add a C-38 városi eseményt a pakliba",
+                "Add a C-39 városi eseményt a pakliba",
                 "Add az R-32 úti eseményt a pakliba"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "1 ✔ mindenkinek",
             "Szerezd meg: „Scepter of Xorn” (Felszerelés 147)",
             "Add az R-39 úti eseményt a pakliba",
-            "Add a C-66 városi eseményt a pakliba"
+            "Add a C-66 városi eseményt a pakliba",
+            "A(z) 05. életcél teljesítve"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "Add a C-55 városi eseményt a pakliba",
             "Add a C-56 városi eseményt a pakliba",
             "Add az R-36 úti eseményt a pakliba",
-            "Nyisd ki a „Demons” borítékot"
+            "Nyisd ki a „Demons” borítékot",
+            "Démonok: A 12 feletti hírnév feloldva"
         ]
     },
     "gh2-102": {

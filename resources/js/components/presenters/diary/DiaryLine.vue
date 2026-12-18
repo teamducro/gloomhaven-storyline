@@ -21,7 +21,7 @@
                         <li v-for="(change, index) in changes.slice(1)" :key="index"><change-text v-bind="describe(change, changes[index])"/></li>
                     </ul>
                 </template>
-                <p v-if="entry.note && showNote" class="italic mt-1 whitespace-pre-line" data-test="diary-note">{{ entry.note }}</p>
+                <p v-if="entry.note && showNote && !entry.baseline" class="italic mt-1 whitespace-pre-line" data-test="diary-note">{{ entry.note }}</p>
             </template>
 
             <form v-else data-test="diary-edit" @submit.prevent="$emit('save')">
@@ -59,7 +59,7 @@
                         </div>
                     </li>
                 </ul>
-                <text-area v-model="text" rows="2" :placeholder="$t(entry.text ? 'diary.note' : 'diary.add-note')"/>
+                <text-area v-if="!entry.baseline" v-model="text" rows="2" :placeholder="$t(entry.text ? 'diary.note' : 'diary.add-note')"/>
                 <!-- Save and Cancel are the chapter's, for all its parts; the baseline holds what's left to sort: it can't be deleted -->
                 <div v-if="!entry.baseline" class="flex justify-end mt-1">
                     <button type="button" class="mdc-button" data-test="diary-delete" @click="remove">
@@ -183,10 +183,10 @@ export default {
                 this.initialDate = this.date;
             }
             this.initialText = this.text;
-            // A custom note is its text; any other entry gets a note beside its changes.
+            // A custom note is its text; any other entry but the baseline gets a note beside its changes.
             if (this.entry.text) {
                 this.entry.text = this.text.trim() || this.entry.text;
-            } else {
+            } else if (!this.entry.baseline) {
                 this.entry.note = this.text.trim() || undefined;
             }
         },
@@ -282,7 +282,7 @@ export default {
 
             // Only look up what this change is about: a subject is a scenario, item, card... depending on the type.
             const subject = ({
-                scenarios: () => ({scenario: this.scenarioName(scenarioId), treasure, choice: change.t === 'choice' ? this.scenarioName(change.v) : change.v}),
+                scenarios: () => ({scenario: this.scenarioName(scenarioId), treasure, choice: change.t === 'choice' ? this.scenarioName(change.v) : this.decisionText(scenarioId, change.v)}),
                 achievements: () => ({achievement: this.modelName(app.achievements, change.s)}),
                 party: () => ({index: Number(change.s) + 1}),
                 characters: () => ({level: change.l, quest: this.questName(change.v), class: who.class || this.$t(`characters.${change.s}.name`)}),
@@ -374,6 +374,12 @@ export default {
 
             return scenario ? `#${id} ${this.$t(scenario.name)}` : (id ? `#${id}` : '');
         },
+        // The option as its prompt worded it; ids don't follow the order shown, and are all that's left of a removed prompt.
+        decisionText(scenarioId, id) {
+            const key = `prompts.${this.find(app.scenarios, scenarioId)?.prompt}.${id}`;
+
+            return this.$te(key) ? this.$t(key) : id;
+        },
         itemName(id) {
             const item = new ItemRepository().find(id);
 
@@ -393,9 +399,17 @@ export default {
             return `${this.$t(card.translatedType)} #${card.id}`;
         },
         formatTime(date) {
-            const sameDay = this.day && new Date(this.day).toDateString() === new Date(date).toDateString();
+            const moment = new Date(date);
+            const sameDay = this.day && new Date(this.day).toDateString() === moment.toDateString();
+            const year = moment.getFullYear() === new Date().getFullYear() ? {} : {year: 'numeric'};
+            const options = {
+                ...(sameDay ? {} : {day: 'numeric', month: 'short', ...year}),
+                // A split chapter is dated by its day only: its noon is made up.
+                ...(this.entry.split ? {} : {hour: '2-digit', minute: '2-digit'}),
+            };
 
-            return new Date(date).toLocaleString(undefined, {...(sameDay ? {} : {day: 'numeric', month: 'short'}), hour: '2-digit', minute: '2-digit'});
+            // Empty options would print the full date and time.
+            return _.isEmpty(options) ? '' : moment.toLocaleString(undefined, options);
         },
     }
 }

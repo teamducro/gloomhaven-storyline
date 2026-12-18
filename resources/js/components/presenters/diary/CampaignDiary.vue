@@ -40,7 +40,7 @@
                     <span v-if="chapter.date && !chapter.entry?.baseline" class="text-sm text-white2-50 ml-2">{{ formatDay(chapter.date) }}</span>
                 </h2>
                 <button v-if="!appData.read_only && chapter.entries.length && editing !== chapter.key"
-                        type="button" class="mdc-button" data-test="diary-chapter-edit" @click="editing = chapter.key">
+                        type="button" class="mdc-button" data-test="diary-chapter-edit" @click="edit(chapter)">
                     <span class="mdc-button__ripple"></span>
                     <i class="material-icons mdc-button__icon" aria-hidden="true">edit</i>
                     <span class="mdc-button__label">{{ $t('diary.edit') }}</span>
@@ -126,9 +126,9 @@ export default {
             // Newest first, so the last play session is on top; the baseline above all, it holds what's left to sort.
             return _.sortBy(chapters.filter(chapter => chapter.entries.length || chapter.date).reverse(), chapter => !chapter.entry?.baseline);
         },
-        // Where a line can move: the entry that starts each chapter, oldest first.
+        // Where a line can move: the baseline, then the entry that starts each chapter, oldest first.
         targets() {
-            return this.chapters.filter(chapter => chapter.entry).reverse()
+            return _.sortBy(this.chapters.filter(chapter => chapter.entry).reverse(), chapter => !chapter.entry.baseline)
                 .map(chapter => ({entry: chapter.entry, title: chapter.entry.baseline ? chapter.title : `${chapter.title} (${this.formatDay(chapter.date)})`}));
         },
         shownChapters() {
@@ -144,6 +144,14 @@ export default {
         refresh() {
             app.diary.flush();
             this.entries = app.diary.entries(this.appData.game);
+        },
+        // Opening another chapter keeps what's typed in the open one; Cancel is the way to discard it.
+        edit(chapter) {
+            const open = this.chapters.find(other => other.key === this.editing);
+            if (open) {
+                this.save(open);
+            }
+            this.editing = chapter.key;
         },
         save(chapter) {
             chapter.entries.forEach(entry => this.lines[entry.id]?.save());

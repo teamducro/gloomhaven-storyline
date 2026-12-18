@@ -774,7 +774,8 @@ export default {
             "Ölj meg két így megidézett Frost Demont.",
             "Ölj meg két így megidézett Night Demont.",
             "Ölj meg két így megidézett Sun Demont.",
-            "Ölj meg két így megidézett Wind Demont."
+            "Ölj meg két így megidézett Wind Demont.",
+            "Ölj meg két így megidézett Chaos Demont."
         ]
     },
     "cq-cq02": {

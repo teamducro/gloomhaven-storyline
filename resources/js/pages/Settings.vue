@@ -99,7 +99,7 @@ export default {
             try {
                 await this.apiStoryRepository.reload(story);
             } catch (e) {
-                this.$bus.$emit('toast', this.$t('reload-campaign-failed'), false);
+                this.$bus.$emit('toast', window.app.$t('reload-campaign-failed'), false);
                 return;
             }
             this.$bus.$emit('campaign-selected', app.campaignId);
@@ -117,7 +117,7 @@ export default {
             try {
                 await this.apiStoryRepository.destroy(story);
             } catch (e) {
-                this.$bus.$emit('toast', this.$t('delete-campaign-failed'), false);
+                this.$bus.$emit('toast', window.app.$t('delete-campaign-failed'), false);
                 return;
             }
             this.$bus.$emit('campaign-selected', 'local');

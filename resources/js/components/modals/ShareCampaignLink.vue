@@ -70,7 +70,6 @@
 </template>
 
 <script>
-import tippy from 'tippy.js';
 import QRCode from 'qrcode';
 import StoryLinkRepository from "../../apiRepositories/StoryLinkRepository";
 import Confirm from "../../mixins/Confirm";
@@ -90,9 +89,6 @@ export default {
     },
     mounted() {
         this.$listen('open-share-campaign-link-modal', this.open);
-    },
-    unmounted() {
-        this.destroyCopyTippies();
     },
     watch: {
         // The copy button is re-rendered for the other link, so it needs its tooltip again.
@@ -175,7 +171,7 @@ export default {
                 }
                 await this.setLinks(this.links.map(l => l.id === fresh.id ? fresh : l));
                 if (!keepSessions) {
-                    this.$bus.$emit('toast', this.$t('share-campaign-link.reset-done'));
+                    this.$bus.$emit('toast', window.app.$t('share-campaign-link.reset-done'));
                 }
             } catch {
                 if (this.story?.id !== story.id) {
@@ -213,7 +209,7 @@ export default {
         },
         addCopyTippies() {
             this.destroyCopyTippies();
-            this.copyTippies = tippy('.share-link-copy', {
+            this.copyTippies = this.$tippy('.share-link-copy', {
                 trigger: 'click',
                 content: this.$t('Copied'),
                 onShown(tippy) {
@@ -221,7 +217,7 @@ export default {
                         tippy.hide();
                     }, 1500);
                 }
-            }).concat(tippy('.share-link-info', {content: this.$t('share-campaign-link.2')}));
+            }).concat(this.$tippy('.share-link-info', {content: this.$t('share-campaign-link.2')}));
         },
         destroyCopyTippies() {
             this.copyTippies.forEach(instance => instance.destroy());
