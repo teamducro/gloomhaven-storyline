@@ -190,11 +190,16 @@ class Scenario {
     }
 
     get missedTreasures() {
-        return this.isComplete() && this.treasures.length > this.unlockedTreasures.length;
+        return this.isComplete() && this.treasures.length > this.lootedTreasures.length;
     }
 
     get lootedAllTreasures() {
-        return this.treasures.length > 0 && this.treasures.length === this.unlockedTreasures.length;
+        return this.treasures.length > 0 && this.treasures.length === this.lootedTreasures.length;
+    }
+
+    // A campaign may still hold a treasure that has since moved to another scenario
+    get lootedTreasures() {
+        return this.unlockedTreasures.filter(id => this.treasures.includes(id));
     }
 
     hasCard() {

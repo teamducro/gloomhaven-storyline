@@ -67,6 +67,26 @@ describe('Crimson Scales scenarios', () => {
         cy.window().its('app.campaignData').its('sheet-cs').its('enhancementsEnabled').should('eq', true);
     });
 
+    it('It does not count a looted treasure that moved to another scenario', () => {
+        // Given a campaign looted treasure 6 in scenario 16, where it was listed before it moved to scenario 17
+        cy.window().then((win) => {
+            const campaignData = JSON.parse(win.localStorage.getItem(win.app.campaignId));
+            campaignData['scenario-cs-16'] = {state: 'incomplete', treasures: [6]};
+            win.localStorage.setItem(win.app.campaignId, JSON.stringify(campaignData));
+        });
+
+        // When the campaign is loaded
+        cy.reload();
+
+        // Then scenario 16 does not count as fully looted: its own treasure 34 is still there
+        utilities.scenarios().then((scenarios) => {
+            const scenario = scenarios.firstWhere('id', 16);
+            expect(scenario.treasures).deep.eq([34]);
+            expect(scenario.unlockedTreasures).deep.eq([6]);
+            expect(scenario.lootedAllTreasures).eq(false);
+        });
+    });
+
     it('It unlocks Sinking Kingpin and the treasure item of Mind Your Manners', () => {
         // Given add-on scenario RM1 is unlocked
         cy.window().then((win) => {
