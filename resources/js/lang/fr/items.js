@@ -973,7 +973,7 @@ export default {
     },
     "jotl-28": {
         "name": "Châle Mité",
-        "source": "Récompense de {SCENARIO 8}\nRécompense de {SCENARIO 12}",
+        "source": "Récompense de {SCENARIO 11}\nRécompense de {SCENARIO 12}",
         "desc": "Vous êtes considéré comme possédant une initiative de 99 pour ce qui concerne la focalisation des monstres.",
         "faq": "L'objet ne modifie pas réellement l'initiative d'un personnage, il n'affecte donc pas l'initiative de ses invocations. Il change seulement la façon dont les monstres traitent le personnage lors de l'évaluation du focus."
     },

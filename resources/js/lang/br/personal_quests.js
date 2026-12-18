@@ -774,7 +774,8 @@ export default {
             "Mate dois Demônios do Gelo gerados dessa forma.",
             "Mate dois Demônios da Noite gerados dessa forma.",
             "Mate dois Demônios do Sol gerados dessa forma.",
-            "Mate dois Demônios do Vento gerados dessa forma."
+            "Mate dois Demônios do Vento gerados dessa forma.",
+            "Mate dois Demônios do Caos gerados dessa forma."
         ]
     },
     "cq-cq02": {

@@ -223,7 +223,7 @@ export default {
         "name": "幽港堡壘 A",
         "rewards": [
             "每人 30 金幣",
-            "5 聲望",
+            "-5 聲望",
             "-2 繁榮度",
             "將城市事件 79 加入牌堆"
         ],
@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "將城市事件 SoX3 加入牌堆",
-            "以下僅能選擇一項：「Frigid Blade」（道具 077）、「Wand of Frost」（道具 083）或「Wave Crest」（道具 111）"
+            [
+                "將城市事件 SoX3 加入牌堆",
+                "「Frigid Blade」（道具 077）"
+            ],
+            [
+                "將城市事件 SoX3 加入牌堆",
+                "「Wand of Frost」（道具 083）"
+            ],
+            [
+                "將城市事件 SoX3 加入牌堆",
+                "「Wave Crest」（道具 111）"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Shifting Gears",
         "rewards": [
-            "選擇獲得以下其中一組：「Telescopic Lens」（道具 059）與「Ancient Drill」（道具 112），或「Curious Gear」（道具 125）與「Remote Spider」（道具 126）"
+            [
+                "「Telescopic Lens」（道具 059）"
+            ],
+            [
+                "「Telescopic Lens」（道具 059）",
+                "「Ancient Drill」（道具 112）"
+            ],
+            [
+                "「Curious Gear」（道具 125）",
+                "「Remote Spider」（道具 126）"
+            ],
+            [
+                "「Ancient Drill」（道具 112）"
+            ],
+            [
+                "「Curious Gear」（道具 125）"
+            ],
+            [
+                "「Remote Spider」（道具 126）"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "每人 10 金幣",
-                "每人 5 經驗值"
+                "每人 5 經驗值",
+                "「裂隙裝置」（道具 162）"
             ],
             [
                 "全隊 25 金幣",
@@ -1065,7 +1095,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "隱密腫塊"
+        "name": "隱密腫塊",
+        "rewards": [
+            "每人 20 經驗值"
+        ]
     },
     "jotl-9": {
         "name": "爆裂進化",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "Haunted Vault",
         "rewards": [
-            "每人獲得 1 ✔"
+            "每人獲得 2 ✔"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "The Dead Mile",
         "rewards": [
             "全隊獲得 3 {LUMBER}",
-            "全隊獲得 3 {METAL}",
+            "全隊獲得 3 {HIDE}",
             "獲得「Converging Lenses」設計圖（道具 67）"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "Blizzard island",
         "rewards": [
-            "每人獲得 10 金幣",
+            "每人獲得 10 經驗值",
             "全隊獲得 2 {METAL}"
         ]
     },
@@ -2216,12 +2249,12 @@ export default {
             [
                 "全隊獲得 10 金幣",
                 "全隊獲得 2 {LUMBER}",
-                "獲得「Tri-Corner Hat」 195"
+                "獲得「Tri-Corner Hat」（道具 195）"
             ],
             [
                 "全隊獲得 10 金幣",
                 "全隊獲得 2 {LUMBER}",
-                "獲得「Tri-Corner Hat」 195",
+                "獲得「Tri-Corner Hat」（道具 195）",
                 "獲得 1 繁榮度"
             ]
         ]
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "每人 10 經驗值",
-            "+1 繁榮度"
+            "每人 10 經驗值"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "「Protect and Serve」個人任務",
         "rewards": [
-            "「Blazing Boots」（道具 90）",
             "+1 聲望"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "「Protect and Serve」個人任務",
         "rewards": [
             "解鎖信封 {BM}",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "「Natural Selection」個人任務",
         "rewards": [
             "解鎖信封 {LU}"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "「Spirit Libation」（道具 41）"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "「At All Costs」個人任務",
         "rewards": [
+            "「At All Costs」任務完成",
+            "開啟信封 {AA}",
             "「Rockspine Bulwark」（道具 AA01）"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "「The Weight of failure」個人任務",
         "rewards": [
+            "「The Weight of failure」任務完成",
+            "開啟信封 {AA}",
             "「Ghostshimmer Honey」（道具 AA02）"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "「Ingenious Inventor」任務完成",
                 "開啟信封 {QA}",
-                "「Steam Piston Hammer」設計圖（道具 QA02）",
-                "「Spider Climb Gloves」設計圖（道具 QA03）"
+                "將「Steam Piston Hammer」和「Spider Climb Gloves」加入隨機道具設計圖牌堆"
             ],
             [
                 "「Ingenious Inventor」任務完成",
                 "開啟信封 {QA}",
-                "獲得以下其中一項：「Steam Piston Hammer」（道具 QA02）或「Spider Climb Gloves」（道具 QA03）",
-                "將所選道具的一份複製品加入城市的可用庫存",
-                "將另一個道具加入隨機道具設計圖牌堆"
+                "獲得「Steam Piston Hammer」（道具 QA02）",
+                "將其一份複製品加入城市的可用庫存",
+                "將「Spider Climb Gloves」加入隨機道具設計圖牌堆"
             ],
             [
                 "「Ingenious Inventor」任務完成",
@@ -2880,6 +2914,13 @@ export default {
                 "「Steam Piston Hammer」（道具 QA02）",
                 "「Spider Climb Gloves」（道具 QA03）",
                 "將複製品加入城市的可用庫存"
+            ],
+            [
+                "「Ingenious Inventor」任務完成",
+                "開啟信封 {QA}",
+                "獲得「Spider Climb Gloves」（道具 QA03）",
+                "將其一份複製品加入城市的可用庫存",
+                "將「Steam Piston Hammer」加入隨機道具設計圖牌堆"
             ]
         ]
     },
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "「Brutal Enforcer」個人任務"
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "將城市事件 C-55 加入牌堆",
                 "將道路事件 R-37 加入牌堆",
                 "將道路事件 R-38 加入牌堆",
-                "開啟信封「Merchant's Guild」"
+                "開啟信封「Merchant's Guild」",
+                "商人公會: 已解鎖聲望 12 以上"
             ],
             [
                 "+1 繁榮度",
@@ -3185,7 +3227,8 @@ export default {
                 "將城市事件 C-53 加入牌堆",
                 "將城市事件 C-56 加入牌堆",
                 "將道路事件 R-38 加入牌堆",
-                "開啟信封「Military」"
+                "開啟信封「Military」",
+                "軍方: 已解鎖聲望 12 以上"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "每人 20 經驗值",
                 "每人 2 ✔",
                 "-1 軍方聲望",
-                "將城市事件 C-38 加入牌堆",
+                "將城市事件 C-39 加入牌堆",
                 "將道路事件 R-32 加入牌堆"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "每人 20 經驗值",
                 "每人 2 ✔",
                 "-1 軍方聲望",
-                "將城市事件 C-38 加入牌堆",
+                "將城市事件 C-39 加入牌堆",
                 "將道路事件 R-32 加入牌堆"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "每人 1 ✔",
             "獲得「Scepter of Xorn」（道具 147）",
             "將道路事件 R-39 加入牌堆",
-            "將城市事件 C-66 加入牌堆"
+            "將城市事件 C-66 加入牌堆",
+            "個人任務 05 完成"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "將城市事件 C-55 加入牌堆",
             "將城市事件 C-56 加入牌堆",
             "將道路事件 R-36 加入牌堆",
-            "開啟信封「Demons」"
+            "開啟信封「Demons」",
+            "惡魔: 已解鎖聲望 12 以上"
         ]
     },
     "gh2-102": {

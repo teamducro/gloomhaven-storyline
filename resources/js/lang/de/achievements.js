@@ -185,6 +185,9 @@ export default {
     "gh-PO": {
         "name": "Opportunisten"
     },
+    "gh-PAS": {
+        "name": "Geldschatulle"
+    },
     "gh-GKIP": {
         "name": "Wissen ist Macht"
     },

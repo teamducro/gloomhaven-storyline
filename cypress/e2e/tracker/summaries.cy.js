@@ -109,6 +109,35 @@ describe('Story summaries', () => {
         cy.window().its('app.campaignData').should('not.have.key', 'diary-baseline-fc');
     });
 
+    it('It names the conclusion decision in the diary by its text', () => {
+        // Given Forgotten Circles scenario 100 is unlocked
+        cy.visit('/tracker');
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        cy.window().then(win => win.localStorage.setItem('local', JSON.stringify({
+            ...JSON.parse(win.localStorage.getItem('local') || '{}'),
+            'scenario-fc-96': {state: 'complete'},
+            'scenario-fc-97': {state: 'complete'},
+            'scenario-fc-100': {state: 'incomplete'},
+        })));
+        cy.reload();
+        cy.visit('/tracker/#/story');
+
+        // When it is completed with the third option shown, which is stored as 5
+        utilities.openScenario(100);
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label').contains('All enemies are killed: “Curious Gear”').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').click();
+        utilities.closeModel();
+        cy.window().its('app.campaignData.scenario-fc-100.promptChoice').should('eq', 5);
+
+        // Then the diary names the option instead of its id
+        cy.visit('/tracker/#/diary');
+        cy.reload();
+        cy.get('#diary').should('contain.text', 'Conclusion decision: All enemies are killed: “Curious Gear”')
+            .and('not.contain.text', 'Conclusion decision: 5');
+    });
+
     it('It starts an older campaign with a baseline and keeps the diary in a share link', () => {
         // Given a campaign from before the diary, with a completed scenario, a drawn event and a chapter split out of the baseline
         cy.visit('/tracker');

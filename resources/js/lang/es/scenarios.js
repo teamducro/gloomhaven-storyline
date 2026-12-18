@@ -223,7 +223,7 @@ export default {
         "name": "Almenas de Gloomhaven A",
         "rewards": [
             "30 de oro para cada personaje",
-            "5 de reputación",
+            "-5 de reputación",
             "-2 de prosperidad",
             "Añade el evento de Ciudad 79 al mazo"
         ],
@@ -388,8 +388,18 @@ export default {
     "gh-SoX2": {
         "name": "Flooded Crypt",
         "rewards": [
-            "Añade el evento de Ciudad SoX3 al mazo",
-            "Elige solo uno de los siguientes: “Espada Gélida” (Objeto 077), “Varita de Escarcha” (Objeto 083) o “Collar de las Mareas” (Objeto 111)"
+            [
+                "Añade el evento de Ciudad SoX3 al mazo",
+                "“Espada Gélida” (Objeto 077)"
+            ],
+            [
+                "Añade el evento de Ciudad SoX3 al mazo",
+                "“Varita de Escarcha” (Objeto 083)"
+            ],
+            [
+                "Añade el evento de Ciudad SoX3 al mazo",
+                "“Collar de las Mareas” (Objeto 111)"
+            ]
         ]
     },
     "gh-SoX3": {
@@ -877,7 +887,26 @@ export default {
     "fc-100": {
         "name": "Los engranajes del tiempo",
         "rewards": [
-            "El grupo elige uno de los siguientes conjuntos: “Gafas telescópicas” (Objeto 059) y “Berbiquí antiguo” (Objeto 112), O BIEN “Engranaje enigmático” (Objeto 125) y “Araña mecánica” (Objeto 126)"
+            [
+                "“Gafas Telescópicas” (Objeto 059)"
+            ],
+            [
+                "“Gafas Telescópicas” (Objeto 059)",
+                "“Berbiquí Antiguo” (Objeto 112)"
+            ],
+            [
+                "“Engranaje Enigmático” (Objeto 125)",
+                "“Araña Mecánica” (Objeto 126)"
+            ],
+            [
+                "“Berbiquí Antiguo” (Objeto 112)"
+            ],
+            [
+                "“Engranaje Enigmático” (Objeto 125)"
+            ],
+            [
+                "“Araña Mecánica” (Objeto 126)"
+            ]
         ]
     },
     "fc-101": {
@@ -978,7 +1007,8 @@ export default {
         "rewards": [
             [
                 "10 de oro para cada personaje",
-                "5 XP para cada personaje"
+                "5 XP para cada personaje",
+                "“Dispositivo de apertura de fisuras” (Objeto 162)"
             ],
             [
                 "25 de oro colectivo",
@@ -1065,7 +1095,10 @@ export default {
         ]
     },
     "jotl-8": {
-        "name": "Tumor oculto"
+        "name": "Tumor oculto",
+        "rewards": [
+            "20 XP para cada personaje"
+        ]
     },
     "jotl-9": {
         "name": "Evolución explosiva",
@@ -1310,7 +1343,7 @@ export default {
     "fh-17": {
         "name": "La cámara encantada",
         "rewards": [
-            "Obtén 1 ✔ para cada personaje"
+            "Obtén 2 ✔ para cada personaje"
         ]
     },
     "fh-18": {
@@ -1452,7 +1485,7 @@ export default {
         "name": "La Lengua Muerta",
         "rewards": [
             "Añade 3 {LUMBER} a los recursos colectivos",
-            "Añade 3 {METAL} a los recursos colectivos",
+            "Añade 3 {HIDE} a los recursos colectivos",
             "Obtén el diseño de “Gafas de convergencia” (Objeto 67)"
         ]
     },
@@ -1531,7 +1564,7 @@ export default {
     "fh-48": {
         "name": "La isla de las Ventiscas",
         "rewards": [
-            "Obtén 10 de oro para cada personaje",
+            "Obtén 10 XP para cada personaje",
             "Añade 2 {METAL} a los recursos colectivos"
         ]
     },
@@ -2216,12 +2249,12 @@ export default {
             [
                 "Obtén 10 de oro colectivo",
                 "Añade 2 {LUMBER} a los recursos colectivos",
-                "Obtén “Tricornio” 195"
+                "Obtén “Tricornio” (Objeto 195)"
             ],
             [
                 "Obtén 10 de oro colectivo",
                 "Añade 2 {LUMBER} a los recursos colectivos",
-                "Obtén “Tricornio” 195",
+                "Obtén “Tricornio” (Objeto 195)",
                 "Obtén 1 de prosperidad"
             ]
         ]
@@ -2424,8 +2457,7 @@ export default {
     "cs-3": {
         "name": "Flooded Cavern",
         "rewards": [
-            "10 XP para cada personaje",
-            "+1 de prosperidad"
+            "10 XP para cada personaje"
         ]
     },
     "cs-4": {
@@ -2612,12 +2644,11 @@ export default {
         "name": "Siege Tower",
         "requirements": "Misión personal “Protect and Serve”",
         "rewards": [
-            "“Blazing Boots” (Objeto 90)",
             "+1 de reputación"
         ]
     },
     "cs-34": {
-        "name": "Great Oak Escape",
+        "name": "Great Oak Rescue",
         "requirements": "Misión personal “Protect and Serve”",
         "rewards": [
             "Desbloquea el sobre {BM}",
@@ -2645,7 +2676,7 @@ export default {
         ]
     },
     "cs-38": {
-        "name": "Alters of Confusion",
+        "name": "Altars of Confusion",
         "requirements": "Misión personal “Natural Selection”",
         "rewards": [
             "Desbloquea el sobre {LU}"
@@ -2826,7 +2857,7 @@ export default {
         ]
     },
     "cs-65": {
-        "name": "Glowing Crystals",
+        "name": "Beyond the Grave",
         "rewards": [
             "“Spirit Libation” (Objeto 41)"
         ]
@@ -2841,6 +2872,8 @@ export default {
         "name": "The Riches of the Steelsilk",
         "requirements": "Misión personal “At All Costs”",
         "rewards": [
+            "Misión “At All Costs” completada",
+            "Abre el sobre {AA}",
             "“Rockspine Bulwark” (Objeto AA01)"
         ]
     },
@@ -2848,6 +2881,8 @@ export default {
         "name": "Malign Echoes",
         "requirements": "Misión personal “The Weight of Failure”",
         "rewards": [
+            "Misión “The Weight of failure” completada",
+            "Abre el sobre {AA}",
             "“Ghostshimmer Honey” (Objeto AA02)"
         ]
     },
@@ -2864,15 +2899,14 @@ export default {
             [
                 "Misión “Ingenious Inventor” completada",
                 "Abre el sobre {QA}",
-                "Diseño “Steam Piston Hammer” (Objeto QA02)",
-                "Diseño “Spider Climb Gloves” (Objeto QA03)"
+                "Añade “Steam Piston Hammer” y “Spider Climb Gloves” al mazo de diseños de objeto aleatorio"
             ],
             [
                 "Misión “Ingenious Inventor” completada",
                 "Abre el sobre {QA}",
-                "Obtén uno de los siguientes: “Steam Piston Hammer” (Objeto QA02) O “Spider Climb Gloves” (Objeto QA03)",
-                "Añade una copia del objeto elegido a las existencias disponibles de la ciudad",
-                "Añade el otro objeto al mazo de diseños de objeto aleatorio"
+                "Obtén “Steam Piston Hammer” (Objeto QA02)",
+                "Añade una copia a las existencias disponibles de la ciudad",
+                "Añade “Spider Climb Gloves” al mazo de diseños de objeto aleatorio"
             ],
             [
                 "Misión “Ingenious Inventor” completada",
@@ -2880,6 +2914,13 @@ export default {
                 "“Steam Piston Hammer” (Objeto QA02)",
                 "“Spider Climb Gloves” (Objeto QA03)",
                 "Añade copias a las existencias disponibles de la ciudad"
+            ],
+            [
+                "Misión “Ingenious Inventor” completada",
+                "Abre el sobre {QA}",
+                "Obtén “Spider Climb Gloves” (Objeto QA03)",
+                "Añade una copia a las existencias disponibles de la ciudad",
+                "Añade “Steam Piston Hammer” al mazo de diseños de objeto aleatorio"
             ]
         ]
     },
@@ -2900,7 +2941,7 @@ export default {
         ]
     },
     "cs-RM1": {
-        "name": "Mind your Manners",
+        "name": "Mind Your Manners",
         "requirements": "Misión personal “Brutal Enforcer”"
     },
     "cs-RM2": {
@@ -3174,7 +3215,8 @@ export default {
                 "Añade el evento de Ciudad C-55 al mazo",
                 "Añade el evento de Camino R-37 al mazo",
                 "Añade el evento de Camino R-38 al mazo",
-                "Abre el sobre “Gremio de Mercaderes”"
+                "Abre el sobre “Gremio de Mercaderes”",
+                "Gremio de Mercaderes: Reputación superior a 12 desbloqueada"
             ],
             [
                 "+1 de prosperidad",
@@ -3185,7 +3227,8 @@ export default {
                 "Añade el evento de Ciudad C-53 al mazo",
                 "Añade el evento de Ciudad C-56 al mazo",
                 "Añade el evento de Camino R-38 al mazo",
-                "Abre el sobre “Militares”"
+                "Abre el sobre “Militares”",
+                "Militares: Reputación superior a 12 desbloqueada"
             ]
         ]
     },
@@ -3235,7 +3278,7 @@ export default {
                 "20 XP para cada personaje",
                 "2 ✔ para cada personaje",
                 "-1 de reputación de los Militares",
-                "Añade el evento de Ciudad C-38 al mazo",
+                "Añade el evento de Ciudad C-39 al mazo",
                 "Añade el evento de Camino R-32 al mazo"
             ],
             [
@@ -3243,7 +3286,7 @@ export default {
                 "20 XP para cada personaje",
                 "2 ✔ para cada personaje",
                 "-1 de reputación de los Militares",
-                "Añade el evento de Ciudad C-38 al mazo",
+                "Añade el evento de Ciudad C-39 al mazo",
                 "Añade el evento de Camino R-32 al mazo"
             ],
             [
@@ -3406,7 +3449,8 @@ export default {
             "1 ✔ para cada personaje",
             "Obtén “Scepter of Xorn” (Objeto 147)",
             "Añade el evento de Camino R-39 al mazo",
-            "Añade el evento de Ciudad C-66 al mazo"
+            "Añade el evento de Ciudad C-66 al mazo",
+            "Misión personal 05 completada"
         ]
     },
     "gh2-59": {
@@ -3688,7 +3732,8 @@ export default {
             "Añade el evento de Ciudad C-55 al mazo",
             "Añade el evento de Ciudad C-56 al mazo",
             "Añade el evento de Camino R-36 al mazo",
-            "Abre el sobre “Demonios”"
+            "Abre el sobre “Demonios”",
+            "Demonios: Reputación superior a 12 desbloqueada"
         ]
     },
     "gh2-102": {

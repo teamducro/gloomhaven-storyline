@@ -56,12 +56,13 @@ Data: `scenarios` in `games/{game}.json` (GH+FC: `gh.json`). `ScenarioValidator`
 - Requirement text: `lang scenarios.{game}-{id}.requirements` when it exists, else the raw `requirements`.
 - `blocks_on`: OR of `{complete, incomplete, lost}` → `blocked`.
 - Completing applies `achievements_awarded`, `achievements_lost`, `achievements_awarded_by_choice[promptChoice-1]`, "(Item N)" in rewards → `itemDesigns` ("(Item gh-N)" targets another game's item, e.g. CS → GH), FH overlays. Other reward text is display-only. Undo reverts achievements, not item designs.
-- Conclusion decisions: per prompt name in `ChoiceService` (GH/FC/FH/CS); GH2 data-driven `prompt_unlocks`.
+- Conclusion decisions: per prompt name in `ChoiceService` (GH/FC/FH/CS); GH2 data-driven `prompt_unlocks`. An option's id is what `promptChoice` stores and what picks the per-option `rewards` and `achievements_awarded_by_choice`: never renumber it. A new option gets a new id and its place in book order through an `options` array of ids (FC 100, CS QA1); quest `checks` (`100'==2`) must then cover the new ids.
+- Looting a treasure unlocks the items its English text names (`lang/en` `treasures.{game}-{id}.name`).
 - `ScenarioCompletedService`: FC 106/107→112, 110–113→114; off for fh, gh2.
 
 ## Achievements
 
-`achievements`: `gh.json` = gh, fc; `cs.json` holds the `PCS*` ones (GameData serves gh+cs together for gh, fc, cs, mp); own in gh2, fh; jotl none. Types `Global`, `Party`, `Campaign` (FH). `upgrades` + `count` = stacking stickers. `is_manual` added on the Achievements page, may reveal a side scenario (and is gained/lost with it) unless `unlocks_side_scenario: false` (FH `CITF`). Group gain replaces the current; default city rule (`GCRM`, `G2AUP`) auto-gained. `GTPE`/`G2TPE` enable enhancements.
+`achievements`: `gh.json` = gh, fc; `cs.json` holds the `PCS*` ones (GameData serves gh+cs together for gh, fc, cs, mp); own in gh2, fh; jotl none. Types `Global`, `Party`, `Campaign` (FH). `upgrades` + `count` = stacking stickers. `is_manual` added on the Achievements page, may reveal a side scenario (and is gained/lost with it) unless `unlocks_side_scenario: false` (FH `CITF`). Group gain replaces the current; default city rule (`GCRM`, `G2AUP`) auto-gained. `GTPE`/`G2TPE` (CS: manual `PCSAM`) enable enhancements.
 
 ## Rules per game
 

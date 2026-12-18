@@ -973,7 +973,7 @@ export default {
     },
     "jotl-28": {
         "name": "Scialle Pulcioso",
-        "source": "Ricompensa da {SCENARIO 8}\nRicompensa da {SCENARIO 12}",
+        "source": "Ricompensa da {SCENARIO 11}\nRicompensa da {SCENARIO 12}",
         "desc": "Sei considerato dotato di iniziativa 99 ai fini del focus dei nemici.",
         "faq": "L'oggetto non modifica realmente l'iniziativa di un personaggio, quindi non influisce sull'iniziativa delle sue evocazioni. Cambia soltanto il modo in cui i mostri trattano il personaggio durante la valutazione del focus."
     },

@@ -774,7 +774,8 @@ export default {
             "Töte zwei auf diese Weise erschienene Frostdämonen.",
             "Töte zwei auf diese Weise erschienene Nachtdämonen.",
             "Töte zwei auf diese Weise erschienene Sonnendämonen.",
-            "Töte zwei auf diese Weise erschienene Winddämonen."
+            "Töte zwei auf diese Weise erschienene Winddämonen.",
+            "Töte zwei auf diese Weise erschienene Chaosdämonen."
         ]
     },
     "cq-cq02": {

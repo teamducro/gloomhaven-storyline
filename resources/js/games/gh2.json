@@ -1057,7 +1057,8 @@
                     "Add city event C-55 to the deck",
                     "Add road event R-37 to the deck",
                     "Add road event R-38 to the deck",
-                    "Open envelope “Merchant's Guild”"
+                    "Open envelope “Merchant's Guild”",
+                    "Merchant's Guild: Reputation above 12 unlocked"
                 ],
                 [
                     "+1 prosperity",
@@ -1068,7 +1069,8 @@
                     "Add city event C-53 to the deck",
                     "Add city event C-56 to the deck",
                     "Add road event R-38 to the deck",
-                    "Open envelope “Military”"
+                    "Open envelope “Military”",
+                    "Military: Reputation above 12 unlocked"
                 ]
             ],
             "has_boss": true,
@@ -1319,7 +1321,7 @@
                     "20 experience each",
                     "2 ✔ each",
                     "-1 Military reputation",
-                    "Add city event C-38 to the deck",
+                    "Add city event C-39 to the deck",
                     "Add road event R-32 to the deck"
                 ],
                 [
@@ -1327,7 +1329,7 @@
                     "20 experience each",
                     "2 ✔ each",
                     "-1 Military reputation",
-                    "Add city event C-38 to the deck",
+                    "Add city event C-39 to the deck",
                     "Add road event R-32 to the deck"
                 ],
                 [
@@ -1622,10 +1624,17 @@
             "name": "Ancient Cistern",
             "chapter_id": 7,
             "links_to": [
-                54
+                45
             ],
             "linked_from": [
                 37
+            ],
+            "required_by": [
+                {
+                    "complete": [
+                        "G2ITD"
+                    ]
+                }
             ],
             "treasures": [
                 47
@@ -1750,6 +1759,14 @@
                 40,
                 43
             ],
+            "required_by": [
+                {
+                    "complete": [
+                        40,
+                        43
+                    ]
+                }
+            ],
             "treasures": [
                 8
             ],
@@ -1787,6 +1804,7 @@
                 48
             ],
             "linked_from": [
+                41,
                 44
             ],
             "treasures": [
@@ -1820,6 +1838,13 @@
             ],
             "linked_from": [
                 45
+            ],
+            "required_by": [
+                {
+                    "complete": [
+                        "G2ITD"
+                    ]
+                }
             ],
             "treasures": [
                 6
@@ -1923,6 +1948,9 @@
             "linked_from": [
                 48
             ],
+            "links_to": [
+                54
+            ],
             "treasures": [
                 39
             ],
@@ -1955,6 +1983,9 @@
             "linked_from": [
                 46
             ],
+            "links_to": [
+                54
+            ],
             "treasures": [
                 27,
                 45
@@ -1985,6 +2016,9 @@
             "chapter_id": 8,
             "linked_from": [
                 49
+            ],
+            "links_to": [
+                54
             ],
             "treasures": [
                 73
@@ -2043,7 +2077,18 @@
                 55
             ],
             "linked_from": [
-                41
+                50,
+                51,
+                52
+            ],
+            "required_by": [
+                {
+                    "complete": [
+                        50,
+                        51,
+                        52
+                    ]
+                }
             ],
             "treasures": [
                 3
@@ -2165,7 +2210,8 @@
                 "1 ✔ each",
                 "Gain “Scepter of Xorn” (Item 147)",
                 "Add road event R-39 to the deck",
-                "Add city event C-66 to the deck"
+                "Add city event C-66 to the deck",
+                "Personal quest 05 complete"
             ],
             "coordinates": {
                 "name": "D8",
@@ -2751,7 +2797,7 @@
             "chapter_id": 104,
             "treasures": [
                 23,
-                40,
+                41,
                 79
             ],
             "rewards": [
@@ -3208,7 +3254,8 @@
                 "Add city event C-55 to the deck",
                 "Add city event C-56 to the deck",
                 "Add road event R-36 to the deck",
-                "Open envelope “Demons”"
+                "Open envelope “Demons”",
+                "Demons: Reputation above 12 unlocked"
             ],
             "has_boss": true,
             "coordinates": {

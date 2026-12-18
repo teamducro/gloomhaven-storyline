@@ -19,10 +19,14 @@ export default {
         "text": "Uhasili jste plameny a zbavili se vetřelců. Kolik záznamů jste dokázali zachránit?"
     },
     "shiftingGears": {
-        "1": "Všichni nepřátelé jsou zabiti.",
-        "2": "???",
+        "1": "Všichni nepřátelé jsou zabiti: „Telescopic Lens“",
+        "2": "???: „Telescopic Lens“ a „Ancient Drill“",
+        "3": "???: „Curious Gear“ a „Remote Spider“",
+        "4": "Všichni nepřátelé jsou zabiti: „Ancient Drill“",
+        "5": "Všichni nepřátelé jsou zabiti: „Curious Gear“",
+        "6": "Všichni nepřátelé jsou zabiti: „Remote Spider“",
         "title": "Bastianova dílna",
-        "text": "Podařilo se vám zabít všechny nepřátele?"
+        "text": "Podařilo se vám zabít všechny nepřátele? Vyberte si předmět, který získáte."
     },
     "searchPiecesOfAnArtifact": {
         "1": "Všichni nepřátelé jsou zabiti.",
@@ -63,10 +67,18 @@ export default {
     },
     "capstoneTest": {
         "1": "Jeden jmenovaný nepřítel je zabit.",
-        "2": "Dva jmenovaní nepřátelé jsou zabiti.",
+        "2": "Dva jmenovaní nepřátelé jsou zabiti: ponechte si „Steam Piston Hammer“",
         "3": "Tři jmenovaní nepřátelé jsou zabiti.",
+        "4": "Dva jmenovaní nepřátelé jsou zabiti: ponechte si „Spider Climb Gloves“",
         "title": "Otestujte svůj Power Modulator",
         "text": "Kolik jmenovaných nepřátel jste dokázali zabít, než jste se vyčerpali?"
+    },
+    "floodedCrypt": {
+        "1": "„Frigid Blade“",
+        "2": "„Wand of Frost“",
+        "3": "„Wave Crest“",
+        "title": "Flooded Crypt",
+        "text": "Vyberte si pouze jeden z následujících předmětů."
     },
     "unseenPlight": {
         "1": "Zabili jste Guttermaw a získali „Guttermaw’s Bounty“.",

@@ -97,11 +97,12 @@ export default class ScenarioRepository {
         this.processTreasureItems(scenario, id, checked);
 
         let reloadScenarios = scenario.treasures_to.has(id)
-            || scenario.achievements_from_treasures.has(id)
-            || this.scenarioCompletedService.hasHandler(scenario);
+            || scenario.achievements_from_treasures.has(id);
 
-        this.processAchievementsFromTreasures(scenario, id, checked);
-        this.scenarioCompletedService.complete(scenario, checked);
+        // Only a treasure that grants an achievement can meet a completion rule (FC 107's treasure 90)
+        if (this.processAchievementsFromTreasures(scenario, id, checked)) {
+            this.scenarioCompletedService.complete(scenario, checked);
+        }
 
         if (reloadScenarios) {
             this.scenarioValidator.validate();
@@ -215,7 +216,8 @@ export default class ScenarioRepository {
             return;
         }
 
-        const treasureText = i18n.t(`treasures.${scenario.game}-${id}.name`);
+        // The English text, so looting unlocks the same items in every language
+        const treasureText = i18n.getLocaleMessage('en').treasures?.[`${scenario.game}-${id}`]?.name || '';
         let items = (new ItemTextParser).ids(treasureText);
         this.processItems(items, checked);
     }
