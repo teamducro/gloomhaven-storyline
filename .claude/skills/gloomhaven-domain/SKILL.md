@@ -44,7 +44,7 @@ Read the reference for every game your change touches: [gh](references/gh.md) (+
 
 - One blob holds **every** game. Keys from each model's `key()`: `scenario-{game}-{id}`, `achievement-{id}` / `achievementgroup-{id}` (not game-scoped, hence GH2 `G2`/`P2` ids), `sheet` (gh **and** fc) / `sheet-{game}`, `campaign-fh`, `character-{uuid}`, `building-{game}-{id}`, `overlay-{game}-{id}`, `diary-{uuid}` / `diary-baseline-{game}` (`models/DiaryEntry.js`).
 - Current/enabled games are **device** settings (`store 'game'`, `'gamesEnabled'`); the Gloomhaven edition (gh or gh2) is per campaign (`sheet.edition`), survives a reset.
-- `StorySyncer` runs after each validation; newer `updated_at` wins on load; Echo channel `story.{id}`. Share links overwrite the local campaign; `Reseter` wipes all games.
+- `StorySyncer` runs after each validation; newer `updated_at` wins on load; Echo channel `story.{id}`. Share links hold only the local campaign, without tombstones, versions and floor, and overwrite the local campaign on import. `Reseter` resets all games: it takes the server's copy, writes a tombstone per key and stores the highest version as top-level `floor_version` (a number, not a model), above which `Versionable` starts again; a pushed tombstone is removed from the blob.
 
 ## Scenario unlocking
 

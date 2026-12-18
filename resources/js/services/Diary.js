@@ -124,7 +124,7 @@ export default class Diary {
     ensureBaseline(game) {
         game = this.diaryGame(game);
         const id = 'baseline-' + game;
-        if (app.story?.read_only || ('diary-' + id) in app.campaignData) {
+        if (app.story?.read_only || app.campaignData['diary-' + id]) {
             return;
         }
 

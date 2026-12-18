@@ -8,6 +8,7 @@ import ChoiceService from "./ChoiceService";
 import LZString from "lz-string";
 import {v4 as uuidv4} from 'uuid';
 import store from "store/dist/store.modern";
+import deviceSettings from "./DeviceSettings";
 
 
 export default class ShareState {
@@ -128,7 +129,7 @@ export default class ShareState {
     }
 
     encode() {
-        let input = JSON.stringify(this.packDiary(app.campaignData));
+        let input = JSON.stringify(this.packDiary(this.withoutSyncData(this.localCampaign())));
 
         collect(this.encodeMap()).each((replace, search) => {
             const regEx = new RegExp(search, 'g');
@@ -137,6 +138,19 @@ export default class ShareState {
         const compressed = LZString.compressToEncodedURIComponent(input);
 
         return compressed;
+    }
+
+    // The link holds the local campaign, also when a synced one is open: that one is shared from the server.
+    localCampaign() {
+        return app.campaignId === 'local' ? app.campaignData : deviceSettings.localCampaign.get();
+    }
+
+    // Tombstones, versions and the floor only mean something to the server a campaign syncs with; the floor isn't a
+    // model either, so an import refuses it.
+    withoutSyncData(campaignData) {
+        const models = _.omitBy(campaignData, (value, key) => value === null || key === 'floor_version');
+
+        return _.mapValues(models, value => _.isPlainObject(value) ? _.omit(value, 'version') : value);
     }
 
     // Each diary entry as one short array: a uuid, version and hash per entry would make long campaigns' links too long to paste.

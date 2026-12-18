@@ -1,4 +1,5 @@
 import utilities from "../utilities";
+import LZString from "lz-string";
 
 describe('Campaigns', () => {
 
@@ -309,6 +310,84 @@ describe('Campaigns', () => {
         });
         cy.visit('/tracker/#/' + page);
     }
+
+    it('It sends a reset of a synced campaign as deletes and newer versions', () => {
+        // Given a synced campaign with versioned progress, and newer progress of another device on the server
+        const pushes = [];
+        cy.intercept('GET', '**/stories/7', {
+            body: {
+                ...ownedStory, updated_at: '2099-01-01T00:00:00Z', data: {
+                    sheet: {edition: 1, reputation: 5, version: 5},
+                    'scenario-gh-1': {state: 'complete', version: 8},
+                    'character-abc': {name: 'Brute', version: 5},
+                    'character-def': {name: 'Tinkerer', version: 1},
+                    'diary-abc': {game: 'gh', date: 1, created: 1, updated: 1, text: 'Note', version: 5},
+                    'diary-baseline-gh': {game: 'gh', date: 1, created: 1, updated: 1, baseline: true, version: 5},
+                },
+            },
+        });
+        cy.intercept('PUT', '**/stories/7', req => {
+            const data = JSON.parse(req.body.data);
+            pushes.push(data);
+            req.reply({body: {...ownedStory, updated_at: '2099-01-01T00:00:00Z', data}});
+        });
+        visitWithStories({
+            isPatron: false, stories: [ownedStory], page: 'settings', campaignId: '_7', blobs: {
+                _7: {
+                    sheet: {edition: 1, reputation: 5, version: 5},
+                    'scenario-gh-1': {state: 'complete', version: 5},
+                    'character-abc': {name: 'Brute', version: 5},
+                    'diary-abc': {game: 'gh', date: 1, created: 1, updated: 1, text: 'Note', version: 5},
+                    'diary-baseline-gh': {game: 'gh', date: 1, created: 1, updated: 1, baseline: true, version: 5},
+                },
+            },
+        });
+        cy.window().its('app.scenarios').should('exist');
+
+        // When the campaign is reset
+        cy.get('button').contains('Reset campaign').click();
+        cy.get('.mdc-dialog--open button').contains('Clear all').click();
+
+        // Then the server gets a delete for what is gone and a newer version of what is started again
+        cy.wrap(pushes).should(pushes => {
+            const data = pushes.at(-1) || {};
+            expect(data['character-abc']).to.equal(null);
+            expect(data['character-def']).to.equal(null);
+            expect(data['diary-abc']).to.equal(null);
+            expect(data.sheet.reputation).to.equal(undefined);
+            expect(data.sheet.version).to.be.greaterThan(5);
+            expect(data['scenario-gh-1'].state).to.equal('incomplete');
+            expect(data['scenario-gh-1'].version).to.be.greaterThan(8);
+            expect(data['diary-baseline-gh'].version).to.be.greaterThan(8);
+        });
+        // And the deletes are sent once: a later push would delete what another device made since
+        cy.window().should(win => {
+            expect(win.app.campaignData).not.to.have.property('character-abc');
+            expect(JSON.parse(win.localStorage.getItem('_7'))).not.to.have.property('character-abc');
+        });
+    });
+
+    it('It shares the local campaign from its card while a synced campaign is open', () => {
+        // Given an open synced campaign next to a local campaign that once synced
+        visitWithStories({
+            isPatron: false, stories: [ownedStory], campaignId: '_7', blobs: {
+                _7: {sheet: {notes: 'Synced'}},
+                local: {sheet: {notes: 'Local', version: 4}, 'character-abc': null, floor_version: 4},
+            },
+        });
+
+        // When the local campaign is shared
+        cy.get('ul.grid > li').first().contains('a', 'Share').click();
+
+        // Then the link holds the local campaign, without what only syncing needs
+        cy.get('.mdc-dialog--open a[href*="shared"]').first().invoke('attr', 'href').should(href => {
+            const data = LZString.decompressFromEncodedURIComponent(decodeURIComponent(href).match(/shared\/1\/local\/([^/]+)/)[1]);
+            expect(data).to.include('Local');
+            expect(data).not.to.include('Synced');
+            expect(data).not.to.include('version');
+            expect(data).not.to.include('character-abc');
+        });
+    });
 
     describe('Deleting campaigns', () => {
         it('It permanently deletes an owned campaign as a patron', () => {

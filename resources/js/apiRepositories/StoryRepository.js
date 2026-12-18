@@ -73,6 +73,7 @@ export default class StoryRepository extends ApiRepository {
                     storyResponse.token = story.token;
                 }
                 this.storeStory(storyResponse);
+                this.forgetDeleted(story);
 
                 // Toast has a single slot, so report all conflicts at once. Escape: Toast renders the message as HTML.
                 const conflicts = [...new Set((storyResponse.conflicted_keys || []).map(key => _.escape(this.describeConflictedKey(key))))];
@@ -118,6 +119,19 @@ export default class StoryRepository extends ApiRepository {
 
                 window.app.$bus.$emit('toast', message, false);
             });
+    }
+
+    // The server has deleted what was sent as null: sending it again later would delete what another device made since.
+    forgetDeleted(story) {
+        const deleted = Object.keys(story.data || {}).filter(key => story.data[key] === null);
+        const isDeleted = (value, key) => value === null && deleted.includes(key);
+        const stored = store.get(story.campaignId);
+        if (stored && deleted.length) {
+            store.set(story.campaignId, _.omitBy(stored, isDeleted));
+        }
+        if (window.app.campaignId === story.campaignId) {
+            window.app.campaignData = _.omitBy(window.app.campaignData, isDeleted);
+        }
     }
 
     async sharedStories() {
