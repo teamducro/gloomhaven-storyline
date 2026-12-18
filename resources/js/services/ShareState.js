@@ -8,6 +8,7 @@ import ChoiceService from "./ChoiceService";
 import LZString from "lz-string";
 import {v4 as uuidv4} from 'uuid';
 import store from "store/dist/store.modern";
+import deviceSettings from "./DeviceSettings";
 
 
 export default class ShareState {
@@ -128,7 +129,7 @@ export default class ShareState {
     }
 
     encode() {
-        let input = JSON.stringify(this.packDiary(app.campaignData));
+        let input = JSON.stringify(this.packDiary(this.withoutVersions(this.localCampaign())));
 
         collect(this.encodeMap()).each((replace, search) => {
             const regEx = new RegExp(search, 'g');
@@ -139,15 +140,21 @@ export default class ShareState {
         return compressed;
     }
 
+    // The link holds the local campaign, also when a synced one is open: that one is shared from the server.
+    localCampaign() {
+        return app.campaignId === 'local' ? app.campaignData : deviceSettings.localCampaign.get();
+    }
+
+    // Versions only mean something to the server a campaign syncs with, and the floor isn't a model: an import refuses it.
+    withoutVersions(campaignData) {
+        return _.mapValues(_.omit(campaignData, 'floor_version'), value => _.isPlainObject(value) ? _.omit(value, 'version') : value);
+    }
+
     // Each diary entry as one short array: a uuid, version and hash per entry would make long campaigns' links too long to paste.
     packDiary(campaignData) {
         const data = {};
         const diary = [];
         Object.entries(campaignData).forEach(([key, value]) => {
-            // Only syncing reads the floor a reset leaves, and a number isn't a model: an import would refuse the link.
-            if (key === 'floor_version') {
-                return;
-            }
             if (!key.startsWith('diary-')) {
                 data[key] = value;
             } else if (value) {

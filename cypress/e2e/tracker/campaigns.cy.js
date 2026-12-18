@@ -1,4 +1,5 @@
 import utilities from "../utilities";
+import LZString from "lz-string";
 
 describe('Campaigns', () => {
 
@@ -345,6 +346,27 @@ describe('Campaigns', () => {
             expect(data['scenario-gh-1'].state).to.equal('incomplete');
             expect(data['scenario-gh-1'].version).to.be.greaterThan(5);
             expect(data['diary-baseline-gh'].version).to.be.greaterThan(5);
+        });
+    });
+
+    it('It shares the local campaign from its card while a synced campaign is open', () => {
+        // Given an open synced campaign next to a local campaign that once synced
+        visitWithStories({
+            isPatron: false, stories: [ownedStory], campaignId: '_7', blobs: {
+                _7: {sheet: {notes: 'Synced'}},
+                local: {sheet: {notes: 'Local', version: 4}, floor_version: 4},
+            },
+        });
+
+        // When the local campaign is shared
+        cy.get('ul.grid > li').first().contains('a', 'Share').click();
+
+        // Then the link holds the local campaign, without what only syncing reads
+        cy.get('.mdc-dialog--open a[href*="shared"]').first().invoke('attr', 'href').should(href => {
+            const data = LZString.decompressFromEncodedURIComponent(decodeURIComponent(href).match(/shared\/1\/local\/([^/]+)/)[1]);
+            expect(data).to.include('Local');
+            expect(data).not.to.include('Synced');
+            expect(data).not.to.include('version');
         });
     });
 
