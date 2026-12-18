@@ -312,7 +312,9 @@ const vueApp = createApp({
 
             this.stories.each(story => {
                 this.echo.listen(story, async newStory => {
-                    this.storyRepository.replaceStory(newStory);
+                    if (!this.storyRepository.replaceStory(newStory)) {
+                        return;
+                    }
                     await this.loadCampaignData();
                     await this.campaignsChanged(false);
                 });

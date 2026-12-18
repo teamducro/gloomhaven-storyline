@@ -1008,6 +1008,35 @@ describe('Campaigns', () => {
             cy.get('@get.all').should('have.length', 0);
         });
 
+        it('It ignores an update of a shared campaign unlinked on this device', () => {
+            // Given a shared campaign the player unlinked
+            const shared = {...story, is_shared: true};
+            cy.intercept('GET', '**/stories/1', {body: shared});
+            cy.intercept('PUT', '**/stories/1', {body: shared});
+            cy.visit('/tracker/#/campaigns', {
+                onBeforeLoad: (win) => {
+                    win.localStorage.setItem('campaignId', JSON.stringify('_1'));
+                    win.localStorage.setItem('stories', JSON.stringify([{...shared, token: 'link-token'}]));
+                    win.Echo = {private: () => ({listen: (event, callback) => win.storyUpdated = callback})};
+                }
+            });
+            // The boot sync marks it unsynced until saved, and unsynced campaigns skip updates.
+            cy.get('.toast').contains('Progress saved!');
+            cy.contains('Unlink').click();
+            cy.window().its('app.campaignId').should('eq', 'local');
+            cy.window().then((win) => cy.spy(win.app.storyRepository, 'replaceStory').as('replaceStory'));
+
+            // When another device saves it
+            cy.window().then((win) => win.storyUpdated({story: {...shared, data: {sheet: {notes: 'Remote'}}}}));
+
+            // Then it is not stored again (the old code threw here)
+            cy.get('@replaceStory').should('have.returned', null);
+            cy.window().then((win) => {
+                expect(JSON.parse(win.localStorage.getItem('stories'))).to.deep.equal([]);
+                expect(win.localStorage.getItem('_1')).to.equal(null);
+            });
+        });
+
         it('It refetches once for a burst of updates, and once more after a rate limit', () => {
             // Given a cloud campaign whose first refetch is rate limited
             let gets = 0;
