@@ -124,7 +124,8 @@ describe('PWA', {env: {serviceWorker: true}}, () => {
             const chunk = body.match(/'(\/js\/[^']+\.js)'/)[1];
             cy.intercept(chunk, {statusCode: 500});
         });
-        cy.window().then((win) => win.navigator.serviceWorker.register('/service-worker.js?failed-chunk'));
+        // Registering on production can outlast the default 4s.
+        cy.window().then({timeout: 20000}, (win) => win.navigator.serviceWorker.register('/service-worker.js?failed-chunk'));
 
         // Then the new worker still takes over
         cy.window({timeout: 20000}).its('navigator.serviceWorker.controller.scriptURL').should('include', '?failed-chunk');
