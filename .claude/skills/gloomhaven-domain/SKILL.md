@@ -57,8 +57,8 @@ Data: `scenarios` in `games/{game}.json` (GH+FC: `gh.json`). `ScenarioValidator`
 - `blocks_on`: OR of `{complete, incomplete, lost}` → `blocked`.
 - Completing applies `achievements_awarded`, `achievements_lost`, `achievements_awarded_by_choice[promptChoice-1]`, "(Item N)" in rewards → `itemDesigns` ("(Item gh-N)" targets another game's item, e.g. CS → GH), FH overlays. Other reward text is display-only. Undo reverts achievements, not item designs.
 - Conclusion decisions: per prompt name in `ChoiceService` (GH/FC/FH/CS); GH2 data-driven `prompt_unlocks`. An option's id is what `promptChoice` stores and what picks the per-option `rewards` and `achievements_awarded_by_choice`: never renumber it. A new option gets a new id and its place in book order through an `options` array of ids (FC 100, CS QA1); quest `checks` (`100'==2`) must then cover the new ids.
-- Looting a treasure: "(Item N)" in its English text (`lang/en` `treasures.{game}-{id}.name`) → `itemDesigns`, `achievements_from_treasures`, `treasures_to`. Unticking takes the achievement back, never the item design. Only a scenario's own `treasures` count as looted.
-- `ScenarioCompletedService`: FC 106/107→112, 110–113→114 (held by a scenario completed at two or more "A Peril Averted"; undoing it hands 114 to another completed one); off for fh, gh2.
+- Looting a treasure unlocks the items its English text names (`lang/en` `treasures.{game}-{id}.name`).
+- `ScenarioCompletedService`: FC 106/107→112, 110–113→114; off for fh, gh2.
 
 ## Achievements
 
