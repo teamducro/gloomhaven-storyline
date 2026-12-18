@@ -169,7 +169,7 @@ class Character {
 
     fillRelations() {
         if (this.quest.id && !(this.quest instanceof PersonalQuest)) {
-            this.quest = this.personalQuestRepository.make(this.quest);
+            this.quest = this.personalQuestRepository.make(this.quest, this.sheet_game);
         }
     }
 

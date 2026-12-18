@@ -33,12 +33,7 @@ describe('FH scenarios', () => {
 
     it('unlocks the item of a looted treasure and keeps it when the treasure is unticked', () => {
         // Given The Lurker Problem is complete
-        cy.window().then((win) => {
-            const campaignData = JSON.parse(win.localStorage.getItem(win.app.campaignId) || '{}');
-            campaignData['scenario-fh-78'] = {state: 'complete'};
-            win.localStorage.setItem(win.app.campaignId, JSON.stringify(campaignData));
-        });
-        cy.reload();
+        cy.visit('/tracker?states=78_c');
         cy.visit('/tracker/#/scenarios');
         cy.get('td').contains('#78 The Lurker Problem').click({scrollBehavior: 'center'});
 
@@ -48,6 +43,24 @@ describe('FH scenarios', () => {
         // Then the Fishhook is unlocked, and stays unlocked when the treasure is unticked
         cy.window().its('app.campaignData.campaign-fh.itemDesigns').should('deep.include', {207: true});
         cy.get('#treasure-13').click();
+        cy.window().its('app.campaignData.campaign-fh.itemDesigns').should('deep.include', {207: true});
+    });
+
+    it('unlocks the item of a looted treasure in a language whose text does not name it', () => {
+        // Given The Lurker Problem is complete, in a language that describes treasure 13 without the item markup
+        cy.visit('/tracker?states=78_c');
+        cy.visit('/tracker/#/scenarios');
+        cy.window().then((win) => {
+            win.i18n.setLocaleMessage('xx', {treasures: {'fh-13': {name: 'A fishhook'}}});
+            win.i18n.locale = 'xx';
+        });
+        cy.get('td').contains('#78 The Lurker Problem').click({scrollBehavior: 'center'});
+
+        // When treasure 13 is looted
+        cy.get('#treasure-13').click();
+
+        // Then it reads in that language, and the Fishhook is unlocked as the English text names it
+        cy.get('#scenario-content').should('contain.text', 'A fishhook');
         cy.window().its('app.campaignData.campaign-fh.itemDesigns').should('deep.include', {207: true});
     });
 });

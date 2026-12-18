@@ -609,14 +609,13 @@ test('every item reward names its item in the format the parser reads', () => {
     assert.deepEqual(broken, [], 'write the item as “Name” (Item N)');
 });
 
-// Looting a treasure unlocks the items its text names in the current locale, so every locale names the same items as English.
-// Mirrors ItemTextParser; ids longer than an item id are prose the pattern happens to match ("page 25 of the main book").
+// A treasure's text links the items it names, so every locale names the same items as English (looting unlocks the English ones).
+// Ids longer than an item id are prose the parser happens to match ("page 25 of the main book").
 test('every treasure names the same items in every locale', () => {
-    const pattern = /[“„«「][^“”»」()（）]+[”“»」][^“”„«»「」()（）]*[(（][\p{L}\p{M}]+ (?:[a-z]+-)?[\w ]+[)）]/gu;
-    const items = text => (String(text ?? '').match(pattern) || [])
-        .map(item => item.match(/[(（][\p{L}\p{M}]+ ((?:[a-z]+-)?[\w ]+)[)）]$/u)[1])
-        .filter(id => id.length <= 8)
-        .map(id => isNaN(id) ? id : String(parseInt(id)))
+    // The parser itself: an ES module that expects the global `collect`
+    const ItemTextParser = new Function('collect', read('services/ItemTextParser.js').replace('export default', 'return'))(require('collect.js'));
+    const items = text => new ItemTextParser().ids(String(text ?? '')).all()
+        .map(String).filter(id => id.length <= 8)
         .sort().join(',');
     const english = messages('en').treasures;
     const broken = fs.readdirSync(lang).filter(locale => locale !== 'en').flatMap(locale => {

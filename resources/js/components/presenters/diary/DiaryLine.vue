@@ -282,7 +282,7 @@ export default {
 
             // Only look up what this change is about: a subject is a scenario, item, card... depending on the type.
             const subject = ({
-                scenarios: () => ({scenario: this.scenarioName(scenarioId), treasure, choice: change.t === 'choice' ? this.scenarioName(change.v) : change.v}),
+                scenarios: () => ({scenario: this.scenarioName(scenarioId), treasure, choice: change.t === 'choice' ? this.scenarioName(change.v) : this.decisionText(scenarioId, change.v)}),
                 achievements: () => ({achievement: this.modelName(app.achievements, change.s)}),
                 party: () => ({index: Number(change.s) + 1}),
                 characters: () => ({level: change.l, quest: this.questName(change.v), class: who.class || this.$t(`characters.${change.s}.name`)}),
@@ -373,6 +373,12 @@ export default {
             const scenario = this.find(app.scenarios, id);
 
             return scenario ? `#${id} ${this.$t(scenario.name)}` : (id ? `#${id}` : '');
+        },
+        // The option as its prompt worded it; ids don't follow the order shown, and are all that's left of a removed prompt.
+        decisionText(scenarioId, id) {
+            const key = `prompts.${this.find(app.scenarios, scenarioId)?.prompt}.${id}`;
+
+            return this.$te(key) ? this.$t(key) : id;
         },
         itemName(id) {
             const item = new ItemRepository().find(id);

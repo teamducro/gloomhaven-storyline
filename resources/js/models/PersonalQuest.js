@@ -3,7 +3,7 @@ import UsesTranslations from "./UsesTranslations";
 
 class PersonalQuest {
 
-    constructor(data, game) {
+    constructor(data, game, campaignGame) {
         this.id = data.id;
         this.number = '#' + String(data.id).padStart(3, '0');
         this._name = data.name;
@@ -16,7 +16,7 @@ class PersonalQuest {
         this.requiredProsperity = data.required_prosperity;
         // Deep copy: progress is mutated in place and the imported JSON is shared by every instance
         // A goal with `games` only applies in those campaigns (ConQuests' chaos demons exist in GH2 and FH); it's last, so stored indexes don't shift
-        this.progress = _.cloneDeep(data.progress).filter(part => !part.games || part.games.includes(app.game));
+        this.progress = _.cloneDeep(data.progress).filter(part => !part.games || part.games.includes(campaignGame));
         this.card = new Card('Q-' + this.id, game);
         // Store already unlocked building so that subsequent validations don't unlock the alt. building
         this.unlockedBuilding = data.unlockedBuilding;

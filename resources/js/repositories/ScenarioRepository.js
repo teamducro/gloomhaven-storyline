@@ -216,7 +216,8 @@ export default class ScenarioRepository {
             return;
         }
 
-        const treasureText = i18n.t(`treasures.${scenario.game}-${id}.name`);
+        // The English text, so looting unlocks the same items in every language
+        const treasureText = i18n.getLocaleMessage('en').treasures?.[`${scenario.game}-${id}`]?.name || '';
         let items = (new ItemTextParser).ids(treasureText);
         this.processItems(items, checked);
     }

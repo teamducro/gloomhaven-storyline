@@ -73,12 +73,10 @@ class ScenarioCompletedService {
                         });
                         return;
                     }
-                    // Still two or more: another completed scenario keeps 114 revealed
-                    const holders = this.findScenariosWithChosenScenario(114).filter(s => s.isComplete());
-                    const next = this.scenarioRepository.findMany([110, 111, 112, 113])
-                        .first(s => s.id !== scenario.id && s.isComplete());
-                    if (holders.isEmpty() && next) {
-                        this.scenarioRepository.choose(next, 114);
+                    // Still two or more: a completed scenario keeps 114 revealed (the undone one is no longer complete here)
+                    const keeper = this.scenarioRepository.findMany([110, 111, 112, 113]).first(s => s.isComplete());
+                    if (keeper) {
+                        this.scenarioRepository.choose(keeper, 114);
                     }
                 })
         }
