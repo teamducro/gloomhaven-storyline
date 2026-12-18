@@ -10,10 +10,13 @@ export default class Reseter {
 
     wipe(campaignId) {
         // The Gloomhaven edition settings are campaign choices, not progress
-        const {edition, bothEditions} = store.get(campaignId)?.sheet || {};
+        const old = store.get(campaignId) || {};
+        const {edition, bothEditions} = old.sheet || {};
         const sheet = _.pickBy({edition, bothEditions});
-        store.remove(campaignId);
-        app.campaignData = _.isEmpty(sheet) ? {} : {sheet};
+        // The server keeps missing keys and its own higher versions: delete with tombstones, start again above the floor.
+        const floor = Math.max(old.reset?.floor || 0, ...Object.values(old).map(value => value?.version || 0));
+        app.campaignData = {..._.mapValues(old, () => null), reset: {floor}, ...(_.isEmpty(sheet) ? {} : {sheet})};
+        store.set(campaignId, app.campaignData);
         if (!_.isEmpty(sheet)) {
             // Marks the kept sheet, so donations made after the reset aren't migrated
             app.campaignData = migrateDonationProsperity(campaignId, app.campaignData);

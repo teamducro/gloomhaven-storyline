@@ -310,6 +310,44 @@ describe('Campaigns', () => {
         cy.visit('/tracker/#/' + page);
     }
 
+    it('It sends a reset of a synced campaign as deletes and newer versions', () => {
+        // Given a synced campaign with versioned progress
+        const pushes = [];
+        cy.intercept('PUT', '**/stories/7', req => {
+            const data = JSON.parse(req.body.data);
+            pushes.push(data);
+            req.reply({body: {...ownedStory, updated_at: '2099-01-01T00:00:00Z', data}});
+        });
+        visitWithStories({
+            isPatron: false, stories: [ownedStory], page: 'settings', campaignId: '_7', blobs: {
+                _7: {
+                    sheet: {edition: 1, reputation: 5, version: 5},
+                    'scenario-gh-1': {state: 'complete', version: 5},
+                    'character-abc': {name: 'Brute', version: 5},
+                    'diary-abc': {game: 'gh', date: 1, created: 1, updated: 1, text: 'Note', version: 5},
+                    'diary-baseline-gh': {game: 'gh', date: 1, created: 1, updated: 1, baseline: true, version: 5},
+                },
+            },
+        });
+        cy.window().its('app.scenarios').should('exist');
+
+        // When the campaign is reset
+        cy.get('button').contains('Reset campaign').click();
+        cy.get('.mdc-dialog--open button').contains('Clear all').click();
+
+        // Then the server gets a delete for what is gone and a newer version of what is started again
+        cy.wrap(pushes).should(pushes => {
+            const data = pushes.at(-1) || {};
+            expect(data['character-abc']).to.equal(null);
+            expect(data['diary-abc']).to.equal(null);
+            expect(data.sheet.reputation).to.equal(undefined);
+            expect(data.sheet.version).to.be.greaterThan(5);
+            expect(data['scenario-gh-1'].state).to.equal('incomplete');
+            expect(data['scenario-gh-1'].version).to.be.greaterThan(5);
+            expect(data['diary-baseline-gh'].version).to.be.greaterThan(5);
+        });
+    });
+
     describe('Deleting campaigns', () => {
         it('It permanently deletes an owned campaign as a patron', () => {
             cy.intercept('DELETE', '**/stories/7', {statusCode: 204, body: ''}).as('deleteStory');
