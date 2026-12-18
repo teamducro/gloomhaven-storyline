@@ -273,7 +273,7 @@ export default {
         "name": "Szerezd meg: „Second Chance Ring” (Felszerelés 070)"
     },
     "fc-90": {
-        "name": "10 arany mindenkinek, olvasd el a 75. szakaszt a 49. oldalon"
+        "name": "10 arany mindenkinek, olvasd el a 75. szakaszt a 25. oldalon"
     },
     "fc-91": {
         "name": "Szerezz 30 aranyat és csapateredményt: „Opportunists”. Add a 84-es városi eseményt a pakliba"

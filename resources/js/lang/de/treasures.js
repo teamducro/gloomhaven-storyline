@@ -273,7 +273,7 @@ export default {
         "name": "Erhalte “Ring der Chancen” (Gegenstand 070)"
     },
     "fc-90": {
-        "name": "Je 10 Gold, lest Abschnitt 75 auf Seite 49"
+        "name": "Je 10 Gold, lest Abschnitt 75 auf Seite 25"
     },
     "fc-91": {
         "name": "Erhalte 30 Gold und den Gruppenerfolg “Opportunisten”. Füge dem Deck Stadt-Ereignis 84 hinzu"

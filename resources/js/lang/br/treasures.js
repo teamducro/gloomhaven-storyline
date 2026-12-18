@@ -273,7 +273,7 @@ export default {
         "name": "Ganhe “Anel da Segunda Chance” (Item 070)"
     },
     "fc-90": {
-        "name": "10 moedas de ouro para cada personagem, leia a seção 75 na página 49"
+        "name": "10 moedas de ouro para cada personagem, leia a seção 75 na página 25"
     },
     "fc-91": {
         "name": "Ganhe 30 moedas de ouro e a conquista do grupo “Opportunists”. Adicionem o Evento de Cidade 84 ao baralho"

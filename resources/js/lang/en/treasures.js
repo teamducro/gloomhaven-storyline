@@ -273,7 +273,7 @@ export default {
         "name": "Gain “Second Chance Ring” (Item 070)",
     },
     "fc-90": {
-        "name": "10 gold each, Read section 75 on page 49",
+        "name": "10 gold each, Read section 75 on page 25",
     },
     "fc-91": {
         "name": "Gain 30 gold and Party Achievement: “Opportunists” Add City Event 84 to the deck",

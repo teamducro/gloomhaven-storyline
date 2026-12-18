@@ -273,7 +273,7 @@ export default {
         "name": "Otrzymujesz „Pierścień Drugiej Szansy” (przedmiot 070)."
     },
     "fc-90": {
-        "name": "Po 10 szt. złota dla każdego, przeczytaj sekcję 75 na stronie 49"
+        "name": "Po 10 szt. złota dla każdego, przeczytaj sekcję 75 na stronie 25"
     },
     "fc-91": {
         "name": "Otrzymujesz 30 szt. złota oraz osiągnięcie drużynowe: „Oportuniści”. Dodajesz do talii zdarzenie miejskie 84."

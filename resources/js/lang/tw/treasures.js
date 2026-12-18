@@ -273,7 +273,7 @@ export default {
         "name": "獲得「Second Chance Ring」（道具 070）"
     },
     "fc-90": {
-        "name": "每人 10 金幣，閱讀第 49 頁的段落 75"
+        "name": "每人 10 金幣，閱讀第 25 頁的段落 75"
     },
     "fc-91": {
         "name": "獲得 30 金幣與隊伍成就：「Opportunists」將城市事件 84 加入牌堆"

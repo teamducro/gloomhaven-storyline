@@ -276,7 +276,7 @@ export default {
         "name": "Lee la sección 75 de la página 25. \nCada personaje obtiene 10 de oro. \n5 de XP para cada personaje."
     },
     "fc-91": {
-        "name": "Obtén 30 de oro y el logro de grupo “Oportunistas”. Añade el evento de Fisura 84 al mazo."
+        "name": "Obtén 30 de oro y el logro de grupo “Oportunistas”. Añade el evento de Ciudad 84 al mazo."
     },
     "fc-92": {
         "name": "Obtén “Alabarda” (Objeto 068).",
@@ -288,7 +288,7 @@ export default {
         "name": "Obtén 1 ✓ y añade el evento de Fisura 20 al mazo."
     },
     "fc-95": {
-        "name": "Obtén 25 de oro y el logro de grupo “La caja Fuerte”. Añade el evento de Fisura 85 al mazo."
+        "name": "Obtén 25 de oro y el logro de grupo “La caja Fuerte”. Añade el evento de Ciudad 85 al mazo."
     },
     "fc-96": {
         "name": "Encuentras un antiguo tomo repleto de planos técnicos y de diseño de una gran variedad de máquinas exóticas. Hay una curiosa nota manuscrita en la cara interna de la cubierta: {NOTE_115}"

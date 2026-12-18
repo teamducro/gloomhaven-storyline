@@ -273,7 +273,7 @@ export default {
         "name": "« Anneau de Seconde Chance » (Objet 070)"
     },
     "fc-90": {
-        "name": "10 pièces d'or chacun, lisez la section 75 à la page 49"
+        "name": "10 pièces d'or chacun, lisez la section 75 à la page 25"
     },
     "fc-91": {
         "name": "30 pièces d'or et Haut-Fait de compagnie : « Opportunistes ». Ajoutez l'Évènement de Ville 84 au paquet"

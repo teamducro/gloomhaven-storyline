@@ -273,7 +273,7 @@ export default {
         "name": "Ottieni “Anello della Seconda Chance” (Oggetto 070)"
     },
     "fc-90": {
-        "name": "10 monete d'oro ciascuno, leggi la sezione 75 a pagina 49"
+        "name": "10 monete d'oro ciascuno, leggi la sezione 75 a pagina 25"
     },
     "fc-91": {
         "name": "Ottieni 30 monete d'oro e il Traguardo di Gruppo: “Opportuniste”. Aggiungi l'Evento di Città 84 al mazzo"

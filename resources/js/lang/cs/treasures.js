@@ -273,7 +273,7 @@ export default {
         "name": "Získáváš „Second Chance Ring“ (předmět 070)."
     },
     "fc-90": {
-        "name": "Každý získává 10 zlaťáků. Přečti oddíl 75 na straně 49."
+        "name": "Každý získává 10 zlaťáků. Přečti oddíl 75 na straně 25."
     },
     "fc-91": {
         "name": "Získáváš 30 zlaťáků a úspěch družiny „Opportunists“. Přidej do balíčku městskou událost 84."
