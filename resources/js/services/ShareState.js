@@ -129,7 +129,7 @@ export default class ShareState {
     }
 
     encode() {
-        let input = JSON.stringify(this.packDiary(this.withoutVersions(this.localCampaign())));
+        let input = JSON.stringify(this.packDiary(this.withoutSyncData(this.localCampaign())));
 
         collect(this.encodeMap()).each((replace, search) => {
             const regEx = new RegExp(search, 'g');
@@ -145,9 +145,12 @@ export default class ShareState {
         return app.campaignId === 'local' ? app.campaignData : deviceSettings.localCampaign.get();
     }
 
-    // Versions only mean something to the server a campaign syncs with, and the floor isn't a model: an import refuses it.
-    withoutVersions(campaignData) {
-        return _.mapValues(_.omit(campaignData, 'floor_version'), value => _.isPlainObject(value) ? _.omit(value, 'version') : value);
+    // Tombstones, versions and the floor only mean something to the server a campaign syncs with; the floor isn't a
+    // model either, so an import refuses it.
+    withoutSyncData(campaignData) {
+        const models = _.omitBy(campaignData, (value, key) => value === null || key === 'floor_version');
+
+        return _.mapValues(models, value => _.isPlainObject(value) ? _.omit(value, 'version') : value);
     }
 
     // Each diary entry as one short array: a uuid, version and hash per entry would make long campaigns' links too long to paste.

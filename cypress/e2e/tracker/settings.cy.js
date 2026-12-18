@@ -20,7 +20,8 @@ describe('Settings', () => {
         // Given a local campaign with a note and the version floor of a reset synced campaign, backed up
         cy.visit('/tracker/#/party');
         cy.get('#notes').type('Backup note').blur();
-        cy.window().then(win => win.app.campaignData.floor_version = 3);
+        cy.window().then(win => win.localStorage.setItem('local', JSON.stringify({...JSON.parse(win.localStorage.getItem('local')), floor_version: 3})));
+        cy.reload();
         cy.visit('/tracker/#/settings');
         cy.get('input[name="backup-link"]').invoke('val').as('link', {type: 'static'});
 
