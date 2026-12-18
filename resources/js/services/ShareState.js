@@ -144,6 +144,10 @@ export default class ShareState {
         const data = {};
         const diary = [];
         Object.entries(campaignData).forEach(([key, value]) => {
+            // Only syncing reads the floor a reset leaves, and a number isn't a model: an import would refuse the link.
+            if (key === 'floor_version') {
+                return;
+            }
             if (!key.startsWith('diary-')) {
                 data[key] = value;
             } else if (value) {

@@ -17,9 +17,10 @@ describe('Settings', () => {
     });
 
     it('It restores a local campaign from its backup link', () => {
-        // Given a local campaign with a note, backed up
+        // Given a local campaign with a note and the version floor of a reset synced campaign, backed up
         cy.visit('/tracker/#/party');
         cy.get('#notes').type('Backup note').blur();
+        cy.window().then(win => win.app.campaignData.floor_version = 3);
         cy.visit('/tracker/#/settings');
         cy.get('input[name="backup-link"]').invoke('val').as('link', {type: 'static'});
 
@@ -34,6 +35,7 @@ describe('Settings', () => {
         // Then the backed up campaign is back
         cy.url().should('include', '#/story');
         cy.window().its('app.campaignData.sheet.notes').should('equal', 'Backup note');
+        cy.window().its('app.campaignData').should('not.have.property', 'floor_version');
     });
 
     it('It keeps the local campaign when the backup link is invalid', () => {

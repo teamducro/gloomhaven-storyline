@@ -14,8 +14,8 @@ export default class Reseter {
         const {edition, bothEditions} = old.sheet || {};
         const sheet = _.pickBy({edition, bothEditions});
         // The server keeps missing keys and its own higher versions: delete with tombstones, start again above the floor.
-        const floor = Math.max(old.reset?.floor || 0, ...Object.values(old).map(value => value?.version || 0));
-        app.campaignData = {..._.mapValues(old, () => null), reset: {floor}, ...(_.isEmpty(sheet) ? {} : {sheet})};
+        const floor = Math.max(old.floor_version || 0, ...Object.values(old).map(value => value?.version || 0));
+        app.campaignData = {..._.mapValues(old, () => null), ...(floor ? {floor_version: floor} : {}), ...(_.isEmpty(sheet) ? {} : {sheet})};
         store.set(campaignId, app.campaignData);
         if (!_.isEmpty(sheet)) {
             // Marks the kept sheet, so donations made after the reset aren't migrated
