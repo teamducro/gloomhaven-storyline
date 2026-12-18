@@ -21,7 +21,7 @@
                         <li v-for="(change, index) in changes.slice(1)" :key="index"><change-text v-bind="describe(change, changes[index])"/></li>
                     </ul>
                 </template>
-                <p v-if="entry.note && showNote" class="italic mt-1 whitespace-pre-line" data-test="diary-note">{{ entry.note }}</p>
+                <p v-if="entry.note && showNote && !entry.baseline" class="italic mt-1 whitespace-pre-line" data-test="diary-note">{{ entry.note }}</p>
             </template>
 
             <form v-else data-test="diary-edit" @submit.prevent="$emit('save')">
@@ -59,7 +59,7 @@
                         </div>
                     </li>
                 </ul>
-                <text-area v-model="text" rows="2" :placeholder="$t(entry.text ? 'diary.note' : 'diary.add-note')"/>
+                <text-area v-if="!entry.baseline" v-model="text" rows="2" :placeholder="$t(entry.text ? 'diary.note' : 'diary.add-note')"/>
                 <!-- Save and Cancel are the chapter's, for all its parts; the baseline holds what's left to sort: it can't be deleted -->
                 <div v-if="!entry.baseline" class="flex justify-end mt-1">
                     <button type="button" class="mdc-button" data-test="diary-delete" @click="remove">
@@ -183,10 +183,10 @@ export default {
                 this.initialDate = this.date;
             }
             this.initialText = this.text;
-            // A custom note is its text; any other entry gets a note beside its changes.
+            // A custom note is its text; any other entry but the baseline gets a note beside its changes.
             if (this.entry.text) {
                 this.entry.text = this.text.trim() || this.entry.text;
-            } else {
+            } else if (!this.entry.baseline) {
                 this.entry.note = this.text.trim() || undefined;
             }
         },

@@ -169,7 +169,8 @@ describe('Story summaries', () => {
         cy.contains('[data-test=diary-edit-lines] li', 'Looted treasure 7').find('[data-test=diary-where]').should('have.text', ' in #1 Black Barrow');
         cy.contains('[data-test=diary-edit-lines] li', 'Gained First Steps').find('[data-test=diary-where]').should('have.text', ' in #1 Black Barrow');
         cy.get('[data-test=diary-edit] [data-test=diary-delete]').should('not.exist');
-        cy.get('[data-test=diary-edit] textarea').type('Played with the 2015 box');
+        // The baseline has no note of its own
+        cy.get('[data-test=diary-edit] textarea').should('not.exist');
         // A day in the future is refused
         cy.contains('[data-test=diary-edit-lines] li', 'Black Barrow').find('[data-test=diary-split] input').type('2099-09-01');
         cy.contains('[data-test=diary-edit-lines] li', 'Black Barrow').find('[data-test=diary-split-button]').click();
@@ -189,17 +190,13 @@ describe('Story summaries', () => {
         cy.window().then(win => expect(win.app.campaignData['diary-baseline-gh'].changes.map(change => change.t + ' ' + change.s)).to.have.members([
             'scenario 2', 'achievement GCRM', 'prosperity ',
         ]));
-        // And the note typed before the split is kept
-        cy.window().its('app.campaignData.diary-baseline-gh.note').should('equal', 'Played with the 2015 box');
 
-        // When, with more of the note typed in the still open baseline, the prosperity line is moved to scenario 1's chapter
-        cy.get('[data-test=diary-edit] textarea').type(', then the 2020 one');
+        // When, in the still open baseline, the prosperity line is moved to scenario 1's chapter
         cy.contains('[data-test=diary-edit-lines] li', 'Prosperity').find('[data-test=diary-move] select')
             .select('#1 Black Barrow (' + new Date(2026, 8, 1).toLocaleDateString() + ')');
 
-        // Then it is in that chapter and the note is kept
+        // Then it is in that chapter
         cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').should('contain.text', 'Prosperity checkmarks: 1');
-        cy.window().its('app.campaignData.diary-baseline-gh.note').should('equal', 'Played with the 2015 box, then the 2020 one');
 
         // When prosperity is gained today, then its line is today's, not merged into the back-dated chapter
         cy.window().then(win => {
@@ -209,14 +206,8 @@ describe('Story summaries', () => {
             expect(today.map(entry => entry.split)).to.deep.equal([undefined]);
         });
 
-        // When, with more typed in the open baseline, scenario 1's chapter is opened instead
-        cy.get('[data-test=diary-edit] textarea').type(' and Forgotten Circles');
+        // When scenario 1's chapter gets a note and is deleted (First Steps only comes from scenario 1, and the baseline is the only other place for prosperity: neither offers a move)
         cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-chapter-edit]').click();
-
-        // Then the baseline's note is saved, not lost
-        cy.window().its('app.campaignData.diary-baseline-gh.note').should('equal', 'Played with the 2015 box, then the 2020 one and Forgotten Circles');
-
-        // When that chapter gets a note and is deleted (First Steps only comes from scenario 1, and the baseline is the only other place for prosperity: neither offers a move)
         cy.contains('[data-test=diary-edit]', 'Completed #1 Black Barrow').find('textarea').type('Lost two characters');
         cy.get('[data-test=diary-save]').click();
         cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-chapter-edit]').click();
@@ -227,13 +218,41 @@ describe('Story summaries', () => {
             .and('contain.text', 'Its 4 lines go back to “The campaign so far”.');
         cy.get('.mdc-dialog--open [data-mdc-dialog-action=yes]').click();
 
-        // Then its lines and its note are back in the baseline
+        // Then its lines are back in the baseline, its note on its scenario's completion
         cy.contains('#diary .chapter h2', '#1 Black Barrow').should('not.exist');
         cy.window().then(win => {
-            expect(win.app.campaignData['diary-baseline-gh'].changes.map(change => change.t + ' ' + change.s)).to.have.members([
+            const baseline = win.app.campaignData['diary-baseline-gh'];
+            expect(baseline.changes.map(change => change.t + ' ' + change.s)).to.have.members([
                 'scenario 1', 'scenario 2', 'treasure 1|7', 'achievement PFS', 'achievement GCRM', 'prosperity ',
             ]);
-            expect(win.app.campaignData['diary-baseline-gh'].note).to.equal('Played with the 2015 box, then the 2020 one and Forgotten Circles\nLost two characters');
+            expect(baseline).not.to.have.property('note');
+            expect(baseline.changes.find(change => change.t === 'scenario' && change.s === '1')).to.deep.equal({t: 'scenario', s: '1', f: 'hidden', v: 'complete', note: 'Lost two characters'});
+        });
+
+        // When scenario 1 gets its own chapter again, on 1 October
+        cy.contains('#diary .chapter h2', 'The campaign so far').closest('.chapter').find('[data-test=diary-chapter-edit]').click();
+        cy.contains('[data-test=diary-edit-lines] li', 'Completed #1 Black Barrow').find('[data-test=diary-split] input').type('2026-10-01');
+        cy.contains('[data-test=diary-edit-lines] li', 'Completed #1 Black Barrow').find('[data-test=diary-split-button]').click();
+
+        // Then its note is back on its chapter, and no longer on the completion line
+        cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-note]').should('have.text', 'Lost two characters');
+        cy.window().then(win => {
+            const chapter = Object.values(win.app.campaignData).find(entry => entry?.split && entry.changes.some(change => change.t === 'scenario' && change.s === '1'));
+            expect(chapter.note).to.equal('Lost two characters');
+            expect(chapter.changes.find(change => change.t === 'scenario' && change.s === '1')).to.deep.equal({t: 'scenario', s: '1', f: 'hidden', v: 'complete'});
+        });
+
+        // When scenario 2 gets its own chapter too, and with more typed in scenario 1's chapter, scenario 2's is opened instead
+        cy.contains('[data-test=diary-edit-lines] li', 'Completed #2').find('[data-test=diary-split] input').type('2026-08-01');
+        cy.contains('[data-test=diary-edit-lines] li', 'Completed #2').find('[data-test=diary-split-button]').click();
+        cy.contains('#diary .chapter h2', '#1 Black Barrow').closest('.chapter').find('[data-test=diary-chapter-edit]').click();
+        cy.contains('[data-test=diary-edit]', 'Completed #1 Black Barrow').find('textarea').type(' at the second door');
+        cy.contains('#diary .chapter h2', '#2 ').closest('.chapter').find('[data-test=diary-chapter-edit]').click();
+
+        // Then scenario 1's note is saved, not lost
+        cy.window().then(win => {
+            const chapter = Object.values(win.app.campaignData).find(entry => entry?.split && entry.changes.some(change => change.t === 'scenario' && change.s === '1'));
+            expect(chapter.note).to.equal('Lost two characters at the second door');
         });
     });
 
