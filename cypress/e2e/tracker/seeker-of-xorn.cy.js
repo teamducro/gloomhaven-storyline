@@ -69,6 +69,30 @@ describe('Seeker of Xorn bonus content', () => {
         cy.get('#scenarios').contains('#SoX1').should('be.visible');
     });
 
+    ['Sticker', 'Name'].forEach(column => {
+        it(`It sorts the bonus scenarios in place on the ${column} column`, () => {
+            // Given the list with the bonus scenarios among the numbered ones
+            utilities.enableGame('sox');
+            cy.visit('/tracker/#/scenarios');
+            cy.get('#scenarios').contains('#SoX1');
+            // The first mouse move refreshes the scenarios, which resets the sorting
+            cy.get('body').trigger('mousemove');
+            const numbers = $rows => [...$rows].map(row => row.textContent.match(/#(\w+)/)?.[1]).filter(Boolean);
+
+            cy.get('#scenarios tbody tr').then(numbers).then(original => {
+                expect(original.indexOf('SoX1')).to.equal(original.indexOf('54') + 1);
+
+                // When it is sorted from high to low
+                cy.get('#scenarios th').contains(column).click({scrollBehavior: false});
+                cy.get('#scenarios th').contains(column).should('contain.text', 'expand_less').click({scrollBehavior: false});
+                cy.get('#scenarios th').contains(column).should('contain.text', 'expand_more');
+
+                // Then the whole list is reversed
+                cy.get('#scenarios tbody tr').should($rows => expect(numbers($rows)).to.deep.equal([...original].reverse()));
+            });
+        });
+    });
+
     it('It hides used bonus content when disabled, and restores it when enabled again', () => {
         // Given the pack was enabled, SoX1 shuffled in and the crypt completed
         utilities.enableGame('sox');
