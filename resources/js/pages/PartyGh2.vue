@@ -144,7 +144,7 @@
 
             <div class="w-full mt-8">
                 <h2 class="mb-2">{{ $t('Classes unlocked') }}</h2>
-                <unlock-characters :sheet="sheet"/>
+                <unlock-characters :sheet="sheet" @changed="classUnlocked"/>
                 <p class="mt-2 text-sm">{{ $t('Unlocking a class adds its events to the event decks.') }}</p>
             </div>
 
@@ -209,6 +209,14 @@ export default {
             this.sheet.addProsperityEvents(this.lastProsperityIndex);
             this.lastProsperityIndex = this.sheet.effectiveProsperityIndex;
 
+            this.store();
+        },
+        classUnlocked(id, isChecked) {
+            if (!isChecked || this.loading) {
+                return;
+            }
+
+            // UnlockCharacters added the class events
             this.store();
         },
     }
