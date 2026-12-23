@@ -2405,14 +2405,12 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Kill ten Inox.",
                     "scenario_unlock": 33,
                     "value": 0,
                     "target": 10
                 },
                 {
                     "type": "checkbox",
-                    "name": "Conclude {SCENARIO 33}.",
                     "value": [
                         0
                     ]
@@ -2426,7 +2424,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Consume fifteen {ONE-HAND} or {TWO-HANDS} items",
                     "value": 0,
                     "target": 15
                 }
@@ -2439,7 +2436,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Play 30 cards for their lost {LOST} action.",
                     "value": 0,
                     "target": 30
                 }
@@ -2452,7 +2448,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Reveal a room tile by opening a door twenty times.",
                     "value": 0,
                     "target": 20
                 }
@@ -2465,7 +2460,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Disarm or cause an enemy to sprint a trap during your turn fifteen times.",
                     "value": 0,
                     "target": 15
                 }
@@ -2478,14 +2472,12 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Kill ten Guards or Archers.",
                     "scenario_unlock": 35,
                     "value": 0,
                     "target": 10
                 },
                 {
                     "type": "checkbox",
-                    "name": "Conclude {SCENARIO 35}.",
                     "value": [
                         0
                     ]
@@ -2499,7 +2491,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Kill twenty Oozes, Forest Imps, or Black Imps.",
                     "value": 0,
                     "target": 10
                 }
@@ -2512,7 +2503,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Complete twelve scenarios with at least 12 experience points.",
                     "value": 0,
                     "target": 12
                 }
@@ -2525,7 +2515,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Kill an enemy and loots its money token in the same round fifteen times.",
                     "value": 0,
                     "target": 15
                 }
@@ -2538,7 +2527,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Kill 30 enemies adjacent to any of your allies.",
                     "value": 0,
                     "target": 30
                 }
@@ -2551,7 +2539,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Draw a {BLESS} card twelve times during an attack.",
                     "value": 0,
                     "target": 12
                 }
@@ -2564,7 +2551,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Spend 200 gold on enhancements.",
                     "value": 0,
                     "target": 200
                 }
@@ -2577,7 +2563,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Experience an ally or enemy dying or becoming exhausted during its own turn 13 times.",
                     "value": 0,
                     "target": 13
                 }
@@ -2590,7 +2575,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Complete 10 scenarios during which you kill an enemy who has a negative condition.",
                     "value": 0,
                     "target": 10
                 }
@@ -2603,7 +2587,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Generate {FIRE} twice.",
                     "scenario_unlock": 37,
                     "value": [
                         0,
@@ -2612,7 +2595,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Generate {ICE} twice.",
                     "scenario_unlock": 37,
                     "value": [
                         0,
@@ -2621,7 +2603,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Generate {LIGHT} twice.",
                     "scenario_unlock": 37,
                     "value": [
                         0,
@@ -2630,7 +2611,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Generate {DARK} twice.",
                     "scenario_unlock": 37,
                     "value": [
                         0,
@@ -2639,7 +2619,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Conclude {SCENARIO 37}.",
                     "value": [
                         0
                     ]
@@ -2653,7 +2632,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Kill two or more enemies in the same turn fifteen times.",
                     "value": 0,
                     "target": 15
                 }
@@ -2666,7 +2644,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Occupy difficult terrain in 6 different scenarios.",
                     "scenario_unlock": 39,
                     "value": [
                         0,
@@ -2679,7 +2656,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Conclude {SCENARIO 39}.",
                     "value": [
                         0
                     ]
@@ -2693,7 +2669,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Poison {POISON} twenty different types of monsters.",
                     "value": 0,
                     "target": 20
                 }
@@ -2706,7 +2681,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Kill ten summoned monsters.",
                     "value": 0,
                     "target": 10
                 }
@@ -2719,7 +2693,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Complete ten scenarios without long resting.",
                     "value": 0,
                     "target": 10
                 }
@@ -2732,7 +2705,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Complete seven scenarios ending at full health.",
                     "value": 0,
                     "target": 7
                 }
@@ -2745,7 +2717,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Loot 30 money tokens.",
                     "value": 0,
                     "target": 30
                 }
@@ -2758,7 +2729,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Experience 8 scenarios where you negate damage by losing a card as normal while adjacent to an ally.",
                     "scenario_unlock": "AA1",
                     "value": [
                         0
@@ -2766,7 +2736,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Conclude {SCENARIO AA1}.",
                     "value": [
                         0
                     ]
@@ -2780,7 +2749,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Complete 8 scenarios without exhausting and with 2 or less HP.",
                     "scenario_unlock": "AA2",
                     "value": [
                         0,
@@ -2795,7 +2763,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Conclude {SCENARIO AA2}",
                     "value": [
                         0
                     ]
@@ -2809,21 +2776,18 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Immediately gain “Power Modulator” (Item QA-01)",
                     "value": [
                         0
                     ]
                 },
                 {
                     "type": "number",
-                    "name": "Kill 12 enemies with “Power Modulator” (Item QA-01)",
                     "scenario_unlock": "QA1",
                     "value": 0,
                     "target": 12
                 },
                 {
                     "type": "checkbox",
-                    "name": "Conclude {SCENARIO QA1}",
                     "value": [
                         0
                     ]
@@ -2837,7 +2801,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Loot two or more money tokens with a single action eight times.",
                     "scenario_unlock": "QA2",
                     "value": [
                         0,
@@ -2852,7 +2815,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Loot two treasure tiles.",
                     "scenario_unlock": "QA2",
                     "value": [
                         0,
@@ -2861,7 +2823,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Conclude {SCENARIO QA2}.",
                     "value": [
                         0
                     ]
@@ -2875,21 +2836,18 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Gain “Serrated Edge” design (Item RM-01).",
                     "value": [
                         0
                     ]
                 },
                 {
                     "type": "number",
-                    "name": "Apply {WOUND} or {RUPTURE} to thirty enemies.",
                     "scenario_unlock": "RM1",
                     "value": 0,
                     "target": 30
                 },
                 {
                     "type": "checkbox",
-                    "name": "Conclude {SCENARIO RM1}.",
                     "value": [
                         0
                     ]
@@ -2903,14 +2861,12 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Experience twenty rounds where, during or after your perform an action with a {CONSUMED}, an enemy dies.",
                     "scenario_unlock": "RM3",
                     "value": 0,
                     "target": 20
                 },
                 {
                     "type": "checkbox",
-                    "name": "Conclude {SCENARIO RM3}.",
                     "value": [
                         0
                     ]
@@ -2924,80 +2880,70 @@
             "name": "Orb of Confusion",
             "count": 2,
             "cost": 15,
-            "slot": "Small Item",
-            "desc": "During your Attack ability, you may place one character token on this card to add {MUDDLE} to one attack. When there are three tokens on this card, it is {CONSUMED}."
+            "slot": "Small Item"
         },
         {
             "id": 2,
             "name": "Orb of Momentum",
             "count": 2,
             "cost": 15,
-            "slot": "Small Item",
-            "desc": "During your Move ability, you may place one character token on this card to add +1 {MOVE}. When there are three tokens on this card, it is {CONSUMED}."
+            "slot": "Small Item"
         },
         {
             "id": 3,
             "name": "Orb of Agility",
             "count": 2,
             "cost": 15,
-            "slot": "Small Item",
-            "desc": "During your Move ability, you may place one character token on this card to add {JUMP}. When there are three tokens on this card, it is {CONSUMED}."
+            "slot": "Small Item"
         },
         {
             "id": 4,
             "name": "Orb of Vigor",
             "count": 2,
             "cost": 20,
-            "slot": "Small Item",
-            "desc": "During your Attack ability, you may place one character token on this card to add +1 {ATTACK} to one attack. When there are three tokens on this card, it is {CONSUMED}."
+            "slot": "Small Item"
         },
         {
             "id": 5,
             "name": "Orb of Retribution",
             "count": 2,
             "cost": 20,
-            "slot": "Small Item",
-            "desc": "When attacked by an adjacent enemy, you may place one character token on this card to gain {RETALIATE} 1 for the attack. When there are three tokens on this card, it is {CONSUMED}."
+            "slot": "Small Item"
         },
         {
             "id": 6,
             "name": "Orb of Infection",
             "count": 2,
             "cost": 20,
-            "slot": "Small Item",
-            "desc": "During your Attack ability, you may place one character token on this card to add {POISON} to one attack. When there are three tokens on this card, it is {CONSUMED}."
+            "slot": "Small Item"
         },
         {
             "id": 7,
             "name": "Orb of Vitality",
             "count": 2,
             "cost": 20,
-            "slot": "Small Item",
-            "desc": "During your turn, you may place one character token on this card to perform “{HEAL} 1, Self”. When there are three tokens on this card, it is {CONSUMED}."
+            "slot": "Small Item"
         },
         {
             "id": 8,
             "name": "Orb of Protection",
             "count": 2,
             "cost": 20,
-            "slot": "Small Item",
-            "desc": "When damaged by an attack, you may place one character token on this card to gain {SHIELD} 1 for the attack. When there are three tokens on this card, it is {CONSUMED}."
+            "slot": "Small Item"
         },
         {
             "id": 9,
             "name": "Orb of Fortune",
             "count": 2,
             "cost": 30,
-            "slot": "Small Item",
-            "desc": "During your Attack ability, you may place one character token on this card to gain Advantage on one attack. When there are three tokens on this card, it is {CONSUMED}."
+            "slot": "Small Item"
         },
         {
             "id": 10,
             "name": "Orb of Despair",
             "count": 2,
             "cost": 30,
-            "slot": "Small Item",
-            "desc": "During your Attack ability, you may place one character token on this card to add {CURSE} to one attack. When there are three tokens on this card, it is {CONSUMED}."
+            "slot": "Small Item"
         },
         {
             "id": 11,
@@ -3005,16 +2951,14 @@
             "count": 1,
             "cost": 10,
             "slot": "Small Item",
-            "spent": true,
-            "desc": "During your turn, remove {INFECT} from Self or an adjacent ally."
+            "spent": true
         },
         {
             "id": 12,
             "name": "Trophy Helm",
             "count": 1,
             "cost": 60,
-            "slot": "Head",
-            "desc": "Your attacks are unaffected by {RETALIATE}."
+            "slot": "Head"
         },
         {
             "id": 13,
@@ -3022,8 +2966,7 @@
             "count": 2,
             "cost": 20,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your melee Attack ability, add {PIERCE} 4 to one attack."
+            "consumed": true
         },
         {
             "id": 14,
@@ -3031,24 +2974,21 @@
             "count": 2,
             "cost": 30,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your turn, perform “{ATTACK} 3, {RANGE} 2”."
+            "consumed": true
         },
         {
             "id": 15,
             "name": "Draining Greaves",
             "count": 2,
             "cost": 50,
-            "slot": "Legs",
-            "desc": "At the end of your turn, if you moved four or more hexes during your turn, one adjacent enemy suffers one damage."
+            "slot": "Legs"
         },
         {
             "id": 16,
             "name": "Shoes of Phasing",
             "count": 1,
             "cost": 20,
-            "slot": "Legs",
-            "desc": "During your Move abilities, you may move through enemies."
+            "slot": "Legs"
         },
         {
             "id": 17,
@@ -3056,8 +2996,7 @@
             "count": 2,
             "cost": 40,
             "slot": "Legs",
-            "spent": true,
-            "desc": "During your Move ability, add +2 {MOVE} and {JUMP}."
+            "spent": true
         },
         {
             "id": 18,
@@ -3066,16 +3005,14 @@
             "cost": 50,
             "slot": "Small Item",
             "consumed": true,
-            "burn": true,
-            "desc": "During your Heal ability, add +2 {HEAL} and {STRENGTHEN} to each Heal."
+            "burn": true
         },
         {
             "id": 19,
             "name": "Boots of Perpetuity",
             "count": 1,
             "cost": 60,
-            "slot": "Legs",
-            "desc": "You are immune to {IMMOBILIZE}.\nAt the end of your turn, if you moved zero hexes on your turn, perform “{MOVE} 1”."
+            "slot": "Legs"
         },
         {
             "id": 20,
@@ -3084,16 +3021,14 @@
             "cost": 60,
             "slot": "Head",
             "consumed": true,
-            "burn": true,
-            "desc": "During your turn, {RECOVER} one lost card played this round."
+            "burn": true
         },
         {
             "id": 21,
             "name": "Infrared Goggles",
             "count": 1,
             "cost": 20,
-            "slot": "Head",
-            "desc": "Gain Advantage on all attacks you peform while {INVISIBLE}."
+            "slot": "Head"
         },
         {
             "id": 22,
@@ -3101,8 +3036,7 @@
             "count": 2,
             "cost": 30,
             "slot": "Head",
-            "minusOneCardsAdded": 1,
-            "desc": "When attacked, consider any {+1_WHITE} modifier card the enemy draws to be a {+0_WHITE} instead."
+            "minusOneCardsAdded": 1
         },
         {
             "id": 23,
@@ -3110,8 +3044,7 @@
             "count": 2,
             "cost": 50,
             "slot": "Body",
-            "spent": true,
-            "desc": "When attacked, the attacker gains Disadvantage on the attack and you gain {SHIELD} 2 for the attack."
+            "spent": true
         },
         {
             "id": 24,
@@ -3119,8 +3052,7 @@
             "count": 2,
             "cost": 20,
             "slot": "Body",
-            "spent": true,
-            "desc": "When you would gain one or more negative conditions, prevent the conditions."
+            "spent": true
         },
         {
             "id": 25,
@@ -3128,8 +3060,7 @@
             "count": 2,
             "cost": 30,
             "slot": "Body",
-            "spent": true,
-            "desc": "On the next two attacks targeting you peformed by adjacent enemies, gain {RETALIATE} 2 for the attack."
+            "spent": true
         },
         {
             "id": 26,
@@ -3137,8 +3068,7 @@
             "count": 1,
             "cost": 50,
             "slot": "Body",
-            "consumed": true,
-            "desc": "When your hit poit would be reduced to 0 by an attack targeting you, instead suffer no damage and gain {INVISIBLE}."
+            "consumed": true
         },
         {
             "id": 27,
@@ -3146,8 +3076,7 @@
             "count": 1,
             "cost": 40,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, swap positions with one enemy within {RANGE} 5."
+            "consumed": true
         },
         {
             "id": 28,
@@ -3155,8 +3084,7 @@
             "count": 2,
             "cost": 20,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, replace one adjacent obstacle tile with a money token."
+            "consumed": true
         },
         {
             "id": 29,
@@ -3164,8 +3092,7 @@
             "count": 1,
             "cost": 15,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, peform “{HEAL} 5, {POISON}, Self”."
+            "consumed": true
         },
         {
             "id": 30,
@@ -3173,8 +3100,7 @@
             "count": 1,
             "cost": 15,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, create one {IMMOBILIZE} trap in an empty hex within {RANGE} 3."
+            "consumed": true
         },
         {
             "id": 31,
@@ -3182,8 +3108,7 @@
             "count": 2,
             "cost": 20,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, create one {STUN} trap in an empty hex within {RANGE} 3."
+            "consumed": true
         },
         {
             "id": 32,
@@ -3191,8 +3116,7 @@
             "count": 1,
             "cost": 60,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, force an enemy within Rang 5 to perform a “{MOVE} 2, {JUMP}” ability with you controlling the ability."
+            "consumed": true
         },
         {
             "id": 33,
@@ -3200,8 +3124,7 @@
             "count": 1,
             "cost": 30,
             "slot": "Two Hands",
-            "spent": true,
-            "desc": "During your melee Attack ability, add {MUDDLE} and {PUSH} 2 to all your attacks."
+            "spent": true
         },
         {
             "id": 34,
@@ -3209,8 +3132,7 @@
             "count": 1,
             "cost": 50,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "At the end of your turn, create one 4 damage {POISON} trap in an adjacent empty hex."
+            "consumed": true
         },
         {
             "id": 35,
@@ -3218,8 +3140,7 @@
             "count": 1,
             "cost": 20,
             "slot": "One Hand",
-            "spent": true,
-            "desc": "When attacked, gain {RETALIATE} 1, {RANGE} 3 for the attack."
+            "spent": true
         },
         {
             "id": 36,
@@ -3227,8 +3148,7 @@
             "count": 1,
             "cost": 35,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your melee Attack ability, suffer 1 damage to add {CURSE} to all your attacks."
+            "consumed": true
         },
         {
             "id": 37,
@@ -3236,8 +3156,7 @@
             "count": 2,
             "cost": 60,
             "slot": "One Hand",
-            "spent": true,
-            "desc": "When attacked by an adjacent enemy, gain {RETALIATE} 3 for the attack."
+            "spent": true
         },
         {
             "id": 38,
@@ -3245,8 +3164,7 @@
             "count": 1,
             "cost": 20,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your melee Attack ability, do not draw an attack modifier card for one attack."
+            "consumed": true
         },
         {
             "id": 39,
@@ -3254,8 +3172,7 @@
             "count": 1,
             "cost": 45,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your turn, peform “{ATTACK} 2, {RANGE} 3, {PIERCE} 2”."
+            "consumed": true
         },
         {
             "id": 40,
@@ -3263,8 +3180,7 @@
             "count": 1,
             "cost": 50,
             "slot": "Legs",
-            "consumed": true,
-            "desc": "Add +1 Move to all your movement while you are at full health."
+            "consumed": true
         },
         {
             "id": 41,
@@ -3272,16 +3188,14 @@
             "count": 1,
             "cost": 50,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn remove one damage token from one {SPIRIT}. This {SPIRIT} may immediately take a turn without receiving a damage token."
+            "consumed": true
         },
         {
             "id": 42,
             "name": "Robe of Soothing",
             "count": 1,
             "cost": 50,
-            "slot": "Body",
-            "desc": "Whenever you given an ally a {PRAYER} ability card, that ally may peform “{HEAL} 2, Self”."
+            "slot": "Body"
         },
         {
             "id": 43,
@@ -3289,8 +3203,7 @@
             "count": 1,
             "cost": 40,
             "slot": "Head",
-            "spent": true,
-            "desc": "During your Heal action, add +2 {HEAL} to each Heal."
+            "spent": true
         },
         {
             "id": 44,
@@ -3298,8 +3211,7 @@
             "count": 1,
             "cost": 30,
             "slot": "One Hand",
-            "spent": true,
-            "desc": "During your ranged Attack ability, add {PIERCE} 2 to one attack."
+            "spent": true
         },
         {
             "id": 45,
@@ -3307,8 +3219,7 @@
             "count": 1,
             "cost": 50,
             "slot": "One Hand",
-            "spent": true,
-            "desc": "During your turn, peform “{PULL} 2, Self toward one enemy within {RANGE} 3”."
+            "spent": true
         },
         {
             "id": 46,
@@ -3316,16 +3227,14 @@
             "count": 1,
             "cost": 30,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, one summoned ally you own performs\n{MOVE} +0\n{ATTACK} +0\nwith you controlling the abilities."
+            "consumed": true
         },
         {
             "id": 47,
             "name": "Nature Armlets",
             "count": 1,
             "cost": 50,
-            "slot": "One Hand",
-            "desc": "While {MOUNTED} on a summon, you can apply your small {ITEM} effects to the summon instead."
+            "slot": "One Hand"
         },
         {
             "id": 48,
@@ -3333,8 +3242,7 @@
             "count": 1,
             "cost": 50,
             "slot": "One Hand",
-            "spent": true,
-            "desc": "During your turn, {ANY_X} to peforme one of the following: {MOVE} 2, {JUMP}, {WIND} | {HEAL} 3, Self, {LIGHT} | {ATTACK} 2, {FIRE}."
+            "spent": true
         },
         {
             "id": 49,
@@ -3342,8 +3250,7 @@
             "count": 1,
             "cost": 30,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, perform one of the following: {RECOVER} one discarded card | {HEAL} 3, Self | Add +2 {ATTACK} to your next attack this turn."
+            "consumed": true
         },
         {
             "id": 50,
@@ -3351,16 +3258,14 @@
             "count": 1,
             "cost": 50,
             "slot": "Body",
-            "spent": true,
-            "desc": "During your turn, when you {ANY_X} an element, do not move the consumed element to the Inert column."
+            "spent": true
         },
         {
             "id": 51,
             "name": "Flaming Armor",
             "count": 1,
             "cost": 50,
-            "slot": "Body",
-            "desc": "When attacked, you may {FIRE_X} to gain {RETALIATE} 3 for the attack."
+            "slot": "Body"
         },
         {
             "id": 52,
@@ -3368,24 +3273,21 @@
             "count": 1,
             "cost": 40,
             "slot": "Two Hands",
-            "consumed": true,
-            "desc": "During your melee Attack ability, add +1 {ATTACK} and {WOUND} to all your attacks. {FIRE}"
+            "consumed": true
         },
         {
             "id": 53,
             "name": "Field Mortar",
             "count": 1,
             "cost": 50,
-            "slot": "Small Item",
-            "desc": "Once each turn, during your turn, you may remove one condition from an adjacent figure and place that condition on this card if it is not already on this card. During your turn, one adjacent figure gains all conditions on this card, then consume {CONSUMED} this item."
+            "slot": "Small Item"
         },
         {
             "id": 54,
             "name": "Vipertooth Dagger",
             "count": 1,
             "cost": 50,
-            "slot": "One Hand",
-            "desc": "Gain Advantage on all your melee attacks while you are occupying difficult terrain."
+            "slot": "One Hand"
         },
         {
             "id": 55,
@@ -3393,8 +3295,7 @@
             "count": 2,
             "cost": 25,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your Attack ability, add {POISON} 2 to one attack."
+            "consumed": true
         },
         {
             "id": 56,
@@ -3402,16 +3303,14 @@
             "count": 1,
             "cost": 50,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "At the end of your turn create one 3 damage {IMMOBILIZE} trap in an adjacent empty hex."
+            "consumed": true
         },
         {
             "id": 57,
             "name": "Cleansed Voidheart",
             "count": 1,
             "cost": 50,
-            "slot": "Body",
-            "desc": "You are immune to {MUDDLE}. At the end of each round, if you have {WOUND} gain {REGENERATE}."
+            "slot": "Body"
         },
         {
             "id": 58,
@@ -3419,8 +3318,7 @@
             "count": 2,
             "cost": 15,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During you Attack ability, add {DISARM} to one attack."
+            "consumed": true
         },
         {
             "id": 59,
@@ -3428,8 +3326,7 @@
             "count": 2,
             "cost": 15,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, remove all positive conditions from all enemies within {RANGE} 2. This can be used on enemies that have {INVISIBLE}."
+            "consumed": true
         },
         {
             "id": 60,
@@ -3437,8 +3334,7 @@
             "count": 1,
             "cost": 50,
             "slot": "Small Item",
-            "spent": true,
-            "desc": "During your turn, peform “{HEAL} 5, Self”. {ANY}"
+            "spent": true
         },
         {
             "id": 61,
@@ -3447,8 +3343,7 @@
             "cost": 60,
             "slot": "One Hand",
             "spent": true,
-            "minusOneCardsAdded": 2,
-            "desc": "You are immune to {DISARM}, even if this item is spent. During your turn gain {SHIELD} 1 for the round. {eot}"
+            "minusOneCardsAdded": 2
         },
         {
             "id": 62,
@@ -3456,8 +3351,7 @@
             "count": 1,
             "cost": 40,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "At the end of your turn, all enemies consider all empty hexes within {RANGE} 2 of you to be difficult terrain for the round. {eot}"
+            "consumed": true
         },
         {
             "id": 63,
@@ -3465,8 +3359,7 @@
             "count": 1,
             "cost": 15,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "When you are damage by an attack targeting you, suffer half (rounded down) the damage instead."
+            "consumed": true
         },
         {
             "id": 64,
@@ -3474,8 +3367,7 @@
             "count": 1,
             "cost": 20,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "When an ally targets you with a Heal ability, remove one negative condition from yourself before the Heal and gain {STRENGTHEN}."
+            "consumed": true
         },
         {
             "id": 65,
@@ -3483,8 +3375,7 @@
             "count": 1,
             "cost": 20,
             "slot": "One Hand",
-            "spent": true,
-            "desc": "During your melee Attack ability, add +1 {ATTACK} and {MUDDLE} to one attack targeting an enemy adjacent to one of your allies."
+            "spent": true
         },
         {
             "id": 66,
@@ -3492,8 +3383,7 @@
             "count": 1,
             "cost": 25,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your melee Attack ability, add +1 {ATTACK} and {IMMOBILIZE} to all your attacks."
+            "consumed": true
         },
         {
             "id": 67,
@@ -3501,24 +3391,21 @@
             "count": 1,
             "cost": 35,
             "slot": "Two Hands",
-            "spent": true,
-            "desc": "During your single-target melee Attack ability, add {PIERCE} 2 and {PULL} 1 to the attack and you may target one enemy within 2 hexes."
+            "spent": true
         },
         {
             "id": 68,
             "name": "Explosive Tonic",
             "count": 1,
             "cost": 35,
-            "slot": "Small Item",
-            "desc": "During your turn, peform: {WOUND} {RANGE} 3 {AOE.CONE_1_1}"
+            "slot": "Small Item"
         },
         {
             "id": 69,
             "name": "Spicy Kindled Tonic",
             "count": 1,
             "cost": 40,
-            "slot": "Small Item",
-            "desc": "On the next three Heal abilities targeting you, you may either first remove all negative conditions from yourself or gain {STRENGTHEN}."
+            "slot": "Small Item"
         },
         {
             "id": 70,
@@ -3526,32 +3413,28 @@
             "count": 1,
             "cost": 40,
             "slot": "One Hand",
-            "spent": true,
-            "desc": "During your turn, peform “{PULL} 2, Target one ally or enemy within {RANGE} 3.”"
+            "spent": true
         },
         {
             "id": 71,
             "name": "Fireproof Helm",
             "count": 1,
             "cost": 50,
-            "slot": "Head",
-            "desc": "Whenever you would suffer damage from {WOUND} instead perform “{HEAL} 1, Self”"
+            "slot": "Head"
         },
         {
             "id": 72,
             "name": "Wooden Ladder",
             "count": 1,
             "cost": 50,
-            "slot": "Two Hands",
-            "desc": "Add +1 Range to all your ranged abilities peformed while adjacent to an obstacle. Whenever you enter a hex with a trap, you may choose not to spring the trap."
+            "slot": "Two Hands"
         },
         {
             "id": 73,
             "name": "Medical Kit",
             "count": 1,
             "cost": 30,
-            "slot": "One Hand",
-            "desc": "Whenever you use the default top action of an ability card, you may perform a “{HEAL} 2, {RANGE} 1” ability instead of an “{ATTACK} 2” ability."
+            "slot": "One Hand"
         },
         {
             "id": 74,
@@ -3559,8 +3442,7 @@
             "count": 1,
             "cost": 30,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your Heal ability targeting at least one ally, add +1 Heal and {STRENGTHEN} to each Heal."
+            "consumed": true
         },
         {
             "id": 75,
@@ -3568,8 +3450,7 @@
             "count": 1,
             "cost": 35,
             "slot": "Head",
-            "spent": true,
-            "desc": "When attacked this round, you and all adjacent allies consider any negative and {modifier_no_damage} attack modifiers drawn to be {+0_WHITE} instead."
+            "spent": true
         },
         {
             "id": 76,
@@ -3577,8 +3458,7 @@
             "count": 1,
             "cost": 40,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your Heal ability, add +3 {HEAL} and {WOUND} to each Heal."
+            "consumed": true
         },
         {
             "id": 77,
@@ -3586,8 +3466,7 @@
             "count": 1,
             "cost": 40,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your Heal ability, double the value of each Heal. If this Heal ability removes {WOUND}, this item is spent instead of consumed."
+            "consumed": true
         },
         {
             "id": 78,
@@ -3595,8 +3474,7 @@
             "count": 1,
             "cost": 40,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, one ally within {RANGE} 2 may perform one of the following: {ATTACK} 2 | {MOVE} 2 | {HEAL} 2, Self."
+            "consumed": true
         },
         {
             "id": 79,
@@ -3604,8 +3482,7 @@
             "count": 1,
             "cost": 45,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "When an adjacent ally is damage by an attack targeting them, that ally gains {SHIELD} 2 for the attack and removes all negative conditions applied by the attack."
+            "consumed": true
         },
         {
             "id": 80,
@@ -3613,8 +3490,7 @@
             "count": 1,
             "cost": 50,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "When an ally within {RANGE} 5 would be damaged by an attack targeting them, they suffer no damage instead."
+            "consumed": true
         },
         {
             "id": 81,
@@ -3622,8 +3498,7 @@
             "count": 1,
             "cost": 60,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your Heal ability targeting at least one ally add +2 {HEAL} {STRENGTHEN} and {BLESS} to each Heal."
+            "consumed": true
         },
         {
             "id": 82,
@@ -3631,8 +3506,7 @@
             "count": 1,
             "cost": 60,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During you turn one ally within {RANGE} 3 may peform one of the following: {ATTACK} 3 | {MOVE} 3 | {HEAL} 3, Self."
+            "consumed": true
         },
         {
             "id": 83,
@@ -3640,16 +3514,14 @@
             "count": 1,
             "cost": 40,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, create two water difficult terrain tiles in hexes within {RANGE} 3 that contain no overlay tiles. {MUDDLE} all figures within {RANGE} 3 occupying a water tile."
+            "consumed": true
         },
         {
             "id": 84,
             "name": "Slug Crossbow",
             "count": 1,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your single-target ranged Attack ability, turn the attack into the following: {AOE.line_1_1}."
+            "consumed": true
         },
         {
             "id": 85,
@@ -3657,16 +3529,14 @@
             "count": 1,
             "cost": 40,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your single-target ranged Attack ability, add +1 {ATTACK} and turn the attack into the following: {AOE.line_1_1}."
+            "consumed": true
         },
         {
             "id": 86,
             "name": "Bulwark Banner",
             "count": 1,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your turn, you and all allies gain {SHIELD} 1 for the round. {eot}"
+            "consumed": true
         },
         {
             "id": 87,
@@ -3674,16 +3544,14 @@
             "count": 1,
             "cost": 40,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your turn, all adjacent allies gain {SHIELD} equal to your current Shield value from abilities for the round. {eot}"
+            "consumed": true
         },
         {
             "id": 88,
             "name": "Remote Beetle",
             "count": 1,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, open one unlocked closed door within {RANGE} 2."
+            "consumed": true
         },
         {
             "id": 89,
@@ -3691,16 +3559,14 @@
             "count": 1,
             "cost": 40,
             "slot": "Small Item",
-            "spent": true,
-            "desc": "During your turn, open one unlocked closed door within {RANGE} 2."
+            "spent": true
         },
         {
             "id": 90,
             "name": "Blazing Boots",
             "count": 1,
             "slot": "Legs",
-            "consumed": true,
-            "desc": "During your Move ability, double the value of the movement."
+            "consumed": true
         },
         {
             "id": 91,
@@ -3708,16 +3574,14 @@
             "count": 1,
             "cost": 40,
             "slot": "Legs",
-            "consumed": true,
-            "desc": "During your Move ability, add {JUMP} and double the value of the movement."
+            "consumed": true
         },
         {
             "id": 92,
             "name": "Viper Blowgun",
             "count": 1,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your turn, you may {EARTH_X} to perform “{ATTACK} 1, {RANGE} 3, {POISON}”."
+            "consumed": true
         },
         {
             "id": 93,
@@ -3725,8 +3589,7 @@
             "count": 1,
             "cost": 40,
             "slot": "One Hand",
-            "consumed": true,
-            "desc": "During your turn, perform “{ATTACK} 1, {RANGE} 4, {POISON}”. You may {EARTH_X} to ADD {TARGET}."
+            "consumed": true
         },
         {
             "id": 94,
@@ -3734,8 +3597,7 @@
             "count": 1,
             "cost": 25,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn you may place one character token on this card to generate: {ICE}.\nWhen there are two tokens on this card it is consumed {CONSUMED}."
+            "consumed": true
         },
         {
             "id": 95,
@@ -3743,8 +3605,7 @@
             "count": 1,
             "cost": 25,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn you may place one character token on this card to generate: {WIND}.\nWhen there are two tokens on this card it is consumed {CONSUMED}."
+            "consumed": true
         },
         {
             "id": 96,
@@ -3752,8 +3613,7 @@
             "count": 1,
             "cost": 25,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn you may place one character token on this card to generate: {FIRE}.\nWhen there are two tokens on this card it is consumed {CONSUMED}."
+            "consumed": true
         },
         {
             "id": 97,
@@ -3761,8 +3621,7 @@
             "count": 1,
             "cost": 25,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn you may place one character token on this card to generate: {EARTH}.\nWhen there are two tokens on this card it is consumed {CONSUMED}."
+            "consumed": true
         },
         {
             "id": 98,
@@ -3770,8 +3629,7 @@
             "count": 1,
             "cost": 25,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn you may place one character token on this card to generate: {LIGHT}.\nWhen there are two tokens on this card it is consumed {CONSUMED}."
+            "consumed": true
         },
         {
             "id": 99,
@@ -3779,8 +3637,7 @@
             "count": 1,
             "cost": 25,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn you may place one character token on this card to generate: {DARK}.\nWhen there are two tokens on this card it is consumed {CONSUMED}."
+            "consumed": true
         },
         {
             "id": 100,
@@ -3788,8 +3645,7 @@
             "count": 1,
             "cost": 40,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn you may place one character token on this card to generate: {ANY}.\nWhen there are two tokens on this card it is consumed {CONSUMED}."
+            "consumed": true
         },
         {
             "id": "aa01",
@@ -3797,8 +3653,7 @@
             "count": 1,
             "cost": 35,
             "slot": "Body",
-            "spent": true,
-            "desc": "On the next three sources of damage from attacks targeting you or an adjacent ally, the attacked figure gains {SHIELD} 1 for the attack."
+            "spent": true
         },
         {
             "id": "aa02",
@@ -3806,8 +3661,7 @@
             "count": 1,
             "cost": 35,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your turn, peform {HEAL} 3\n{REGENERATE}\nAffect self and one adjacent ally."
+            "consumed": true
         },
         {
             "id": "aa03",
@@ -3815,8 +3669,7 @@
             "count": 1,
             "cost": 50,
             "slot": "One Hand",
-            "spent": true,
-            "desc": "The next two times an enemy suffers damage from attacking you, that enemy gains {IMMOBILIZE}."
+            "spent": true
         },
         {
             "id": "qa01",
@@ -3824,8 +3677,7 @@
             "count": 1,
             "cost": 50,
             "slot": "Two Hands",
-            "consumed": true,
-            "desc": "(X is 1, 2, 3)\nDuring your turn, forgo your top action to peform {ATTACK} X+1\n{RANGE} 2\n{TARGET} 4-X"
+            "consumed": true
         },
         {
             "id": "qa02",
@@ -3833,16 +3685,14 @@
             "count": 2,
             "cost": 30,
             "slot": "One Hand",
-            "spent": true,
-            "desc": "During your melee Attack ability, add {MUDDLE} and {PUSH} 1 to a single attack."
+            "spent": true
         },
         {
             "id": "qa03",
             "name": "Spider Climb Gloves",
             "count": 2,
             "cost": 30,
-            "slot": "One Hand",
-            "desc": "Your movement may enter and end in hexes containing obstacles as if you had {FLYING}."
+            "slot": "One Hand"
         },
         {
             "id": "qa04",
@@ -3850,8 +3700,7 @@
             "count": 1,
             "cost": 40,
             "slot": "Small Item",
-            "spent": true,
-            "desc": "Create one trap in an empty hex within {RANGE} 3.\nIf you or an ally trigger this trap, that figure gains {FLYING} for the round. | Any enemy that enters a hex with this trap triggers it and loses {FLYING} for the round."
+            "spent": true
         },
         {
             "id": "qa05",
@@ -3866,7 +3715,6 @@
                 "attack": 0,
                 "range": 0
             },
-            "desc": "Summon Scrap Collector\nYou Loot {LOOT} each hex this summon enters.\nYou control this summon's actions.",
             "faq": "The card is treated like a persistent bonus, going in the active area until the summon is killed or the card is removed (removing the summon and consuming the item). If the card is refreshed and there is an active summon from the card, the active summon disappears."
         },
         {
@@ -3876,8 +3724,7 @@
             "cost": 50,
             "slot": "Two Hands",
             "consumed": true,
-            "burn": true,
-            "desc": "During your turn, forgo your top action to play a summon action from a card in your lost pile, ignoring two {SCRAP_X}."
+            "burn": true
         },
         {
             "id": "rm01",
@@ -3885,8 +3732,7 @@
             "count": 2,
             "cost": 25,
             "slot": "One Hand",
-            "spent": true,
-            "desc": "During your melee attack ability, add {RUPTURE} to one attack."
+            "spent": true
         },
         {
             "id": "rm02",
@@ -3894,8 +3740,7 @@
             "count": 1,
             "cost": 20,
             "slot": "Legs",
-            "spent": true,
-            "desc": "After your move ability, peform {PUSH} 1\nTarget one adjacent enemy\nAdd +1 {PUSH} if you have move 4 or more hexes this round."
+            "spent": true
         },
         {
             "id": "rm03",
@@ -3903,8 +3748,7 @@
             "count": 1,
             "cost": 40,
             "slot": "One Hand",
-            "spent": true,
-            "desc": "During your melee attack ability, add +1 {ATTACK} and {PIERCE} 2 to one attack targeting an enemy with {WOUND} or {RUPTURE}."
+            "spent": true
         },
         {
             "id": "rm04",
@@ -3912,8 +3756,7 @@
             "count": 1,
             "cost": 40,
             "slot": "Two Hands",
-            "spent": true,
-            "desc": "On your next three melee attacks targeting enemies with at least one negative condition, gain Advantage."
+            "spent": true
         },
         {
             "id": "rm05",
@@ -3921,8 +3764,7 @@
             "count": 1,
             "cost": 50,
             "slot": "Small Item",
-            "consumed": true,
-            "desc": "During your attack ability gain {WOUND} to add +3 {ATTACK} to one attack. If you kill the target perform “{HEAL} 3, Self”."
+            "consumed": true
         },
         {
             "id": "rm06",
@@ -3930,8 +3772,7 @@
             "count": 1,
             "cost": 50,
             "slot": "Body",
-            "consumed": true,
-            "desc": "The next two times you would lose a card from your hand to negate suffering damage, discard it instead and gain {WOUND}."
+            "consumed": true
         }
     ],
     "abilities": [
@@ -7411,52 +7252,40 @@
             ],
             "perks": [
                 {
-                    "count": 1,
-                    "desc": "Replace one {-2_WHITE} card with one {-1_WHITE} “Place one {COLONY} {COLONY_ICON} token of your choice on any empty hex within {RANGE}2” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Remove two {-1_WHITE} cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Remove four {+0_WHITE} cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-1_WHITE} card with one {+2_WHITE} {MUDDLE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} {POISON} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} {WOUND} card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Add two {AGAIN} {+1_WHITE} {IMMOBILIZE} cards"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {AGAIN} {HEAL}3, Self and one {SHIELD}1, Self card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {AGAIN} {RETALIATE}1, {RANGE}3 card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {+2_WHITE} {EARTH_FIRE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative item effects and add one {+1_WHITE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and add one “{+X_WHITE}, where X is the number of active {CULTIVATE} {AA_CIRCLE} actions” card"
+                    "count": 1
                 }
             ]
         },
@@ -7471,44 +7300,34 @@
             ],
             "perks": [
                 {
-                    "count": 1,
-                    "desc": "Replace one {-2_WHITE} card with one {-1_WHITE} {ANY} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} {DISARM} card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} {PUSH}1 card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} {PULL}1 card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {+0_WHITE} card with one {+0_WHITE} {REFRESH} a spent item card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {SHIELD}1, Self card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {PIERCE}2 card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {+2_WHITE} card with one {+3_WHITE} {HEAL}2, Self card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {+1_WHITE} with two {AGAIN} {+1_WHITE} {POISON} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace two {+1_WHITE} cards with two {AGAIN} {+1_WHITE} {WOUND} cards"
+                    "count": 1
                 }
             ]
         },
@@ -7524,56 +7343,43 @@
             ],
             "perks": [
                 {
-                    "count": 1,
-                    "desc": "Remove two {-1_WHITE} cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace two {+0_WHITE} cards with two {AGAIN} {PIERCE}3 cards"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “{+3_WHITE} if {PROJECTILE} {BM_CIRCLE}” card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {+2_WHITE} {IMMOBILIZE} card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {+1_WHITE} card with two {+1_WHITE} “{RETALIATE}1 {RANGE}3” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add two {+1_WHITE} “{PULL}3, Self, toward the target” cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {+0_WHITE} “{STRENGTHEN}, Self” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {+0_WHITE} {STUN} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {+1_WHITE} {WOUND} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add two {AGAIN} “{SHIELD}1, Self” cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add two {AGAIN} “{HEAL}1, Self” cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and remove one {+0_WHITE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative item effects and remove one {+0_WHITE} card"
+                    "count": 1
                 }
             ]
         },
@@ -7589,44 +7395,34 @@
             ],
             "perks": [
                 {
-                    "count": 3,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “{ANY_X} to add +2 {ATTACK}” card"
+                    "count": 3
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-2_WHITE} card with one {-2_WHITE} “{RECOVER} one random card from your discard pile” card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace two {+0_WHITE} cards with one {+1_WHITE} “{HEAL}1, (Ally) {RANGE}2” card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace two {+0_WHITE} cards with one {+1_WHITE} “{SHIELD}1, (Ally) {RANGE}2” card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {+1_WHITE} card with one {+2_WHITE} {ANY} card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {+1_WHITE} “{STRENGTHEN} (Ally) {RANGE}2” card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {AGAIN} “{PUSH}1 or {PULL}1, {WIND}” card and one {AGAIN} “{IMMOBILIZE}, {ICE}” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {AGAIN} “{HEAL}1, {RANGE}3, {ICE}” card and one {AGAIN} “{PIERCE}2, {FIRE}” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add three {AGAIN} “{ANY_X}:{ANY}” cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and remove one {-1_WHITE} card"
+                    "count": 1
                 }
             ]
         },
@@ -7642,48 +7438,37 @@
             ],
             "perks": [
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} “{SHACKLE} {CG_CIRCLE}” card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “{+2_WHITE} if the target is {SHACKLED} {CG_CIRCLE}” card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace two {+0_WHITE} cards with one {AGAIN} “{SHIELD}1, Self” card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Add two {AGAIN} “{RETALIATE}1, Self” cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add three {AGAIN} {SWING}3 cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {+1_WHITE} card with one {+2_WHITE} {WOUND} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {+1_WHITE} “{DISARM} if the target is {SHACKLED} {CG_CIRCLE}” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {+1_WHITE} “Create a 2 damage trap in an empty hex within {RANGE}2” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add two {AGAIN} “{HEAL}1, Self” cards"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {+2_WHITE} “{SHACKLE} {CG_CIRCLE}” card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and remove one {+0_WHITE} card"
+                    "count": 1
                 }
             ]
         },
@@ -7699,48 +7484,37 @@
             ],
             "perks": [
                 {
-                    "count": 1,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {POISON} card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “{HEAL}1, {CT}” card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “{HEAL}1, all summoned allies owned” card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-2_WHITE} card with one {-2_WHITE} “{BLESS}, Self” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace two {+0_WHITE} cards with one {+0_WHITE} “{IMMOBILIZE} and {PUSH}1” card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {+0_WHITE} card with one “{+X_WHITE}, where X is the number of summoned allies you own” card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {+1_WHITE} card with two {+1_WHITE} “{AGAIN}{+1_WHITE} if summon is attacking” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {+0_WHITE} {WOUND}, {PIERCE}1 card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {+1_WHITE} {EARTH} card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Add two {AGAIN} “{PIERCE}2, ignore {RETALIATE}” cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and add one {+1_WHITE} card"
+                    "count": 1
                 }
             ]
         },
@@ -7756,52 +7530,40 @@
             ],
             "perks": [
                 {
-                    "count": 1,
-                    "desc": "Remove two {-1_WHITE} cards"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “{STRENGTHEN} (Ally)” card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace two {+0_WHITE} cards with two {+0_WHITE} “{+2_WHITE} if you are on {LADDER} {FK_CIRCLE}” cards"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {FIRE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {WOUND} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace two {+1_WHITE} cards with one {+2_WHITE} {FIRE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace two {+1_WHITE} cards with one {+2_WHITE} {WOUND} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {+1_WHITE} “{STRENGTHEN} (Ally)” card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Add two {AGAIN} “{HEAL}1, {RANGE}1” cards"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Add two {AGAIN} {WOUND} cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative item effects and add one {AGAIN} {FIRE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and add one {AGAIN} {FIRE} card"
+                    "count": 1
                 }
             ]
         },
@@ -7817,48 +7579,37 @@
             ],
             "perks": [
                 {
-                    "count": 1,
-                    "desc": "Remove two {-1_WHITE} cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace two {+0_WHITE} cards with one {AGAIN} {LIGHT} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace two {+0_WHITE} cards with one {AGAIN} {EARTH} card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {CURSE} card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} “{SHIELD}1 (Ally)” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-2_WHITE} card with one {-1_WHITE} “Give one ally a '{PRAYER}' ability card” and one {+0_WHITE} card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {+1_WHITE} card with one {+3_WHITE} card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Add two {AGAIN} “{HEAL}1, Self or Ally” cards"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {+1_WHITE} {WOUND} {MUDDLE} card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "At the start of your first turn each scenario, gain {BLESS}"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and remove one {+0_WHITE} card"
+                    "count": 1
                 }
             ]
         },
@@ -7874,40 +7625,31 @@
             ],
             "perks": [
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “{HEAL}2, self” card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace two {+0_WHITE} cards with one {+0_WHITE} “{VOIDSIGHT} {VOIDSIGHT_ICON}” cards"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {-2_WHITE} {EARTH} card and two {+2_WHITE} {DARK} cards"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-1_WHITE} card with one {-2_WHITE} {STUN} and one {+0_WHITE} “{VOIDSIGHT} {VOIDSIGHT_ICON}” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-2_WHITE} card with one {+0_WHITE} {DISARM} card and one {-1_WHITE} {ANY} card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {AGAIN} {+1_WHITE} “{HO_CIRCLE} and one {AGAIN} {-1_WHITE} {CURSE}” card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace two {+1_WHITE} cards with one {+3_WHITE} “{REGENERATE}, Self” card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} “Create a Void pit in an empty hex {RANGE}2” card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and add one {+0_WHITE} “{WARD}, Self” cards"
+                    "count": 1
                 }
             ]
         },
@@ -7923,52 +7665,40 @@
             ],
             "perks": [
                 {
-                    "count": 1,
-                    "desc": "Remove four {+0_WHITE} cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {+0_WHITE} card with one {+2_WHITE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {ICE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {FIRE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {LIGHT} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {DARK} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-2_WHITE} card with one {-2_WHITE} “Perform one {GLOW} {LU_CIRCLE} ability” card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {+0_WHITE} {ANY} card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {AGAIN} {+1_WHITE} “{HEAL}1, Self” card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "TODO:: Add one {+0_WHITE} “{POISON}, Target all enemies in the depicted {AOE.CLEAVE_0_1} area” card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and remove one {+0_WHITE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative item effects and add one {AGAIN} “{ANY_X}:{ANY}” card"
+                    "count": 1
                 }
             ]
         },
@@ -7984,48 +7714,37 @@
             ],
             "perks": [
                 {
-                    "count": 1,
-                    "desc": "Replace one {-2_WHITE} card with one {+0_WHITE} card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace two {+0_WHITE} cards with two “{+X_WHITE}, where X is the poison value of the target” cards"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace two {+1_WHITE} cards with two {+2_WHITE} cards"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {+0_WHITE} card with two {AGAIN} “Create difficult terrain in the hex occupied by the target” cards"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {+1_WHITE} card with one {+0_WHITE} {WOUND_2} card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Add four {AGAIN} {+0_WHITE} “{+1_WHITE} if the target occupy difficult terrain” cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add two {AGAIN} “{INVISIBLE}, Self, if you occupy difficult terrain” cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Gain “Poison Dagger” (Item gh-11). You may carry one additional {ONE-HAND} item with “Dagger” in its name."
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore damage, and negative conditions and modifiers from Events, and remove one {-1_WHITE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and remove one {-1_WHITE} card"
+                    "count": 1
                 }
             ]
         },
@@ -8040,40 +7759,31 @@
             ],
             "perks": [
                 {
-                    "count": 1,
-                    "desc": "Replace one {-2_WHITE} card with one {-1_WHITE} {RUPTURE} and {WOUND} card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {WOUND} card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {RUPTURE} card"
+                    "count": 2
                 },
                 {
-                    "count": 3,
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} “Add {+3_WHITE} instead if the target has {RUPTURE} or {WOUND}” card"
+                    "count": 3
                 },
                 {
-                    "count": 3,
-                    "desc": "Replace one {+0_WHITE} card with one {AGAIN} “{HEAL}1, Self, {EMPOWER}” card"
+                    "count": 3
                 },
                 {
-                    "count": 1,
-                    "desc": "Once each scenario, become {RM_CIRCLE} after collecting your 5th loot token"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Become {RM_CIRCLE} each time you lose a card to negate suffering damage"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Whenever one of your abilities causes at least one enemey to gain {RUPTURE}, immediately after that ability perform “{MOVE}1"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and remove one {-1_WHITE} card"
+                    "count": 1
                 }
             ]
         },
@@ -8086,48 +7796,37 @@
             "starting_group": [],
             "perks": [
                 {
-                    "count": 1,
-                    "desc": "Replace one {-2_WHITE} card with one {-1_WHITE} card and one {+1_WHITE} card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “{+2_WHITE} if a {SPIRIT} {SP_CIRCLE} performed the attack” card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} card and one {AGAIN} {POISON} card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {WIND} card"
+                    "count": 2
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {DARK} card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {PIERCE}2 card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add three {AGAIN} {PIERCE}3 cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {+1_WHITE} {CURSE} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {AGAIN} ADD {TARGET} card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {+1_WHITE} card with one {+2_WHITE} {PUSH}2 card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and remove one {+0_WHITE} card"
+                    "count": 1
                 }
             ]
         },
@@ -8143,48 +7842,37 @@
             ],
             "perks": [
                 {
-                    "count": 2,
-                    "desc": "Replace two {+0_WHITE} cards with one {AGAIN} “{HEAL}1, Self” card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace one {-2_WHITE} card with one {-1_WHITE} “{INVISIBLE}, Self” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Replace two {-1_WHITE} cards with one {+0_WHITE} {DARK} card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Replace one {-1_WHITE} cards with one {+1_WHITE} {LIGHT} card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {AGAIN} “{LOOT 1}” card"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {+1_WHITE} “{+3_WHITE} if you are at full health” card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Add two {AGAIN} {IMMOBILIZE} cards"
+                    "count": 1
                 },
                 {
-                    "count": 2,
-                    "desc": "Add one {+1_WHITE} “{HEAL}1 {RANGE}3” card"
+                    "count": 2
                 },
                 {
-                    "count": 1,
-                    "desc": "Add two {AGAIN} “Force the target to perform `{MOVE}1`” cards"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Add one {AGAIN} “{HEAL}1 {RANGE}1” card"
+                    "count": 1
                 },
                 {
-                    "count": 1,
-                    "desc": "Ignore negative scenario effects and remove one {+0_WHITE} card"
+                    "count": 1
                 }
             ]
         }

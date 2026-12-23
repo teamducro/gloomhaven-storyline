@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "식물학 연구",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "노획 토큰으로 서로 다른 종류의 약초 5종을 직접 수집."
         ]
     },
     "fh-2": {
         "name": "떡갈나무 탐색",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "노획 토큰으로 목재 카드를 총 8장 직접 노획.",
             "{SCENARIO 69}를 해제하고 결말까지 진행."
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "상인 계급",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "{HEAD} 아이템 3개 보유.",
             "{BODY} 아이템 3개 보유.",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "탐욕은 좋은 것",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "금화 80+20xL개 소지. 여기에서 L은 번영 레벨."
         ]
     },
     "fh-5": {
         "name": "부수기 말고 짓기",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "서로 다른 건물 건설 또는 건물 개선 12번을 겪음."
         ]
     },
     "fh-6": {
         "name": "팀 빌딩",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "서로 다른 전초기지 단계 8번 동안 이벤트나 섹션에서 사람 이름을 읽음."
         ]
     },
     "fh-7": {
         "name": "에스더 전초기지",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "즉시 {SCENARIO 65} 해제.",
             "{SCENARIO 65}를 결말까지 진행."
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "위험한 사냥감",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "알곡스 경비병 2마리 처치.",
             "잠복자 발톱파쇄자 2마리 처치.",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "인생의 교훈",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "능력 카드로 경험치 150 획득."
         ]
     },
     "fh-10": {
         "name": "오지 탐험",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "{BOAT}, {CLIMBING_GEAR} 또는 {SLED}를 필요로 하는 서로 다른 시나리오 5개 완료."
         ]
     },
     "fh-11": {
         "name": "정제된 취향",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "제작 비용에 총 15개 이상의 아이템이 포함된 아이템 보유."
         ]
     },
     "fh-12": {
         "name": "심해로부터의 위협",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "즉시 {SCENARIO 71} 해제.",
             "{SCENARIO 71}를 결말까지 진행."
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "장난은 이제 끝이다",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "임프 15마리 처치."
         ]
     },
     "fh-14": {
         "name": "영원한 방랑자",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "흰불 숲에서 시나리오 1개 완료.",
             "술고래 산맥에서 시나리오 1개 완료.",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "계속되는 번영",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "위대한 떡갈나무 신전에 금화 70개 기부."
         ]
     },
     "fh-16": {
         "name": "최악을 대비하다",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "향상 5개 구입."
         ]
     },
     "fh-17": {
         "name": "전장의 전설",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "완료한 전투 목표로 {CHECK} 16개 획득."
         ]
     },
     "fh-18": {
         "name": "각자의 길로",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "사이드 시나리오 8개 완료(번호 65번 이상)."
         ]
     },
     "fh-19": {
         "name": "죽음의 장소를 고요하게",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "“심연의 도끼”(아이템 039) 설계도를 획득하고, 그것으로 얼어붙은 시체, 얼음 망령, 살아있는 파멸을 합계 10마리 처치."
         ]
     },
     "fh-20": {
         "name": "단순함으로 돌아가다",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "망가진 기계 15기 처치."
         ]
     },
     "fh-21": {
         "name": "생물학 연구",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "적 8마리 포획."
         ]
     },
     "fh-22": {
         "name": "가장 위대한 도전",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "도전 과제 12개 완료."
         ]

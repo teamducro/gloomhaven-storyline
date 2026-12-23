@@ -3,10 +3,8 @@ export default {
         "name": "Camp des Mineurs",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Acheter collectivement jusqu'à 1 {METAL} pour 2 pièces d'or",
                 "downtime": "",
                 "wrecked": "",
@@ -14,7 +12,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 2,
                 "operations": "Acheter collectivement jusqu'à 2 {METAL} pour 2 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "",
@@ -22,7 +19,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 49.2"
             },
             {
-                "level": 3,
                 "operations": "Acheter collectivement jusqu'à 3 {METAL} pour 2 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "",
@@ -30,7 +26,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 4,
                 "operations": "Acheter collectivement jusqu'à 4 {METAL} pour 2 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "",
@@ -43,10 +38,8 @@ export default {
         "name": "Pavillon de Chasse",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Acheter collectivement jusqu'à 1 {HIDE} pour 2 pièces d'or",
                 "downtime": "",
                 "wrecked": "",
@@ -54,7 +47,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 172.3"
             },
             {
-                "level": 2,
                 "operations": "Acheter collectivement jusqu'à 2 {HIDE} pour 2 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "",
@@ -62,7 +54,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 3,
                 "operations": "Acheter collectivement jusqu'à 3 {HIDE} pour 2 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "",
@@ -70,7 +61,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 4,
                 "operations": "Acheter collectivement jusqu'à 4 {HIDE} pour 2 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "",
@@ -83,10 +73,8 @@ export default {
         "name": "Camp des Bûcherons",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Acheter collectivement jusqu'à 1 {LUMBER} pour 2 pièces d'or",
                 "downtime": "",
                 "wrecked": "",
@@ -94,7 +82,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 2,
                 "operations": "Acheter collectivement jusqu'à 2 {LUMBER} pour 2 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "",
@@ -102,7 +89,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 3,
                 "operations": "Acheter collectivement jusqu'à 3 {LUMBER} pour 2 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "",
@@ -110,7 +96,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 4,
                 "operations": "Acheter collectivement jusqu'à 4 {LUMBER} pour 2 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "",
@@ -123,10 +108,8 @@ export default {
         "name": "Auberge",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Acheter collectivement 1 ressource matérielle pour 2 pièces d'or",
                 "downtime": "",
                 "wrecked": "",
@@ -134,7 +117,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 151.2"
             },
             {
-                "level": 2,
                 "operations": "Acheter collectivement jusqu'à 2 ressources matérielles différentes pour 2 pièces d'or chacune",
                 "downtime": "",
                 "wrecked": "",
@@ -142,7 +124,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 3,
                 "operations": "Acheter collectivement jusqu'à 3 ressources matérielles différentes pour 2 pièces d'or chacune",
                 "downtime": "",
                 "wrecked": "",
@@ -155,10 +136,8 @@ export default {
         "name": "Jardin",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Planter des plantes OU gagner 1 plante de chaque parcelle plantée",
                 "downtime": "",
                 "wrecked": "",
@@ -166,7 +145,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 78.4"
             },
             {
-                "level": 2,
                 "operations": "Planter des plantes OU gagner 1 plante de chaque parcelle plantée",
                 "downtime": "",
                 "wrecked": "",
@@ -174,7 +152,6 @@ export default {
                 "rewards": "+1 prospérité, +1 parcelle"
             },
             {
-                "level": 3,
                 "operations": "Gagner 1 plante collective de chaque parcelle plantée, puis planter des plantes",
                 "downtime": "",
                 "wrecked": "",
@@ -182,7 +159,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 4,
                 "operations": "Gagner 1 plante collective de chaque parcelle plantée, puis planter des plantes",
                 "downtime": "",
                 "wrecked": "",
@@ -195,10 +171,8 @@ export default {
         "name": "Fabricant",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Fabriquer des objets",
                 "wrecked": "Perdre 1 {HIDE} collectif",
@@ -206,7 +180,6 @@ export default {
                 "rewards": "Ajouter les objets 001 à 010 à la réserve d'objets"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Fabriquer des objets",
                 "wrecked": "Perdre 1 {HIDE} collectif",
@@ -214,7 +187,6 @@ export default {
                 "rewards": "+1 prospérité, ajoutez les objets 011 à 015 à la réserve d'objets"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Fabriquer des objets",
                 "wrecked": "Perdre 1 {HIDE} collectif",
@@ -222,7 +194,6 @@ export default {
                 "rewards": "+1 prospérité, ajoutez les objets 016 à 020 à la réserve d'objets"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Fabriquer des objets",
                 "wrecked": "Perdre 2 {HIDE} collectifs",
@@ -230,7 +201,6 @@ export default {
                 "rewards": "+1 prospérité, ajoutez les objets 021 à 025 à la réserve d'objets"
             },
             {
-                "level": 5,
                 "operations": "",
                 "downtime": "Fabriquer des objets",
                 "wrecked": "Perdre 2 {HIDE} collectifs",
@@ -238,7 +208,6 @@ export default {
                 "rewards": "+1 prospérité, ajoutez les objets 026 à 030 à la réserve d'objets"
             },
             {
-                "level": 6,
                 "operations": "",
                 "downtime": "Fabriquer des objets",
                 "wrecked": "Perdre 2 {HIDE} collectifs",
@@ -246,7 +215,6 @@ export default {
                 "rewards": "+1 prospérité, ajoutez les objets 031 à 035 à la réserve d'objets"
             },
             {
-                "level": 7,
                 "operations": "",
                 "downtime": "Fabriquer des objets",
                 "wrecked": "Perdre 3 {HIDE} collectifs",
@@ -254,7 +222,6 @@ export default {
                 "rewards": "+1 prospérité, ajoutez les objets 036 à 040 à la réserve d'objets"
             },
             {
-                "level": 8,
                 "operations": "",
                 "downtime": "Fabriquer des objets",
                 "wrecked": "Perdre 3 {HIDE} collectifs",
@@ -262,7 +229,6 @@ export default {
                 "rewards": "+1 prospérité, ajoutez les objets 041 à 045 à la réserve d'objets"
             },
             {
-                "level": 9,
                 "operations": "",
                 "downtime": "Fabriquer des objets",
                 "wrecked": "Perdre 3 {HIDE} collectifs",
@@ -275,10 +241,8 @@ export default {
         "name": "Alchimiste",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Préparer des potions à 2 plantes",
                 "wrecked": "Les aventuriers ne peuvent pas utiliser de potions",
@@ -286,7 +250,6 @@ export default {
                 "rewards": ""
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Préparer et distiller des potions à 2 ingrédients",
                 "wrecked": "Les aventuriers ne peuvent pas utiliser de potions",
@@ -294,7 +257,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Préparer et distiller des potions à 2 et 3 ingrédients",
                 "wrecked": "Les aventuriers ne peuvent pas utiliser de potions",
@@ -307,10 +269,8 @@ export default {
         "name": "Comptoir Commercial",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Acheter jusqu'à un objet",
                 "wrecked": "Perdre 5 pièces d'or collectives",
@@ -318,7 +278,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 25.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Acheter jusqu'à deux objets",
                 "wrecked": "Perdre 10 pièces d'or collectives",
@@ -326,7 +285,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 12.4"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Acheter jusqu'à trois objets",
                 "wrecked": "Perdre 15 pièces d'or collectives",
@@ -334,7 +292,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 38.3"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Acheter jusqu'à quatre objets",
                 "wrecked": "Perdre 20 pièces d'or collectives",
@@ -347,10 +304,8 @@ export default {
         "name": "Bijoutier",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Endommager un bâtiment au choix",
@@ -358,7 +313,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 31.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Endommager un bâtiment au choix",
@@ -366,7 +320,6 @@ export default {
                 "rewards": "+1 prospérité, ajoutez les objets 160 à 163 à la réserve d'objets"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Endommager un bâtiment au choix",
@@ -379,10 +332,8 @@ export default {
         "name": "Temple du Grand Chêne",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Chaque aventurier peut perdre 5 pièces d'or pour commencer le prochain scénario avec {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "Chaque aventurier commence le prochain scénario avec {CURSE.fh}",
@@ -390,7 +341,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 192.5"
             },
             {
-                "level": 2,
                 "operations": "Chaque aventurier peut perdre 5 pièces d'or pour commencer le prochain scénario avec {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "Chaque aventurier commence le prochain scénario avec {CURSE.fh}",
@@ -398,7 +348,6 @@ export default {
                 "rewards": "+3 prospérité"
             },
             {
-                "level": 3,
                 "operations": "Chaque aventurier peut perdre 5 pièces d'or pour commencer le prochain scénario avec {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "Chaque aventurier commence le prochain scénario avec {CURSE.fh}",
@@ -411,10 +360,8 @@ export default {
         "name": "Yourte Sacrée",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Acheter des améliorations",
                 "wrecked": "Chaque aventurier commence le prochain scénario avec {DISARM.fh}",
@@ -422,7 +369,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 193.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Acheter des améliorations",
                 "wrecked": "Chaque aventurier commence le prochain scénario avec {DISARM.fh}",
@@ -430,7 +376,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 157.2"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Acheter des améliorations",
                 "wrecked": "Chaque aventurier commence le prochain scénario avec {DISARM.fh}",
@@ -438,7 +383,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Acheter des améliorations",
                 "wrecked": "Chaque aventurier commence le prochain scénario avec {DISARM.fh}",
@@ -451,10 +395,8 @@ export default {
         "name": "Comptoir des Métaux",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Vendre collectivement jusqu'à 1 {METAL} pour 5 pièces d'or",
                 "downtime": "Perdre 2 {METAL} collectifs",
                 "wrecked": "",
@@ -462,7 +404,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 2,
                 "operations": "Vendre collectivement jusqu'à 2 {METAL} pour 5 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "Perdre 2 {METAL} collectifs",
@@ -475,10 +416,8 @@ export default {
         "name": "Comptoir du Bois",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Vendre collectivement jusqu'à 1 {LUMBER} pour 5 pièces d'or",
                 "downtime": "",
                 "wrecked": "Perdre 2 {LUMBER} collectifs",
@@ -486,7 +425,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 144.3"
             },
             {
-                "level": 2,
                 "operations": "Vendre collectivement jusqu'à 2 {LUMBER} pour 5 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "Perdre 2 {LUMBER} collectifs",
@@ -499,10 +437,8 @@ export default {
         "name": "Comptoir des Peaux",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Vendre collectivement jusqu'à 1 {HIDE} pour 5 pièces d'or",
                 "downtime": "",
                 "wrecked": "Perdre 2 {HIDE} collectifs",
@@ -510,7 +446,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 173.1"
             },
             {
-                "level": 2,
                 "operations": "Vendre collectivement jusqu'à 2 {HIDE} pour 5 pièces d'or chacun",
                 "downtime": "",
                 "wrecked": "Perdre 2 {HIDE} collectifs",
@@ -523,10 +458,8 @@ export default {
         "name": "Taverne",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdre 1 moral",
@@ -534,7 +467,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 160.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdre 1 moral",
@@ -542,7 +474,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 35.3"
             },
             {
-                "level": 3,
                 "requires": "Nécessite 3 Pièces Antiques (Objet 245)",
                 "operations": "",
                 "downtime": "",
@@ -556,10 +487,8 @@ export default {
         "name": "Salle des Réjouissances",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdre 1 moral",
@@ -567,7 +496,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 178.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdre 1 moral",
@@ -580,10 +508,8 @@ export default {
         "name": "Bibliothèque",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdre 1 inspiration",
@@ -591,7 +517,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 190.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdre 1 inspiration",
@@ -599,7 +524,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 116.3"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdre 1 inspiration",
@@ -612,10 +536,8 @@ export default {
         "name": "Atelier",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdre 1 {LUMBER} collectif",
@@ -628,10 +550,8 @@ export default {
         "name": "Charpentier",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdre 1 ressource collective au choix",
@@ -639,7 +559,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 7.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdre 1 ressource collective au choix",
@@ -652,10 +571,8 @@ export default {
         "name": "Écuries",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Les aventuriers ne peuvent pas utiliser de familiers",
@@ -663,7 +580,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 3.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Les aventuriers ne peuvent pas utiliser de familiers",
@@ -671,7 +587,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Les aventuriers ne peuvent pas utiliser de familiers",
@@ -679,7 +594,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Les aventuriers ne peuvent pas utiliser de familiers",
@@ -692,10 +606,8 @@ export default {
         "name": "Mairie",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Impossible de réussir des défis",
@@ -703,7 +615,6 @@ export default {
                 "rewards": "+1 prospérité, lisez la section 189.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Impossible de réussir des défis",
@@ -711,7 +622,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Impossible de réussir des défis",
@@ -724,10 +634,8 @@ export default {
         "name": "Caserne",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Entraîner collectivement jusqu'à 1 soldat pour 3 pièces d'or et 1 ressource matérielle",
                 "downtime": "",
                 "wrecked": "Désavantage sur toutes les résolutions d'événements d'assaut. Impossible d'utiliser des soldats.",
@@ -735,7 +643,6 @@ export default {
                 "rewards": "+1 prospérité"
             },
             {
-                "level": 2,
                 "operations": "Entraîner collectivement jusqu'à 1 soldat pour 3 pièces d'or et 1 ressource matérielle",
                 "downtime": "",
                 "wrecked": "Désavantage sur toutes les résolutions d'événements d'assaut. Impossible d'utiliser des soldats.",
@@ -743,7 +650,6 @@ export default {
                 "rewards": "+1 prospérité, +2 soldats"
             },
             {
-                "level": 3,
                 "operations": "Entraîner collectivement jusqu'à 2 soldats pour 3 pièces d'or et 1 ressource matérielle chacun",
                 "downtime": "",
                 "wrecked": "Désavantage sur toutes les résolutions d'événements d'assaut. Impossible d'utiliser des soldats.",
@@ -751,7 +657,6 @@ export default {
                 "rewards": "+1 prospérité, +2 soldats"
             },
             {
-                "level": 4,
                 "operations": "Entraîner collectivement jusqu'à 2 soldats pour 3 pièces d'or et 1 ressource matérielle chacun",
                 "downtime": "",
                 "wrecked": "Désavantage sur toutes les résolutions d'événements d'assaut. Impossible d'utiliser des soldats.",

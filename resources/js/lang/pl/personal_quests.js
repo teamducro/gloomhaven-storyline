@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "Studium roślin",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Samodzielnie zbierz pięć różnych rodzajów ziół za pomocą żetonów łupów."
         ]
     },
     "fh-2": {
         "name": "Poszukiwanie Dębu",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Samodzielnie zbierz w sumie osiem kart drewna za pomocą żetonów łupów.",
             "Odblokuj {SCENARIO 69} i doprowadź go do zakończenia."
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "Kupcy rządzą",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Posiadaj 3 przedmioty {HEAD}.",
             "Posiadaj 3 przedmioty {BODY}.",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "Chciwość Jest Dobra",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Posiadaj 80+20xP sztuk złota, gdzie P to poziom dobrobytu."
         ]
     },
     "fh-5": {
         "name": "Buduj, nie niszcz",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Bądź świadkiem budowy lub ulepszenia dwunastu różnych budynków."
         ]
     },
     "fh-6": {
         "name": "Budowanie zespołu",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "W ośmiu różnych fazach posterunku przeczytaj imię osoby w wydarzeniu lub sekcji."
         ]
     },
     "fh-7": {
         "name": "Posterunek Esterów",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Natychmiast odblokuj {SCENARIO 65}.",
             "Doprowadź {SCENARIO 65} do zakończenia."
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "Niebezpieczna gra",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Zabij 2 Algoksów Strażników.",
             "Zabij 2 Czyhaczy Rozgniataczy.",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "Lekcje życia",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Zdobądź 150 pkt. doświadczenia z kart zdolności."
         ]
     },
     "fh-10": {
         "name": "Badanie rubieży",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Ukończ pięć różnych scenariuszy wymagających {BOAT}, {CLIMBING_GEAR} lub {SLED}."
         ]
     },
     "fh-11": {
         "name": "Wyrafinowany gust",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Posiadaj przedmioty, których koszt wytworzenia obejmuje łącznie co najmniej piętnaście przedmiotów."
         ]
     },
     "fh-12": {
         "name": "Groza z głębin",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "Natychmiast odblokuj {SCENARIO 71}.",
             "Doprowadź {SCENARIO 71} do zakończenia."
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "koniec oszustw",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "Zabij 15 Chochlików."
         ]
     },
     "fh-14": {
         "name": "Wieczny wędrowiec",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "Ukończ scenariusz w Lesie Białego Ognia.",
             "Ukończ scenariusz w Górach Miedzianych Turni.",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "Continued Prosperity",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "Przekaż 70 sztuk złota na Świątynię Wielkiego Dębu."
         ]
     },
     "fh-16": {
         "name": "Gotowy na najgorsze",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "Kup 5 ulepszeń."
         ]
     },
     "fh-17": {
         "name": "Legenda bitwy",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Zdobądź 16 {CHECK} za wykonanie celów bitewnych."
         ]
     },
     "fh-18": {
         "name": "Let Them Be",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "Ukończ osiem scenariuszy pobocznych (o numerze 65 lub wyższym)."
         ]
     },
     "fh-19": {
         "name": "Quiet the Dead Places",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Zdobądź schemat „Topór Otchłani” (przedmiot 039) i zabij nim 10 Zamarzniętych Zwłok, Lodowych Upiorów i/lub Ożywionych Zagład."
         ]
     },
     "fh-20": {
         "name": "Powrót do prostoty",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "Zabij 15 Zrujnowanych Maszyn."
         ]
     },
     "fh-21": {
         "name": "Studium Życia",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Pojmaj 8 wrogów."
         ]
     },
     "fh-22": {
         "name": "Największe wyzwanie",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "Ukończ 12 wyzwań."
         ]

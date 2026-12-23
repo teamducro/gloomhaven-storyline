@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "El estudio de las plantas",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Reúne personalmente cinco tipos distintos de plantas mediante fichas de botín."
         ]
     },
     "fh-2": {
         "name": "En busca del Roble",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Saquea personalmente ocho cartas de madera en total mediante fichas de botín.",
             "Desbloquea {SCENARIO 69} y sigue su cadena hasta la conclusión."
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "Clase comerciante",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Posee 3 objetos de {HEAD}.",
             "Posee 3 objetos de {BODY}.",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "¿Qué hay de malo en ahorrar?",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Ten en tu poder 80+20xN de oro, donde N es el nivel de prosperidad."
         ]
     },
     "fh-5": {
         "name": "Construir, no destruir",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Presencia la construcción de doce edificios o mejoras de edificios distintos."
         ]
     },
     "fh-6": {
         "name": "Animal social",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Durante ocho fases de puesto fronterizo distintas, lee el nombre de una persona en un evento o sección."
         ]
     },
     "fh-7": {
         "name": "Puesto fronterizo etérido",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Desbloquea de inmediato {SCENARIO 65}.",
             "Sigue {SCENARIO 65} hasta la conclusión."
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "Juego peligroso",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Mata a dos Guardias algox.",
             "Mata a dos Trituradores acechadores.",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "Lecciones de vida",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Gana 150 de experiencia con cartas de Capacidad."
         ]
     },
     "fh-10": {
         "name": "Explorar los confines",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Completa cinco escenarios distintos que requieran {BOAT}, {CLIMBING_GEAR} o {SLED}."
         ]
     },
     "fh-11": {
         "name": "Gustos refinados",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Posee objetos cuyos costes de fabricación sumen al menos quince objetos."
         ]
     },
     "fh-12": {
         "name": "Amenaza de las profundidades",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "Desbloquea de inmediato {SCENARIO 71}.",
             "Sigue {SCENARIO 71} hasta la conclusión."
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "Acabar con las jugarretas",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "Mata a quince Duendes."
         ]
     },
     "fh-14": {
         "name": "Eterno viajero",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "Completa un escenario en el Bosque Fuegoblanco.",
             "Completa un escenario en las Montañas Cobrizas.",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "Promover la prosperidad",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "Dona 70 de oro al Templo del Gran Roble."
         ]
     },
     "fh-16": {
         "name": "Prepararse para lo peor",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "Compra cinco mejoras."
         ]
     },
     "fh-17": {
         "name": "Leyenda de las batallas",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Consigue 16 {CHECK} de objetivos de batalla completados."
         ]
     },
     "fh-18": {
         "name": "Vive y deja vivir",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "Completa ocho escenarios secundarios (numerados 65 o más)."
         ]
     },
     "fh-19": {
         "name": "Acallar las moradas de los muertos",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Obtén el diseño de “Hacha abisal” (Objeto 039) y úsala para matar a diez Cadáveres helados, Espectros de hielo y/o Perdiciones vivientes."
         ]
     },
     "fh-20": {
         "name": "Regreso a lo básico",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "Mata a quince Máquinas ruinosas."
         ]
     },
     "fh-21": {
         "name": "El estudio de la vida",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Captura a 8 enemigos."
         ]
     },
     "fh-22": {
         "name": "El gran desafío",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "Completa doce desafíos."
         ]

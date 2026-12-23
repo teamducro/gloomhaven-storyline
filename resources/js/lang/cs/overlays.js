@@ -1,44 +1,16 @@
 export default {
-    "fh-A": {
-        "name": "Loď"
-    },
-    "fh-B": {
-        "name": "Sáně"
-    },
-    "fh-C": {
-        "name": "Horolezecká výstroj"
-    },
-    "fh-D": {
-        "name": "Ledový bodec"
-    },
-    "fh-E": {
-        "name": "Padací mříž"
-    },
-    "fh-F": {
-        "name": "Socha"
-    },
-    "fh-G_red": {
-        "name": "Červená studna"
-    },
-    "fh-G_blue": {
-        "name": "Modrá studna"
-    },
-    "fh-H": {
-        "name": "Pódium"
-    },
-    "fh-J": {
-        "name": "Zeď"
-    },
-    "fh-K": {
-        "name": "Zeď"
-    },
-    "fh-L": {
-        "name": "Zeď"
-    },
-    "fh-M": {
-        "name": "Zeď"
-    },
-    "fh-N": {
-        "name": "Zeď"
-    }
+    "fh-A": "Loď",
+    "fh-B": "Sáně",
+    "fh-C": "Horolezecká výstroj",
+    "fh-D": "Ledový bodec",
+    "fh-E": "Padací mříž",
+    "fh-F": "Socha",
+    "fh-G_red": "Červená studna",
+    "fh-G_blue": "Modrá studna",
+    "fh-H": "Pódium",
+    "fh-J": "Zeď",
+    "fh-K": "Zeď",
+    "fh-L": "Zeď",
+    "fh-M": "Zeď",
+    "fh-N": "Zeď"
 }

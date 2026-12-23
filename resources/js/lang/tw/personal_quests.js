@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "The Study of Plants",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "透過拾取指示物，親自採集 5 種不同的草藥。"
         ]
     },
     "fh-2": {
         "name": "Searching for the Oak",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "透過拾取指示物，親自拾取共 8 張木材卡。",
             "解鎖{SCENARIO 69}並完成其結局。"
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "商人階級",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "擁有 3 件{HEAD}道具。",
             "擁有 3 件{BODY}道具。",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "貪婪萬歲",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "持有 80+20xL 金幣，其中 L 為繁榮等級。"
         ]
     },
     "fh-5": {
         "name": "Build, not Destroy",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "親歷 12 座不同建築的興建或建築升級。"
         ]
     },
     "fh-6": {
         "name": "Team Building",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "在 8 個不同的據點階段中，讀到事件或段落中出現的人名。"
         ]
     },
     "fh-7": {
         "name": "Aesther Outpost",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "立即解鎖{SCENARIO 65}。",
             "完成{SCENARIO 65}的結局。"
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "Dangerous Game",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "殺死 2 名 Algox Guard。",
             "殺死 2 隻 Lurker Clawcrusher。",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "Life Lessons",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "從能力卡獲得 150 點經驗值。"
         ]
     },
     "fh-10": {
         "name": "Explore the Reaches",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "完成 5 場需要{BOAT}、{CLIMBING_GEAR}或{SLED}的不同劇本。"
         ]
     },
     "fh-11": {
         "name": "Refined Tastes",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "擁有的道具，其製作成本合計至少包含 15 件道具。"
         ]
     },
     "fh-12": {
         "name": "Threat from the Deep",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "立即解鎖{SCENARIO 71}。",
             "完成{SCENARIO 71}的結局。"
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "End the Trickery",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "殺死 15 隻小惡魔。"
         ]
     },
     "fh-14": {
         "name": "永恆的漫遊者",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "在白火樹林完成 1 場劇本。",
             "在銅頸山脈完成 1 場劇本。",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "Continued Prosperity",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "向 Temple of the Great Oak 捐獻 70 金幣。"
         ]
     },
     "fh-16": {
         "name": "Prepared for the Worst",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "購買 5 項附魔效果。"
         ]
     },
     "fh-17": {
         "name": "戰鬥傳說",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "從已完成的戰鬥目標中獲得 16 個{CHECK}。"
         ]
     },
     "fh-18": {
         "name": "Let Them Be",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "完成 8 場支線劇本（編號 65 或更高）。"
         ]
     },
     "fh-19": {
         "name": "Quiet the Dead Places",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "獲得「Abyss Axe」（道具 039）設計圖，並用它殺死 10 隻 Frozen Corpse、Ice Wraith 和/或 Living Doom。"
         ]
     },
     "fh-20": {
         "name": "Return to Simplicity",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "殺死 15 台 Ruined Machine。"
         ]
     },
     "fh-21": {
         "name": "The Study of Life",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "俘獲 8 名敵人。"
         ]
     },
     "fh-22": {
         "name": "The Greatest Challenge",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "完成 12 項挑戰。"
         ]

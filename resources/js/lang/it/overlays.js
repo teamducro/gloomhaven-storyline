@@ -1,44 +1,16 @@
 export default {
-    "fh-A": {
-        "name": "Barca"
-    },
-    "fh-B": {
-        "name": "Slitta"
-    },
-    "fh-C": {
-        "name": "Attrezzatura da Scalatore"
-    },
-    "fh-D": {
-        "name": "Spuntone di Ghiaccio"
-    },
-    "fh-E": {
-        "name": "Saracinesca"
-    },
-    "fh-F": {
-        "name": "Statua"
-    },
-    "fh-G_red": {
-        "name": "Pozzo Rosso"
-    },
-    "fh-G_blue": {
-        "name": "Pozzo Blu"
-    },
-    "fh-H": {
-        "name": "Palco"
-    },
-    "fh-J": {
-        "name": "Muro"
-    },
-    "fh-K": {
-        "name": "Muro"
-    },
-    "fh-L": {
-        "name": "Muro"
-    },
-    "fh-M": {
-        "name": "Muro"
-    },
-    "fh-N": {
-        "name": "Muro"
-    }
+    "fh-A": "Barca",
+    "fh-B": "Slitta",
+    "fh-C": "Attrezzatura da Scalatore",
+    "fh-D": "Spuntone di Ghiaccio",
+    "fh-E": "Saracinesca",
+    "fh-F": "Statua",
+    "fh-G_red": "Pozzo Rosso",
+    "fh-G_blue": "Pozzo Blu",
+    "fh-H": "Palco",
+    "fh-J": "Muro",
+    "fh-K": "Muro",
+    "fh-L": "Muro",
+    "fh-M": "Muro",
+    "fh-N": "Muro"
 }

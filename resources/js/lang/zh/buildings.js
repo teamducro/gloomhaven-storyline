@@ -3,10 +3,8 @@ export default {
         "name": "采矿场",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "共同购买最多1个{METAL}，花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -14,7 +12,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 2,
                 "operations": "共同购买最多2个{METAL}，每个花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -22,7 +19,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 49.2"
             },
             {
-                "level": 3,
                 "operations": "共同购买最多3个{METAL}，每个花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -30,7 +26,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 4,
                 "operations": "共同购买最多4个{METAL}，每个花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -43,10 +38,8 @@ export default {
         "name": "狩猎小屋",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "共同购买最多1个{HIDE}，花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -54,7 +47,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 172.3"
             },
             {
-                "level": 2,
                 "operations": "共同购买最多2个{HIDE}，每个花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -62,7 +54,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 3,
                 "operations": "共同购买最多3个{HIDE}，每个花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -70,7 +61,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 4,
                 "operations": "共同购买最多4个{HIDE}，每个花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -83,10 +73,8 @@ export default {
         "name": "伐木场",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "共同购买最多1个{LUMBER}，花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -94,7 +82,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 2,
                 "operations": "共同购买最多2个{LUMBER}，每个花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -102,7 +89,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 3,
                 "operations": "共同购买最多3个{LUMBER}，每个花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -110,7 +96,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 4,
                 "operations": "共同购买最多4个{LUMBER}，每个花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -123,10 +108,8 @@ export default {
         "name": "旅馆",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "共同购买1个材料资源，花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -134,7 +117,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 151.2"
             },
             {
-                "level": 2,
                 "operations": "共同购买最多2个不同的材料资源，每个花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -142,7 +124,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 3,
                 "operations": "共同购买最多3个不同的材料资源，每个花费2金币",
                 "downtime": "",
                 "wrecked": "",
@@ -155,10 +136,8 @@ export default {
         "name": "花园",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "种植草药，或每有一片种植过的地块获得1个草药",
                 "downtime": "",
                 "wrecked": "",
@@ -166,7 +145,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 78.4"
             },
             {
-                "level": 2,
                 "operations": "种植草药，或每有一片种植过的地块获得1个草药",
                 "downtime": "",
                 "wrecked": "",
@@ -174,7 +152,6 @@ export default {
                 "rewards": "+1 繁荣度，+1 地块"
             },
             {
-                "level": 3,
                 "operations": "每有一片种植过的地块，共同获得1个草药，随后种植草药",
                 "downtime": "",
                 "wrecked": "",
@@ -182,7 +159,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 4,
                 "operations": "每有一片种植过的地块，共同获得1个草药，随后种植草药",
                 "downtime": "",
                 "wrecked": "",
@@ -195,10 +171,8 @@ export default {
         "name": "工匠铺",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "制作道具",
                 "wrecked": "共同失去1个{HIDE}",
@@ -206,7 +180,6 @@ export default {
                 "rewards": "将道具001至010加入道具供应堆"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "制作道具",
                 "wrecked": "共同失去1个{HIDE}",
@@ -214,7 +187,6 @@ export default {
                 "rewards": "+1 繁荣度，将道具011至015加入道具供应堆"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "制作道具",
                 "wrecked": "共同失去1个{HIDE}",
@@ -222,7 +194,6 @@ export default {
                 "rewards": "+1 繁荣度，将道具016至020加入道具供应堆"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "制作道具",
                 "wrecked": "共同失去2个{HIDE}",
@@ -230,7 +201,6 @@ export default {
                 "rewards": "+1 繁荣度，将道具021至025加入道具供应堆"
             },
             {
-                "level": 5,
                 "operations": "",
                 "downtime": "制作道具",
                 "wrecked": "共同失去2个{HIDE}",
@@ -238,7 +208,6 @@ export default {
                 "rewards": "+1 繁荣度，将道具026至030加入道具供应堆"
             },
             {
-                "level": 6,
                 "operations": "",
                 "downtime": "制作道具",
                 "wrecked": "共同失去2个{HIDE}",
@@ -246,7 +215,6 @@ export default {
                 "rewards": "+1 繁荣度，将道具031至035加入道具供应堆"
             },
             {
-                "level": 7,
                 "operations": "",
                 "downtime": "制作道具",
                 "wrecked": "共同失去3个{HIDE}",
@@ -254,7 +222,6 @@ export default {
                 "rewards": "+1 繁荣度，将道具036至040加入道具供应堆"
             },
             {
-                "level": 8,
                 "operations": "",
                 "downtime": "制作道具",
                 "wrecked": "共同失去3个{HIDE}",
@@ -262,7 +229,6 @@ export default {
                 "rewards": "+1 繁荣度，将道具041至045加入道具供应堆"
             },
             {
-                "level": 9,
                 "operations": "",
                 "downtime": "制作道具",
                 "wrecked": "共同失去3个{HIDE}",
@@ -275,10 +241,8 @@ export default {
         "name": "炼金坊",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "酿造2草药的药水",
                 "wrecked": "角色无法使用药水",
@@ -286,7 +250,6 @@ export default {
                 "rewards": ""
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "酿造和蒸馏2草药的药水",
                 "wrecked": "角色无法使用药水",
@@ -294,7 +257,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "酿造和蒸馏2-3草药的药水",
                 "wrecked": "角色无法使用药水",
@@ -307,10 +269,8 @@ export default {
         "name": "交易所",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "购买最多1件道具",
                 "wrecked": "共同失去5金币",
@@ -318,7 +278,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 25.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "购买最多2件道具",
                 "wrecked": "共同失去10金币",
@@ -326,7 +285,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 12.4"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "购买最多3件道具",
                 "wrecked": "共同失去15金币",
@@ -334,7 +292,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 38.3"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "购买最多4件道具",
                 "wrecked": "共同失去20金币",
@@ -347,10 +304,8 @@ export default {
         "name": "珠宝店",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "损坏任意 1 个建筑物",
@@ -358,7 +313,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 31.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "损坏任意 1 个建筑物",
@@ -366,7 +320,6 @@ export default {
                 "rewards": "+1 繁荣度，将道具160至163加入道具供应堆"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "损坏任意 1 个建筑物",
@@ -379,10 +332,8 @@ export default {
         "name": "巨橡神殿",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "每名角色可以失去5金币，在下一个剧本开始时获得{BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "每名角色在下一个剧本开始时获得{CURSE.fh}",
@@ -390,7 +341,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 192.5"
             },
             {
-                "level": 2,
                 "operations": "每名角色可以失去5金币，在下一个剧本开始时获得{BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "每名角色在下一个剧本开始时获得{CURSE.fh}",
@@ -398,7 +348,6 @@ export default {
                 "rewards": "+3 繁荣度"
             },
             {
-                "level": 3,
                 "operations": "每名角色可以失去5金币，在下一个剧本开始时获得{BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "每名角色在下一个剧本开始时获得{CURSE.fh}",
@@ -411,10 +360,8 @@ export default {
         "name": "强化行",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "购买强化",
                 "wrecked": "每名角色在下一个剧本开始时获得{DISARM.fh}",
@@ -422,7 +369,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 193.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "购买强化",
                 "wrecked": "每名角色在下一个剧本开始时获得{DISARM.fh}",
@@ -430,7 +376,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 157.2"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "购买强化",
                 "wrecked": "每名角色在下一个剧本开始时获得{DISARM.fh}",
@@ -438,7 +383,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "购买强化",
                 "wrecked": "每名角色在下一个剧本开始时获得{DISARM.fh}",
@@ -451,10 +395,8 @@ export default {
         "name": "金属仓库",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "共同出售最多1个{METAL}，获得5金币",
                 "downtime": "共同失去2个{METAL}",
                 "wrecked": "",
@@ -462,7 +404,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 2,
                 "operations": "共同出售最多2个{METAL}，每个获得5金币",
                 "downtime": "",
                 "wrecked": "共同失去2个{METAL}",
@@ -475,10 +416,8 @@ export default {
         "name": "木材仓库",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "共同出售最多1个{LUMBER}，获得5金币",
                 "downtime": "",
                 "wrecked": "共同失去2个{LUMBER}",
@@ -486,7 +425,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 144.3"
             },
             {
-                "level": 2,
                 "operations": "共同出售最多2个{LUMBER}，每个获得5金币",
                 "downtime": "",
                 "wrecked": "共同失去2个{LUMBER}",
@@ -499,10 +437,8 @@ export default {
         "name": "毛皮仓库",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "共同出售最多1个{HIDE}，获得5金币",
                 "downtime": "",
                 "wrecked": "共同失去2个{HIDE}",
@@ -510,7 +446,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 173.1"
             },
             {
-                "level": 2,
                 "operations": "共同出售最多2个{HIDE}，每个获得5金币",
                 "downtime": "",
                 "wrecked": "共同失去2个{HIDE}",
@@ -523,10 +458,8 @@ export default {
         "name": "酒馆",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 士气值",
@@ -534,7 +467,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 160.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 士气值",
@@ -542,7 +474,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 35.3"
             },
             {
-                "level": 3,
                 "requires": "需要3枚远古硬币（道具245）",
                 "operations": "",
                 "downtime": "",
@@ -556,10 +487,8 @@ export default {
         "name": "狂宴礼堂",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 士气值",
@@ -567,7 +496,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 178.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 士气值",
@@ -580,10 +508,8 @@ export default {
         "name": "图书馆",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 激励值",
@@ -591,7 +517,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 190.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 激励值",
@@ -599,7 +524,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 116.3"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 激励值",
@@ -612,10 +536,8 @@ export default {
         "name": "工场",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "共同失去1个{LUMBER}",
@@ -628,10 +550,8 @@ export default {
         "name": "木匠铺",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "共同失去任意1个资源",
@@ -639,7 +559,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 7.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "共同失去任意1个资源",
@@ -652,10 +571,8 @@ export default {
         "name": "兽栏",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "角色无法使用宠物",
@@ -663,7 +580,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 3.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "角色无法使用宠物",
@@ -671,7 +587,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "角色无法使用宠物",
@@ -679,7 +594,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "角色无法使用宠物",
@@ -692,10 +606,8 @@ export default {
         "name": "市政厅",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "无法完成挑战",
@@ -703,7 +615,6 @@ export default {
                 "rewards": "+1 繁荣度，阅读段落 189.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "无法完成挑战",
@@ -711,7 +622,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "无法完成挑战",
@@ -724,10 +634,8 @@ export default {
         "name": "兵营",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "共同训练最多1名士兵，花费3金币和1个材料资源",
                 "downtime": "",
                 "wrecked": "所有攻击事件的结算具有劣势。不能使用士兵。",
@@ -735,7 +643,6 @@ export default {
                 "rewards": "+1 繁荣度"
             },
             {
-                "level": 2,
                 "operations": "共同训练最多1名士兵，花费3金币和1个材料资源",
                 "downtime": "",
                 "wrecked": "所有攻击事件的结算具有劣势。不能使用士兵。",
@@ -743,7 +650,6 @@ export default {
                 "rewards": "+1 繁荣度，+2 士兵"
             },
             {
-                "level": 3,
                 "operations": "共同训练最多2名士兵，每名花费3金币和1个材料资源",
                 "downtime": "",
                 "wrecked": "所有攻击事件的结算具有劣势。不能使用士兵。",
@@ -751,7 +657,6 @@ export default {
                 "rewards": "+1 繁荣度，+2 士兵"
             },
             {
-                "level": 4,
                 "operations": "共同训练最多2名士兵，每名花费3金币和1个材料资源",
                 "downtime": "",
                 "wrecked": "所有攻击事件的结算具有劣势。不能使用士兵。",

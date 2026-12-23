@@ -3,10 +3,8 @@ export default {
         "name": "Mining Camp",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Acquista collettivamente fino a 1 {METAL} per 2 monete d'oro",
                 "downtime": "",
                 "wrecked": "",
@@ -14,7 +12,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 2,
                 "operations": "Acquista collettivamente fino a 2 {METAL} per 2 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "",
@@ -22,7 +19,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 49.2"
             },
             {
-                "level": 3,
                 "operations": "Acquista collettivamente fino a 3 {METAL} per 2 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "",
@@ -30,7 +26,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 4,
                 "operations": "Acquista collettivamente fino a 4 {METAL} per 2 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "",
@@ -43,10 +38,8 @@ export default {
         "name": "Baita di Caccia",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Acquista collettivamente fino a 1 {HIDE} per 2 monete d'oro",
                 "downtime": "",
                 "wrecked": "",
@@ -54,7 +47,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 172.3"
             },
             {
-                "level": 2,
                 "operations": "Acquista collettivamente fino a 2 {HIDE} per 2 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "",
@@ -62,7 +54,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 3,
                 "operations": "Acquista collettivamente fino a 3 {HIDE} per 2 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "",
@@ -70,7 +61,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 4,
                 "operations": "Acquista collettivamente fino a 4 {HIDE} per 2 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "",
@@ -83,10 +73,8 @@ export default {
         "name": "Campo del Taglialegna",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Acquista collettivamente fino a 1 {LUMBER} per 2 monete d'oro",
                 "downtime": "",
                 "wrecked": "",
@@ -94,7 +82,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 2,
                 "operations": "Acquista collettivamente fino a 2 {LUMBER} per 2 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "",
@@ -102,7 +89,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 3,
                 "operations": "Acquista collettivamente fino a 3 {LUMBER} per 2 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "",
@@ -110,7 +96,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 4,
                 "operations": "Acquista collettivamente fino a 4 {LUMBER} per 2 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "",
@@ -123,10 +108,8 @@ export default {
         "name": "Inn",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Acquista collettivamente 1 risorsa materiale per 2 monete d'oro",
                 "downtime": "",
                 "wrecked": "",
@@ -134,7 +117,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 151.2"
             },
             {
-                "level": 2,
                 "operations": "Acquista collettivamente fino a 2 risorse materiali diverse per 2 monete d'oro ciascuna",
                 "downtime": "",
                 "wrecked": "",
@@ -142,7 +124,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 3,
                 "operations": "Acquista collettivamente fino a 3 risorse materiali diverse per 2 monete d'oro ciascuna",
                 "downtime": "",
                 "wrecked": "",
@@ -155,10 +136,8 @@ export default {
         "name": "Garden",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Pianta vegetali OPPURE ottieni 1 vegetale da ogni appezzamento piantato",
                 "downtime": "",
                 "wrecked": "",
@@ -166,7 +145,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 78.4"
             },
             {
-                "level": 2,
                 "operations": "Pianta vegetali OPPURE ottieni 1 vegetale da ogni appezzamento piantato",
                 "downtime": "",
                 "wrecked": "",
@@ -174,7 +152,6 @@ export default {
                 "rewards": "+1 prosperità, +1 appezzamento"
             },
             {
-                "level": 3,
                 "operations": "Ottieni 1 vegetale collettivo da ogni appezzamento piantato, poi pianta vegetali",
                 "downtime": "",
                 "wrecked": "",
@@ -182,7 +159,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 4,
                 "operations": "Ottieni 1 vegetale collettivo da ogni appezzamento piantato, poi pianta vegetali",
                 "downtime": "",
                 "wrecked": "",
@@ -195,10 +171,8 @@ export default {
         "name": "Bottega dell'Artigiano",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Fabbrica oggetti",
                 "wrecked": "Perdi collettivamente 1 {HIDE}",
@@ -206,7 +180,6 @@ export default {
                 "rewards": "Aggiungi gli oggetti da 001 a 010 alla riserva degli oggetti"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Fabbrica oggetti",
                 "wrecked": "Perdi collettivamente 1 {HIDE}",
@@ -214,7 +187,6 @@ export default {
                 "rewards": "+1 prosperità, Aggiungi gli oggetti da 011 a 015 alla riserva degli oggetti"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Fabbrica oggetti",
                 "wrecked": "Perdi collettivamente 1 {HIDE}",
@@ -222,7 +194,6 @@ export default {
                 "rewards": "+1 prosperità, Aggiungi gli oggetti da 016 a 020 alla riserva degli oggetti"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Fabbrica oggetti",
                 "wrecked": "Perdi collettivamente 2 {HIDE}",
@@ -230,7 +201,6 @@ export default {
                 "rewards": "+1 prosperità, Aggiungi gli oggetti da 021 a 025 alla riserva degli oggetti"
             },
             {
-                "level": 5,
                 "operations": "",
                 "downtime": "Fabbrica oggetti",
                 "wrecked": "Perdi collettivamente 2 {HIDE}",
@@ -238,7 +208,6 @@ export default {
                 "rewards": "+1 prosperità, Aggiungi gli oggetti da 026 a 030 alla riserva degli oggetti"
             },
             {
-                "level": 6,
                 "operations": "",
                 "downtime": "Fabbrica oggetti",
                 "wrecked": "Perdi collettivamente 2 {HIDE}",
@@ -246,7 +215,6 @@ export default {
                 "rewards": "+1 prosperità, Aggiungi gli oggetti da 031 a 035 alla riserva degli oggetti"
             },
             {
-                "level": 7,
                 "operations": "",
                 "downtime": "Fabbrica oggetti",
                 "wrecked": "Perdi collettivamente 3 {HIDE}",
@@ -254,7 +222,6 @@ export default {
                 "rewards": "+1 prosperità, Aggiungi gli oggetti da 036 a 040 alla riserva degli oggetti"
             },
             {
-                "level": 8,
                 "operations": "",
                 "downtime": "Fabbrica oggetti",
                 "wrecked": "Perdi collettivamente 3 {HIDE}",
@@ -262,7 +229,6 @@ export default {
                 "rewards": "+1 prosperità, Aggiungi gli oggetti da 041 a 045 alla riserva degli oggetti"
             },
             {
-                "level": 9,
                 "operations": "",
                 "downtime": "Fabbrica oggetti",
                 "wrecked": "Perdi collettivamente 3 {HIDE}",
@@ -275,10 +241,8 @@ export default {
         "name": "Laboratorio dell'Alchimista",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Prepara pozioni da 2 vegetali",
                 "wrecked": "I personaggi non possono usare pozioni",
@@ -286,7 +250,6 @@ export default {
                 "rewards": ""
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Prepara e distilla pozioni da 2 vegetali",
                 "wrecked": "I personaggi non possono usare pozioni",
@@ -294,7 +257,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Prepara e distilla pozioni da 2 e 3 vegetali",
                 "wrecked": "I personaggi non possono usare pozioni",
@@ -307,10 +269,8 @@ export default {
         "name": "Trading Post",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Acquista fino a un oggetto",
                 "wrecked": "Perdi collettivamente 5 monete d'oro",
@@ -318,7 +278,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 25.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Acquista fino a due oggetti",
                 "wrecked": "Perdi collettivamente 10 monete d'oro",
@@ -326,7 +285,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 12.4"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Acquista fino a tre oggetti",
                 "wrecked": "Perdi collettivamente 15 monete d'oro",
@@ -334,7 +292,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 38.3"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Acquista fino a quattro oggetti",
                 "wrecked": "Perdi collettivamente 20 monete d'oro",
@@ -347,10 +304,8 @@ export default {
         "name": "Jeweler",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Danneggia un edificio a scelta",
@@ -358,7 +313,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 31.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Danneggia un edificio a scelta",
@@ -366,7 +320,6 @@ export default {
                 "rewards": "+1 prosperità, aggiungi gli oggetti da 160 a 163 alla riserva degli oggetti"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Danneggia un edificio a scelta",
@@ -379,10 +332,8 @@ export default {
         "name": "Temple of the Great Oak",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Ogni personaggio può perdere 5 monete d'oro per iniziare lo scenario successivo con {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "Ogni personaggio inizia lo scenario successivo con {CURSE.fh}",
@@ -390,7 +341,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 192.5"
             },
             {
-                "level": 2,
                 "operations": "Ogni personaggio può perdere 5 monete d'oro per iniziare lo scenario successivo con {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "Ogni personaggio inizia lo scenario successivo con {CURSE.fh}",
@@ -398,7 +348,6 @@ export default {
                 "rewards": "+3 prosperità"
             },
             {
-                "level": 3,
                 "operations": "Ogni personaggio può perdere 5 monete d'oro per iniziare lo scenario successivo con {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "Ogni personaggio inizia lo scenario successivo con {CURSE.fh}",
@@ -411,10 +360,8 @@ export default {
         "name": "Enhancer",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Acquista potenziamenti",
                 "wrecked": "Ogni personaggio inizia lo scenario successivo con {DISARM.fh}",
@@ -422,7 +369,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 193.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Acquista potenziamenti",
                 "wrecked": "Ogni personaggio inizia lo scenario successivo con {DISARM.fh}",
@@ -430,7 +376,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 157.2"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Acquista potenziamenti",
                 "wrecked": "Ogni personaggio inizia lo scenario successivo con {DISARM.fh}",
@@ -438,7 +383,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Acquista potenziamenti",
                 "wrecked": "Ogni personaggio inizia lo scenario successivo con {DISARM.fh}",
@@ -451,10 +395,8 @@ export default {
         "name": "Metal Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Vendi collettivamente fino a 1 {METAL} per 5 monete d'oro",
                 "downtime": "Perdi collettivamente 2 {METAL}",
                 "wrecked": "",
@@ -462,7 +404,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 2,
                 "operations": "Vendi collettivamente fino a 2 {METAL} per 5 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "Perdi collettivamente 2 {METAL}",
@@ -475,10 +416,8 @@ export default {
         "name": "Lumber Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Vendi collettivamente fino a 1 {LUMBER} per 5 monete d'oro",
                 "downtime": "",
                 "wrecked": "Perdi collettivamente 2 {LUMBER}",
@@ -486,7 +425,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 144.3"
             },
             {
-                "level": 2,
                 "operations": "Vendi collettivamente fino a 2 {LUMBER} per 5 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "Perdi collettivamente 2 {LUMBER}",
@@ -499,10 +437,8 @@ export default {
         "name": "Hide Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Vendi collettivamente fino a 1 {HIDE} per 5 monete d'oro",
                 "downtime": "",
                 "wrecked": "Perdi collettivamente 2 {HIDE}",
@@ -510,7 +446,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 173.1"
             },
             {
-                "level": 2,
                 "operations": "Vendi collettivamente fino a 2 {HIDE} per 5 monete d'oro ciascuno",
                 "downtime": "",
                 "wrecked": "Perdi collettivamente 2 {HIDE}",
@@ -523,10 +458,8 @@ export default {
         "name": "Tavern",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdi 1 morale",
@@ -534,7 +467,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 160.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdi 1 morale",
@@ -542,7 +474,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 35.3"
             },
             {
-                "level": 3,
                 "requires": "Richiede 3 Ancient Coin (Oggetto 245)",
                 "operations": "",
                 "downtime": "",
@@ -556,10 +487,8 @@ export default {
         "name": "Hall of Revelry",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdi 1 morale",
@@ -567,7 +496,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 178.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdi 1 morale",
@@ -580,10 +508,8 @@ export default {
         "name": "Library",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdi 1 ispirazione",
@@ -591,7 +517,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 190.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdi 1 ispirazione",
@@ -599,7 +524,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 116.3"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdi 1 ispirazione",
@@ -612,10 +536,8 @@ export default {
         "name": "Officina",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdi collettivamente 1 {LUMBER}",
@@ -628,10 +550,8 @@ export default {
         "name": "Carpenter",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdi collettivamente 1 risorsa a scelta",
@@ -639,7 +559,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 7.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Perdi collettivamente 1 risorsa a scelta",
@@ -652,10 +571,8 @@ export default {
         "name": "Stables",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "I personaggi non possono usare compagni creatura",
@@ -663,7 +580,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 3.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "I personaggi non possono usare compagni creatura",
@@ -671,7 +587,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "I personaggi non possono usare compagni creatura",
@@ -679,7 +594,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "I personaggi non possono usare compagni creatura",
@@ -692,10 +606,8 @@ export default {
         "name": "Town Hall",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Non puoi completare sfide",
@@ -703,7 +615,6 @@ export default {
                 "rewards": "+1 prosperità, leggi la sezione 189.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Non puoi completare sfide",
@@ -711,7 +622,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Non puoi completare sfide",
@@ -724,10 +634,8 @@ export default {
         "name": "Caserma",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Addestra collettivamente fino a 1 soldato per 3 monete d'oro e 1 risorsa materiale",
                 "downtime": "",
                 "wrecked": "Svantaggio a tutte le risoluzioni di eventi di attacco. Non puoi usare soldati.",
@@ -735,7 +643,6 @@ export default {
                 "rewards": "+1 prosperità"
             },
             {
-                "level": 2,
                 "operations": "Addestra collettivamente fino a 1 soldato per 3 monete d'oro e 1 risorsa materiale",
                 "downtime": "",
                 "wrecked": "Svantaggio a tutte le risoluzioni di eventi di attacco. Non puoi usare soldati.",
@@ -743,7 +650,6 @@ export default {
                 "rewards": "+1 prosperità, +2 soldati"
             },
             {
-                "level": 3,
                 "operations": "Addestra collettivamente fino a 2 soldati per 3 monete d'oro e 1 risorsa materiale ciascuno",
                 "downtime": "",
                 "wrecked": "Svantaggio a tutte le risoluzioni di eventi di attacco. Non puoi usare soldati.",
@@ -751,7 +657,6 @@ export default {
                 "rewards": "+1 prosperità, +2 soldati"
             },
             {
-                "level": 4,
                 "operations": "Addestra collettivamente fino a 2 soldati per 3 monete d'oro e 1 risorsa materiale ciascuno",
                 "downtime": "",
                 "wrecked": "Svantaggio a tutte le risoluzioni di eventi di attacco. Non puoi usare soldati.",

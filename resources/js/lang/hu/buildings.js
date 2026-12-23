@@ -3,10 +3,8 @@ export default {
         "name": "Mining Camp",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Közösen vásárolhattok legfeljebb 1 {METAL}-t 2 aranyért",
                 "downtime": "",
                 "wrecked": "",
@@ -14,7 +12,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 2,
                 "operations": "Közösen vásárolhattok legfeljebb 2 {METAL}-t 2 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "",
@@ -22,7 +19,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 49.2. szakasz"
             },
             {
-                "level": 3,
                 "operations": "Közösen vásárolhattok legfeljebb 3 {METAL}-t 2 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "",
@@ -30,7 +26,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 4,
                 "operations": "Közösen vásárolhattok legfeljebb 4 {METAL}-t 2 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "",
@@ -43,10 +38,8 @@ export default {
         "name": "Hunting Lodge",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Közösen vásárolhattok legfeljebb 1 {HIDE}-t 2 aranyért",
                 "downtime": "",
                 "wrecked": "",
@@ -54,7 +47,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 172.3. szakasz"
             },
             {
-                "level": 2,
                 "operations": "Közösen vásárolhattok legfeljebb 2 {HIDE}-t 2 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "",
@@ -62,7 +54,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 3,
                 "operations": "Közösen vásárolhattok legfeljebb 3 {HIDE}-t 2 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "",
@@ -70,7 +61,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 4,
                 "operations": "Közösen vásárolhattok legfeljebb 4 {HIDE}-t 2 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "",
@@ -83,10 +73,8 @@ export default {
         "name": "Logging Camp",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Közösen vásárolhattok legfeljebb 1 {LUMBER}-t 2 aranyért",
                 "downtime": "",
                 "wrecked": "",
@@ -94,7 +82,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 2,
                 "operations": "Közösen vásárolhattok legfeljebb 2 {LUMBER}-t 2 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "",
@@ -102,7 +89,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 3,
                 "operations": "Közösen vásárolhattok legfeljebb 3 {LUMBER}-t 2 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "",
@@ -110,7 +96,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 4,
                 "operations": "Közösen vásárolhattok legfeljebb 4 {LUMBER}-t 2 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "",
@@ -123,10 +108,8 @@ export default {
         "name": "Fogadó",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Közösen vásárolhattok 1 nyersanyagot 2 aranyért",
                 "downtime": "",
                 "wrecked": "",
@@ -134,7 +117,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 151.2. szakasz"
             },
             {
-                "level": 2,
                 "operations": "Közösen vásárolhattok legfeljebb 2 különböző nyersanyagot 2 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "",
@@ -142,7 +124,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 3,
                 "operations": "Közösen vásárolhattok legfeljebb 3 különböző nyersanyagot 2 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "",
@@ -155,10 +136,8 @@ export default {
         "name": "Kert",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Ültess gyógynövényeket VAGY szerezz 1 gyógynövényt minden beültetett parcellából",
                 "downtime": "",
                 "wrecked": "",
@@ -166,7 +145,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 78.4. szakasz"
             },
             {
-                "level": 2,
                 "operations": "Ültess gyógynövényeket VAGY szerezz 1 gyógynövényt minden beültetett parcellából",
                 "downtime": "",
                 "wrecked": "",
@@ -174,7 +152,6 @@ export default {
                 "rewards": "+1 Városfejlettség, +1 parcella"
             },
             {
-                "level": 3,
                 "operations": "Szerezzetek közösen 1 gyógynövényt minden beültetett parcellából, majd ültessetek gyógynövényeket",
                 "downtime": "",
                 "wrecked": "",
@@ -182,7 +159,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 4,
                 "operations": "Szerezzetek közösen 1 gyógynövényt minden beültetett parcellából, majd ültessetek gyógynövényeket",
                 "downtime": "",
                 "wrecked": "",
@@ -195,10 +171,8 @@ export default {
         "name": "Craftsman",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Felszerelések készítése",
                 "wrecked": "Veszíts el közösen 1 {HIDE}-t",
@@ -206,7 +180,6 @@ export default {
                 "rewards": "Add hozzá a 001–010 felszereléseket a felszerelés-készlethez"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Felszerelések készítése",
                 "wrecked": "Veszíts el közösen 1 {HIDE}-t",
@@ -214,7 +187,6 @@ export default {
                 "rewards": "+1 Városfejlettség, add hozzá a 011–015 felszereléseket a felszerelés-készlethez"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Felszerelések készítése",
                 "wrecked": "Veszíts el közösen 1 {HIDE}-t",
@@ -222,7 +194,6 @@ export default {
                 "rewards": "+1 Városfejlettség, add hozzá a 016–020 felszereléseket a felszerelés-készlethez"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Felszerelések készítése",
                 "wrecked": "Veszíts el közösen 2 {HIDE}-t",
@@ -230,7 +201,6 @@ export default {
                 "rewards": "+1 Városfejlettség, add hozzá a 021–025 felszereléseket a felszerelés-készlethez"
             },
             {
-                "level": 5,
                 "operations": "",
                 "downtime": "Felszerelések készítése",
                 "wrecked": "Veszíts el közösen 2 {HIDE}-t",
@@ -238,7 +208,6 @@ export default {
                 "rewards": "+1 Városfejlettség, add hozzá a 026–030 felszereléseket a felszerelés-készlethez"
             },
             {
-                "level": 6,
                 "operations": "",
                 "downtime": "Felszerelések készítése",
                 "wrecked": "Veszíts el közösen 2 {HIDE}-t",
@@ -246,7 +215,6 @@ export default {
                 "rewards": "+1 Városfejlettség, add hozzá a 031–035 felszereléseket a felszerelés-készlethez"
             },
             {
-                "level": 7,
                 "operations": "",
                 "downtime": "Felszerelések készítése",
                 "wrecked": "Veszíts el közösen 3 {HIDE}-t",
@@ -254,7 +222,6 @@ export default {
                 "rewards": "+1 Városfejlettség, add hozzá a 036–040 felszereléseket a felszerelés-készlethez"
             },
             {
-                "level": 8,
                 "operations": "",
                 "downtime": "Felszerelések készítése",
                 "wrecked": "Veszíts el közösen 3 {HIDE}-t",
@@ -262,7 +229,6 @@ export default {
                 "rewards": "+1 Városfejlettség, add hozzá a 041–045 felszereléseket a felszerelés-készlethez"
             },
             {
-                "level": 9,
                 "operations": "",
                 "downtime": "Felszerelések készítése",
                 "wrecked": "Veszíts el közösen 3 {HIDE}-t",
@@ -275,10 +241,8 @@ export default {
         "name": "Alkimista",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Kétgyógynövényes főzetek készítése",
                 "wrecked": "A karakterek nem használhatnak főzeteket",
@@ -286,7 +250,6 @@ export default {
                 "rewards": ""
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Kétgyógynövényes főzetek készítése és lepárlása",
                 "wrecked": "A karakterek nem használhatnak főzeteket",
@@ -294,7 +257,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Két- és háromgyógynövényes főzetek készítése és lepárlása",
                 "wrecked": "A karakterek nem használhatnak főzeteket",
@@ -307,10 +269,8 @@ export default {
         "name": "Trading Post",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Vásárolhattok legfeljebb egy felszerelést",
                 "wrecked": "Veszíts el közösen 5 aranyat",
@@ -318,7 +278,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 25.2. szakasz"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Vásárolhattok legfeljebb két felszerelést",
                 "wrecked": "Veszíts el közösen 10 aranyat",
@@ -326,7 +285,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 12.4. szakasz"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Vásárolhattok legfeljebb három felszerelést",
                 "wrecked": "Veszíts el közösen 15 aranyat",
@@ -334,7 +292,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 38.3. szakasz"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Vásárolhattok legfeljebb négy felszerelést",
                 "wrecked": "Veszíts el közösen 20 aranyat",
@@ -347,10 +304,8 @@ export default {
         "name": "Jeweler",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Rongálj meg egy tetszőleges épületet",
@@ -358,7 +313,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 31.3. szakasz"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Rongálj meg egy tetszőleges épületet",
@@ -366,7 +320,6 @@ export default {
                 "rewards": "+1 Városfejlettség, add hozzá a 160–163 felszereléseket a felszerelés-készlethez"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Rongálj meg egy tetszőleges épületet",
@@ -379,10 +332,8 @@ export default {
         "name": "Temple of the Great Oak",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Minden karakter elkölthet 5 aranyat, hogy a következő küldetést {BLESS.fh}x2-vel kezdje",
                 "downtime": "",
                 "wrecked": "Minden karakter {CURSE.fh}-gyel kezdi a következő küldetést",
@@ -390,7 +341,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 192.5. szakasz"
             },
             {
-                "level": 2,
                 "operations": "Minden karakter elkölthet 5 aranyat, hogy a következő küldetést {BLESS.fh}x2-vel kezdje",
                 "downtime": "",
                 "wrecked": "Minden karakter {CURSE.fh}-gyel kezdi a következő küldetést",
@@ -398,7 +348,6 @@ export default {
                 "rewards": "+3 Városfejlettség"
             },
             {
-                "level": 3,
                 "operations": "Minden karakter elkölthet 5 aranyat, hogy a következő küldetést {BLESS.fh}x2-vel kezdje",
                 "downtime": "",
                 "wrecked": "Minden karakter {CURSE.fh}-gyel kezdi a következő küldetést",
@@ -411,10 +360,8 @@ export default {
         "name": "Enhancer",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Fejlesztések vásárlása",
                 "wrecked": "Minden karakter {DISARM.fh}-mal kezdi a következő küldetést",
@@ -422,7 +369,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 193.1. szakasz"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Fejlesztések vásárlása",
                 "wrecked": "Minden karakter {DISARM.fh}-mal kezdi a következő küldetést",
@@ -430,7 +376,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 157.2. szakasz"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Fejlesztések vásárlása",
                 "wrecked": "Minden karakter {DISARM.fh}-mal kezdi a következő küldetést",
@@ -438,7 +383,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Fejlesztések vásárlása",
                 "wrecked": "Minden karakter {DISARM.fh}-mal kezdi a következő küldetést",
@@ -451,10 +395,8 @@ export default {
         "name": "Metal Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Közösen eladhattok legfeljebb 1 {METAL}-t 5 aranyért",
                 "downtime": "Veszíts el közösen 2 {METAL}-t",
                 "wrecked": "",
@@ -462,7 +404,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 2,
                 "operations": "Közösen eladhattok legfeljebb 2 {METAL}-t 5 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "Veszíts el közösen 2 {METAL}-t",
@@ -475,10 +416,8 @@ export default {
         "name": "Lumber Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Közösen eladhattok legfeljebb 1 {LUMBER}-t 5 aranyért",
                 "downtime": "",
                 "wrecked": "Veszíts el közösen 2 {LUMBER}-t",
@@ -486,7 +425,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 144.3. szakasz"
             },
             {
-                "level": 2,
                 "operations": "Közösen eladhattok legfeljebb 2 {LUMBER}-t 5 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "Veszíts el közösen 2 {LUMBER}-t",
@@ -499,10 +437,8 @@ export default {
         "name": "Hide Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Közösen eladhattok legfeljebb 1 {HIDE}-t 5 aranyért",
                 "downtime": "",
                 "wrecked": "Veszíts el közösen 2 {HIDE}-t",
@@ -510,7 +446,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 173.1. szakasz"
             },
             {
-                "level": 2,
                 "operations": "Közösen eladhattok legfeljebb 2 {HIDE}-t 5 aranyért darabonként",
                 "downtime": "",
                 "wrecked": "Veszíts el közösen 2 {HIDE}-t",
@@ -523,10 +458,8 @@ export default {
         "name": "Tavern",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Veszíts el 1 morált",
@@ -534,7 +467,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 160.2. szakasz"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Veszíts el 1 morált",
@@ -542,7 +474,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 35.3. szakasz"
             },
             {
-                "level": 3,
                 "requires": "3 Ancient Coin szükséges (Felszerelés 245)",
                 "operations": "",
                 "downtime": "",
@@ -556,10 +487,8 @@ export default {
         "name": "Hall of Revelry",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Veszíts el 1 morált",
@@ -567,7 +496,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 178.2. szakasz"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Veszíts el 1 morált",
@@ -580,10 +508,8 @@ export default {
         "name": "Könyvtár",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Veszíts el 1 inspirációt",
@@ -591,7 +517,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 190.3. szakasz"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Veszíts el 1 inspirációt",
@@ -599,7 +524,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 116.3. szakasz"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Veszíts el 1 inspirációt",
@@ -612,10 +536,8 @@ export default {
         "name": "Workshop",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Veszíts el közösen 1 {LUMBER}-t",
@@ -628,10 +550,8 @@ export default {
         "name": "Ács",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Veszíts el közösen 1 tetszőleges nyersanyagot",
@@ -639,7 +559,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 7.3. szakasz"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Veszíts el közösen 1 tetszőleges nyersanyagot",
@@ -652,10 +571,8 @@ export default {
         "name": "Stables",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "A karakterek nem használhatnak kedvenceket",
@@ -663,7 +580,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 3.1. szakasz"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "A karakterek nem használhatnak kedvenceket",
@@ -671,7 +587,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "A karakterek nem használhatnak kedvenceket",
@@ -679,7 +594,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "A karakterek nem használhatnak kedvenceket",
@@ -692,10 +606,8 @@ export default {
         "name": "Town Hall",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Nem teljesíthetők kihívások",
@@ -703,7 +615,6 @@ export default {
                 "rewards": "+1 Városfejlettség, olvasd el: 189.1. szakasz"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Nem teljesíthetők kihívások",
@@ -711,7 +622,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Nem teljesíthetők kihívások",
@@ -724,10 +634,8 @@ export default {
         "name": "Barracks",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Közösen kiképezhettek legfeljebb 1 katonát 3 aranyért és 1 nyersanyagért",
                 "downtime": "",
                 "wrecked": "Hátrány az összes támadási esemény feloldásán. Nem használhatók katonák.",
@@ -735,7 +643,6 @@ export default {
                 "rewards": "+1 Városfejlettség"
             },
             {
-                "level": 2,
                 "operations": "Közösen kiképezhettek legfeljebb 1 katonát 3 aranyért és 1 nyersanyagért",
                 "downtime": "",
                 "wrecked": "Hátrány az összes támadási esemény feloldásán. Nem használhatók katonák.",
@@ -743,7 +650,6 @@ export default {
                 "rewards": "+1 Városfejlettség, +2 katona"
             },
             {
-                "level": 3,
                 "operations": "Közösen kiképezhettek legfeljebb 2 katonát 3 aranyért és 1 nyersanyagért darabonként",
                 "downtime": "",
                 "wrecked": "Hátrány az összes támadási esemény feloldásán. Nem használhatók katonák.",
@@ -751,7 +657,6 @@ export default {
                 "rewards": "+1 Városfejlettség, +2 katona"
             },
             {
-                "level": 4,
                 "operations": "Közösen kiképezhettek legfeljebb 2 katonát 3 aranyért és 1 nyersanyagért darabonként",
                 "downtime": "",
                 "wrecked": "Hátrány az összes támadási esemény feloldásán. Nem használhatók katonák.",

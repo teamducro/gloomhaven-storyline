@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "The Study of Plants",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Személyesen gyűjts be öt különböző típusú gyógynövényt zsákmányjelölőkkel."
         ]
     },
     "fh-2": {
         "name": "Searching for the Oak",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Személyesen zsákmányolj összesen nyolc fa zsákmánylapot zsákmányjelölőkkel.",
             "Old fel: {SCENARIO 69}, és vidd végkifejletig."
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "Merchant Class",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Birtokolj 3 {HEAD} felszerelést.",
             "Birtokolj 3 {BODY} felszerelést.",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "Greed is Good",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Legyen nálad legalább 80+20xL arany, ahol L a városfejlettségi szint."
         ]
     },
     "fh-5": {
         "name": "Build, not Destroy",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Élj át tizenkét különböző épület építését vagy épületfejlesztést."
         ]
     },
     "fh-6": {
         "name": "Team Building",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Nyolc különböző előőrs-fázisban olvass el egy személy nevét egy eseményben vagy szakaszban."
         ]
     },
     "fh-7": {
         "name": "Aesther Outpost",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Azonnal old fel: {SCENARIO 65}.",
             "Vidd végkifejletig: {SCENARIO 65}."
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "Dangerous Game",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Ölj meg két Algox Guardot.",
             "Ölj meg két Lurker Clawcrushert.",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "Life Lessons",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Szerezz 150 tapasztalati pontot képességlapokból."
         ]
     },
     "fh-10": {
         "name": "Explore the Reaches",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Teljesíts öt különböző küldetést, amely {BOAT}, {CLIMBING_GEAR} vagy {SLED} szükségel."
         ]
     },
     "fh-11": {
         "name": "Refined Tastes",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Birtokolj olyan felszereléseket, amelyek elkészítési költsége összesen legalább tizenöt felszerelést tartalmaz."
         ]
     },
     "fh-12": {
         "name": "Threat from the Deep",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "Azonnal old fel: {SCENARIO 71}.",
             "Vidd végkifejletig: {SCENARIO 71}."
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "End the Trickery",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "Ölj meg tizenöt impet."
         ]
     },
     "fh-14": {
         "name": "Eternal Wanderer",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "Teljesíts egy küldetést a Whitefire Woodsban.",
             "Teljesíts egy küldetést a Copperneck Mountainsban.",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "Continued Prosperity",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "Adományozz 70 aranyat a Temple of the Great Oak épületnek."
         ]
     },
     "fh-16": {
         "name": "Prepared for the Worst",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "Vásárolj öt fejlesztést."
         ]
     },
     "fh-17": {
         "name": "Battle Legend",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Szerezz 16 {CHECK}-et a teljesített csatacélokból."
         ]
     },
     "fh-18": {
         "name": "Let Them Be",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "Teljesíts nyolc mellékküldetést (65-ös vagy magasabb számúakat)."
         ]
     },
     "fh-19": {
         "name": "Quiet the Dead Places",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Szerezd meg az „Abyss Axe” (Felszerelés 039) tervrajzot, és használd arra, hogy megölj tíz Frozen Corpse-t, Ice Wraitht és/vagy Living Doomot."
         ]
     },
     "fh-20": {
         "name": "Return to Simplicity",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "Ölj meg tizenöt Ruined Machine-t."
         ]
     },
     "fh-21": {
         "name": "The Study of Life",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Ejts foglyul 8 ellenséget."
         ]
     },
     "fh-22": {
         "name": "The Greatest Challenge",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "Teljesíts tizenkét kihívást."
         ]

@@ -3,10 +3,8 @@ export default {
         "name": "채광소",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "공동으로 {METAL} 최대 1개 구매 (금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -14,7 +12,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 2,
                 "operations": "공동으로 {METAL} 최대 2개 구매 (개당 금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -22,7 +19,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 49.2 읽기"
             },
             {
-                "level": 3,
                 "operations": "공동으로 {METAL} 최대 3개 구매 (개당 금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -30,7 +26,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 4,
                 "operations": "공동으로 {METAL} 최대 4개 구매 (개당 금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -43,10 +38,8 @@ export default {
         "name": "사냥꾼 오두막",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "공동으로 {HIDE} 최대 1개 구매 (금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -54,7 +47,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 172.3 읽기"
             },
             {
-                "level": 2,
                 "operations": "공동으로 {HIDE} 최대 2개 구매 (개당 금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -62,7 +54,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 3,
                 "operations": "공동으로 {HIDE} 최대 3개 구매 (개당 금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -70,7 +61,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 4,
                 "operations": "공동으로 {HIDE} 최대 4개 구매 (개당 금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -83,10 +73,8 @@ export default {
         "name": "벌목장",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "공동으로 {LUMBER} 최대 1개 구매 (금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -94,7 +82,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 2,
                 "operations": "공동으로 {LUMBER} 최대 2개 구매 (개당 금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -102,7 +89,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 3,
                 "operations": "공동으로 {LUMBER} 최대 3개 구매 (개당 금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -110,7 +96,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 4,
                 "operations": "공동으로 {LUMBER} 최대 4개 구매 (개당 금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -123,10 +108,8 @@ export default {
         "name": "여관",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "공동으로 원료 자원 1개 구매 (금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -134,7 +117,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 151.2 읽기"
             },
             {
-                "level": 2,
                 "operations": "공동으로 서로 다른 원료 자원 최대 2개 구매 (개당 금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -142,7 +124,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 3,
                 "operations": "공동으로 서로 다른 원료 자원 최대 3개 구매 (개당 금화 2개)",
                 "downtime": "",
                 "wrecked": "",
@@ -155,10 +136,8 @@ export default {
         "name": "텃밭",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "약초 심기 또는 심은 구획마다 약초 1개 획득",
                 "downtime": "",
                 "wrecked": "",
@@ -166,7 +145,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 78.4 읽기"
             },
             {
-                "level": 2,
                 "operations": "약초 심기 또는 심은 구획마다 약초 1개 획득",
                 "downtime": "",
                 "wrecked": "",
@@ -174,7 +152,6 @@ export default {
                 "rewards": "+1 번영도, +1 구획"
             },
             {
-                "level": 3,
                 "operations": "약초가 심겨 있는 밭 하나마다 공동으로 약초 1개를 얻고, 그런 다음 약초를 심는다",
                 "downtime": "",
                 "wrecked": "",
@@ -182,7 +159,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 4,
                 "operations": "약초가 심겨 있는 밭 하나마다 공동으로 약초 1개를 얻고, 그런 다음 약초를 심는다",
                 "downtime": "",
                 "wrecked": "",
@@ -195,10 +171,8 @@ export default {
         "name": "제작공방",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "아이템 제작",
                 "wrecked": "공동으로 {HIDE} 1개를 잃음",
@@ -206,7 +180,6 @@ export default {
                 "rewards": "아이템 재고에 아이템 001 ~ 010 추가"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "아이템 제작",
                 "wrecked": "공동으로 {HIDE} 1개를 잃음",
@@ -214,7 +187,6 @@ export default {
                 "rewards": "+1 번영도, 아이템 재고에 아이템 011 ~ 015 추가"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "아이템 제작",
                 "wrecked": "공동으로 {HIDE} 1개를 잃음",
@@ -222,7 +194,6 @@ export default {
                 "rewards": "+1 번영도, 아이템 재고에 아이템 016 ~ 020 추가"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "아이템 제작",
                 "wrecked": "공동으로 {HIDE} 2개를 잃음",
@@ -230,7 +201,6 @@ export default {
                 "rewards": "+1 번영도, 아이템 재고에 아이템 021 ~ 025 추가"
             },
             {
-                "level": 5,
                 "operations": "",
                 "downtime": "아이템 제작",
                 "wrecked": "공동으로 {HIDE} 2개를 잃음",
@@ -238,7 +208,6 @@ export default {
                 "rewards": "+1 번영도, 아이템 재고에 아이템 026 ~ 030 추가"
             },
             {
-                "level": 6,
                 "operations": "",
                 "downtime": "아이템 제작",
                 "wrecked": "공동으로 {HIDE} 2개를 잃음",
@@ -246,7 +215,6 @@ export default {
                 "rewards": "+1 번영도, 아이템 재고에 아이템 031 ~ 035 추가"
             },
             {
-                "level": 7,
                 "operations": "",
                 "downtime": "아이템 제작",
                 "wrecked": "공동으로 {HIDE} 3개를 잃음",
@@ -254,7 +222,6 @@ export default {
                 "rewards": "+1 번영도, 아이템 재고에 아이템 036 ~ 040 추가"
             },
             {
-                "level": 8,
                 "operations": "",
                 "downtime": "아이템 제작",
                 "wrecked": "공동으로 {HIDE} 3개를 잃음",
@@ -262,7 +229,6 @@ export default {
                 "rewards": "+1 번영도, 아이템 재고에 아이템 041 ~ 045 추가"
             },
             {
-                "level": 9,
                 "operations": "",
                 "downtime": "아이템 제작",
                 "wrecked": "공동으로 {HIDE} 3개를 잃음",
@@ -275,10 +241,8 @@ export default {
         "name": "연금술공방",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "약초 2개짜리 물약을 조제",
                 "wrecked": "캐릭터는 물약 사용 불가",
@@ -286,7 +250,6 @@ export default {
                 "rewards": ""
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "약초 2개짜리 물약을 조제 및 증류",
                 "wrecked": "캐릭터는 물약 사용 불가",
@@ -294,7 +257,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "약초 2개 및 3개짜리 물약을 조제 및 증류",
                 "wrecked": "캐릭터는 물약 사용 불가",
@@ -307,10 +269,8 @@ export default {
         "name": "교역소",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "아이템 1개 구입",
                 "wrecked": "공동으로 금화 5개를 잃음",
@@ -318,7 +278,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 25.2 읽기"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "아이템 2개 구입",
                 "wrecked": "공동으로 금화 10개를 잃음",
@@ -326,7 +285,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 12.4 읽기"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "아이템 3개 구입",
                 "wrecked": "공동으로 금화 15개를 잃음",
@@ -334,7 +292,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 38.3 읽기"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "아이템 4개 구입",
                 "wrecked": "공동으로 금화 20개를 잃음",
@@ -347,10 +304,8 @@ export default {
         "name": "보석 세공소",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "아무 건물 하나 손상",
@@ -358,7 +313,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 31.3 읽기"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "아무 건물 하나 손상",
@@ -366,7 +320,6 @@ export default {
                 "rewards": "+1 번영도, 아이템 재고에 아이템 160 ~ 163 추가"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "아무 건물 하나 손상",
@@ -379,10 +332,8 @@ export default {
         "name": "위대한 떡갈나무 신전",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "각 캐릭터는 금화 5개를 잃고 다음 시나리오를 {BLESS.fh}x2로 시작할 수 있음",
                 "downtime": "",
                 "wrecked": "각 캐릭터는 다음 시나리오를 {CURSE.fh}로 시작",
@@ -390,7 +341,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 192.5 읽기"
             },
             {
-                "level": 2,
                 "operations": "각 캐릭터는 금화 5개를 잃고 다음 시나리오를 {BLESS.fh}x2로 시작할 수 있음",
                 "downtime": "",
                 "wrecked": "각 캐릭터는 다음 시나리오를 {CURSE.fh}로 시작",
@@ -398,7 +348,6 @@ export default {
                 "rewards": "+3 번영도"
             },
             {
-                "level": 3,
                 "operations": "각 캐릭터는 금화 5개를 잃고 다음 시나리오를 {BLESS.fh}x2로 시작할 수 있음",
                 "downtime": "",
                 "wrecked": "각 캐릭터는 다음 시나리오를 {CURSE.fh}로 시작",
@@ -411,10 +360,8 @@ export default {
         "name": "향상소",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "향상 구입",
                 "wrecked": "각 캐릭터는 다음 시나리오를 {DISARM.fh}로 시작",
@@ -422,7 +369,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 193.1 읽기"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "향상 구입",
                 "wrecked": "각 캐릭터는 다음 시나리오를 {DISARM.fh}로 시작",
@@ -430,7 +376,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 157.2 읽기"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "향상 구입",
                 "wrecked": "각 캐릭터는 다음 시나리오를 {DISARM.fh}로 시작",
@@ -438,7 +383,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "향상 구입",
                 "wrecked": "각 캐릭터는 다음 시나리오를 {DISARM.fh}로 시작",
@@ -451,10 +395,8 @@ export default {
         "name": "제련소",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "공동으로 {METAL} 최대 1개 판매 (금화 5개)",
                 "downtime": "공동으로 {METAL} 2개를 잃음",
                 "wrecked": "",
@@ -462,7 +404,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 2,
                 "operations": "공동으로 {METAL} 최대 2개 판매 (개당 금화 5개)",
                 "downtime": "",
                 "wrecked": "공동으로 {METAL} 2개를 잃음",
@@ -475,10 +416,8 @@ export default {
         "name": "목재 창고",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "공동으로 {LUMBER} 최대 1개 판매 (금화 5개)",
                 "downtime": "",
                 "wrecked": "공동으로 {LUMBER} 2개를 잃음",
@@ -486,7 +425,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 144.3 읽기"
             },
             {
-                "level": 2,
                 "operations": "공동으로 {LUMBER} 최대 2개 판매 (개당 금화 5개)",
                 "downtime": "",
                 "wrecked": "공동으로 {LUMBER} 2개를 잃음",
@@ -499,10 +437,8 @@ export default {
         "name": "가죽 창고",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "공동으로 {HIDE} 최대 1개 판매 (금화 5개)",
                 "downtime": "",
                 "wrecked": "공동으로 {HIDE} 2개를 잃음",
@@ -510,7 +446,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 173.1 읽기"
             },
             {
-                "level": 2,
                 "operations": "공동으로 {HIDE} 최대 2개 판매 (개당 금화 5개)",
                 "downtime": "",
                 "wrecked": "공동으로 {HIDE} 2개를 잃음",
@@ -523,10 +458,8 @@ export default {
         "name": "선술집",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "사기 1점 잃음",
@@ -534,7 +467,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 160.2 읽기"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "사기 1점 잃음",
@@ -542,7 +474,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 35.3 읽기"
             },
             {
-                "level": 3,
                 "requires": "고대의 동전 3개 필요 (아이템 245)",
                 "operations": "",
                 "downtime": "",
@@ -556,10 +487,8 @@ export default {
         "name": "환희의 전당",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "사기 1점 잃음",
@@ -567,7 +496,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 178.2 읽기"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "사기 1점 잃음",
@@ -580,10 +508,8 @@ export default {
         "name": "도서관",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "영감 1점 잃음",
@@ -591,7 +517,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 190.3 읽기"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "영감 1점 잃음",
@@ -599,7 +524,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 116.3 읽기"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "영감 1점 잃음",
@@ -612,10 +536,8 @@ export default {
         "name": "작업장",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "공동으로 {LUMBER} 1개를 잃음",
@@ -628,10 +550,8 @@ export default {
         "name": "목공소",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "공동으로 아무 원료 자원 1개 잃음",
@@ -639,7 +559,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 7.3 읽기"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "공동으로 아무 원료 자원 1개 잃음",
@@ -652,10 +571,8 @@ export default {
         "name": "외양간",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "플레이어는 펫을 데려갈 수 없음",
@@ -663,7 +580,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 3.1 읽기"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "플레이어는 펫을 데려갈 수 없음",
@@ -671,7 +587,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "플레이어는 펫을 데려갈 수 없음",
@@ -679,7 +594,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "플레이어는 펫을 데려갈 수 없음",
@@ -692,10 +606,8 @@ export default {
         "name": "시청",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "도전할 수 없음",
@@ -703,7 +615,6 @@ export default {
                 "rewards": "+1 번영도, 섹션 189.1 읽기"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "도전할 수 없음",
@@ -711,7 +622,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "도전할 수 없음",
@@ -724,10 +634,8 @@ export default {
         "name": "병영",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "공동으로 병사 최대 1명 훈련 (금화 3개와 원료 자원 1개)",
                 "downtime": "",
                 "wrecked": "모든 공격 이벤트 처리 시 불이익. 병사 사용 불가.",
@@ -735,7 +643,6 @@ export default {
                 "rewards": "+1 번영도"
             },
             {
-                "level": 2,
                 "operations": "공동으로 병사 최대 1명 훈련 (금화 3개와 원료 자원 1개)",
                 "downtime": "",
                 "wrecked": "모든 공격 이벤트 처리 시 불이익. 병사 사용 불가.",
@@ -743,7 +650,6 @@ export default {
                 "rewards": "+1 번영도, +2 병사"
             },
             {
-                "level": 3,
                 "operations": "공동으로 병사 최대 2명 훈련 (1명당 금화 3개와 원료 자원 1개)",
                 "downtime": "",
                 "wrecked": "모든 공격 이벤트 처리 시 불이익. 병사 사용 불가.",
@@ -751,7 +657,6 @@ export default {
                 "rewards": "+1 번영도, +2 병사"
             },
             {
-                "level": 4,
                 "operations": "공동으로 병사 최대 2명 훈련 (1명당 금화 3개와 원료 자원 1개)",
                 "downtime": "",
                 "wrecked": "모든 공격 이벤트 처리 시 불이익. 병사 사용 불가.",
