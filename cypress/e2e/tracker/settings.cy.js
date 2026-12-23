@@ -180,4 +180,21 @@ describe('Settings', () => {
         // Then the user is told it failed
         cy.get('.toast').contains('Could not copy');
     });
+
+    it('It translates the text icons again after a language switch', () => {
+        // Given the perks of a Cragheart in English
+        cy.visit('/tracker/#/characters');
+        utilities.openCharacter();
+        cy.get('#app').should('contain.text', 'MUDDLE');
+
+        // When German is picked, without a reload
+        cy.window().then(win => win.location.hash = '#/settings');
+        cy.get('.language-switch .mdc-select__anchor').click();
+        cy.get('.language-switch li[data-value="de"]').click();
+        cy.contains('Gefahrenzone!');
+        cy.window().then(win => win.location.hash = '#/characters');
+
+        // Then
+        cy.get('#app').should('contain.text', 'VERWIRRUNG').and('not.contain.text', 'MUDDLE');
+    });
 });

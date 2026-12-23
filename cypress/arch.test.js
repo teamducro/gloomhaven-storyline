@@ -626,3 +626,34 @@ test('every treasure names the same items in every locale', () => {
 
     assert.deepEqual(broken, [], 'write the item as “Name” (Item N) in every locale, or in none');
 });
+
+// The models build these keys from the game data, so a missing one shows as a raw key.
+test('every name built from the game data exists in English', () => {
+    const english = messages('en');
+    const names = Object.values(games).flatMap(({scenarios, achievements, overlays}) => [
+        ...scenarios.flatMap(({game, treasures}) => (treasures || []).map(id => ['treasures', `${game}-${id}`])),
+        ...achievements.map(({game, id}) => ['achievements', `${game}-${id}`]),
+        ...overlays.filter(({name}) => name).map(({game, id}) => ['overlays', `${game}-${id}`]),
+    ]);
+
+    assert.deepEqual(names.filter(([group, key]) => typeof english[group][key] !== 'string').map(name => name.join('.')), [],
+        'add the name as a string to lang/en and every other locale');
+});
+
+test('every conclusion decision has a title, a text and exactly the options it offers', () => {
+    const promptOptions = new Function(`return ${read('services/ChoiceService.js').match(/const promptOptions = (\{[\s\S]*?\n\});/)[1]}`)();
+    const prompts = messages('en').prompts;
+    const broken = Object.values(games).flatMap(({scenarios}) => scenarios)
+        .filter(({prompt}) => prompt)
+        .filter(({prompt, prompt_unlocks: unlocks}) => {
+            // Mirrors ChoiceService.getPromptConfig
+            const options = unlocks?.length ?? promptOptions[prompt] ?? 2;
+            const count = Array.isArray(options) ? options.length : options;
+            const expected = [...Array.from({length: count}, (_, index) => String(index + 1)), 'title', 'text'].sort();
+            return Object.keys(prompts[prompt] || {}).sort().join() !== expected.join()
+                || Object.values(prompts[prompt]).some(text => typeof text !== 'string');
+        })
+        .map(({game, id, prompt}) => `${game}-${id} ${prompt}`);
+
+    assert.deepEqual(broken, [], 'match promptOptions in ChoiceService (or prompt_unlocks) with lang/en/prompts.js');
+});

@@ -63,4 +63,27 @@ describe('FH scenarios', () => {
         cy.get('#scenario-content').should('contain.text', 'A fishhook');
         cy.window().its('app.campaignData.campaign-fh.itemDesigns').should('deep.include', {207: true});
     });
+
+    it('hides the chosen scenario when a parent of the decision is undone', () => {
+        // Given Nerve Center (44) is complete and its first option revealed 59
+        const completed = Object.fromEntries([0, 1, 2, 8, 16, 26, 36].map(id => [`scenario-fh-${id}`, {state: 'complete'}]));
+        cy.window().then((win) => win.localStorage.setItem('local', JSON.stringify({
+            ...completed,
+            'scenario-fh-4': {state: 'complete', choice: '6,7,8', promptChoice: 1},
+            'scenario-fh-44': {state: 'complete', choice: 59, promptChoice: 1},
+        })));
+        cy.reload();
+        cy.window().its('app.scenarios').should('exist');
+        state(59).should('eq', 'incomplete');
+
+        // When 36, which leads to 44, is undone
+        cy.window().then(({app}) => {
+            app.scenarioRepository.changeState(36, 'incomplete');
+            app.scenarioValidator.validate();
+        });
+
+        // Then
+        state(44).should('eq', 'hidden');
+        state(59).should('eq', 'hidden');
+    });
 });

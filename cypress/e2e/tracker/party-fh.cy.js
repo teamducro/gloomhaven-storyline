@@ -199,4 +199,27 @@ describe('Party FH', () => {
         cy.get('.md\\:grid-cols-20 > div').eq(10).should('have.class', 'bg-blue-1000').click();
         cy.get('.mdc-dialog--open').contains('Week 11 Winter');
     });
+
+    it('It opens the buildings from the tabs, with the names and build costs', () => {
+        // Given the Frosthaven party page
+        utilities.enableGame('fh');
+        utilities.switchGame('fh');
+        cy.visit('/tracker/#/party');
+
+        // When
+        cy.contains('nav[aria-label=Tabs] a', 'Buildings').click();
+
+        // Then the overlays are named
+        cy.location('hash').should('eq', '#/buildings');
+        cy.get('#app').should('contain.text', 'Climbing Gear').and('not.contain.text', 'overlays.fh');
+
+        // And the first building to build shows each cost under the icon its resource has above the counters
+        cy.get('button .grid-cols-5').first().should(($costs) => {
+            const headings = [...$costs[0].ownerDocument.querySelectorAll('h2')];
+            const icons = ['Prosperity', 'Lumber', 'Metal', 'Hide', 'Gold']
+                .map(label => headings.find(heading => heading.innerText.trim() === label).querySelector('svg').outerHTML);
+            expect([...$costs[0].querySelectorAll('svg')].map(svg => svg.outerHTML)).to.deep.equal(icons);
+            expect([...$costs.children('div')].map(cost => cost.innerText)).to.deep.equal(['1', '4', '2', '1', '10']);
+        });
+    });
 });
