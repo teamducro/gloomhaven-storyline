@@ -173,7 +173,7 @@ describe('Scenario list', () => {
         utilities.switchGame('fh');
 
         // Scenario #2 isn't visible until #1 is complete.
-        cy.visit('/tracker?states=1_c');
+        utilities.setScenarios('1_c');
         cy.visit('/tracker/#/scenarios');
         cy.get('td').contains('Algox Scouting').click({ scrollBehavior: 'center' });
         cy.get('#random-item-treasure-2').check();
@@ -199,4 +199,26 @@ describe('Scenario list', () => {
         });
     });
 
+    it('It sorts on the name column by scenario number', () => {
+        // Given
+        cy.visit('/tracker/#/scenarios');
+        const first = () => cy.get('#scenarios tbody tr').first();
+        first().should('contain.text', '#1 Black Barrow');
+        // The first mouse move refreshes the scenarios, which resets the sorting
+        cy.get('body').trigger('mousemove');
+
+        // When the name column is clicked, and clicked again
+        cy.get('#scenarios th').contains('Name').click({scrollBehavior: false});
+        cy.get('#scenarios th').contains('Name').should('contain.text', 'expand_less');
+        first().should('contain.text', '#1 Black Barrow');
+        cy.get('#scenarios th').contains('Name').click({scrollBehavior: false});
+
+        // Then the highest number comes first, also past the 10
+        cy.get('#scenarios th').contains('Name').should('contain.text', 'expand_more');
+        cy.get('#scenarios tbody tr').should($rows => {
+            const numbers = [...$rows].map(row => row.textContent.match(/#(\d+)/)).filter(Boolean).map(match => Number(match[1]));
+            expect(numbers.length).to.be.greaterThan(90);
+            expect(numbers).to.deep.equal([...numbers].sort((a, b) => b - a));
+        });
+    });
 });

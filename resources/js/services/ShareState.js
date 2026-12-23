@@ -7,6 +7,8 @@ import ChoiceService from "./ChoiceService";
 import LZString from "lz-string";
 import {v4 as uuidv4} from 'uuid';
 import store from "store/dist/store.modern";
+import Sheet from "../models/Sheet";
+import {Game} from "../models/Game";
 import deviceSettings from "./DeviceSettings";
 
 
@@ -51,14 +53,24 @@ export default class ShareState {
             && (/^(sheet|campaign-|character-|building-)/.test(key) || value.state === 'complete'));
     }
 
-    loadOldLink() {
+    // The app made these links when it only had the first edition of Gloomhaven
+    async openGloomhaven() {
+        await app.switchCampaign('local');
+        const sheet = new Sheet({game: Game.gh});
+        sheet.edition = 1;
+        sheet.store();
+        await app.switchGame(Game.gh);
+    }
+
+    async loadOldLink() {
         const result = this.decodeOldLink();
 
         if (!result.states) {
             return;
         }
 
-        this.reseter.reset();
+        await this.openGloomhaven();
+        await this.reseter.reset();
         app.switchLocal();
 
         result.groups?.each((achievements, id) => {
@@ -69,22 +81,25 @@ export default class ShareState {
             this.scenarioRepository.changeState(id, ScenarioState.make(state), false);
         });
 
-        result.choices?.each((choice, id) => {
-            this.scenarioRepository.find(id).choice = choice;
+        // A mistyped link can name a scenario that doesn't exist
+        const eachScenario = (values, callback) => values?.each((value, id) => {
+            const scenario = this.scenarioRepository.find(id);
+            if (scenario) {
+                callback(scenario, value);
+            }
         });
 
-        result.promptChoices?.each((choice, id) => {
-            const scenario = this.scenarioRepository.find(id);
-            const promptConfig = this.choiceService.getPromptConfig(scenario);
-            if (typeof promptConfig.callback === 'function') {
-                promptConfig.callback(choice);
-            }
+        eachScenario(result.choices, (scenario, choice) => {
+            scenario.choice = choice;
+        });
+
+        eachScenario(result.promptChoices, (scenario, choice) => {
+            this.choiceService.getPromptConfig(scenario)?.callback(choice);
             scenario.promptChoice = choice;
         });
 
-        result.treasures?.each((treasures, id) => {
+        eachScenario(result.treasures, (scenario, treasures) => {
             treasures.forEach(treasure => {
-                const scenario = this.scenarioRepository.find(id);
                 this.scenarioRepository.unlockTreasure(scenario, treasure);
             });
         });

@@ -67,6 +67,31 @@ describe('Share', () => {
         });
     });
 
+    ['jotl', 'gh2'].forEach(game => {
+        it(`It imports an old link into Gloomhaven while ${game} is open`, () => {
+            // Given another game is open
+            utilities.enableGame(game);
+            utilities.switchGame(game);
+            const alert = cy.stub();
+            cy.on('window:alert', alert);
+
+            // When an old link is opened, with a scenario that doesn't exist and with scenarios the open game doesn't have
+            cy.visit('/tracker?groups=CR_GCRM&states=1_c-2_c-13_c-76_i-999_c&choices=13_15-999_1&promptChoices=999_1&treasures=999_1-1_7');
+
+            // Then the rest is imported into the first edition of Gloomhaven
+            cy.wrap(alert).should('have.been.calledOnce');
+            cy.window().its('app.game').should('eq', 'gh');
+            cy.window().its('app.campaignData').should(campaign => {
+                expect(campaign['scenario-gh-1'].state).to.equal('complete');
+                expect(campaign['scenario-gh-1'].treasures).to.deep.equal([7]);
+                expect(campaign['scenario-gh-13'].choice).to.equal(15);
+                expect(campaign['scenario-gh-2'].state).to.equal('complete');
+                expect(campaign['scenario-gh-76'].state).to.equal('incomplete');
+                expect(campaign[`scenario-${game}-1`]?.state).not.to.equal('complete');
+            });
+        });
+    });
+
     describe('With progress in the local campaign', () => {
         beforeEach(() => {
             cy.visit('/tracker/#/story');
@@ -103,4 +128,21 @@ describe('Share', () => {
         });
     });
 
+    it('It shows one "Copied" tooltip for a copied link', () => {
+        // Given the share window
+        cy.visit('/tracker/#/story');
+        cy.window().its('app.scenarios').should('exist');
+        cy.window().then(win => win.app.$bus.$emit('open-share-modal'));
+
+        // When the copy icon is clicked
+        cy.get('.mdc-dialog--open img[alt="copy-link"]').click();
+
+        // Then there is one tooltip
+        cy.get('.tippy-box').should('have.length', 1).and('have.text', 'Copied');
+        cy.get('.tippy-box').should('not.exist');
+
+        // When the link in the text is clicked, there is one as well
+        cy.get('.mdc-dialog--open a.link').click();
+        cy.get('.tippy-box').should('have.length', 1).and('have.text', 'Copied');
+    });
 });

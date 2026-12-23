@@ -88,6 +88,11 @@ describe('Gloomhaven edition', () => {
         cy.reload();
         cy.window().its('app.game').should('eq', 'gh2');
         cy.get('#both-editions').should('be.checked');
+
+        // The shop of the 1st edition starts with the items of prosperity 1 again
+        utilities.chooseEdition('gh');
+        cy.visit('/tracker/#/items');
+        cy.get('#items tbody tr').should('have.length', 14);
     });
 
     it('It hides both editions when Gloomhaven is turned off', () => {

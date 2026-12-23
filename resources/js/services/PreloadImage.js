@@ -1,17 +1,18 @@
 export default class PreloadImage {
+    // Resolves to the url that loaded, or null when neither the webp nor the original does (e.g. offline)
     handle(url) {
         let image = new Image();
         const baseUrl = import.meta.env.MIX_CDN_URL || '';
         image.src = baseUrl + this.webp(url);
-        image.onerror = () => {
-            image.src = baseUrl + url;
-            image.onerror = null;
-        };
 
-        return new Promise((resolution, rejection) => {
+        return new Promise(resolve => {
             image.onload = () => {
-                resolution(image.src.replace(baseUrl, ''));
-            }
+                resolve(image.src.replace(baseUrl, ''));
+            };
+            image.onerror = () => {
+                image.onerror = () => resolve(null);
+                image.src = baseUrl + url;
+            };
         });
     }
 

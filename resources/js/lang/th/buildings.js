@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "ขาย {METAL} รวมได้ถึง 1 ในราคา 5 ทองคำ",
-                "downtime": "เสีย {METAL} รวม 2",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "เสีย {METAL} รวม 2",
                 "passive": "",
                 "rewards": "ความมั่งคั่ง +1"
             },

@@ -8,7 +8,7 @@
                 <div class="flex flex-col">
                     <radio v-for="option in config.options"
                            :id="config.name + option.id"
-                           :key="option.id"
+                           :key="opened + '-' + option.id"
                            :label="$t(option.text)"
                            group="choose"
                            @changed="selected = option.id"
@@ -42,11 +42,15 @@ export default {
     data() {
         return {
             selected: undefined,
+            // Part of the options' key: every opening starts with fresh radios
+            opened: 0,
             scenarioRepository: new ScenarioRepository()
         }
     },
     methods: {
         open() {
+            this.selected = undefined;
+            this.opened++;
             this.$refs['modal'].open();
         },
         onChoose(selected) {

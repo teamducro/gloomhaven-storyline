@@ -13,7 +13,7 @@ describe('Crimson Scales cross-game items', () => {
     };
 
     it('It opens the Gloomhaven item from a Crimson Scales scenario reward', () => {
-        cy.visit('/tracker?states=1_c-2_c-3_c-7_c-8_c-9_c-13_c');
+        utilities.setScenarios('1_c-2_c-3_c-7_c-8_c-9_c-13_c');
         openScenario('Corpse Cavern');
 
         cy.get('#scenario-content a').contains('Major Stamina Potion').click();
@@ -23,7 +23,7 @@ describe('Crimson Scales cross-game items', () => {
     });
 
     it('It links items in Polish texts that open quotes with „', () => {
-        cy.visit('/tracker?states=1_c-2_c-3_c-7_c-8_c-9_c-13_c', {
+        utilities.setScenarios('1_c-2_c-3_c-7_c-8_c-9_c-13_c', {
             onBeforeLoad: (win) => win.localStorage.setItem('lang', '"pl"')
         });
         openScenario('Corpse Cavern');
@@ -34,7 +34,7 @@ describe('Crimson Scales cross-game items', () => {
     });
 
     it('It links items in Hungarian texts', () => {
-        cy.visit('/tracker?states=1_c-2_c-3_c-7_c-8_c-9_c-13_c', {
+        utilities.setScenarios('1_c-2_c-3_c-7_c-8_c-9_c-13_c', {
             onBeforeLoad: (win) => win.localStorage.setItem('lang', '"hu"')
         });
         openScenario('Corpse Cavern');
@@ -50,7 +50,7 @@ describe('Crimson Scales cross-game items', () => {
         ['th', 'Corpse Cavern', 'ยาคงทนหลัก', 'Thai text around the item label'],
     ].forEach(([lang, scenario, item, form]) => {
         it(`It links items in ${lang} texts with ${form}`, () => {
-            cy.visit('/tracker?states=1_c-2_c-3_c-7_c-8_c-9_c-13_c', {
+            utilities.setScenarios('1_c-2_c-3_c-7_c-8_c-9_c-13_c', {
                 onBeforeLoad: (win) => win.localStorage.setItem('lang', `"${lang}"`)
             });
             openScenario(scenario);
@@ -62,7 +62,7 @@ describe('Crimson Scales cross-game items', () => {
     });
 
     it('It only unlocks the Crimson Scales item designs for rewards of the Crimson Scales item deck', () => {
-        cy.visit('/tracker?states=1_c-2_c-3_c-7_c-8_i-10_i');
+        utilities.setScenarios('1_c-2_c-3_c-7_c-8_i-10_i');
 
         // Item 20 is Curious Pendant in Crimson Scales.
         openScenario('Shattered Fortress');
@@ -104,7 +104,7 @@ describe('Crimson Scales cross-game items', () => {
 
     it('It shows a Gloomhaven item reward when Gloomhaven is turned off', () => {
         // Given Gloomhaven is turned off and scenario 6 is complete
-        cy.visit('/tracker?states=1_c-2_c-3_c-4_c-5_c-6_c', {
+        utilities.setScenarios('1_c-2_c-3_c-4_c-5_c-6_c', {
             onBeforeLoad: (win) => {
                 const enabled = JSON.parse(win.localStorage.getItem('gamesEnabled') || '{}');
                 win.localStorage.setItem('gamesEnabled', JSON.stringify({...enabled, gh: false}));

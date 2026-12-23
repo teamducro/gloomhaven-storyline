@@ -190,7 +190,13 @@ export default class StoryRepository extends ApiRepository {
     // Keeps the local copy's data but takes over the token and mode the server granted.
     storeAccess(response, token) {
         store.set('stories', collect(store.get('stories', [])).map(story => story.id === response.id
-            ? {...story, token, read_only: response.read_only ?? story.read_only}
+            ? {
+                ...story,
+                token,
+                read_only: response.read_only ?? story.read_only,
+                // Changes to a read-only copy were never meant for the server: without a newer date its campaign wins
+                updated_at: story.read_only ? response.updated_at : story.updated_at,
+            }
             : story
         ).toArray());
     }
@@ -326,7 +332,8 @@ export default class StoryRepository extends ApiRepository {
         }
         if (key.startsWith('achievement-')) {
             const id = key.split('-').slice(1).join('-');
-            return window.app.achievements?.firstWhere('id', id)?.name || window.app.$t('sync-achievement', {id});
+            const achievement = window.app.achievements?.firstWhere('id', id);
+            return achievement ? window.app.$t(achievement.name) : window.app.$t('sync-achievement', {id});
         }
         for (const type of ['scenario', 'building', 'overlay']) {
             if (key.startsWith(type + '-')) {

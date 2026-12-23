@@ -5,7 +5,7 @@
                 <div class="flex flex-col">
                     <radio v-for="scenario in scenarios"
                            :id="'choose-scenario' + scenario.id"
-                           :key="scenario.id"
+                           :key="opened + '-' + scenario.id"
                            :label="$t(scenario.name)"
                            group="choose"
                            @changed="selected = scenario"
@@ -35,6 +35,8 @@
             return {
                 scenarios: [],
                 selected: null,
+                // Part of the options' key: every opening starts with fresh radios
+                opened: 0,
                 scenarioRepository: new ScenarioRepository()
             }
         },
@@ -43,6 +45,8 @@
         },
         methods: {
             open() {
+                this.selected = null;
+                this.opened++;
                 this.$refs['modal'].open();
             },
             scenarioChosen(scenario) {

@@ -1,6 +1,6 @@
 <template>
     <div class="flex">
-        <a v-if="copy" v-clipboard:copy="url" class="cursor-pointer mr-2 copied">
+        <a v-if="copy" ref="copy" v-clipboard:copy="url" class="cursor-pointer mr-2">
             <img :src="`${baseUrl}/img/icons/copy-link${black ? '-black' : ''}.png`" alt="copy-link"
                  :srcset="`${baseUrl}/img/icons/copy-link${black ? '-black' : ''}@2x.png 2x`"
                  class="opacity-75 hover:opacity-100 transition-opacity duration-200"/>
@@ -101,7 +101,7 @@
                     return;
                 }
 
-                this.copyTippy = this.copyTooltip('.copied');
+                this.copyTippy = this.copyTooltip(this.$refs['copy']);
             }
         }
     }

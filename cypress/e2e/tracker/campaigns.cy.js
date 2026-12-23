@@ -170,6 +170,43 @@ describe('Campaigns', () => {
             cy.location('hash').should('eq', '#/campaigns');
         });
 
+        it('It takes the campaign of the owner when a read-only player with a newer copy gets edit access', () => {
+            // Given a read-only campaign with other progress transferred into it, whose link the owner has reset
+            const remote = {...joined, updated_at: '2026-01-01T00:00:00Z', read_only: false, data: {sheet: {notes: 'Notes of the owner'}}};
+            const transferred = {sheet: {notes: 'Transferred notes'}};
+            utilities.startServer();
+            cy.intercept('POST', '**/login/story-link', {body: {access_token: 'edit-token'}});
+            cy.intercept('GET', '**/user', {statusCode: 500});
+            cy.intercept('GET', '**/stories', {body: {data: [remote]}});
+            cy.intercept('GET', '**/stories/9', req => req.reply(req.headers.authorization === 'Bearer edit-token' ? {body: remote} : {statusCode: 401}));
+            const pushedNotes = [];
+            cy.intercept('PUT', '**/stories/9', req => {
+                const data = JSON.parse(req.body.data);
+                pushedNotes.push(data.sheet.notes);
+                req.reply({body: {...remote, updated_at: '2026-07-01T00:00:00Z', data}});
+            });
+            cy.visit('/');
+            cy.window().then(win => {
+                win.localStorage.setItem('stories', JSON.stringify([
+                    {...remote, read_only: true, token: 'read-token', is_shared: true, updated_at: '2026-06-01T00:00:00Z', data: transferred}
+                ]));
+                win.localStorage.setItem('_9', JSON.stringify(transferred));
+            });
+
+            // When the player opens the edit link
+            cy.visit('/tracker/?join=EditLink#/campaigns');
+
+            // Then the campaign of the owner is opened for editing, and the transferred progress isn't sent
+            cy.location('hash').should('eq', '#/story');
+            cy.window().should(win => {
+                const stored = JSON.parse(win.localStorage.getItem('stories'));
+                expect(win.app.campaignData.sheet.notes).to.equal('Notes of the owner');
+                expect(stored[0].token).to.equal('edit-token');
+                expect(stored[0].read_only).to.equal(false);
+                expect(pushedNotes).not.to.include('Transferred notes');
+            });
+        });
+
         it('It pushes newer local edits instead of overwriting them when joining with a read-only link', () => {
             // Given a local copy edited after the server's, with an edit token
             const remote = {...joined, updated_at: '2026-01-01T00:00:00Z', read_only: true};
@@ -402,7 +439,7 @@ describe('Campaigns', () => {
             expect(data['character-abc']).to.equal(null);
             expect(data['character-def']).to.equal(null);
             expect(data['diary-abc']).to.equal(null);
-            expect(data.sheet.reputation).to.equal(undefined);
+            expect(data.sheet.reputation).to.equal(0);
             expect(data.sheet.version).to.be.greaterThan(5);
             expect(data['scenario-gh-1'].state).to.equal('incomplete');
             expect(data['scenario-gh-1'].version).to.be.greaterThan(8);
@@ -577,6 +614,125 @@ describe('Campaigns', () => {
             // Then the transfer from Doomed to the local campaign is asked to be confirmed
             cy.get('.mdc-dialog--open')
                 .contains('Are you sure you want to transfer all campaign data from Doomed to Local Campaign?');
+        });
+
+        it('It tells that a campaign could not be renamed and keeps its old name', () => {
+            // Given a campaign that isn't open, and a server that fails to save
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            cy.intercept('PUT', '**/stories/7', {statusCode: 422, body: {message: 'Invalid'}}).as('rename');
+            visitWithStories({isPatron: true, stories: [ownedStory]});
+
+            // When it is renamed
+            cy.contains('a', 'Edit').click();
+            cy.get('.mdc-dialog--open input').clear().type('Renamed');
+            cy.wait('@rename').its('request.body.name').should('equal', 'Renamed');
+
+            // Then the failure is shown, and the campaign list has the name that is stored
+            cy.get('.mdc-dialog--open').should('contain', 'Failed to save the name, try again later.');
+            cy.contains('h3', 'Doomed').should('exist');
+            cy.contains('h3', 'Renamed').should('not.exist');
+            cy.window().then(win => expect(JSON.parse(win.localStorage.getItem('stories'))[0].name).to.equal('Doomed'));
+        });
+
+        it('It shows no failure of an earlier name once a later one is saved', () => {
+            // Given a server that refuses the first name while the second one is still being saved
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            cy.intercept('PUT', '**/stories/7', req => req.body.name === 'First'
+                ? req.reply({statusCode: 422, body: {message: 'Invalid'}, delay: 1500})
+                : req.reply({body: {...ownedStory, name: req.body.name}, delay: 3000})).as('rename');
+            visitWithStories({isPatron: true, stories: [ownedStory]});
+            cy.contains('a', 'Edit').click();
+
+            // When the campaign is renamed twice
+            cy.get('.mdc-dialog--open input').clear().type('First');
+            cy.get('@rename.all').should('have.length', 1);
+            cy.get('.mdc-dialog--open input').clear().type('Second');
+            cy.wait('@rename').its('response.statusCode').should('equal', 422);
+            cy.wait('@rename').its('request.body.name').should('equal', 'Second');
+
+            // Then the last name is stored and no failure is shown
+            cy.contains('h3', 'Second').should('exist');
+            cy.window().then(win => expect(JSON.parse(win.localStorage.getItem('stories'))[0].name).to.equal('Second'));
+            cy.get('.mdc-dialog--open').should('not.contain', 'Failed to save the name');
+        });
+
+        // Transfers the progress of the open campaign to a synced campaign
+        const target = {...ownedStory, id: 9, name: 'Target', read_only: false, updated_at: '2020-01-01T00:00:00Z'};
+        function transferToTarget() {
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            visitWithStories({
+                isPatron: true, stories: [ownedStory, target], page: 'settings', campaignId: '_7', blobs: {
+                    _7: {sheet: {notes: 'Progress'}}, _9: {},
+                },
+            });
+            cy.get('#copy .copy-switch .mdc-select__anchor').click();
+            cy.get('#copy .copy-switch li').contains('Target').click();
+            cy.get('#copy button').contains('Transfer').click();
+            cy.get('.mdc-dialog--open button').contains('Transfer').click();
+        }
+        const storedNotes = win => JSON.parse(win.localStorage.getItem('_9')).sheet?.notes;
+
+        it('It keeps a transfer to a synced campaign that the server fails to save, and sends it again', () => {
+            // Given an open campaign with progress, and an empty one the server first fails to save
+            const pushes = [];
+            cy.intercept('PUT', '**/stories/9', req => {
+                const data = JSON.parse(req.body.data);
+                pushes.push(data);
+                req.reply(pushes.length === 1 ? {statusCode: 500} : {body: {...target, data}});
+            });
+
+            // When it is transferred to the empty campaign
+            transferToTarget();
+
+            // Then this device has the progress, and the automatic retry sends it
+            cy.wrap(pushes).should('have.length', 1);
+            cy.window().should(win => expect(storedNotes(win)).to.equal('Progress'));
+            cy.wrap(pushes, {timeout: 10000}).should(pushes => {
+                expect(pushes).to.have.length(2);
+                expect(pushes[1].sheet?.notes).to.equal('Progress');
+            });
+            cy.window().should(win => expect(storedNotes(win)).to.equal('Progress'));
+        });
+
+        it('It sends a transfer that failed to save after a page reload', () => {
+            // Given a transfer the server failed to save
+            cy.intercept('PUT', '**/stories/9', {statusCode: 500}).as('failed');
+            transferToTarget();
+            cy.wait('@failed');
+            cy.window().should(win => expect(storedNotes(win)).to.equal('Progress'));
+
+            // When the page is reloaded, and the server still has the empty campaign
+            cy.intercept('GET', '**/stories', {body: {data: [ownedStory, target]}});
+            cy.intercept('PUT', '**/stories/9', req => req.reply({body: {...target, data: JSON.parse(req.body.data)}})).as('saved');
+            cy.reload();
+
+            // Then the transferred progress is sent and kept
+            cy.wait('@saved').then(({request}) => expect(JSON.parse(request.body.data).sheet?.notes).to.equal('Progress'));
+            cy.window().should(win => expect(storedNotes(win)).to.equal('Progress'));
+        });
+
+        it('It keeps a transfer that fails to save when another device saves meanwhile', () => {
+            // Given a transfer the server is slow to fail
+            const pushes = [];
+            const updates = {};
+            cy.on('window:before:load', win => {
+                win.Echo = {private: channel => ({listen: (event, callback) => updates[channel] = callback})};
+            });
+            cy.intercept('PUT', '**/stories/9', req => {
+                const data = JSON.parse(req.body.data);
+                pushes.push(data);
+                req.reply(pushes.length === 1 ? {statusCode: 500, delay: 4000} : {body: {...target, data}});
+            }).as('push');
+            transferToTarget();
+            cy.wrap(pushes).should('have.length', 1);
+
+            // When another device saves that campaign before the failure
+            cy.wrap(updates).should('have.property', 'story.9').then(update => update({story: {...target, data: {sheet: {notes: 'Remote'}}}}));
+
+            // Then the transfer is sent again and kept
+            cy.wait('@push').its('response.statusCode').should('equal', 500);
+            cy.wait('@push').then(({request}) => expect(JSON.parse(request.body.data).sheet?.notes).to.equal('Progress'));
+            cy.window().should(win => expect(storedNotes(win)).to.equal('Progress'));
         });
 
         it('It stores the notes of a scenario', () => {
