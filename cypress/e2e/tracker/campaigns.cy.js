@@ -260,13 +260,17 @@ describe('Campaigns', () => {
         cy.visit('/tracker/#/campaigns');
 
         cy.contains('#campaigns button.mdc-button--raised', 'Buy new shared campaign').click();
-        cy.get('.mdc-dialog--open').contains('You are purchasing a new shared campaign license');
+        cy.get('.mdc-dialog--open').contains('Choose your games and number of years.');
         cy.get('.mdc-dialog--open').within(() => {
             cy.contains('label', 'Frosthaven').click();
+            cy.contains('Total: €4,99');
+            cy.contains('label', 'Gloomhaven').click();
+            cy.get('.number-field-container button').contains('add').click();
+            cy.contains('Total: €19,96');
             cy.contains('button', 'Purchase').click();
         });
 
-        cy.wait('@checkout').its('request.body').should('deep.equal', {games: ['fh']});
+        cy.wait('@checkout').its('request.body').should('deep.equal', {games: ['fh', 'gh'], years: 2});
         cy.contains('Payment Successful!');
     });
 
@@ -289,19 +293,19 @@ describe('Campaigns', () => {
             cy.contains('Owned');
             cy.contains('button', 'Extend').click();
         });
-        cy.get('.mdc-dialog--open').contains('You are renewing your existing shared campaign license');
+        cy.get('.mdc-dialog--open').contains('Choose which games to renew and for how many years.');
         cy.get('.mdc-dialog--open button').contains('Cancel').click();
 
         cy.contains('#campaigns button.mdc-button--raised', 'Buy new shared campaign').click();
         cy.get('.mdc-dialog--open button').contains('Buy new campaign').click();
-        cy.get('.mdc-dialog--open').contains('You are purchasing a new shared campaign license');
+        cy.get('.mdc-dialog--open').contains('Choose your games and number of years.');
         cy.get('.mdc-dialog--open button').contains('Cancel').click();
 
         // A renewal keeps the games of the campaign
         cy.contains('#campaigns button.mdc-button--raised', 'Buy new shared campaign').click();
         cy.get('.mdc-dialog--open').contains('button', 'Extend').click();
         cy.get('.mdc-dialog--open').contains('button', 'Purchase').click();
-        cy.wait('@renew').its('request.body').should('deep.equal', {games: ['gh']});
+        cy.wait('@renew').its('request.body').should('deep.equal', {games: ['gh'], years: 1});
     });
 
     const ownedStory = {id: 7, name: 'Doomed', data: {}, games: ['gh'], expires_at: '2099-01-01', hash: 'x'};

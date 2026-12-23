@@ -21,6 +21,22 @@ describe('Home', () => {
         cy.url().should('include', '/tracker')
     });
 
+    it('It shows the total price for the chosen years', () => {
+        // Given
+        cy.visit('/');
+        cy.contains('a', 'Buy shared campaign').click();
+
+        // When
+        cy.get('.mdc-dialog--open').within(() => {
+            cy.contains('label', 'Gloomhaven').click();
+            cy.contains('label', 'Frosthaven').click();
+            cy.get('.number-field-container button').contains('add').click();
+
+            // Then
+            cy.contains('Total: €19,96');
+        });
+    });
+
     it('It redirects to story', () => {
         cy.visit('/#/story');
         utilities.isTracker();

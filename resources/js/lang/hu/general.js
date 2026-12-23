@@ -152,8 +152,8 @@ export default {
         "shared": "Minden adat elvész minden felhasználó számára, aki hozzáfér ehhez: \"{name}\"."
     },
     "purchase": {
-        "new_text": "Egy új megosztott kampánylicencet vásárolsz, kérlek, válassz egy vagy több játékot.",
-        "renew_text": "Egy meglévő megosztott kampánylicencet újítasz meg, kérlek, válassz egy vagy több játékot.",
+        "new_text": "Válaszd ki a játékokat és az évek számát.",
+        "renew_text": "Válaszd ki, mely játékokat és hány évre újítod meg.",
         "choose_text": "Megújítasz egy meglévő kampányt, vagy újat vásárolsz?",
         "following_free": "Az alábbi játékok elérhetőek ingyen",
         "expand_title": {
@@ -165,11 +165,13 @@ export default {
             "gh": "Homályrévet választottad, de még nincs hozzáférésed.",
             "fh": "A Frosthavent választottad, de még nincs hozzáférésed.",
             "gh2": "A Homályrév 2. kiadást választottad. A Homályrév része, de még nincs hozzáférésed.",
-            "general": "Készen állsz egy új kalandra? Add hozzá a meglévő megosztott kampánylicencedhez."
+            "general": "Add hozzá a megosztott kampányodhoz. A megvásárolt évek az egész kampányt meghosszabbítják."
         },
         "local": "Vagy használd az ingyenes helyi verziót helyette.",
         "Go to local": "Helyi verzió",
-        "per_year": "/ év"
+        "per_year": "/ év",
+        "years": "Évek",
+        "total": "Összesen"
     },
     "share": "megosztás",
     "share-modal": {

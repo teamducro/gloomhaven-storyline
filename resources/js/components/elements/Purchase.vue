@@ -39,9 +39,15 @@
                                       @change="(id, isChecked) => {changedGames(game, isChecked)}"></checkbox>
                         </td>
                         <td class="pr-2"><label :for="idPrefix+game">{{ $t(game) }}</label></td>
-                        <td><span class="font-title text-md text-white2-87">€4,99</span> {{ $t('purchase.per_year') }}</td>
+                        <td><span class="font-title text-md text-white2-87">{{ price(1) }}</span> {{ $t('purchase.per_year') }}</td>
                     </tr>
                 </table>
+
+                <div class="flex items-center justify-between mt-4">
+                    <number-field v-model:value="years" :min="1" :max="99" class="w-28" :auto-disable="false"
+                                  :id="idPrefix+'years'" :label="$t('purchase.years')"/>
+                    <span>{{ $t('purchase.total') }}: <span class="font-title text-md text-white2-87">{{ total }}</span></span>
+                </div>
 
                 <p class="mt-4 text-sm">{{ $t('purchase.following_free') }}: <span>{{ gameData.free().map(game => $t(game)).join(', ') }}</span></p>
             </template>
@@ -57,7 +63,12 @@
         <modal ref="expand-modal" :title="$t('purchase.expand_title.'+expand)">
             <template v-slot:content>
                 <p>{{ $t('purchase.expand_text.'+expand) }} {{ $t('purchase.expand_text.general') }}</p>
-                <p>{{ $t('purchase.local') }}</p>
+                <div class="flex items-center justify-between mt-4">
+                    <number-field v-model:value="years" :min="1" :max="99" class="w-28" :auto-disable="false"
+                                  :id="idPrefix+'expand-years'" :label="$t('purchase.years')"/>
+                    <span>{{ $t('purchase.total') }}: <span class="font-title text-md text-white2-87">{{ total }}</span></span>
+                </div>
+                <p class="mt-4">{{ $t('purchase.local') }}</p>
             </template>
             <template v-slot:buttons>
                 <mdc-button label-class="text-white2-75" type="button" class="mdc-dialog__button" data-mdc-dialog-action="no">{{ $t('Cancel') }}</mdc-button>
@@ -97,6 +108,9 @@ export default {
         },
         effectiveStoryId() {
             return this.selectedStoryId || this.storyId
+        },
+        total() {
+            return this.price((this.expand ? 1 : this.games.length) * this.years)
         }
     },
     data() {
@@ -104,6 +118,7 @@ export default {
             // Several purchase components share a page, unique ids keep each label on its own checkbox
             idPrefix: `purchase-${this.$.uid}-`,
             games: [],
+            years: 1,
             stories: [],
             expand: null,
             gameData: new GameData,
@@ -114,7 +129,11 @@ export default {
         }
     },
     methods: {
+        price(quantity) {
+            return '€' + (quantity * 4.99).toFixed(2).replace('.', ',')
+        },
         openPurchaseModal() {
+            this.years = 1
             this.selectedStoryId = null
 
             if (!this.storyId) {
@@ -149,6 +168,7 @@ export default {
             this.$refs['purchase-modal'].open()
         },
         openExpandModal(game) {
+            this.years = 1
             this.games = []
             this.expand = game
 
@@ -172,7 +192,7 @@ export default {
             }
             this.purchasing = true;
 
-            const response = await this.checkout.checkout(this.effectiveStoryId, this.games)
+            const response = await this.checkout.checkout(this.effectiveStoryId, this.games, this.years)
                 .catch(e => {
                     this.error(_.escape(e.response?.data?.message || e.message));
                 });

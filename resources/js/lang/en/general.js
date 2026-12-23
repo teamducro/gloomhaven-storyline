@@ -156,8 +156,8 @@ export default {
         "shared": "All data will be lost for all users that do have access to: \"{name}\"."
     },
     "purchase": {
-        "new_text": "You are purchasing a new shared campaign license, please select one or more games.",
-        "renew_text": "You are renewing your existing shared campaign license, please select one or more games.",
+        "new_text": "Choose your games and number of years.",
+        "renew_text": "Choose which games to renew and for how many years.",
         "choose_text": "Renew an existing campaign or buy a new one?",
         "following_free": "The following games are included for free",
         "expand_title": {
@@ -169,11 +169,13 @@ export default {
             "gh": "You've selected Gloomhaven but you don't have access to it yet.",
             "fh": "You've selected Frosthaven but you don't have access to it yet.",
             "gh2": "You've selected Gloomhaven 2nd Edition, it's included with Gloomhaven but you don't have access to it yet.",
-            "general": "Ready for a new adventure? Add it to your existing shared campaign license."
+            "general": "Add it to your shared campaign. The years you buy extend the whole campaign."
         },
         "local": "Or use the free local version instead.",
         "Go to local": "Go to local",
-        "per_year": "/ year"
+        "per_year": "/ year",
+        "years": "Years",
+        "total": "Total"
     },
     "share": "share",
     "share-modal": {

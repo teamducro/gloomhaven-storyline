@@ -152,8 +152,8 @@ export default {
         "shared": "Se perderán todos los datos para todos los usuarios que tengan acceso a: \"{name}\"."
     },
     "purchase": {
-        "new_text": "Vas a comprar una nueva licencia de campaña compartida, selecciona uno o más juegos.",
-        "renew_text": "Vas a renovar tu licencia de campaña compartida actual, selecciona uno o más juegos.",
+        "new_text": "Elige tus juegos y el número de años.",
+        "renew_text": "Elige qué juegos renovar y por cuántos años.",
         "choose_text": "¿Renovar una campaña existente o comprar una nueva?",
         "following_free": "Los siguientes juegos están incluidos gratis",
         "expand_title": {
@@ -165,11 +165,13 @@ export default {
             "gh": "Has seleccionado Gloomhaven, pero todavía no tienes acceso a él.",
             "fh": "Has seleccionado Frosthaven, pero todavía no tienes acceso a él.",
             "gh2": "Has seleccionado Gloomhaven Segunda Edición. Está incluido con Gloomhaven, pero todavía no tienes acceso a él.",
-            "general": "¿Listo para una nueva aventura? Añádelo a tu licencia de campaña compartida actual."
+            "general": "Añádelo a tu campaña compartida. Los años que compres amplían toda la campaña."
         },
         "local": "O usa la versión local gratuita.",
         "Go to local": "Ir a la versión local",
-        "per_year": "/ año"
+        "per_year": "/ año",
+        "years": "Años",
+        "total": "Total"
     },
     "share": "compartir",
     "share-modal": {

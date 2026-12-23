@@ -3,6 +3,10 @@
 @use "@material/button/mdc-button";
 @use "@material/dialog/mdc-dialog";
 @use "@material/checkbox/mdc-checkbox";
+@use "@material/textfield/mdc-text-field";
+@use "components/text-fields";
+
+@reference "./tailwind.css";
 
 .mdc-dialog {
     z-index: 10;
