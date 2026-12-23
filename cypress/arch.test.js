@@ -223,6 +223,15 @@ test('the logos, manifests and html point to images that exist', () => {
     assert.deepEqual([...broken, ...new Set(logos)], [], 'fix the path, or add the .webp with cwebp');
 });
 
+test('every personal quest has the images of its card', () => {
+    const cards = Object.entries(games).flatMap(([game, data]) => (data.personalQuests || []).map(({id}) => `${game}/quest/${id}`));
+    const missing = cards.flatMap(card => [`${card}.webp`, `${card}.jpg`])
+        .filter(file => !fs.existsSync(path.join(__dirname, '../resources/img/cards', file)));
+
+    assert.ok(cards.length > 100);
+    assert.deepEqual(missing, [], 'add the front of the card');
+});
+
 test('every class has a colour and its colour utilities', () => {
     const sass = file => fs.readFileSync(path.join(__dirname, '../resources/sass', file), 'utf8');
     const themed = [...sass('tailwind.css').matchAll(/--color-character-(\w+):/g)].map(match => match[1]);

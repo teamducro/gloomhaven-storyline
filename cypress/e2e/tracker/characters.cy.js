@@ -366,6 +366,9 @@ describe('Character', () => {
 
         cy.get('img[alt="Seeker of Xorn"]').click();
         cy.get('h2').contains('Personal Quest #510');
+        cy.get('.mdc-dialog--open .flip-card .inner').should('not.have.class', 'flipped');
+        cy.get('.mdc-dialog--open .flip-card .front img').should('have.attr', 'src', '/img/cards/gh/quest/510.webp')
+            .and($img => expect($img[0].naturalWidth).to.be.greaterThan(0));
         utilities.closeModel();
 
         cy.get('#pq-0-0').click();
