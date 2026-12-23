@@ -61,8 +61,7 @@ class ChoiceService {
 
     applyOption(scenario, value) {
         if (scenario.prompt === 'dragon') {
-            // Old share links pass the option as a string, the oldest by its former name
-            [1, '1', 'dragonChoice1'].includes(value) ? this.achievementRepository.gain('GTDA') : this.achievementRepository.lose('GTDA');
+            value === 1 ? this.achievementRepository.gain('GTDA') : this.achievementRepository.lose('GTDA');
             return;
         }
 

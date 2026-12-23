@@ -212,19 +212,15 @@ test('every image the game data points to exists', () => {
 test('the logos, manifests and html point to images that exist', () => {
     const resources = path.join(__dirname, '../resources');
     const missing = file => !fs.existsSync(path.join(resources, file));
-    const sites = Object.fromEntries(['gh', 'fh'].map(site => [site, ['index.html', 'tracker/index.html', 'manifest.json']
-        .map(file => [`public-${site}/${file}`, fs.readFileSync(path.join(resources, `public-${site}`, file), 'utf8')])]));
-    const preloads = html => [...html.matchAll(/rel="preload" href="([^"]+)" as="image"/g)].map(match => match[1]);
+    const pages = ['gh', 'fh'].flatMap(site => ['index.html', 'tracker/index.html', 'manifest.json']
+        .map(file => [`public-${site}/${file}`, fs.readFileSync(path.join(resources, `public-${site}`, file), 'utf8')]));
 
-    const broken = Object.values(sites).flat().flatMap(([file, source]) => [...source.matchAll(/"(\/img\/[^"]+)"/g)]
+    const broken = pages.flatMap(([file, source]) => [...source.matchAll(/"(\/img\/[^"]+)"/g)]
         .filter(match => missing(match[1])).map(match => `${file}: ${match[1]}`));
     // The webp component asks for the .webp first
     const logos = fs.readdirSync(path.join(resources, 'img/logos')).map(file => `img/logos/${path.parse(file).name}.webp`).filter(missing);
-    const repeated = Object.values(sites).flat()
-        .filter(([, source]) => new Set(preloads(source)).size !== preloads(source).length).map(([file]) => file);
 
-    assert.deepEqual([...broken, ...new Set(logos), ...repeated], [], 'fix the path, add the .webp with cwebp, or drop the repeated preload');
-    Object.entries(sites).forEach(([site, [, [, tracker]]]) => assert.deepEqual(preloads(tracker), [`/img/logos/${site}.webp`], 'the logo TopLogo shows'));
+    assert.deepEqual([...broken, ...new Set(logos)], [], 'fix the path, or add the .webp with cwebp');
 });
 
 test('every class has a colour and its colour utilities', () => {

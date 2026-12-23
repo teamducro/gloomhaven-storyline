@@ -1,3 +1,5 @@
+import utilities from "../utilities";
+
 describe('PWA', {env: {serviceWorker: true}}, () => {
 
     it('It doesn\'t reload on the first install', () => {
@@ -48,7 +50,7 @@ describe('PWA', {env: {serviceWorker: true}}, () => {
         cy.window().its('navigator.serviceWorker.controller', {timeout: 20000}).should('exist');
 
         // The browser's HTTP cache would otherwise serve files the service worker didn't cache.
-        cy.wrap(Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
+        utilities.clearBrowserCache();
         cy.intercept({hostname: new URL(Cypress.config('baseUrl')).hostname}, {forceNetworkError: true});
         cy.reload();
 

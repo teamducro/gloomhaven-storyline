@@ -73,7 +73,7 @@ describe('Map', () => {
         utilities.enableGame('fh');
         utilities.enableGame('jotl');
         utilities.switchGame('jotl');
-        cy.visit('/tracker?states=1_c-2_c-3_c-4_c-5_c-6_c-7_c');
+        utilities.setScenarios('1_c-2_c-3_c-4_c-5_c-6_c-7_c');
         cy.visit('/tracker/#/map');
         cy.get('#map #s9').should('have.length', 1);
         cy.window().then((win) => cy.spy(win.console, 'error').as('consoleError'));
@@ -88,7 +88,7 @@ describe('Map', () => {
 
     it('It keeps the low resolution background when the high resolution one fails to load', () => {
         // Given a high resolution background that fails to load, also as jpg
-        cy.wrap(null).then(() => Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
+        utilities.clearBrowserCache();
         cy.intercept('GET', '**/background-highres.*', {statusCode: 404}).as('highres');
 
         // When the map is opened

@@ -114,7 +114,7 @@ describe('Party FH', () => {
             };
 
             // Given
-            cy.visit('/tracker?states=61_c-62_c-63_c');
+            utilities.setScenarios('61_c-62_c-63_c');
             storeCampaign({'building-fh-42': {state: 'built', level: 3}});
 
             // When

@@ -154,7 +154,7 @@ const vueApp = createApp({
         }
         await this.campaignsChanged();
 
-        (new ShareState).loadOldLink();
+        await (new ShareState).loadOldLink();
 
         document.getElementById('bg').style['background-image'] = `url('${this.baseUrl}/img/background-highres.jpg'), url('${this.baseUrl}/img/background-lowres.jpg')`;
 

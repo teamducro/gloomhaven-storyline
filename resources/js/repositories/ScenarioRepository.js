@@ -27,8 +27,7 @@ export default class ScenarioRepository {
     }
 
     changeState(scenario, state, shouldValidate = true) {
-        // An id can be a string, such as AN1
-        if (typeof scenario !== 'object') {
+        if (!isNaN(scenario)) {
             scenario = this.find(scenario);
         }
 

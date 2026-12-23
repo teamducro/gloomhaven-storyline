@@ -173,7 +173,7 @@ describe('Scenario list', () => {
         utilities.switchGame('fh');
 
         // Scenario #2 isn't visible until #1 is complete.
-        cy.visit('/tracker?states=1_c');
+        utilities.setScenarios('1_c');
         cy.visit('/tracker/#/scenarios');
         cy.get('td').contains('Algox Scouting').click({ scrollBehavior: 'center' });
         cy.get('#random-item-treasure-2').check();

@@ -29,7 +29,7 @@ describe('Info', () => {
         // Given the info page and the items page load slowly
         const release = {};
         const hold = (page) => cy.intercept(`**/js/${page}-*.js`, () => new Promise(resolve => release[page] = resolve)).as(page);
-        cy.wrap(null).then(() => Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
+        utilities.clearBrowserCache();
         hold('Info');
         hold('Items');
         cy.visit('/tracker/#/info');

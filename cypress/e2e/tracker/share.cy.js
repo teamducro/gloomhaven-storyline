@@ -67,36 +67,27 @@ describe('Share', () => {
         });
     });
 
-    it('It imports the rest of an old link that names a scenario this device does not have', () => {
-        // Given an old link with a scenario of the Mercenary Pack, which isn't enabled
-        const alert = cy.stub();
-        cy.on('window:alert', alert);
+    ['jotl', 'gh2'].forEach(game => {
+        it(`It imports an old link into Gloomhaven while ${game} is open`, () => {
+            // Given another game is open
+            utilities.enableGame(game);
+            utilities.switchGame(game);
+            const alert = cy.stub();
+            cy.on('window:alert', alert);
 
-        // When it is opened
-        cy.visit('/tracker?states=1_c-AN1_c-2_c&choices=AN1_2&promptChoices=AN1_1-3_1&treasures=AN1_1-1_7');
+            // When an old link is opened, with a scenario that doesn't exist and with scenarios the open game doesn't have
+            cy.visit('/tracker?groups=CR_GCRM&states=1_c-2_c-13_c-76_i-999_c&choices=13_15-999_1&promptChoices=999_1&treasures=999_1-1_7');
 
-        // Then everything else is imported
-        cy.wrap(alert).should('have.been.calledOnce');
-        cy.window().its('app.campaignData').should(campaign => {
-            expect(campaign['scenario-gh-1'].state).to.equal('complete');
-            expect(campaign['scenario-gh-1'].treasures).to.deep.equal([7]);
-            expect(campaign['scenario-gh-2'].state).to.equal('complete');
-        });
-    });
-
-    // The oldest links have the former name of the option
-    ['1', 'dragonChoice1'].forEach(option => {
-        it(`It imports the choice to aid the drake from an old link as ${option}`, () => {
-            // Given an old link
-            cy.on('window:alert', cy.stub());
-
-            // When it is opened, with the first option for the completed scenario 25
-            cy.visit(`/tracker?states=1_c-25_c&promptChoices=25_${option}`);
-
-            // Then The Drake Aided is gained
+            // Then the rest is imported into the first edition of Gloomhaven
+            cy.wrap(alert).should('have.been.calledOnce');
+            cy.window().its('app.game').should('eq', 'gh');
             cy.window().its('app.campaignData').should(campaign => {
-                expect(campaign['scenario-gh-25'].promptChoice).to.equal(option);
-                expect(campaign['achievement-GTDA'].awarded).to.equal(true);
+                expect(campaign['scenario-gh-1'].state).to.equal('complete');
+                expect(campaign['scenario-gh-1'].treasures).to.deep.equal([7]);
+                expect(campaign['scenario-gh-13'].choice).to.equal(15);
+                expect(campaign['scenario-gh-2'].state).to.equal('complete');
+                expect(campaign['scenario-gh-76'].state).to.equal('incomplete');
+                expect(campaign[`scenario-${game}-1`]?.state).not.to.equal('complete');
             });
         });
     });

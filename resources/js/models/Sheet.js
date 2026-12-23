@@ -40,9 +40,9 @@ class Sheet extends BaseSheet {
             hash: 'hash',
 
             // Sheet fields
-            reputation: 'reputation',
-            donations: 'donations',
-            prosperityIndex: 'prosperityIndex',
+            reputation: {'reputation': 0},
+            donations: {'donations': 0},
+            prosperityIndex: {'prosperityIndex': 1},
             city: {'city': {}},
             road: {'road': {}},
             rift: {'rift': {}},

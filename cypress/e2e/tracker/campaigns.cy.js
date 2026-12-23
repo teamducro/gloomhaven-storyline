@@ -402,7 +402,7 @@ describe('Campaigns', () => {
             expect(data['character-abc']).to.equal(null);
             expect(data['character-def']).to.equal(null);
             expect(data['diary-abc']).to.equal(null);
-            expect(data.sheet.reputation).to.equal(undefined);
+            expect(data.sheet.reputation).to.equal(0);
             expect(data.sheet.version).to.be.greaterThan(5);
             expect(data['scenario-gh-1'].state).to.equal('incomplete');
             expect(data['scenario-gh-1'].version).to.be.greaterThan(8);

@@ -183,6 +183,25 @@ export default {
         });
     },
 
+    // Sets scenarios of the open game, e.g. '1_c-2_i' for 1 complete and 2 incomplete
+    setScenarios(states, options = {}) {
+        // The query makes it load the page: with only another hash the options wouldn't apply
+        cy.visit('/tracker/?set-scenarios#/story', options);
+        // The last step of the boot sets the background
+        cy.get('#bg').should('have.attr', 'style');
+        cy.window().then(({app}) => {
+            states.split('-').map(state => state.split('_')).forEach(([id, state]) =>
+                app.scenarioRepository.changeState(Number(id), {c: 'complete', i: 'incomplete'}[state], false));
+            app.scenarioRepository.scenarioValidator.validate();
+            app.$bus.$emit('scenarios-updated');
+        });
+    },
+
+    // An intercept doesn't see a file that is already in the HTTP cache
+    clearBrowserCache() {
+        cy.then(() => Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
+    },
+
     openCharacter(character = 'Cragheart') {
         cy.get('.items-to-add-dropdown').click();
         cy.get('li.add-character').contains(character).click();

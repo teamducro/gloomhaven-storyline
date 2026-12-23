@@ -257,7 +257,7 @@ describe('Storyline', () => {
     it('It shows the FH summary stage for a scenario unlocked after its puzzle', () => {
         cy.visit('/tracker');
         utilities.switchGame('fh');
-        cy.visit('/tracker/?states=61_c-62_r');
+        utilities.setScenarios('61_c');
 
         utilities.openScenario(62);
         cy.get('#scenario-content').contains('Preceding events').click();

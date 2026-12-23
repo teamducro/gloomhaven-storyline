@@ -594,7 +594,7 @@ describe('Character', () => {
         cy.intercept('**/js/CH-*.js', {forceNetworkError: true});
         cy.window().then((win) => win.sessionStorage.removeItem('reloadedForNewBuild'));
         // The chunk is in the HTTP cache by now, which the intercept doesn't see
-        cy.then(() => Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
+        utilities.clearBrowserCache();
         let documents = 0;
         cy.then(() => cy.on('window:before:load', () => documents++));
         // Still missing after the reload: that error is reported instead of reloading again.
@@ -616,7 +616,7 @@ describe('Character', () => {
         utilities.openCharacter('Cragheart');
         cy.window().then((win) => win.sessionStorage.removeItem('reloadedForNewBuild'));
         // The chunk is in the HTTP cache by now, which the intercept doesn't see
-        cy.then(() => Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
+        utilities.clearBrowserCache();
         let documents = 0;
         cy.then(() => cy.on('window:before:load', () => documents++));
         cy.intercept('**/js/{BR,CH}-*.js', (req) => documents < 2 ? req.destroy() : req.continue());
@@ -635,7 +635,7 @@ describe('Character', () => {
         // with the Brute icon chunk unreachable
         cy.on('window:before:load', (win) => delete Object.getPrototypeOf(win.navigator).serviceWorker);
         // Earlier tests leave the chunk in the HTTP cache, which the intercept doesn't see
-        cy.wrap(Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
+        utilities.clearBrowserCache();
         cy.visit('/tracker/#/characters');
         let offline = true;
         cy.intercept('**/js/BR-*.js', (req) => offline ? req.destroy() : req.continue());

@@ -7,6 +7,8 @@ import ChoiceService from "./ChoiceService";
 import LZString from "lz-string";
 import {v4 as uuidv4} from 'uuid';
 import store from "store/dist/store.modern";
+import Sheet from "../models/Sheet";
+import {Game} from "../models/Game";
 import deviceSettings from "./DeviceSettings";
 
 
@@ -51,14 +53,24 @@ export default class ShareState {
             && (/^(sheet|campaign-|character-|building-)/.test(key) || value.state === 'complete'));
     }
 
-    loadOldLink() {
+    // The app made these links when it only had the first edition of Gloomhaven
+    async openGloomhaven() {
+        await app.switchCampaign('local');
+        const sheet = new Sheet({game: Game.gh});
+        sheet.edition = 1;
+        sheet.store();
+        await app.switchGame(Game.gh);
+    }
+
+    async loadOldLink() {
         const result = this.decodeOldLink();
 
         if (!result.states) {
             return;
         }
 
-        this.reseter.reset();
+        await this.openGloomhaven();
+        await this.reseter.reset();
         app.switchLocal();
 
         result.groups?.each((achievements, id) => {
@@ -69,7 +81,7 @@ export default class ShareState {
             this.scenarioRepository.changeState(id, ScenarioState.make(state), false);
         });
 
-        // The link can name scenarios this device doesn't have, such as those of a game that isn't enabled
+        // A mistyped link can name a scenario that doesn't exist
         const eachScenario = (values, callback) => values?.each((value, id) => {
             const scenario = this.scenarioRepository.find(id);
             if (scenario) {
