@@ -260,7 +260,7 @@ describe('Campaigns', () => {
         cy.visit('/tracker/#/campaigns');
 
         cy.contains('#campaigns button.mdc-button--raised', 'Buy new shared campaign').click();
-        cy.get('.mdc-dialog--open').contains('Choose your games and number of years.');
+        cy.get('.mdc-dialog--open').contains('You are purchasing a new shared campaign license');
         cy.get('.mdc-dialog--open').within(() => {
             cy.contains('label', 'Frosthaven').click();
             cy.contains('Total: €4,99');
@@ -293,12 +293,12 @@ describe('Campaigns', () => {
             cy.contains('Owned');
             cy.contains('button', 'Extend').click();
         });
-        cy.get('.mdc-dialog--open').contains('Choose which games to renew and for how many years.');
+        cy.get('.mdc-dialog--open').contains('You are renewing your existing shared campaign license');
         cy.get('.mdc-dialog--open button').contains('Cancel').click();
 
         cy.contains('#campaigns button.mdc-button--raised', 'Buy new shared campaign').click();
         cy.get('.mdc-dialog--open button').contains('Buy new campaign').click();
-        cy.get('.mdc-dialog--open').contains('Choose your games and number of years.');
+        cy.get('.mdc-dialog--open').contains('You are purchasing a new shared campaign license');
         cy.get('.mdc-dialog--open button').contains('Cancel').click();
 
         // A renewal keeps the games of the campaign

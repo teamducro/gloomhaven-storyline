@@ -152,8 +152,8 @@ export default {
         "shared": "Wszystkie dane zostaną utracone dla wszystkich użytkowników mających dostęp do: \"{name}\"."
     },
     "purchase": {
-        "new_text": "Wybierz gry i liczbę lat.",
-        "renew_text": "Wybierz gry do odnowienia i liczbę lat.",
+        "new_text": "Kupujesz nową licencję współdzielonej kampanii, wybierz jedną lub więcej gier.",
+        "renew_text": "Odnawiasz swoją licencję współdzielonej kampanii, wybierz jedną lub więcej gier.",
         "choose_text": "Odnowić istniejącą kampanię czy kupić nową?",
         "following_free": "Poniższe gry są dołączone za darmo",
         "expand_title": {
@@ -165,7 +165,7 @@ export default {
             "gh": "Wybrano Gloomhaven, ale nie masz jeszcze do niego dostępu.",
             "fh": "Wybrano Frosthaven, ale nie masz jeszcze do niego dostępu.",
             "gh2": "Wybrano Gloomhaven 2. edycja. Jest dołączone do Gloomhaven, ale nie masz jeszcze do niego dostępu.",
-            "general": "Dodaj ją do swojej współdzielonej kampanii. Kupione lata przedłużają całą kampanię."
+            "general": "Gotowy na nową przygodę? Dodaj ją do swojej istniejącej licencji współdzielonej kampanii."
         },
         "local": "Albo skorzystaj z darmowej wersji lokalnej.",
         "Go to local": "Przejdź do wersji lokalnej",

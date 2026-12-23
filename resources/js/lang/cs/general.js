@@ -152,8 +152,8 @@ export default {
         "shared": "Všechna data budou ztracena pro všechny uživatele, kteří mají přístup k: \"{name}\"."
     },
     "purchase": {
-        "new_text": "Vyberte hry a počet let.",
-        "renew_text": "Vyberte, které hry chcete obnovit a na kolik let.",
+        "new_text": "Kupujete novou licenci sdílené kampaně, vyberte prosím jednu nebo více her.",
+        "renew_text": "Obnovujete svou stávající licenci sdílené kampaně, vyberte prosím jednu nebo více her.",
         "choose_text": "Obnovit stávající kampaň, nebo koupit novou?",
         "following_free": "Následující hry jsou zahrnuty zdarma",
         "expand_title": {
@@ -165,7 +165,7 @@ export default {
             "gh": "Vybrali jste Gloomhaven, ale zatím k němu nemáte přístup.",
             "fh": "Vybrali jste Frosthaven, ale zatím k němu nemáte přístup.",
             "gh2": "Vybrali jste Gloomhaven 2. vydání, je součástí Gloomhavenu, ale zatím k němu nemáte přístup.",
-            "general": "Přidejte ji ke své sdílené kampani. Zakoupené roky prodlouží celou kampaň."
+            "general": "Jste připraveni na nové dobrodružství? Přidejte jej ke své stávající licenci sdílené kampaně."
         },
         "local": "Nebo místo toho použijte bezplatnou lokální verzi.",
         "Go to local": "Přejít na lokální",
