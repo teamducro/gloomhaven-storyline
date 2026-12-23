@@ -163,13 +163,13 @@ export default {
         "expand_text": {
             "gh": "Vybrali jste Gloomhaven, ale zatím k němu nemáte přístup.",
             "fh": "Vybrali jste Frosthaven, ale zatím k němu nemáte přístup.",
-            "gh2": "Vybrali jste Gloomhaven 2. vydání, je součástí Gloomhavenu, ale zatím k němu nemáte přístup.",
+            "gh2": "Ke Gloomhavenu zatím nemáte přístup. Zahrnuje 1. i 2. vydání.",
             "general": "Jste připraveni na nové dobrodružství? Přidejte jej ke své stávající licenci sdílené kampaně."
         },
         "local": "Nebo místo toho použijte bezplatnou lokální verzi.",
         "Go to local": "Přejít na lokální",
         "per_year": "/ rok",
-        "editions": "(1st & 2nd Edition)",
+        "editions": "(1. a 2.)",
         "years": "Roky",
         "total": "Celkem"
     },

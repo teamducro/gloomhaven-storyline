@@ -173,7 +173,7 @@ export default {
         "local": "Or use the free local version instead.",
         "Go to local": "Go to local",
         "per_year": "/ year",
-        "editions": "(1st & 2nd Edition)",
+        "editions": "(1st & 2nd)",
         "years": "Years",
         "total": "Total"
     },

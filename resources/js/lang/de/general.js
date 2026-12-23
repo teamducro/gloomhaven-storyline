@@ -163,13 +163,13 @@ export default {
         "expand_text": {
             "gh": "Du hast Gloomhaven ausgewählt, hast aber noch keinen Zugriff darauf.",
             "fh": "Du hast Frosthaven ausgewählt, hast aber noch keinen Zugriff darauf.",
-            "gh2": "Du hast Gloomhaven 2. Edition ausgewählt. Es ist in Gloomhaven enthalten, aber du hast noch keinen Zugriff darauf.",
+            "gh2": "Du hast noch keinen Zugriff auf Gloomhaven. Es enthält die 1. und die 2. Edition.",
             "general": "Bereit für ein neues Abenteuer? Füge es deiner bestehenden teilbaren Kampagnenlizenz hinzu."
         },
         "local": "Oder nutze stattdessen die kostenlose lokale Version.",
         "Go to local": "Zur lokalen Version",
         "per_year": "/ Jahr",
-        "editions": "(1st & 2nd Edition)",
+        "editions": "(1. & 2.)",
         "years": "Jahre",
         "total": "Gesamt"
     },

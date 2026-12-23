@@ -264,7 +264,7 @@ describe('Campaigns', () => {
         cy.get('.mdc-dialog--open').within(() => {
             cy.contains('label', 'Frosthaven').click();
             cy.contains('Total: €4,99');
-            cy.contains('label', 'Gloomhaven (1st & 2nd Edition)').click();
+            cy.contains('label', 'Gloomhaven (1st & 2nd)').click();
             cy.get('.number-field-container button').contains('add').click();
             cy.contains('Total: €19,96');
             cy.contains('button', 'Purchase').click();

@@ -163,13 +163,13 @@ export default {
         "expand_text": {
             "gh": "Homályrévet választottad, de még nincs hozzáférésed.",
             "fh": "A Frosthavent választottad, de még nincs hozzáférésed.",
-            "gh2": "A Homályrév 2. kiadást választottad. A Homályrév része, de még nincs hozzáférésed.",
+            "gh2": "Még nincs hozzáférésed a Homályrévhez. Az 1. és a 2. kiadást is tartalmazza.",
             "general": "Készen állsz egy új kalandra? Add hozzá a meglévő megosztott kampánylicencedhez."
         },
         "local": "Vagy használd az ingyenes helyi verziót helyette.",
         "Go to local": "Helyi verzió",
         "per_year": "/ év",
-        "editions": "(1st & 2nd Edition)",
+        "editions": "(1. és 2.)",
         "years": "Évek",
         "total": "Összesen"
     },

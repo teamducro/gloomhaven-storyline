@@ -163,13 +163,13 @@ export default {
         "expand_text": {
             "gh": "Wybrano Gloomhaven, ale nie masz jeszcze do niego dostępu.",
             "fh": "Wybrano Frosthaven, ale nie masz jeszcze do niego dostępu.",
-            "gh2": "Wybrano Gloomhaven 2. edycja. Jest dołączone do Gloomhaven, ale nie masz jeszcze do niego dostępu.",
+            "gh2": "Nie masz jeszcze dostępu do Gloomhaven. Zawiera 1. i 2. edycję.",
             "general": "Gotowy na nową przygodę? Dodaj ją do swojej istniejącej licencji współdzielonej kampanii."
         },
         "local": "Albo skorzystaj z darmowej wersji lokalnej.",
         "Go to local": "Przejdź do wersji lokalnej",
         "per_year": "/ rok",
-        "editions": "(1st & 2nd Edition)",
+        "editions": "(1. i 2.)",
         "years": "Lata",
         "total": "Razem"
     },
