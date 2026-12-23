@@ -1,5 +1,4 @@
 import slugify from "slugify";
-import UsesTranslations from "./UsesTranslations";
 
 class Item {
 
@@ -17,7 +16,7 @@ class Item {
     }
 
     get name() {
-        return this.$tPrefix('name');
+        return this.translationKey;
     }
 
     get code() {
@@ -28,16 +27,10 @@ class Item {
         return `/img/abilities/${this.game}/${this.character_id}/${this.code}.jpg`;
     }
 
-    get variation_images() {
-        return this.variations.map(variation => `/img/abilities/${this.game}/${this.character_id}/${variation}-${this.code}.jpg`);
-    }
-
     // Static: the character sheet shows it without loading the character's abilities.
     static back(character) {
         return `/img/abilities/${character.game}/${character.id}/back.jpg`;
     }
 }
-
-Object.assign(Item.prototype, UsesTranslations);
 
 export default Item;

@@ -26,6 +26,9 @@ const push = _.debounce(() => {
 export const flushSync = () => push.flush();
 
 export default class StorySyncer {
+    storyRepository = new StoryRepository();
+    apiStoryRepository = new ApiStoryRepository();
+
     store(force = false) {
         const story = this.storyRepository.current();
         if (!story) {
@@ -88,41 +91,40 @@ export default class StorySyncer {
                 continue;
             }
 
-            for (const modelName in modelMap) {
-                if (key === modelName || key.startsWith(modelName + '-')) {
-                    // Copy to avoid leaking the id/game recovered below into app.campaignData
-                    const modelData = {...data[key]};
-
-                    // Add game to the sheet data to prevent issues while updating the version.
-                    if (modelName === 'sheet' || modelName === 'campaign') {
-                        modelData.game = key.includes('-') ? key.split('-')[1] : Game.gh;
-                    }
-
-                    // Scenario/Building/Overlay/Achievement don't store id/game; recover them from the key so key() resolves correctly.
-                    if (modelName === 'diary') {
-                        modelData.id = key.slice('diary-'.length);
-                    } else if (['scenario', 'building', 'overlay'].includes(modelName)) {
-                        const parts = key.split('-');
-                        modelData.game = parts[1];
-                        modelData.id = parts.slice(2).join('-');
-                    } else if (modelName === 'achievement') {
-                        modelData.id = key.split('-').slice(1).join('-');
-                    }
-
-                    // Resolve an instance of the model
-                    let model = new modelMap[modelName](modelData);
-
-                    // If model is versionable, increase the version if it has changed.
-                    if (typeof model.hasChanged === "function" && model.hasChanged()) {
-                        model.increaseVersion();
-                        app.campaignData[key] = model.valuesToStore();
-                        bumped = true;
-                    }
-
-                    // Make sure only values to store are kept
-                    data[key] = model.valuesToStore();
-                }
+            // Only the keys of a model are rebuilt: others (migration flags, achievement groups, floor_version) stay as they are.
+            const [type, ...rest] = key.split('-');
+            if (!Object.hasOwn(modelMap, type)) {
+                continue;
             }
+
+            // Copy to avoid leaking the id/game recovered below into app.campaignData
+            const modelData = {...data[key]};
+
+            // Add game to the sheet data to prevent issues while updating the version.
+            if (type === 'sheet' || type === 'campaign') {
+                modelData.game = rest[0] ?? Game.gh;
+            }
+
+            // Scenario/Building/Overlay/Achievement don't store id/game; recover them from the key so key() resolves correctly.
+            if (type === 'diary' || type === 'achievement') {
+                modelData.id = rest.join('-');
+            } else if (['scenario', 'building', 'overlay'].includes(type)) {
+                modelData.game = rest[0];
+                modelData.id = rest.slice(1).join('-');
+            }
+
+            // Resolve an instance of the model
+            const model = new modelMap[type](modelData);
+
+            // If model is versionable, increase the version if it has changed.
+            if (typeof model.hasChanged === "function" && model.hasChanged()) {
+                model.increaseVersion();
+                app.campaignData[key] = model.valuesToStore();
+                bumped = true;
+            }
+
+            // Make sure only values to store are kept
+            data[key] = model.valuesToStore();
         }
 
         // Persist all version bumps in one write instead of one per model
@@ -132,13 +134,5 @@ export default class StorySyncer {
 
         // Data to store
         return data;
-    }
-
-    get storyRepository() {
-        return this._storyRepository || (this._storyRepository = new StoryRepository);
-    }
-
-    get apiStoryRepository() {
-        return this._apiStoryRepository || (this._apiStoryRepository = new ApiStoryRepository);
     }
 }

@@ -131,37 +131,9 @@
             </ul>
             <p>{{ $t('Translations') }}</p>
             <ul class="list-disc ml-4">
-                <li class="py-1">
-                    <span class="mr-1 block sm:inline">{{ $t('French') }}:</span>
-                    Aelentyr & Steve Rodrigue
-                </li>
-                <li class="py-1">
-                    <span class="mr-1 block sm:inline">{{ $t('Italian') }}:</span>
-                    Emiliano Caruselli & O.T.Nad
-                </li>
-                <li class="py-1">
-                    <span class="mr-1 block sm:inline">{{ $t('German') }}:</span>
-                    Krokantpudding & mgh1979 & FSGrunt
-                </li>
-                <li class="py-1">
-                    <span class="mr-1 block sm:inline">{{ $t('Spanish') }}:</span>
-                    Juan Carlos Orte Cardona & Álvaro Frutos
-                </li>
-                <li class="py-1">
-                    <span class="mr-1 block sm:inline">{{ $t('Portuguese') }}:</span>
-                    lucasthibau
-                </li>
-                <li class="py-1">
-                    <span class="mr-1 block sm:inline">{{ $t('Hungarian') }}:</span>
-                    fajack87
-                </li>
-                <li class="py-1">
-                    <span class="mr-1 block sm:inline">{{ $t('Polish') }}:</span>
-                    jkubiszewski
-                </li>
-                <li class="py-1">
-                    <span class="mr-1 block sm:inline">{{ $t('Russian') }}:</span>
-                    Nick
+                <li v-for="[language, names] in translators" :key="language" class="py-1">
+                    <span class="mr-1 block sm:inline">{{ $t(language) }}:</span>
+                    {{ names }}
                 </li>
             </ul>
 
@@ -189,6 +161,16 @@ export default {
     data() {
         return {
             mainGame: import.meta.env.MIX_MAIN_GAME,
+            translators: [
+                ['French', 'Aelentyr & Steve Rodrigue'],
+                ['Italian', 'Emiliano Caruselli & O.T.Nad'],
+                ['German', 'Krokantpudding & mgh1979 & FSGrunt'],
+                ['Spanish', 'Juan Carlos Orte Cardona & Álvaro Frutos'],
+                ['Portuguese', 'lucasthibau'],
+                ['Hungarian', 'fajack87'],
+                ['Polish', 'jkubiszewski'],
+                ['Russian', 'Nick']
+            ],
         }
     },
     mounted() {

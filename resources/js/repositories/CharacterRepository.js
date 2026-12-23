@@ -7,6 +7,8 @@ import PersonalQuest from "../models/PersonalQuest";
 import PersonalQuestValidator from "../validators/PersonalQuestValidator";
 
 export default class CharacterRepository {
+    gameData = new GameData();
+    sheetRepository = new SheetRepository();
 
     get(game) {
         const characters = collect(this.gameData.characters(game));
@@ -150,13 +152,5 @@ export default class CharacterRepository {
         if (sheet.game === Game.gh2) {
             sheet.unlocks[this.gameData.sectionsGh2().firstRetirementUnlock] = true;
         }
-    }
-
-    get sheetRepository() {
-        return this._sheetRepository || (this._sheetRepository = new SheetRepository());
-    }
-
-    get gameData() {
-        return this._gameData || (this._gameData = new GameData());
     }
 }

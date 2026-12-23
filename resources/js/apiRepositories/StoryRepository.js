@@ -135,14 +135,7 @@ export default class StoryRepository extends ApiRepository {
     }
 
     async sharedStories() {
-        const stories = this.getSharedStories();
-        let promises = [];
-
-        stories.each(story => {
-            promises.push(this.find(story))
-        });
-
-        await Promise.all(promises);
+        await Promise.all(this.getSharedStories().map(story => this.find(story)).toArray());
     }
 
     // Resolves null when the story was deleted on the server, it's then removed locally.
@@ -228,20 +221,13 @@ export default class StoryRepository extends ApiRepository {
     }
 
     storeStory(story, token) {
-        this.storeStories([story], token);
-    }
-
-    storeStories(data, token) {
-        const stories = collect(data);
         if (token) {
-            stories.each(story => story.token = token);
+            story.token = token;
         }
-        const ids = stories.pluck('id').toArray();
         const otherStories = collect(store.get('stories', []))
-            .filter(story => !ids.includes(story.id))
+            .filter(other => other.id !== story.id)
             .toArray();
-        const storiesToStore = stories.merge(otherStories);
-        store.set('stories', storiesToStore);
+        store.set('stories', [story, ...otherStories]);
     }
 
     // Permanently deletes the campaign for all devices (patrons only), then removes it locally.

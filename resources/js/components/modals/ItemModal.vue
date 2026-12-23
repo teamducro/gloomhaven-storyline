@@ -6,14 +6,8 @@
                 <div v-if="item" class="w-full h-full grid grid-cols-2 sm:grid-rows-[auto_1fr] gap-x-3 outline-hidden">
                     <div class="sm:row-span-2">
                         <div v-if="item.flip" class="relative cursor-pointer" style="max-width: 400px;" @click="flip">
-                            <flip-card :flipped="flipped" class="w-full">
-                                <template v-slot:front>
-                                    <webp :src="item.image" :alt="$t(item.name)" class="w-full rounded-lg sm:rounded-xl"/>
-                                </template>
-                                <template v-slot:back>
-                                    <webp :src="item.backImage" :alt="$t(item.name)" class="w-full rounded-lg sm:rounded-xl"/>
-                                </template>
-                            </flip-card>
+                            <flip-card :flipped="flipped" :front="item.image" :back="item.backImage" :alt="$t(item.name)"
+                                       class="w-full"/>
 
                             <button type="button"
                                     class="mdc-icon-button mdc-button--raised material-icons p-2 bg-black2-50! rounded-full absolute top-0 left-0 m-2 z-5"
@@ -49,11 +43,9 @@
 
 <script>
 import ItemRepository from "../../repositories/ItemRepository";
-import FlipCard from "../elements/FlipCard";
 import Helpers from "../../services/Helpers";
 
 export default {
-    components: {FlipCard},
     data() {
         return {
             item: null,

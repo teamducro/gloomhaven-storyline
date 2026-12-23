@@ -2,7 +2,6 @@
     <alchemy-section
         v-if="sheet"
         class="lg:flex-1 text-white2-87"
-        ref="alchemy"
         :sheet="sheet"
         @change="store"/>
 </template>
@@ -26,10 +25,6 @@ export default {
     },
     methods: {
         store() {
-            if (this.loading) {
-                return;
-            }
-
             this.sheet.store();
             this.storySyncer.store();
         },

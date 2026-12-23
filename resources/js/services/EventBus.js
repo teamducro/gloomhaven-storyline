@@ -1,4 +1,4 @@
-// Keeps the Vue 2 event bus API ($on/$off/$once/$emit) that Vue 3 removed.
+// Keeps the Vue 2 event bus API ($on/$off/$emit) that Vue 3 removed.
 class EventBus {
     constructor() {
         this.listeners = new Map;
@@ -13,14 +13,6 @@ class EventBus {
             }
             this.listeners.get(name).add(callback);
         });
-    }
-
-    $once(event, callback) {
-        const once = (...args) => {
-            this.$off(event, once);
-            return callback(...args);
-        };
-        this.$on(event, once);
     }
 
     $off(event, callback) {

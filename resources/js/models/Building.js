@@ -114,38 +114,27 @@ class Building {
     }
 
     get operations() {
-        if (this.level === 0) {
-            return "";
-        }
-        return this.$tPrefix(`levels.${this.level}.operations`);
+        return this.levelText('operations');
     }
 
     get downtime() {
-        if (this.level === 0) {
-            return "";
-        }
-        return this.$tPrefix(`levels.${this.level}.downtime`);
+        return this.levelText('downtime');
     }
 
     get wrecked() {
-        if (this.level === 0) {
-            return "";
-        }
-        return this.$tPrefix(`levels.${this.level}.wrecked`);
+        return this.levelText('wrecked');
     }
 
     get passive() {
-        if (this.level === 0) {
-            return "";
-        }
-        return this.$tPrefix(`levels.${this.level}.passive`);
+        return this.levelText('passive');
     }
 
     get rewards() {
-        if (this.level === 0) {
-            return "";
-        }
-        return this.$tPrefix(`levels.${this.level}.rewards`);
+        return this.levelText('rewards');
+    }
+
+    levelText(key) {
+        return this.level === 0 ? "" : this.$tPrefix(`levels.${this.level}.${key}`);
     }
 
     get upgradeCost() {
@@ -223,7 +212,6 @@ class Building {
 }
 
 Object.assign(Building.prototype, Storable);
-Object.assign(Building.prototype, {parentStore: Storable.store});
 Object.assign(Building.prototype, UsesTranslations);
 Object.assign(Building.prototype, Versionable);
 

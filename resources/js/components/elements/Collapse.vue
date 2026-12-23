@@ -49,7 +49,6 @@
                     this.$emit('closed');
                 }
             }
-        },
-        methods: {}
+        }
     }
 </script>

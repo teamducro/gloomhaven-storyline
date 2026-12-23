@@ -51,7 +51,7 @@ describe('FH scenarios', () => {
         cy.visit('/tracker?states=78_c');
         cy.visit('/tracker/#/scenarios');
         cy.window().then((win) => {
-            win.i18n.setLocaleMessage('xx', {treasures: {'fh-13': {name: 'A fishhook'}}});
+            win.i18n.setLocaleMessage('xx', {treasures: {'fh-13': 'A fishhook'}});
             win.i18n.locale = 'xx';
         });
         cy.get('td').contains('#78 The Lurker Problem').click({scrollBehavior: 'center'});

@@ -19,9 +19,10 @@
 </template>
 
 <script>
+import AutoDisable from "../../mixins/AutoDisable";
 export default {
     emits: ['changed', 'update:checked'],
-    inject: ['appData'],
+    mixins: [AutoDisable],
     props: {
         id: {
             type: [String, Number]
@@ -36,14 +37,6 @@ export default {
             type: Boolean,
             default: false
         },
-        disabled: {
-            type: Boolean,
-            default: false
-        },
-        autoDisable: {
-            type: Boolean,
-            default: true
-        },
     },
     data() {
         return {
@@ -52,11 +45,6 @@ export default {
     },
     mounted() {
         this.isChecked = this.checked;
-    },
-    computed: {
-        isDisabled() {
-            return this.disabled || (this.autoDisable && this.appData.read_only);
-        }
     },
     methods: {
         changed() {

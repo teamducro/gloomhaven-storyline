@@ -120,15 +120,7 @@ export default class GameData {
     // Keep each scenario's own `game` (e.g. "mp") rather than retagging it to the
     // base game: translations are keyed by game-id, so retagging would orphan them.
     scenarios(game) {
-        const scenarios = this._playable(game).scenarios
-
-        if (this.crossover().includes(game)) {
-            return scenarios
-        }
-
-        const extraScenarios = this.enabledCrossovers().flatMap((crossoverGame) => crossoverData[crossoverGame].scenarios)
-
-        return extraScenarios.length ? [...scenarios, ...extraScenarios] : scenarios
+        return this._withCrossovers(game, 'scenarios')
     }
 
     regions(game) {
@@ -160,15 +152,7 @@ export default class GameData {
     }
 
     items(game) {
-        const items = this._playable(game).items
-
-        if (this.crossover().includes(game)) {
-            return items
-        }
-
-        const extraItems = this.enabledCrossovers().flatMap((crossoverGame) => crossoverData[crossoverGame].items)
-
-        return extraItems.length ? [...items, ...extraItems] : items
+        return this._withCrossovers(game, 'items')
     }
 
     abilities(game) {
@@ -265,6 +249,19 @@ export default class GameData {
     // FC is played inside a GH campaign and has no scenario, item or story data of its own.
     _playable(game) {
         return game === Game.fc ? files[Game.gh] : this._file(game)
+    }
+
+    // A game's `scenarios` or `items` plus those of the enabled crossover packs; a crossover pack itself only has its own.
+    _withCrossovers(game, key) {
+        const own = this._playable(game)[key]
+
+        if (this.crossover().includes(game)) {
+            return own
+        }
+
+        const extra = this.enabledCrossovers().flatMap(crossoverGame => crossoverData[crossoverGame][key])
+
+        return extra.length ? [...own, ...extra] : own
     }
 
     _ownOrGh(game, key) {

@@ -1,8 +1,9 @@
 import GameData from "../services/GameData";
-import Achievement from "../models/Achievement";
 import ModifierCard from "../models/ModifierCard";
 
 export default class AttackModifierRepository {
+    gameData = new GameData();
+
     get(character, playerNumber = 1) {
         const baseCards = this.gameData.attackModifierDeck().base
             .map(code => {
@@ -27,9 +28,5 @@ export default class AttackModifierRepository {
             })
 
         return collect(cards).keyBy('code');
-    }
-
-    get gameData() {
-        return this._gameData || (this._gameData = new GameData());
     }
 }

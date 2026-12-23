@@ -12,15 +12,8 @@ export default {
     data() {
         return {
             sending: false,
-            success: false,
             storyRepository: new StoryRepository
         }
-    },
-    mounted() {
-
-    },
-    unmounted() {
-
     },
     methods: {
         create() {
@@ -36,25 +29,6 @@ export default {
             }).catch(e => {
                 this.sending = false;
             });
-        },
-        async selectCampaign(data, isShared = false) {
-            const stories = await this.storyRepository.stories(data.access_token);
-            if (stories) {
-                const story = stories.first();
-                this.storyRepository.storeCampaignData(story);
-                this.$bus.$emit('campaign-selected', stories.first().campaignId);
-
-                this.success = true;
-                setTimeout(() => {
-                    this.success = false;
-                }, 5000);
-
-                if (isShared) {
-                    await this.$router.push('/story');
-                } else {
-                    this.$scrollTo('#campaigns');
-                }
-            }
         }
     }
 }

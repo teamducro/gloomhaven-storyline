@@ -8,10 +8,14 @@ import ScenarioCompletedService from "../services/ScenarioCompletedService";
 import SheetRepository from "./SheetRepository";
 import ItemRepository from "./ItemRepository";
 import OverlayRepository from "./OverlayRepository";
-import {Requirement} from "../models/Requirement";
 import idIndex from "../services/idIndex";
 
 export default class ScenarioRepository {
+    gameData = new GameData();
+    itemRepository = new ItemRepository();
+    sheetRepository = new SheetRepository();
+    overlayRepository = new OverlayRepository();
+
     fetch(game) {
         return collect(this.gameData.scenarios(game)).map((scenario) => {
             scenario = new Scenario(scenario);
@@ -41,7 +45,6 @@ export default class ScenarioRepository {
         } else if (previousState === ScenarioState.complete && (scenario.isIncomplete() || scenario.isHidden())) {
             this.undoAchievements(scenario);
             this.scenarioCompletedService.rollback(scenario);
-            this.processRewardedItems(scenario, false);
         }
 
         if (scenario.is_side && !scenario.required_by.isEmpty()) {
@@ -94,7 +97,9 @@ export default class ScenarioRepository {
         id = this.parseInt(id);
         scenario.unlockTreasure(id, checked);
 
-        this.processTreasureItems(scenario, id, checked);
+        if (checked) {
+            this.processTreasureItems(scenario, id);
+        }
 
         let reloadScenarios = scenario.treasures_to.has(id)
             || scenario.achievements_from_treasures.has(id);
@@ -193,36 +198,23 @@ export default class ScenarioRepository {
         });
     }
 
-    processRewardedItems(scenario, checked = true) {
-        const items = scenario.rewardItems();
-
-        // We can't automatically remove items, they may be obtained by other means,
-        // Items may be unchecked in the item database.
-        if (!checked) {
-            return;
-        }
-
-        this.processItems(items, checked);
+    processRewardedItems(scenario) {
+        this.processItems(scenario.rewardItems());
     }
 
-    processTreasureItems(scenario, id, checked = true) {
+    processTreasureItems(scenario, id) {
         if (!scenario.treasures.includes(id)) {
             return;
         }
 
-        // We can't automatically remove items, they may be obtained by other means,
-        // Items may be unchecked in the item database.
-        if (!checked) {
-            return;
-        }
-
         // The English text, so looting unlocks the same items in every language
-        const treasureText = i18n.getLocaleMessage('en').treasures?.[`${scenario.game}-${id}`]?.name || '';
+        const treasureText = i18n.getLocaleMessage('en').treasures?.[`${scenario.game}-${id}`] || '';
         let items = (new ItemTextParser).ids(treasureText);
-        this.processItems(items, checked);
+        this.processItems(items);
     }
 
-    processItems(items, checked) {
+    // Items are never removed automatically: they may be obtained by other means, or unchecked in the item database.
+    processItems(items) {
         // Game-prefixed ids ("gh-34") are items of another game, not designs of the current game.
         items = items.filter(item => !isNaN(item) || !/^[a-z]+-/.test(item));
 
@@ -232,7 +224,7 @@ export default class ScenarioRepository {
                 // Store under the data id; skip parser false positives that match no item.
                 const item = this.itemRepository.find(id);
                 if (item) {
-                    sheet.itemDesigns[item._id] = checked;
+                    sheet.itemDesigns[item._id] = true;
                 }
             });
             sheet.store();
@@ -267,10 +259,6 @@ export default class ScenarioRepository {
             .each(achievement => {
                 this.achievementRepository.remove(achievement.id);
             });
-    }
-
-    choice(scenario) {
-        return this.findMany(scenario.choices).firstWhere('state', '!=', ScenarioState.hidden);
     }
 
     find(id) {
@@ -397,6 +385,8 @@ export default class ScenarioRepository {
         return !isNaN(id) ? parseInt(id) : id;
     }
 
+    // These three are lazy, like AchievementRepository.scenarioRepository and OverlayRepository.scenarioValidator:
+    // they build a ScenarioRepository themselves, so fields would recurse forever.
     get scenarioValidator() {
         return this._scenarioValidator || (this._scenarioValidator = new ScenarioValidator);
     }
@@ -405,23 +395,7 @@ export default class ScenarioRepository {
         return this._achievementRepository || (this._achievementRepository = new AchievementRepository());
     }
 
-    get itemRepository() {
-        return this._itemRepository || (this._itemRepository = new ItemRepository());
-    }
-
-    get sheetRepository() {
-        return this._sheetRepository || (this._sheetRepository = new SheetRepository());
-    }
-    
-    get overlayRepository() {
-        return this._overlayRepository || (this._overlayRepository = new OverlayRepository());
-    }
-
     get scenarioCompletedService() {
         return this._scenarioCompletedService || (this._scenarioCompletedService = new ScenarioCompletedService());
-    }
-
-    get gameData() {
-        return this._gameData || (this._gameData = new GameData());
     }
 }

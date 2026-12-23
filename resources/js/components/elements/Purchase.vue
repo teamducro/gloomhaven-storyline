@@ -16,24 +16,15 @@
                             <span v-else class="text-white2-60">{{ $t('Expires') }} {{ story.expires_at.format("ll") }}</span>
                         </td>
                         <td class="py-2 text-right">
-                            <button type="button" class="mdc-button" @click.prevent="renewExisting(story)">
-                                <span class="mdc-button__ripple"></span>
-                                <span class="mdc-button__label text-primary">{{ story.has_expired ? $t('Renew') : $t('Extend') }}</span>
-                            </button>
+                            <mdc-button label-class="text-primary" type="button" @click.prevent="renewExisting(story)">{{ story.has_expired ? $t('Renew') : $t('Extend') }}</mdc-button>
                         </td>
                     </tr>
                 </table>
             </template>
             <template v-slot:buttons>
-                <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="no">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label text-white2-75">{{ $t('Cancel') }}</span>
-                </button>
-                <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="yes"
-                        @click="purchaseNew">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label text-primary">{{ $t('Buy new campaign') }}</span>
-                </button>
+                <mdc-button label-class="text-white2-75" type="button" class="mdc-dialog__button" data-mdc-dialog-action="no">{{ $t('Cancel') }}</mdc-button>
+                <mdc-button label-class="text-primary" type="button" class="mdc-dialog__button" data-mdc-dialog-action="yes"
+                            @click="purchaseNew">{{ $t('Buy new campaign') }}</mdc-button>
             </template>
         </modal>
         <modal ref="purchase-modal" :title="isRenew ? $t('Renew shared campaign') : $t('Buy shared campaign')">
@@ -55,10 +46,7 @@
                 <p class="mt-4 text-sm">{{ $t('purchase.following_free') }}: <span>{{ gameData.free().map(game => $t(game)).join(', ') }}</span></p>
             </template>
             <template v-slot:buttons>
-                <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="no">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label text-white2-75">{{ $t('Cancel') }}</span>
-                </button>
+                <mdc-button label-class="text-white2-75" type="button" class="mdc-dialog__button" data-mdc-dialog-action="no">{{ $t('Cancel') }}</mdc-button>
                 <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="yes"
                         @click="purchase" :disabled="!games.length">
                     <span class="mdc-button__ripple"></span>
@@ -72,20 +60,11 @@
                 <p>{{ $t('purchase.local') }}</p>
             </template>
             <template v-slot:buttons>
-                <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="no">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label text-white2-75">{{ $t('Cancel') }}</span>
-                </button>
-                <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="yes"
-                        @click="local">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label text-white2-75">{{ $t('purchase.Go to local') }}</span>
-                </button>
-                <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="yes"
-                        @click="purchaseExpand">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label text-primary">{{ $t('Purchase') +' '+ $t(gameData.accessGame(expand)) }}</span>
-                </button>
+                <mdc-button label-class="text-white2-75" type="button" class="mdc-dialog__button" data-mdc-dialog-action="no">{{ $t('Cancel') }}</mdc-button>
+                <mdc-button label-class="text-white2-75" type="button" class="mdc-dialog__button" data-mdc-dialog-action="yes"
+                            @click="local">{{ $t('purchase.Go to local') }}</mdc-button>
+                <mdc-button label-class="text-primary" type="button" class="mdc-dialog__button" data-mdc-dialog-action="yes"
+                            @click="purchaseExpand">{{ $t('Purchase') +' '+ $t(gameData.accessGame(expand)) }}</mdc-button>
             </template>
         </modal>
     </div>
@@ -129,7 +108,6 @@ export default {
             expand: null,
             gameData: new GameData,
             purchasing: false,
-            story: null,
             selectedStoryId: null,
             storyRepository: new StoryRepository,
             checkout: new CheckoutRepository
@@ -148,13 +126,7 @@ export default {
                 }
             }
 
-            if (this.storyId) {
-                this.story = this.storyRepository.find(this.storyId)
-                this.games = this.story.games
-            } else {
-                this.story = null
-                this.games = []
-            }
+            this.games = this.storyId ? this.storyRepository.find(this.storyId).games : []
             this.expand = null
 
             if (this.games.length === 0 && this.preselect) {
@@ -165,7 +137,6 @@ export default {
         },
         renewExisting(story) {
             this.selectedStoryId = story.id
-            this.story = story
             this.games = story.games || []
             this.expand = null
             this.$refs['choose-modal'].close()
@@ -173,13 +144,11 @@ export default {
         },
         purchaseNew() {
             this.selectedStoryId = null
-            this.story = null
             this.games = this.preselect ? [this.preselect] : []
             this.expand = null
             this.$refs['purchase-modal'].open()
         },
         openExpandModal(game) {
-            this.story = this.storyRepository.find(this.storyId)
             this.games = []
             this.expand = game
 

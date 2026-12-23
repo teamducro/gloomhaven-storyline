@@ -4,6 +4,8 @@ import Story from "../apiModels/Story";
 import Snapshot from "../apiModels/Snapshot";
 
 export default class SnapshotRepository extends ApiRepository {
+    storyRepository = new StoryRepository();
+
     async take(story) {
         const snapshotResponse = await this.api.post('/stories/' + story.id + '/take-snapshot');
         story.snapshots.prepend(new Snapshot(snapshotResponse.data.data));
@@ -20,9 +22,5 @@ export default class SnapshotRepository extends ApiRepository {
         this.storyRepository.storeCampaignData(s);
 
         return s;
-    }
-
-    get storyRepository() {
-        return this._storyRepository || (this._storyRepository = new StoryRepository());
     }
 }

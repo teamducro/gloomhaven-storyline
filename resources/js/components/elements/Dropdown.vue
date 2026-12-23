@@ -84,9 +84,6 @@ export default {
         },
         close() {
             this.isOpen = false;
-        },
-        toggle() {
-            this.isOpen = !this.isOpen;
         }
     }
 }

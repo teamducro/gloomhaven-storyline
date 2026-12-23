@@ -62,12 +62,6 @@ export default {
         masteries: Object,
         scenarioPerks: {type: Number, default: 0}
     },
-    data() {
-        return {}
-    },
-    mounted() {
-
-    },
     computed: {
         perkCount() {
             return Object.entries(this.perks).reduce((sum, [i, perk]) => sum + perk.filter(Boolean).length, 0);

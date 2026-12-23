@@ -68,9 +68,7 @@ export default {
         }
     },
     mounted() {
-        this.$listen('open-manage-abilities', (character) => {
-            this.open(character);
-        });
+        this.$listen('open-manage-abilities', this.open);
     },
     computed: {
         characterEnhancements() {
@@ -79,9 +77,6 @@ export default {
             }
 
             return this.sheet.enhancements[this.character.id] || {};
-        },
-        hasAvailableSlots() {
-            return this.availableSlots.isNotEmpty();
         },
         availableSlots() {
             return collect(this.character.abilityPerLevel).filter((abilityCode, level) => {
@@ -100,11 +95,6 @@ export default {
                 .sortBy('name').sortBy('level');
 
             this.$refs['modal'].open();
-        },
-        close() {
-            this.character = null;
-            this.abilities = collect([]);
-            this.$refs['modal'].close();
         },
         getSelectedLevel(abilityCode) {
             return Object.keys(this.character.abilityPerLevel)

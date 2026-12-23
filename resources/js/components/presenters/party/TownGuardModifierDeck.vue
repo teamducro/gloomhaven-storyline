@@ -31,16 +31,10 @@ export default {
             modifierRepository: new AttackModifierRepository
         }
     },
-    mounted() {
-
-    },
     computed: {
         availableCards() {
             return this.modifierRepository.getTownGuardModifiers()
         }
-    },
-    methods: {
-
     }
 }
 </script>

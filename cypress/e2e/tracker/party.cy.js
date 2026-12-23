@@ -256,6 +256,7 @@ describe('Party', () => {
     });
 
     [
+        {game: 'cs', list: 'city-events', sheetKey: 'sheet-cs', type: 'C'},
         {game: 'cs', list: 'road-events', sheetKey: 'sheet-cs', type: 'R'},
         {game: 'jotl', list: 'city-events', sheetKey: 'sheet-jotl', type: 'C'},
         {game: 'fc', list: 'rift-events', sheetKey: 'sheet', type: 'RIFT', deck: {rift: {1: true, 2: true}}},

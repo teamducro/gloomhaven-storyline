@@ -1,9 +1,7 @@
 <template>
     <div class="w-full mt-8">
         <div class="mb-2 flex items-center">
-            <slot name="title">
-                <h2>{{ $t(sheet.game === 'fh' ? 'Frosthaven Prosperity' : 'Gloomhaven Prosperity') }}</h2>
-            </slot>
+            <h2>{{ $t(sheet.game === 'fh' ? 'Frosthaven Prosperity' : 'Gloomhaven Prosperity') }}</h2>
             <rollback :loading="loading" ref="rollback"
                       v-model:value="sheet.prosperityIndex"/>
         </div>
@@ -26,18 +24,15 @@
 import Sheet from "../../../models/Sheet";
 import SheetCalculations from "../../../services/SheetCalculations";
 import CampaignSheet from "../../../models/CampaignSheet";
+import HasRollback from "../../../mixins/HasRollback";
 
 export default {
     emits: ['change', 'update:prosperity'],
-    mixins: [SheetCalculations],
+    mixins: [SheetCalculations, HasRollback],
     props: {
         sheet: {
             type: [Sheet, CampaignSheet],
             required: true
-        },
-        loading: {
-            type: Boolean,
-            default: false
         },
         prosperity: {
             type: Number,
@@ -47,7 +42,6 @@ export default {
     data() {
         return {
             breaks: this.prosperityBreaks(this.sheet.game),
-            currentProsperity: 1,
             checked: {},
         }
     },
@@ -71,9 +65,6 @@ export default {
         }
     },
     methods: {
-        reset() {
-            this.$refs['rollback']?.reset();
-        },
         updateChecked() {
             this.checked = {};
             for (let p = 1; p <= this.sheet.effectiveProsperityIndex; p++) {

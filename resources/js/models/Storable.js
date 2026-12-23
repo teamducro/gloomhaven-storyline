@@ -1,5 +1,4 @@
 import store from "store/dist/store.modern";
-import Helpers from "../services/Helpers";
 
 export default {
 
@@ -19,11 +18,10 @@ export default {
     },
 
     store() {
-        app.diary?.record(this.key(), this.valuesToStore());
-        app.campaignData[this.key()] = this.valuesToStore();
-        const campaignData = _.clone(app.campaignData);
-        campaignData[this.key()] = this.valuesToStore();
-        store.set(app.campaignId, campaignData);
+        const values = this.valuesToStore();
+        app.diary?.record(this.key(), values);
+        app.campaignData[this.key()] = values;
+        store.set(app.campaignId, app.campaignData);
     },
 
     read() {

@@ -4,7 +4,24 @@ import reloadForNewBuild from "./app/reloadForNewBuild";
 const loadedLanguages = ['en']; // our default language that is preloaded
 // The backend stores 2-letter codes: 'br' is Brazilian Portuguese (not Breton), 'zh'/'tw' Simplified/Traditional Chinese.
 const htmlLanguages = {br: 'pt-BR', zh: 'zh-Hans', tw: 'zh-Hant'};
-const supportedLanguages = ['en', 'fr', 'it', 'de', 'es', 'pl', 'ru', 'hu', 'pt', 'br', 'cs', 'ko', 'th', 'zh', 'tw'];
+
+export const languages = {
+    'en': 'English',
+    'fr': 'Français',
+    'it': 'Italiano',
+    'de': 'Deutsch',
+    'es': 'Español',
+    'pl': 'Polski',
+    'ru': 'Pусский',
+    'hu': 'Magyar',
+    'pt': 'Português',
+    'br': 'Português (Brasil)',
+    'cs': 'Čeština',
+    'ko': '한국어',
+    'th': 'ไทย',
+    'zh': '简体中文',
+    'tw': '繁體中文',
+};
 
 function setI18nLanguage(lang) {
     i18n.locale = lang;
@@ -15,18 +32,13 @@ function setI18nLanguage(lang) {
 }
 
 export function loadLanguageAsync(lang) {
-    // If the language isn't supported
-    if (supportedLanguages.indexOf(lang) < 0) {
-        return Promise.resolve(setI18nLanguage(i18n.fallbackLocale));
+    // An unsupported language falls back to the preloaded one
+    if (!Object.hasOwn(languages, lang)) {
+        lang = i18n.fallbackLocale;
     }
 
-    // If the same language
-    if (i18n.locale === lang) {
-        return Promise.resolve(setI18nLanguage(lang));
-    }
-
-    // If the language was already loaded
-    if (loadedLanguages.includes(lang)) {
+    // The language is the current one or was already loaded
+    if (i18n.locale === lang || loadedLanguages.includes(lang)) {
         return Promise.resolve(setI18nLanguage(lang));
     }
 

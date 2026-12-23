@@ -2,10 +2,10 @@
     <div class="flip-card">
         <div class="inner" :class="{flipped: flipped}">
             <div class="front">
-                <slot name="front"></slot>
+                <webp :src="front" :alt="alt" class="w-full rounded-lg sm:rounded-xl"/>
             </div>
             <div class="back">
-                <slot name="back"></slot>
+                <webp :src="back" :alt="alt" class="w-full rounded-lg sm:rounded-xl"/>
             </div>
         </div>
     </div>
@@ -14,6 +14,9 @@
 <script>
 export default {
     props: {
+        front: String,
+        back: String,
+        alt: String,
         flipped: {
             type: Boolean,
             default: false

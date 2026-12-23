@@ -23,19 +23,14 @@
 
                     <div class="flex items-end">
                         <counter-section
-                            ref="add-section"
                             :max="200"
                             :min="1"
                             :step=".1"
                             :title="$t('Add section')"
                             v-model:value="newSection"/>
 
-                        <button @click="addSection" :disabled="appData.read_only"
-                                class="ml-4 mdc-button mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">add</i>
-                            <span class="mdc-button__label">{{ $t('Add') }}</span>
-                        </button>
+                        <mdc-button icon="add" @click="addSection" :disabled="appData.read_only"
+                                    class="ml-4 mdc-button--raised">{{ $t('Add') }}</mdc-button>
                     </div>
                 </div>
             </template>

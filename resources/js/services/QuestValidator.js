@@ -2,6 +2,8 @@ import ScenarioRepository from "../repositories/ScenarioRepository";
 import {ScenarioState} from "../models/ScenarioState";
 
 export default class QuestValidator {
+    scenarioRepository = new ScenarioRepository();
+
     validate() {
         app.quests.each((quest) => {
             quest.stage = undefined;
@@ -66,9 +68,5 @@ export default class QuestValidator {
         check = check.replace(/=c/g, '="' + ScenarioState.complete + '"');
 
         return Function('"use strict";return (' + check + ')')();
-    }
-
-    get scenarioRepository() {
-        return this._scenarioRepository || (this._scenarioRepository = new ScenarioRepository);
     }
 }

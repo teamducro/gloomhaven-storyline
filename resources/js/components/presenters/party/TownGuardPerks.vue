@@ -36,10 +36,6 @@
                 </td>
             </tr>
         </table>
-
-        <p v-if="perkCount < minimalPerks">
-            {{ $t('You may select an additional perk!') }}
-        </p>
     </div>
 </template>
 
@@ -53,20 +49,6 @@ export default {
         perks: Object,
         checks: Object,
         sheet: CampaignSheet
-    },
-    data() {
-        return {}
-    },
-    mounted() {
-
-    },
-    computed: {
-        perkCount() {
-            return 0;
-        },
-        minimalPerks() {
-            return 0;
-        }
     },
     methods: {
         changedChecks(index, isChecked) {

@@ -2,25 +2,13 @@
     <div v-if="sheet" class="pt-12 pb-4 px-2 sm:px-4 md:px-8">
         <div class="relative bg-dark-gray2-75 p-4 rounded-lg m-auto mt-4 max-w-party">
 
-            <tabs v-if="sheet.game === Game.fh" :tabs="[$t('Campaign sheet'), $t('Characters'), $t('Items'), $t('Buildings')]"
-                  :icons="['assignment', 'person', 'style', 'home']"
-                  :urls="['party', 'characters', 'items', 'buildings']"
-                  :active="$t('Items')"
-            />
-            <tabs v-else :tabs="[$t('Party sheet'), $t('Characters'), $t('Items')]"
-                  :icons="['assignment', 'person', 'style']"
-                  :urls="['party', 'characters', 'items']"
-                  :active="$t('Items')"
-            />
+            <sheet-tabs :game="sheet.game" active="items"/>
 
             <h1 class="mt-4 text-xl">{{ campaignName }}</h1>
 
             <div class="absolute right-0 top-0 mt-14 sm:mt-4 mr-4 z-5 flex items-center">
-                <button id="compare-items" type="button" class="mdc-button mdc-button--raised bg-dark-gray2-75! mt-2 mr-2" @click="openCompare">
-                    <span class="mdc-button__ripple"></span>
-                    <i class="material-icons mdc-button__icon">grid_view</i>
-                    <span class="mdc-button__label">{{ $t('Compare') }}</span>
-                </button>
+                <mdc-button id="compare-items" type="button" icon="grid_view" class="mdc-button--raised bg-dark-gray2-75! mt-2 mr-2"
+                            @click="openCompare">{{ $t('Compare') }}</mdc-button>
                 <dropdown v-if="!appData.read_only && Object.keys(sheet.itemDesigns).length"
                           class="items-to-add-dropdown" align="right" width=""
                           @open="dropDownClose = true"
@@ -37,13 +25,9 @@
                         <h2>{{ $t('{game} Items', {game: $t(sheet.game)}) }}</h2>
                         <ul v-if="Object.keys(undrawnRandomIds).length" class="flex flex-row flex-wrap my-2">
                             <li v-for="(ids, type) in undrawnRandomIds" :key="type" class="mr-4 mb-2">
-                                <button :id="'draw-random-' + type" @click="drawRandomItem(ids)"
-                                        :disabled="!ids.length"
-                                        class="mdc-button mdc-button--raised">
-                                    <span class="mdc-button__ripple"></span>
-                                    <i class="material-icons mdc-button__icon">casino</i>
-                                    <span class="mdc-button__label">{{ $t('random-' + type) }} ({{ ids.length }})</span>
-                                </button>
+                                <mdc-button :id="'draw-random-' + type" @click="drawRandomItem(ids)"
+                                            :disabled="!ids.length" icon="casino"
+                                            class="mdc-button--raised">{{ $t('random-' + type) }} ({{ ids.length }})</mdc-button>
                             </li>
                         </ul>
                         <ul class="flex flex-row flex-wrap -mx-2">
@@ -191,43 +175,31 @@
 </template>
 
 <script>
-import StorySyncer from "../services/StorySyncer";
-import GetCampaignName from "../services/GetCampaignName";
+import CampaignPage from "../mixins/CampaignPage";
 import SheetCalculations from "../services/SheetCalculations";
 import ItemRepository from "../repositories/ItemRepository";
-import SheetRepository from "../repositories/SheetRepository";
 import ScenarioRepository from "../repositories/ScenarioRepository";
 import BuildingRepository from "../repositories/BuildingRepository";
 import ItemAvailability from "../services/ItemAvailability";
 import GameData from "../services/GameData";
-import {Game} from "../models/Game";
 
 export default {
-    inject: ['appData'],
-    mixins: [GetCampaignName, SheetCalculations],
+    mixins: [CampaignPage, SheetCalculations],
     data() {
         return {
-            selectedItem: null,
-            sheet: null,
             costModifier: 0,
-            prosperity: 1,
             items: collect({}),
             itemAvailability: null,
-            campaignName: null,
-            loading: true,
-            games: [],
             query: '',
             search: {},
             selectedFilter: null,
             filters: ['body', 'head', 'legs', 'one-hand', 'small-item', 'two-hands'],
             sortable: ['number', 'name', 'cost'],
             dropDownClose: false,
-            storySyncer: new StorySyncer,
             itemRepository: new ItemRepository,
             scenarioRepository: new ScenarioRepository,
             buildingRepository: new BuildingRepository,
             gameData: new GameData,
-            sheetRepository: new SheetRepository,
         }
     },
     watch: {
@@ -236,15 +208,7 @@ export default {
             deep: true
         }
     },
-    mounted() {
-        this.render();
-
-        this.$listen('campaigns-changed', this.render);
-    },
     computed: {
-        Game() {
-            return Game
-        },
         columns() {
             let columns = [
                 {id: 'image', name: 'Card', classes: 'hidden sm:table-cell'},
@@ -306,14 +270,6 @@ export default {
             this.changeItem('item-' + id, true);
             this.openItemModel(this.itemRepository.find(id));
         },
-        store() {
-            if (this.loading) {
-                return;
-            }
-
-            this.sheet.store();
-            this.storySyncer.store();
-        },
         applySearch() {
             delete this.search['number'];
             delete this.search['name,desc'];
@@ -335,7 +291,6 @@ export default {
             this.$bus.$emit('compare-items', {items: this.items.values().items});
         },
         async openItemModel(item) {
-            this.selectedItem = item;
             await this.$nextTick();
             this.$bus.$emit('open-item', {item});
         },

@@ -41,9 +41,6 @@ export default {
         this.$listen('campaigns-changed', this.applyData);
     },
     methods: {
-        open() {
-            document.querySelector('.campaign-switch .mdc-select__anchor').click();
-        },
         applyData() {
             this.campaignId = app.campaignId;
             this.stories = app.stories;

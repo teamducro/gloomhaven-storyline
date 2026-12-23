@@ -1,9 +1,7 @@
 <template>
     <div>
         <div class="mb-2 flex items-center">
-            <slot name="title">
-                <add-links-and-icons class="flex items-center gap-2" tag="h2" :text="'{SOLDIER}' + $t('Soldiers')"/>
-            </slot>
+            <add-links-and-icons class="flex items-center gap-2" tag="h2" :text="'{SOLDIER}' + $t('Soldiers')"/>
             <rollback :loading="loading" ref="rollback"
                       v-model:value="sheet.soldiers"/>
         </div>
@@ -23,17 +21,15 @@
 
 <script>
 import CampaignSheet from "../../../models/CampaignSheet";
+import HasRollback from "../../../mixins/HasRollback";
 
 export default {
     emits: ['change'],
+    mixins: [HasRollback],
     props: {
         sheet: {
             type: CampaignSheet,
             required: true
-        },
-        loading: {
-            type: Boolean,
-            default: false
         }
     },
     data() {
@@ -61,9 +57,6 @@ export default {
             }
             this.sheet.soldiers = s;
             this.$emit('change', s);
-        },
-        reset() {
-            this.$refs['rollback']?.reset();
         }
     }
 }

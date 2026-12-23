@@ -71,7 +71,6 @@ export default {
                 a: 'You can send a share link to yourself to back it up, it might come in handy in an emergency.'
             },
         ]
-    },
-    methods: {}
+    }
 }
 </script>

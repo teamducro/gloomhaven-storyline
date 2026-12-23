@@ -18,12 +18,6 @@ export default {
         defaultDeck: Object,
         availableCards: Collection
     },
-    data() {
-        return {}
-    },
-    mounted() {
-
-    },
     computed: {
         deck() {
             // Add the default cards to the deck

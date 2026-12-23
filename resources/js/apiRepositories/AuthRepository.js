@@ -1,18 +1,13 @@
-import store from "store/dist/store.modern";
 import ApiRepository from "./ApiRepository";
 import StoryRepository from "./StoryRepository";
 import Helpers from "../services/Helpers";
 
 export default class AuthRepository extends ApiRepository {
+    storyRepository = new StoryRepository();
+
     async login() {
         const url = location.hash.substr(1);
         return this.api.withoutToken().get(url);
-    }
-
-    logout() {
-        store.remove('stories');
-        store.remove('user');
-        store.remove('token');
     }
 
     async mailLoginToken(email) {
@@ -52,9 +47,5 @@ export default class AuthRepository extends ApiRepository {
             socket_id: socketId,
             channel_name: channelName
         });
-    }
-
-    get storyRepository() {
-        return this._storyRepository || (this._storyRepository = new StoryRepository);
     }
 }

@@ -50,22 +50,13 @@
                         :changes="visibleChanges(entry)" :show-note="!hidden.includes('notes')" :targets="targets"
                         :day="chapter.date" :editing="editing === chapter.key" @save="save(chapter)"/>
             <div v-if="editing === chapter.key" class="flex gap-2 mt-2">
-                <button type="button" class="mdc-button mdc-button--raised" data-test="diary-save" @click="save(chapter)">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('diary.save') }}</span>
-                </button>
-                <button type="button" class="mdc-button" data-test="diary-cancel" @click="editing = null">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('diary.cancel') }}</span>
-                </button>
+                <mdc-button type="button" class="mdc-button--raised" data-test="diary-save" @click="save(chapter)">{{ $t('diary.save') }}</mdc-button>
+                <mdc-button type="button" data-test="diary-cancel" @click="editing = null">{{ $t('diary.cancel') }}</mdc-button>
             </div>
         </section>
 
-        <button v-if="chapters.length > limit" type="button" class="mdc-button" data-test="diary-earlier"
-                @click="limit += pageSize">
-            <span class="mdc-button__ripple"></span>
-            <span class="mdc-button__label">{{ $t('diary.earlier') }}</span>
-        </button>
+        <mdc-button v-if="chapters.length > limit" type="button" data-test="diary-earlier"
+                    @click="limit += pageSize">{{ $t('diary.earlier') }}</mdc-button>
     </div>
 </template>
 

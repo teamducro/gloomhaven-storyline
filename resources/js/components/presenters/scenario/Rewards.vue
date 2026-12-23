@@ -20,9 +20,6 @@ export default {
         rewards() {
             return this.$t(this.scenario.translatedRewards);
         }
-    },
-    data() {
-        return {}
     }
 }
 </script>

@@ -1,29 +1,17 @@
-import AccessToken from "./AccessToken";
+import deviceSettings from "./DeviceSettings";
 
 export default {
     inProduction() {
         return import.meta.env.MODE === 'production';
     },
     loggedIn() {
-        return typeof (new AccessToken).get() === 'string'
+        return typeof deviceSettings.token.get() === 'string'
     },
     isFloat(number) {
         return !Number.isInteger(parseFloat(number)) && isFinite(number)
     },
     isNumeric(number) {
         return !isNaN(parseFloat(number)) && isFinite(number)
-    },
-    start(string, search) {
-        if (!string.startsWith(search)) {
-            string = search + string;
-        }
-        return string;
-    },
-    reverse(obj) {
-        return Object.assign({}, ...Object.entries(obj).map(([a, b]) => ({[b]: a})));
-    },
-    unique(array) {
-        return array.filter((value, index, self) => self.indexOf(value) === index);
     },
     nl2br(string) {
         if (typeof string === 'undefined' || string === null) {

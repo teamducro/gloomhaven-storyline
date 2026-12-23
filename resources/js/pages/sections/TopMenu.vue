@@ -54,7 +54,6 @@
 
 <script>
 export default {
-    props: {},
     data() {
         return {
             game: import.meta.env.MIX_MAIN_GAME,
@@ -72,9 +71,6 @@ export default {
     methods: {
         onScroll() {
             this.fixedHeader = window.scrollY > 10;
-        },
-        toggleMenu() {
-            this.menuVisible = !this.menuVisible;
         }
     }
 }

@@ -40,11 +40,8 @@
                                 {{ $t('diary.split') }}
                                 <date-field v-model="splitDates[changeKey(change)]" :max="today" @keydown.enter.prevent="split(change, $event)"/>
                             </label>
-                            <button v-if="splitDates[changeKey(change)]" type="button" class="mdc-button mdc-button--raised" data-test="diary-split-button"
-                                    @click="split(change, $event)">
-                                <span class="mdc-button__ripple"></span>
-                                <span class="mdc-button__label">{{ $t('diary.split-button') }}</span>
-                            </button>
+                            <mdc-button v-if="splitDates[changeKey(change)]" type="button" class="mdc-button--raised" data-test="diary-split-button"
+                                        @click="split(change, $event)">{{ $t('diary.split-button') }}</mdc-button>
                         </div>
                         <div v-else-if="targetsFor(change).length" class="relative border-b border-white2-25 w-56 max-w-full" data-test="diary-move">
                             <select-field model-value="" class="block w-full h-full bg-transparent absolute inset-0 opacity-0 cursor-pointer"

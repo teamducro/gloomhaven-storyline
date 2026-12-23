@@ -15,12 +15,9 @@
                     <div class="h-2px mx-auto gradient w-32 sm:w-64 opacity-75 my-0 py-0 rounded-sm shadow-sm"></div>
                 </div>
 
-                <two-column-content v-if="game === 'gh'">
-                    <template v-slot:title>
+                <two-column-content v-if="game === 'gh'" title="Summaries">
+                    <template v-slot:icon>
                         <img src="/svg/icons/story.svg" alt="Storyline icon" class="mr-2"/>
-                        <h3 class="text-3xl text-gray-800 font-bold leading-none">
-                            Summaries
-                        </h3>
                     </template>
                     <template v-slot:left>
                         <p class="text-gray-500 mb-2">
@@ -30,12 +27,7 @@
                             To prevent spoilers we only include a summary up-to the current scenario.
                             The conclusion of a scenario is added after it has been completed.
                         </p>
-                        <p class="mb-4">
-                            <a :href="appUrl"
-                               class="inline-block text-center rounded-lg border border-transparent bg-blue-600 px-4 py-2 leading-none font-medium text-white hover:bg-blue-500 focus:outline-hidden focus:border-blue-700 focus:shadow-outline-blue transition ease-in-out duration-150">
-                                Open storyline
-                            </a>
-                        </p>
+                        <open-link :href="appUrl">Open storyline</open-link>
                     </template>
                     <template v-slot:right>
                         <webp src="/img/scenario1.jpg" class="w-full mx-auto rounded-md shadow-md"
@@ -43,12 +35,9 @@
                     </template>
                 </two-column-content>
 
-                <two-column-content v-if="game === 'fh'">
-                    <template v-slot:title>
+                <two-column-content v-if="game === 'fh'" title="Scenarios">
+                    <template v-slot:icon>
                         <img src="/svg/icons/story.svg" alt="Storyline icon" class="mr-2"/>
-                        <h3 class="text-3xl text-gray-800 font-bold leading-none">
-                            Scenarios
-                        </h3>
                     </template>
                     <template v-slot:left>
                         <p class="text-gray-500 mb-2">
@@ -57,12 +46,7 @@
                         <p class="text-gray-500 mb-4">
                             Including loot, requirements, difficulty and more.
                         </p>
-                        <p class="mb-4">
-                            <a :href="appUrl"
-                               class="inline-block text-center rounded-lg border border-transparent bg-blue-600 px-4 py-2 leading-none font-medium text-white hover:bg-blue-500 focus:outline-hidden focus:border-blue-700 focus:shadow-outline-blue transition ease-in-out duration-150">
-                                Open storyline
-                            </a>
-                        </p>
+                        <open-link :href="appUrl">Open storyline</open-link>
                     </template>
                     <template v-slot:right>
                         <webp src="/img/fh-scenario0.jpg" class="w-full mx-auto rounded-md shadow-md"
@@ -71,12 +55,9 @@
                 </two-column-content>
 
 
-                <two-column-content reverse>
-                    <template v-slot:title>
+                <two-column-content reverse title="Clear and organized">
+                    <template v-slot:icon>
                         <img src="/svg/icons/achievements.svg" alt="Achievements icon" class="mr-2 h-5"/>
-                        <h3 class="text-3xl text-gray-800 font-bold leading-none">
-                            Clear and organized
-                        </h3>
                     </template>
                     <template v-slot:left>
                         <p class="text-gray-500 mb-2">
@@ -95,12 +76,7 @@
                             When you complete scenarios, you will be granted Party and Global achievements.
                             The app features an achievements overview, where all your accomplishments are displayed.
                         </p>
-                        <p class="mb-4">
-                            <a :href="appUrl"
-                               class="inline-block text-center rounded-lg border border-transparent bg-blue-600 px-4 py-2 leading-none font-medium text-white hover:bg-blue-500 focus:outline-hidden focus:border-blue-700 focus:shadow-outline-blue transition ease-in-out duration-150">
-                                Open storyline
-                            </a>
-                        </p>
+                        <open-link :href="appUrl">Open storyline</open-link>
                         <p class="text-gray-500">
                             (Removed details to prevent spoilers)
                         </p>
@@ -118,12 +94,9 @@
                 </two-column-content>
 
 
-                <two-column-content>
-                    <template v-slot:title>
+                <two-column-content title="Share with party">
+                    <template v-slot:icon>
                         <i class="material-icons text-gray-800 mr-2" aria-hidden="true">share</i>
-                        <h3 class="text-3xl text-gray-800 font-bold leading-none">
-                            Share with party
-                        </h3>
                     </template>
                     <template v-slot:left>
                         <p class="text-gray-500 mb-2">
@@ -135,12 +108,7 @@
                             Only one person in your party needs to <a href="#pricing" class="link">donate</a>, and your
                             whole party can benefit!
                         </p>
-                        <p class="mb-4">
-                            <a :href="appUrl"
-                               class="inline-block text-center rounded-lg border border-transparent bg-blue-600 px-4 py-2 leading-none font-medium text-white hover:bg-blue-500 focus:outline-hidden focus:border-blue-700 focus:shadow-outline-blue transition ease-in-out duration-150">
-                                Open storyline
-                            </a>
-                        </p>
+                        <open-link :href="appUrl">Open storyline</open-link>
                     </template>
                     <template v-slot:right>
                         <img v-if="game === 'fh'" src="/img/frosthaven1.jpg"
@@ -155,12 +123,9 @@
                 </two-column-content>
 
 
-                <two-column-content reverse>
-                    <template v-slot:title>
+                <two-column-content reverse title="Party and Character sheets">
+                    <template v-slot:icon>
                         <i class="material-icons text-gray-800 mr-2" aria-hidden="true">assignment</i>
-                        <h3 class="text-3xl text-gray-800 font-bold leading-none">
-                            Party and Character sheets
-                        </h3>
                     </template>
                     <template v-slot:left>
                         <p class="text-gray-500 mb-2">
@@ -174,12 +139,7 @@
                             All ability cards of characters are available within the character sheet, in addition you
                             can even track your City and Road Event Decks. This is especially useful for remote play!
                         </p>
-                        <p class="mb-4">
-                            <a :href="appUrl+'/#/party'"
-                               class="inline-block text-center rounded-lg border border-transparent bg-blue-600 px-4 py-2 leading-none font-medium text-white hover:bg-blue-500 focus:outline-hidden focus:border-blue-700 focus:shadow-outline-blue transition ease-in-out duration-150">
-                                Open partysheet
-                            </a>
-                        </p>
+                        <open-link :href="appUrl+'/#/party'">Open partysheet</open-link>
                     </template>
                     <template v-slot:right>
                         <webp v-if="game === 'fh'" src="/img/frosthaven-character-sheet.jpg"
@@ -191,12 +151,9 @@
                     </template>
                 </two-column-content>
 
-                <two-column-content>
-                    <template v-slot:title>
+                <two-column-content title="Item database">
+                    <template v-slot:icon>
                         <i class="material-icons text-gray-800 mr-2 transform rotate-180" aria-hidden="true">style</i>
-                        <h3 class="text-3xl text-gray-800 font-bold leading-none">
-                            Item database
-                        </h3>
                     </template>
                     <template v-slot:left>
                         <p class="text-gray-500 mb-2">
@@ -207,12 +164,7 @@
                             Items obtained in your {{ $t(game) }} campaign can conveniently be searched and filtered
                             through. It includes all item card images.
                         </p>
-                        <p class="mb-4">
-                            <a :href="appUrl+'/#/items'"
-                               class="inline-block text-center rounded-lg border border-transparent bg-blue-600 px-4 py-2 leading-none font-medium text-white hover:bg-blue-500 focus:outline-hidden focus:border-blue-700 focus:shadow-outline-blue transition ease-in-out duration-150">
-                                Open items
-                            </a>
-                        </p>
+                        <open-link :href="appUrl+'/#/items'">Open items</open-link>
                     </template>
                     <template v-slot:right>
                         <webp v-if="game === 'fh'" src="/img/frosthaven-items.jpg" class="w-full mx-auto rounded-md shadow-md"
@@ -222,12 +174,9 @@
                     </template>
                 </two-column-content>
 
-                <two-column-content reverse>
-                    <template v-slot:title>
+                <two-column-content reverse title="Expansions">
+                    <template v-slot:icon>
                         <i class="material-icons text-gray-800 mr-2 transform rotate-180" aria-hidden="true">style</i>
-                        <h3 class="text-3xl text-gray-800 font-bold leading-none">
-                            Expansions
-                        </h3>
                     </template>
                     <template v-slot:left>
                         <p class="text-gray-500 mb-2">
@@ -244,12 +193,9 @@
                     </template>
                 </two-column-content>
 
-                <two-column-content>
-                    <template v-slot:title>
+                <two-column-content title="Gloomhaven 2nd Edition">
+                    <template v-slot:icon>
                         <img src="/svg/icons/story.svg" alt="Storyline icon" class="mr-2"/>
-                        <h3 class="text-3xl text-gray-800 font-bold leading-none">
-                            Gloomhaven 2nd Edition
-                        </h3>
                     </template>
                     <template v-slot:left>
                         <p class="text-gray-500 mb-2">
@@ -260,12 +206,7 @@
                             Includes the flowchart, the 2nd Edition map, the campaign sheet with faction reputation,
                             all 18 classes with their masteries, items and the City and Road Event Decks.
                         </p>
-                        <p class="mb-4">
-                            <a :href="appUrl+'/#/map'"
-                               class="inline-block text-center rounded-lg border border-transparent bg-blue-600 px-4 py-2 leading-none font-medium text-white hover:bg-blue-500 focus:outline-hidden focus:border-blue-700 focus:shadow-outline-blue transition ease-in-out duration-150">
-                                Open map
-                            </a>
-                        </p>
+                        <open-link :href="appUrl+'/#/map'">Open map</open-link>
                     </template>
                     <template v-slot:right>
                         <webp src="/img/gh2-map-zoomed.jpg" class="w-full mx-auto rounded-md shadow-md"
@@ -273,12 +214,9 @@
                     </template>
                 </two-column-content>
 
-                <two-column-content reverse>
-                    <template v-slot:title>
+                <two-column-content reverse title="Map view">
+                    <template v-slot:icon>
                         <i class="material-icons text-gray-800 mr-2" aria-hidden="true">map</i>
-                        <h3 class="text-3xl text-gray-800 font-bold leading-none">
-                            Map view
-                        </h3>
                     </template>
                     <template v-slot:left>
                         <p class="text-gray-500 mb-2">
@@ -289,12 +227,7 @@
                             All Global achievements and scenarios displayed on the map are clickable and the full
                             functionality of the Flowchart view is also available in this Map view.
                         </p>
-                        <p class="mb-4">
-                            <a :href="appUrl+'/#/map'"
-                               class="inline-block text-center rounded-lg border border-transparent bg-blue-600 px-4 py-2 leading-none font-medium text-white hover:bg-blue-500 focus:outline-hidden focus:border-blue-700 focus:shadow-outline-blue transition ease-in-out duration-150">
-                                Open map
-                            </a>
-                        </p>
+                        <open-link :href="appUrl+'/#/map'">Open map</open-link>
                     </template>
                     <template v-slot:right>
                         <webp v-if="game === 'fh'" src="/img/fh-map-zoomed.jpg" class="w-full mx-auto rounded-md shadow-md"
@@ -305,12 +238,9 @@
                 </two-column-content>
 
 
-                <two-column-content>
-                    <template v-slot:title>
+                <two-column-content title="Filters">
+                    <template v-slot:icon>
                         <i class="material-icons text-gray-800 mr-2" aria-hidden="true">filter_list</i>
-                        <h3 class="text-3xl text-gray-800 font-bold leading-none">
-                            Filters
-                        </h3>
                     </template>
                     <template v-slot:left>
                         <p class="text-gray-500 mb-2">
@@ -321,12 +251,7 @@
                             Using the filter feature, you can find just the scenario you need to complete your personal
                             quest.
                         </p>
-                        <p class="mb-4">
-                            <a :href="appUrl+'/#/scenarios'"
-                               class="inline-block text-center rounded-lg border border-transparent bg-blue-600 px-4 py-2 leading-none font-medium text-white hover:bg-blue-500 focus:outline-hidden focus:border-blue-700 focus:shadow-outline-blue transition ease-in-out duration-150">
-                                Open scenario list
-                            </a>
-                        </p>
+                        <open-link :href="appUrl+'/#/scenarios'">Open scenario list</open-link>
                     </template>
                     <template v-slot:right>
                         <webp v-if="game === 'fh'" src="/img/frosthaven-filters.jpg" class="w-full mx-auto rounded-md shadow-md"
@@ -463,12 +388,13 @@ import Pricing from "../pages/sections/Pricing";
 import HeroHeader from "../pages/sections/HeroHeader";
 import Creation from "../pages/sections/Creation";
 import TwoColumnContent from "../pages/sections/TwoColumnContent";
+import OpenLink from "./sections/OpenLink";
 import Faq from "./sections/FAQ";
 import Patreons from "./sections/Patreons";
 import {scrollIntoView} from 'scroll-js';
 
 export default {
-    components: {HeroHeader, TwoColumnContent, Pricing, Creation, Faq, Patreons},
+    components: {HeroHeader, TwoColumnContent, OpenLink, Pricing, Creation, Faq, Patreons},
     data() {
         return {
             appUrl: import.meta.env.MIX_APP_URL,

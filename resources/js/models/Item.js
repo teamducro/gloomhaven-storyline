@@ -12,7 +12,6 @@ class Item {
         this.count = data.count;
         this._slot = data.slot;
         this._source = data.source;
-        this._desc = data.desc;
         this._backDesc = data.backDesc;
         this.minusOneCardsAdded = data.minusOneCardsAdded || 0;
         this._faq = data.faq;

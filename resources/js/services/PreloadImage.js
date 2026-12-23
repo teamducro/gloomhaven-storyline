@@ -1,5 +1,5 @@
 export default class PreloadImage {
-    handle(url, success) {
+    handle(url) {
         let image = new Image();
         const baseUrl = import.meta.env.MIX_CDN_URL || '';
         image.src = baseUrl + this.webp(url);
@@ -7,11 +7,6 @@ export default class PreloadImage {
             image.src = baseUrl + url;
             image.onerror = null;
         };
-
-        if (typeof success === "function") {
-            image.onload = success(image.src);
-            return;
-        }
 
         return new Promise((resolution, rejection) => {
             image.onload = () => {

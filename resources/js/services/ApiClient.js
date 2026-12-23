@@ -1,79 +1,55 @@
-import store from "store/dist/store.modern";
-import Csrf from "./Csrf";
+import deviceSettings from "./DeviceSettings";
 
 export default class ApiClient {
+    useToken = true;
+    token = null;
 
-    constructor() {
-        this.useToken = true;
-        this.token = null;
-        this.csrf = new Csrf;
-    }
-
-    async request(method, url, options, data = {}) {
-        options = await this.applyHeaders(options);
+    async request(method, url, data = {}) {
+        const options = {headers: await this.headers()};
 
         try {
-            let response;
-            if (['get', 'delete', 'head'].includes(method)) {
-                response = await window.axios[method](url, options);
-            } else {
-                response = await window.axios[method](url, data, options);
-            }
-
-            return response;
+            return ['get', 'delete', 'head'].includes(method)
+                ? await window.axios[method](url, options)
+                : await window.axios[method](url, data, options);
         } finally {
             // Reset after failures too, or the next request would reuse a shared campaign's token.
             this.withToken();
         }
     }
 
-    async get(url, options) {
-        return this.request('get', url, options);
+    async get(url) {
+        return this.request('get', url);
     }
 
-    async post(url, data, options) {
-        return this.request('post', url, options, data);
+    async post(url, data) {
+        return this.request('post', url, data);
     }
 
-    async put(url, data, options) {
-        return this.request('put', url, options, data);
+    async put(url, data) {
+        return this.request('put', url, data);
     }
 
-    async delete(url, options) {
-        return this.request('delete', url, options);
+    async delete(url) {
+        return this.request('delete', url);
     }
 
-    async head(url, options) {
-        return this.request('head', url, options);
+    async head(url) {
+        return this.request('head', url);
     }
 
-    async applyHeaders(options = {}) {
-        if (!options.hasOwnProperty('headers')) {
-            options.headers = {};
-        }
-
-        if (!options.headers.hasOwnProperty('Accept')) {
-            options.headers.Accept = 'application/json';
-        }
+    async headers() {
+        const headers = {Accept: 'application/json'};
 
         if (this.useToken) {
-            const token = this.getBearerToken();
-            if (!options.headers.hasOwnProperty('Authorization') && token) {
-                options.headers.Authorization = 'Bearer ' + token;
+            const token = this.token || deviceSettings.token.get();
+            if (token) {
+                headers.Authorization = 'Bearer ' + token;
             }
         } else {
-            await this.csrf.init();
+            await window.axios.get('/sanctum/csrf-cookie');
         }
 
-        return options;
-    }
-
-    getBearerToken() {
-        if (this.token) {
-            return this.token;
-        }
-
-        return store.get('token');
+        return headers;
     }
 
     withToken(token) {
@@ -88,5 +64,4 @@ export default class ApiClient {
 
         return this;
     }
-
 }

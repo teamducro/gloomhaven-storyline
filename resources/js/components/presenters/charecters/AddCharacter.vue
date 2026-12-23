@@ -46,7 +46,6 @@
 </template>
 
 <script>
-import GameData from "../../../services/GameData";
 import CharacterRepository from "../../../repositories/CharacterRepository";
 import Sheet from "../../../models/Sheet";
 import CampaignSheet from "../../../models/CampaignSheet";

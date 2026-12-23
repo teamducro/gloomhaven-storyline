@@ -3,6 +3,8 @@ import {BuildingState} from "../models/BuildingState";
 import GameData from "../services/GameData";
 
 export default class BuildingRepository {
+    gameData = new GameData();
+
     fetch(game) {
         return collect(this.gameData.buildings(game)).map((building) => {
             // Set starting buildings
@@ -41,10 +43,6 @@ export default class BuildingRepository {
         this.changeState(building, BuildingState.built);
     }
 
-    setDamaged(building) {
-        this.changeState(building, BuildingState.damaged);
-    }
-
     setWrecked(building) {
         this.changeState(building, BuildingState.wrecked);
     }
@@ -57,18 +55,8 @@ export default class BuildingRepository {
         return this.get().firstWhere('_name', name);
     }
 
-    findMany(list) {
-        return collect().wrap(list).map((id) => {
-            return this.find(id);
-        }).filter();
-    }
-
     where(filter) {
         return this.get().filter(filter);
-    }
-
-    whereKeyValue(key, value) {
-        return this.get().where(key, value);
     }
 
     get() {
@@ -76,10 +64,6 @@ export default class BuildingRepository {
     }
 
     whereState(state) {
-        return this.whereKeyValue("state", state);
-    }
-    
-    get gameData() {
-        return this._gameData || (this._gameData = new GameData());
+        return this.get().where("state", state);
     }
 }

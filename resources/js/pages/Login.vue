@@ -4,7 +4,6 @@
 
 <script>
 import UserRepository from "../apiRepositories/UserRepository";
-import AccessToken from "../services/AccessToken";
 import StoryRepository from "../apiRepositories/StoryRepository";
 import AuthRepository from "../apiRepositories/AuthRepository";
 import deviceSettings from "../services/DeviceSettings";
@@ -13,8 +12,6 @@ export default {
     data() {
         return {
             userRepository: new UserRepository,
-            accessToken: new AccessToken,
-            storyRepository: new StoryRepository,
             storyRepository: new StoryRepository,
             auth: new AuthRepository
         }
@@ -25,7 +22,7 @@ export default {
     methods: {
         handle() {
             this.auth.login().then(async response => {
-                this.accessToken.store(response.data.access_token);
+                deviceSettings.token.set(response.data.access_token);
                 await this.userRepository.find();
                 const stories = await this.storyRepository.stories();
                 const story = stories.first();

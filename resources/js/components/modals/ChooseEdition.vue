@@ -14,10 +14,7 @@
             </div>
         </template>
         <template v-slot:buttons>
-            <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="close">
-                <span class="mdc-button__ripple"></span>
-                <span class="mdc-button__label">{{ $t('Cancel') }}</span>
-            </button>
+            <mdc-button type="button" class="mdc-dialog__button" data-mdc-dialog-action="close">{{ $t('Cancel') }}</mdc-button>
         </template>
     </modal>
 </template>

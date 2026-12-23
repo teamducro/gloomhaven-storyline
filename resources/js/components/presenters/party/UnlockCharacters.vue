@@ -25,7 +25,6 @@ import ScenarioRepository from "../../../repositories/ScenarioRepository";
 import CharacterRepository from "../../../repositories/CharacterRepository";
 
 export default {
-    emits: ['changed'],
     props: {
         sheet: {
             type: [Sheet, CampaignSheet],
@@ -70,7 +69,6 @@ export default {
             }
             this.sheet.store();
             this.scenarioRepository.scenarioValidator.validate();
-            this.$emit('changed', id, isChecked)
         },
     }
 }

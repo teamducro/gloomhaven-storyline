@@ -1,6 +1,7 @@
 import ScenarioRepository from "../repositories/ScenarioRepository";
 
 export default class TreasureValidator {
+    scenarioRepository = new ScenarioRepository();
 
     validate() {
         app.scenarios.each((scenario) => {
@@ -9,14 +10,8 @@ export default class TreasureValidator {
     }
 
     checkUnlockedItem(scenario) {
-        if (scenario.treasures.length) {
-            scenario.treasures.forEach(id => {
-                this.scenarioRepository.processTreasureItems(scenario, id, scenario.isTreasureUnlocked(id));
-            });
-        }
-    }
-
-    get scenarioRepository() {
-        return this._scenarioRepository || (this._scenarioRepository = new ScenarioRepository);
+        scenario.treasures
+            .filter(id => scenario.isTreasureUnlocked(id))
+            .forEach(id => this.scenarioRepository.processTreasureItems(scenario, id));
     }
 }

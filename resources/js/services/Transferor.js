@@ -2,6 +2,8 @@ import deviceSettings from "./DeviceSettings";
 import StoryRepository from "../apiRepositories/StoryRepository";
 
 export default class Transferor {
+    storyRepository = new StoryRepository();
+
     async transfer(story) {
         // copy to synced campaign
         if (story) {
@@ -13,9 +15,5 @@ export default class Transferor {
         else {
             deviceSettings.localCampaign.set(app.campaignData);
         }
-    }
-
-    get storyRepository() {
-        return this._storyRepository || (this._storyRepository = new StoryRepository);
     }
 }

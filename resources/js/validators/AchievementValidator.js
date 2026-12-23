@@ -1,16 +1,13 @@
 import AchievementRepository from "../repositories/AchievementRepository";
 import AchievementGroup from "../models/AchievementGroup";
 import GameData from "../services/GameData";
-import ScenarioRepository from "../repositories/ScenarioRepository";
 
 // Every nested validation builds its own validator, so an instance flag can't stop re-entry.
 let running = false;
 
 class AchievementValidator {
-
-    constructor() {
-        this.validateOneTime = true;
-    }
+    achievementRepository = new AchievementRepository();
+    validateOneTime = true;
 
     validate() {
         if (!this.validateOneTime || running) {
@@ -74,14 +71,6 @@ class AchievementValidator {
             .each(achievement => {
                 this.achievementRepository.gain(achievement.id);
             })
-    }
-
-    get achievementRepository() {
-        return this._achievementRepository || (this._achievementRepository = new AchievementRepository);
-    }
-
-    get scenarioRepository() {
-        return this._scenarioRepository || (this._scenarioRepository = new ScenarioRepository);
     }
 }
 

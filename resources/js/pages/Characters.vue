@@ -17,18 +17,7 @@
                       class="character-art absolute top-0 right-0 w-56 sm:w-80 rounded-tr-lg"/>
             </template>
 
-            <tabs v-if="sheet.game === Game.fh" class="hidden sm:block sm:w-max relative z-1"
-                  :tabs="[$t('Campaign sheet'), $t('Characters'), $t('Items'), $t('Buildings')]"
-                  :icons="['assignment', 'person', 'style', 'home']"
-                  :urls="['party', 'characters', 'items', 'buildings']"
-                  :active="$t('Characters')"
-            />
-            <tabs v-else class="hidden sm:block sm:w-max relative z-1"
-                  :tabs="[$t('Party sheet'), $t('Characters'), $t('Items')]"
-                  :icons="['assignment', 'person', 'style']"
-                  :urls="['party', 'characters', 'items']"
-                  :active="$t('Characters')"
-            />
+            <sheet-tabs class="hidden sm:block sm:w-max relative z-1" :game="sheet.game" active="characters"/>
             
             <h1 class="hidden sm:inline-block relative z-1 mt-4 text-xl">{{ campaignName }}
                 <span v-if="character && selected"
@@ -238,15 +227,9 @@
                 <p class="mt-2">{{ $t('retire-character.choice') }}</p>
             </template>
             <template v-slot:buttons>
-                <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="no">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('Cancel') }}</span>
-                </button>
-                <button id="retire-character" type="button" class="mdc-button mdc-dialog__button"
-                        data-mdc-dialog-action="yes" @click="retire">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label text-red-700">{{ $t('Retire') }}</span>
-                </button>
+                <mdc-button type="button" class="mdc-dialog__button" data-mdc-dialog-action="no">{{ $t('Cancel') }}</mdc-button>
+                <mdc-button id="retire-character" type="button" class="mdc-dialog__button" data-mdc-dialog-action="yes"
+                            label-class="text-red-700" @click="retire">{{ $t('Retire') }}</mdc-button>
             </template>
         </modal>
         <modal v-if="character" :title="$t('Abandon') + ' ' + character.name"
@@ -262,15 +245,9 @@
                 <p v-else>{{ $t('abandon-character.text') }}</p>
             </template>
             <template v-slot:buttons>
-                <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="no">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('Cancel') }}</span>
-                </button>
-                <button id="abandon-character" type="button" class="mdc-button mdc-dialog__button"
-                        data-mdc-dialog-action="yes" @click="abandon">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label text-red-700">{{ $t('Abandon') }}</span>
-                </button>
+                <mdc-button type="button" class="mdc-dialog__button" data-mdc-dialog-action="no">{{ $t('Cancel') }}</mdc-button>
+                <mdc-button id="abandon-character" type="button" class="mdc-dialog__button" data-mdc-dialog-action="yes"
+                            label-class="text-red-700" @click="abandon">{{ $t('Abandon') }}</mdc-button>
             </template>
         </modal>
         <modal v-if="character" :title="$t('Remove') + ' ' + character.name"
@@ -279,25 +256,17 @@
                 <p>{{ $t('remove-character.text') }}</p>
             </template>
             <template v-slot:buttons>
-                <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="no">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('Cancel') }}</span>
-                </button>
-                <button type="button"  class="mdc-button mdc-dialog__button" data-mdc-dialog-action="yes"
-                        @click="remove">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label text-red-700">{{ $t('Remove') }}</span>
-                </button>
+                <mdc-button type="button" class="mdc-dialog__button" data-mdc-dialog-action="no">{{ $t('Cancel') }}</mdc-button>
+                <mdc-button type="button" class="mdc-dialog__button" data-mdc-dialog-action="yes"
+                            label-class="text-red-700" @click="remove">{{ $t('Remove') }}</mdc-button>
             </template>
         </modal>
     </div>
 </template>
 
 <script>
-import StorySyncer from "../services/StorySyncer";
-import GetCampaignName from "../services/GetCampaignName";
+import CampaignPage from "../mixins/CampaignPage";
 import SheetCalculations from "../services/SheetCalculations";
-import SheetRepository from "../repositories/SheetRepository";
 import Character from "../models/Character";
 import CharacterRepository from "../repositories/CharacterRepository";
 import ItemRepository from "../repositories/ItemRepository";
@@ -310,37 +279,27 @@ import Helpers from "../services/Helpers";
 import {Game} from "../models/Game";
 
 export default {
-    inject: ['appData'],
-    mixins: [GetCampaignName, SheetCalculations],
+    mixins: [CampaignPage, SheetCalculations],
     data() {
         return {
-            sheet: null,
             sheetHash: null,
             selected: null,
             abilities: false,
             character: null,
             soloScenario: null,
             nameText: null,
-            campaignName: null,
-            loading: true,
             sheetItems: {},
             items: collect(),
             itemAvailability: null,
             outOfStockItems: [],
             isLocalCampaign: true,
-            storySyncer: new StorySyncer,
-            sheetRepository: new SheetRepository,
             scenarioRepository: new ScenarioRepository,
             buildingRepository: new BuildingRepository,
             characterRepository: new CharacterRepository,
             itemRepository: new ItemRepository
         }
     },
-    watch: {},
     mounted() {
-        this.render();
-
-        this.$listen('campaigns-changed', this.render);
         this.$listen('select-character', this.select);
     },
     computed: {

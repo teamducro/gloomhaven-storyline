@@ -75,8 +75,7 @@ const cycles = {
     'models/Character': ['repositories/PersonalQuestRepository'],
     'models/Scenario': ['repositories/ScenarioRepository'],
     'models/Sheet': ['models/Character', 'repositories/AchievementRepository', 'repositories/CharacterRepository'],
-    'repositories/AchievementRepository': ['repositories/ScenarioRepository', 'repositories/SheetRepository',
-        'services/ScenarioCompletedService'],
+    'repositories/AchievementRepository': ['repositories/ScenarioRepository', 'repositories/SheetRepository'],
     'repositories/BuildingRepository': ['models/Building'],
     'repositories/CharacterRepository': ['models/Character', 'repositories/SheetRepository', 'validators/PersonalQuestValidator'],
     'repositories/OverlayRepository': ['validators/ScenarioValidator'],
@@ -88,12 +87,12 @@ const cycles = {
     'services/QuestValidator': ['repositories/ScenarioRepository'],
     'services/ScenarioCompletedService': ['repositories/AchievementRepository', 'repositories/ScenarioRepository'],
     'services/StorySyncer': ['models/Building', 'models/CampaignSheet', 'models/Character', 'models/Scenario', 'models/Sheet'],
-    'validators/AchievementValidator': ['repositories/AchievementRepository', 'repositories/ScenarioRepository'],
+    'validators/AchievementValidator': ['repositories/AchievementRepository'],
     'validators/PersonalQuestValidator': ['repositories/BuildingRepository', 'repositories/CharacterRepository',
         'repositories/ScenarioRepository', 'validators/ScenarioValidator'],
-    'validators/ScenarioValidator': ['repositories/AchievementRepository', 'repositories/BuildingRepository',
-        'repositories/OverlayRepository', 'repositories/ScenarioRepository', 'repositories/SheetRepository',
-        'services/ChoiceService', 'services/QuestValidator', 'services/StorySyncer', 'validators/AchievementValidator'],
+    'validators/ScenarioValidator': ['repositories/AchievementRepository', 'repositories/OverlayRepository',
+        'repositories/ScenarioRepository', 'repositories/SheetRepository', 'services/ChoiceService',
+        'services/QuestValidator', 'services/StorySyncer', 'validators/AchievementValidator'],
 };
 
 test('every game file has the same top-level keys', () => {
@@ -621,8 +620,8 @@ test('every treasure names the same items in every locale', () => {
     const broken = fs.readdirSync(lang).filter(locale => locale !== 'en').flatMap(locale => {
         const treasures = messages(locale).treasures;
         return Object.keys(english)
-            .filter(key => items(english[key].name) !== items(treasures[key]?.name))
-            .map(key => `${locale} ${key}: ${items(treasures[key]?.name) || '-'} instead of ${items(english[key].name) || '-'}`);
+            .filter(key => items(english[key]) !== items(treasures[key]))
+            .map(key => `${locale} ${key}: ${items(treasures[key]) || '-'} instead of ${items(english[key]) || '-'}`);
     });
 
     assert.deepEqual(broken, [], 'write the item as “Name” (Item N) in every locale, or in none');

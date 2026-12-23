@@ -63,7 +63,6 @@ import StoryRepository from "../../../repositories/StoryRepository";
 import SnapshotRepository from "../../../apiRepositories/SnapshotRepository";
 
 export default {
-    props: {},
     data() {
         return {
             campaignId: null,

@@ -2,16 +2,14 @@
     <div class="mt-4 flex flex-col sm:flex-row">
         <div class="mb-8 sm:mb-0 sm:mr-4">
             <div class="mb-2 flex items-center">
-                <slot name="title">
-                    <h2>{{ $t('Reputation') }}</h2>
-                </slot>
+                <h2>{{ $t('Reputation') }}</h2>
                 <rollback :loading="loading" ref="rollback"
                           v-model:value="sheet.reputation"/>
             </div>
-            <number-field v-model:value="sheet.reputation" :min="min" :max="max" id="reputation"
+            <number-field v-model:value="sheet.reputation" :min="-20" :max="20" id="reputation"
                           @change="$emit('change')"/>
         </div>
-        <div v-if="hasShopModifier">
+        <div>
             <h2 class="mb-2">{{ $t('Shop modifier') }}</h2>
             <span class="font-title text-lg">{{ shop }} {{ $t('Gold') }}</span>
             <p class="text-sm">
@@ -24,40 +22,20 @@
 <script>
 import Sheet from "../../../models/Sheet";
 import SheetCalculations from "../../../services/SheetCalculations";
+import HasRollback from "../../../mixins/HasRollback";
 
 export default {
     emits: ['change'],
-    mixins: [SheetCalculations],
+    mixins: [SheetCalculations, HasRollback],
     props: {
         sheet: {
             type: Sheet,
             required: true
-        },
-        loading: {
-            type: Boolean,
-            default: false
-        },
-        min: {
-            type: Number,
-            default: -20
-        },
-        max: {
-            type: Number,
-            default: 20
-        },
-        hasShopModifier: {
-            type: Boolean,
-            default: true
         }
     },
     computed: {
         shop() {
             return this.calculateCostModifier(this.sheet.reputation, this.sheet.game);
-        }
-    },
-    methods: {
-        reset() {
-            this.$refs['rollback']?.reset();
         }
     }
 }
