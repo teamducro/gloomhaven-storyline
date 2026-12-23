@@ -11,6 +11,9 @@ import GameData from "../../services/GameData";
 import textIcons from "../../services/TextIcons";
 import ItemRepository from "../../repositories/ItemRepository";
 
+// Building the icon table translates about a hundred labels, too slow to repeat for every text on a page
+const iconsPerLanguage = {};
+
 export default {
     inject: ['appData'],
     props: {
@@ -92,7 +95,8 @@ export default {
         },
         addIcons(text) {
             if (text.includes('{')) {
-                Object.entries(textIcons(key => this.$t(key))).forEach(([token, icon]) => {
+                iconsPerLanguage[this.$i18n.locale] ??= Object.entries(textIcons(key => this.$t(key)));
+                iconsPerLanguage[this.$i18n.locale].forEach(([token, icon]) => {
                     text = text.replaceAll('{' + token + '}', icon);
                 });
             }
