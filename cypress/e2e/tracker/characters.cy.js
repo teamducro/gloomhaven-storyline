@@ -691,6 +691,29 @@ describe('Character', () => {
         cy.get('body').should('not.have.class', 'mdc-dialog-scroll-lock');
     });
 
+    it('It rolls back the gold, xp, level and retirements of a character, also after a switch', () => {
+        // Given the Brute, selected again after another character
+        cy.visit('/tracker/#/characters');
+        utilities.openCharacter('Brute');
+        utilities.openCharacter('Cragheart');
+        cy.get('#desktop-character-menu').contains('Brute').click();
+
+        [['gold', 'Gold', '30', '50'], ['xp', 'XP', '10', '45'], ['level', 'Level', '2', '3'], ['retirements', 'Retirement counter', '1', '2']].forEach(([id, title, first, second]) => {
+            // When the value is changed twice and rolled back
+            // Forced: the + and - buttons cover the middle of the narrow level field
+            cy.get(`input[aria-labelledby="${id}"]`).clear({force: true}).type(`${first}{enter}`).clear({force: true}).type(`${second}{enter}`);
+            cy.get(`input[aria-labelledby="${id}"]`).should('have.value', second);
+            cy.contains('h2', new RegExp(`^${title}$`)).next().contains('replay').should('be.visible').click();
+
+            // Then the value before it is back, also in the stored campaign
+            cy.get(`input[aria-labelledby="${id}"]`).should('have.value', first);
+            cy.window().should(win => {
+                const brute = Object.entries(JSON.parse(win.localStorage.getItem('local'))).find(([key, value]) => key.startsWith('character-') && value?.id === 'BR')[1];
+                expect(brute[id]).to.equal(Number(first));
+            });
+        });
+    });
+
     it('It has no level or retirements of the previous character to roll back to after a switch', () => {
         // Given a level 2 Brute, and a level 4 Cragheart with 3 retirements that is selected
         cy.visit('/tracker/#/characters');

@@ -227,12 +227,14 @@ test('the logos, manifests and html point to images that exist', () => {
     Object.entries(sites).forEach(([site, [, [, tracker]]]) => assert.deepEqual(preloads(tracker), [`/img/logos/${site}.webp`], 'the logo TopLogo shows'));
 });
 
-test('every class with a colour has its colour utilities', () => {
+test('every class has a colour and its colour utilities', () => {
     const sass = file => fs.readFileSync(path.join(__dirname, '../resources/sass', file), 'utf8');
     const themed = [...sass('tailwind.css').matchAll(/--color-character-(\w+):/g)].map(match => match[1]);
     const utilities = [...sass('_constants.scss').match(/\$characters: \(([\s\S]*?)\);/)[1].matchAll(/"(\w+)"/g)].map(match => match[1]);
 
     assert.deepEqual(utilities, themed, 'list the class in $characters in _constants.scss, so border-character-* and the like exist for it');
+    const classes = Object.values(games).flatMap(data => Object.keys(data.characters || {})).map(id => id.toLowerCase());
+    assert.deepEqual(classes.filter(id => !themed.includes(id)), [], 'give the class a --color-character-* in tailwind.css');
 });
 
 test('the persisted campaign format is unchanged', () => {
