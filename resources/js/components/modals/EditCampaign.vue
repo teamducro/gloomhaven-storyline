@@ -41,16 +41,20 @@ export default {
     methods: {
         changeName: _.debounce(async function () {
             const story = this.story;
+            const name = this.name;
             this.errors = null;
-            story.name = this.name;
+            story.name = name;
             if (await this.storyRepository.update(story)) {
+                // An earlier rename that failed meanwhile has put the stored name back
+                story.name = name;
                 this.$bus.$emit('load-campaign-data');
                 return;
             }
 
             // The campaign list shows this story, and a retry sends the stored name.
             story.name = this.storyRepository.getStory(story.id)?.name ?? story.name;
-            if (story === this.story) {
+            // A later rename shows its own result
+            if (story === this.story && name === this.name) {
                 this.errors = {message: window.app.$t('rename-campaign-failed')};
             }
         }, 500),

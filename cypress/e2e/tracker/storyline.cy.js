@@ -857,4 +857,35 @@ describe('Storyline', () => {
         cy.get('#searchPiecesOfAnArtifact2').should('not.be.checked');
         cy.get('.mdc-dialog--open button').contains('Choose').closest('button').should('be.disabled');
     });
+
+    it('It starts the choice of a scenario to unlock without a selection', () => {
+        // Given scenario 13, with a selection that was cancelled
+        cy.visit('/tracker/#/story');
+        cy.window().its('app.scenarios').should('exist');
+        addCampaignData({
+            ...Object.fromEntries([1, 2, 3, 8].map(id => [`scenario-gh-${id}`, {state: 'complete'}])),
+            'scenario-gh-13': {state: 'incomplete'},
+            'achievement-PFS': {awarded: true, count: 1, lost: false},
+            'achievement-PJP': {awarded: true, count: 1, lost: false},
+        });
+        utilities.openScenario(13);
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label[for=choose-scenario15]').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').closest('button').should('be.enabled');
+        cy.get('.mdc-dialog--open button').contains('Cancel').click();
+        cy.get('label[for=choose-scenario15]').should('not.be.visible');
+
+        // When it is completed again
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label[for=choose-scenario15]').should('be.visible');
+
+        // Then nothing is selected
+        cy.get('#choose-scenario15').should('not.be.checked');
+        cy.get('.mdc-dialog--open button').contains('Choose').closest('button').should('be.disabled');
+
+        // And another scenario can be chosen
+        cy.get('label[for=choose-scenario17]').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').click();
+        cy.window().its('app.campaignData').should(campaign => expect(campaign['scenario-gh-13'].choice).to.equal(17));
+    });
 });

@@ -213,8 +213,12 @@ describe('Scenario list', () => {
         first().should('contain.text', '#1 Black Barrow');
         cy.get('#scenarios th').contains('Name').click({scrollBehavior: false});
 
-        // Then the last scenario comes first
+        // Then the highest number comes first, also past the 10
         cy.get('#scenarios th').contains('Name').should('contain.text', 'expand_more');
-        first().should('not.contain.text', '#1 Black Barrow');
+        cy.get('#scenarios tbody tr').should($rows => {
+            const numbers = [...$rows].map(row => row.textContent.match(/#(\d+)/)).filter(Boolean).map(match => Number(match[1]));
+            expect(numbers.length).to.be.greaterThan(90);
+            expect(numbers).to.deep.equal([...numbers].sort((a, b) => b - a));
+        });
     });
 });

@@ -84,6 +84,23 @@ describe('Share', () => {
         });
     });
 
+    // The oldest links have the former name of the option
+    ['1', 'dragonChoice1'].forEach(option => {
+        it(`It imports the choice to aid the drake from an old link as ${option}`, () => {
+            // Given an old link
+            cy.on('window:alert', cy.stub());
+
+            // When it is opened, with the first option for the completed scenario 25
+            cy.visit(`/tracker?states=1_c-25_c&promptChoices=25_${option}`);
+
+            // Then The Drake Aided is gained
+            cy.window().its('app.campaignData').should(campaign => {
+                expect(campaign['scenario-gh-25'].promptChoice).to.equal(option);
+                expect(campaign['achievement-GTDA'].awarded).to.equal(true);
+            });
+        });
+    });
+
     describe('With progress in the local campaign', () => {
         beforeEach(() => {
             cy.visit('/tracker/#/story');
@@ -130,6 +147,11 @@ describe('Share', () => {
         cy.get('.mdc-dialog--open img[alt="copy-link"]').click();
 
         // Then there is one tooltip
+        cy.get('.tippy-box').should('have.length', 1).and('have.text', 'Copied');
+        cy.get('.tippy-box').should('not.exist');
+
+        // When the link in the text is clicked, there is one as well
+        cy.get('.mdc-dialog--open a.link').click();
         cy.get('.tippy-box').should('have.length', 1).and('have.text', 'Copied');
     });
 });

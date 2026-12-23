@@ -85,4 +85,24 @@ describe('Map', () => {
         cy.get('#map #s1').should('have.length', 1);
         cy.get('@consoleError').should('not.have.been.called');
     });
+
+    it('It keeps the low resolution background when the high resolution one fails to load', () => {
+        // Given a high resolution background that fails to load, also as jpg
+        cy.wrap(null).then(() => Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
+        cy.intercept('GET', '**/background-highres.*', {statusCode: 404}).as('highres');
+
+        // When the map is opened
+        cy.visit('/tracker/#/map');
+        cy.wait('@highres');
+        cy.wait('@highres');
+        // An image that fails later, so the app has handled its own failure
+        cy.window().then(win => new Cypress.Promise(resolve => {
+            const image = new win.Image();
+            image.onerror = resolve;
+            image.src = '/img/maps/background-highres.png';
+        }));
+
+        // Then the low resolution one stays
+        cy.get('img[alt="Gloomhaven map background"]').should('have.attr', 'src').and('match', /background-lowres\.webp$/);
+    });
 });

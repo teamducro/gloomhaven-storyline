@@ -1,5 +1,5 @@
 import deviceSettings from "./DeviceSettings";
-import StoryRepository from "../apiRepositories/StoryRepository";
+import StoryRepository, {unsynced} from "../apiRepositories/StoryRepository";
 import dayjs from "dayjs";
 
 export default class Transferor {
@@ -13,6 +13,10 @@ export default class Transferor {
             story.updated_at = dayjs();
             this.storyRepository.storeStory(story);
             this.storyRepository.storeCampaignData(story);
+            // Until it's sent, an update by another device mustn't overwrite it (a read-only story is never sent)
+            if (!story.read_only) {
+                unsynced.add(story.id);
+            }
             const saved = await this.storyRepository.update(story);
             if (saved) {
                 this.storyRepository.storeCampaignData(saved);
