@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "Společně prodejte až 1 {METAL} za cenu 5 zlaťáků",
-                "downtime": "Ztraťte 2 kolektivní {METAL}",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "Ztraťte 2 kolektivní {METAL}",
                 "passive": "",
                 "rewards": "+1 blahobyt"
             },

@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "Совместно продайте до 1 {METAL} за 5 золотых",
-                "downtime": "Потеряйте 2 {METAL} из общего запаса",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "Потеряйте 2 {METAL} из общего запаса",
                 "passive": "",
                 "rewards": "+1 к процветанию"
             },

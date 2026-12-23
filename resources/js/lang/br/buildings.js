@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "Venda coletivamente até 1 {METAL} por 5 moedas de ouro",
-                "downtime": "Perca 2 {METAL} coletivos",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "Perca 2 {METAL} coletivos",
                 "passive": "",
                 "rewards": "+1 de prosperidade"
             },

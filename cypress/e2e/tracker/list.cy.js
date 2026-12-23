@@ -199,4 +199,22 @@ describe('Scenario list', () => {
         });
     });
 
+    it('It sorts on the name column by scenario number', () => {
+        // Given
+        cy.visit('/tracker/#/scenarios');
+        const first = () => cy.get('#scenarios tbody tr').first();
+        first().should('contain.text', '#1 Black Barrow');
+        // The first mouse move refreshes the scenarios, which resets the sorting
+        cy.get('body').trigger('mousemove');
+
+        // When the name column is clicked, and clicked again
+        cy.get('#scenarios th').contains('Name').click({scrollBehavior: false});
+        cy.get('#scenarios th').contains('Name').should('contain.text', 'expand_less');
+        first().should('contain.text', '#1 Black Barrow');
+        cy.get('#scenarios th').contains('Name').click({scrollBehavior: false});
+
+        // Then the last scenario comes first
+        cy.get('#scenarios th').contains('Name').should('contain.text', 'expand_more');
+        first().should('not.contain.text', '#1 Black Barrow');
+    });
 });

@@ -160,11 +160,11 @@ export default {
             columns: [],
             sortFunctions: {
                 image: 'id',
-                title: 'id',
+                name: 'id',
                 regions: this.sortRegion,
                 chapter_name: this.sortChapter
             },
-            sortable: ['image', 'state', 'title', 'regions', 'chapter_name', 'lootedAllTreasures', 'is_side'],
+            sortable: ['image', 'state', 'name', 'regions', 'chapter_name', 'lootedAllTreasures', 'is_side'],
             translatable: ['chapter_name'],
             states: [ScenarioState.incomplete],
             hasImages: true,

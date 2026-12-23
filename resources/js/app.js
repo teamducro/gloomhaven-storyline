@@ -61,13 +61,14 @@ router.onError((error) => {
     console.error(error);
 });
 
-// Router 4 ignores URL changes until its first navigation is done, then overwrites them; follow one made while booting.
-const bootHash = location.hash;
+// Router 4 ignores URL changes until its first navigation is done, then overwrites them; follow those made while booting.
+let bootHash = location.hash;
 const removeBootGuard = router.beforeResolve(() => {
-    removeBootGuard();
     if (location.hash !== bootHash) {
+        bootHash = location.hash;
         return location.hash.slice(1) || '/';
     }
+    removeBootGuard();
 });
 
 const i18n = createLegacyI18n({en: i18nEn});

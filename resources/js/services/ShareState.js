@@ -69,22 +69,25 @@ export default class ShareState {
             this.scenarioRepository.changeState(id, ScenarioState.make(state), false);
         });
 
-        result.choices?.each((choice, id) => {
-            this.scenarioRepository.find(id).choice = choice;
+        // The link can name scenarios this device doesn't have, such as those of a game that isn't enabled
+        const eachScenario = (values, callback) => values?.each((value, id) => {
+            const scenario = this.scenarioRepository.find(id);
+            if (scenario) {
+                callback(scenario, value);
+            }
         });
 
-        result.promptChoices?.each((choice, id) => {
-            const scenario = this.scenarioRepository.find(id);
-            const promptConfig = this.choiceService.getPromptConfig(scenario);
-            if (typeof promptConfig.callback === 'function') {
-                promptConfig.callback(choice);
-            }
+        eachScenario(result.choices, (scenario, choice) => {
+            scenario.choice = choice;
+        });
+
+        eachScenario(result.promptChoices, (scenario, choice) => {
+            this.choiceService.getPromptConfig(scenario)?.callback(choice);
             scenario.promptChoice = choice;
         });
 
-        result.treasures?.each((treasures, id) => {
+        eachScenario(result.treasures, (scenario, treasures) => {
             treasures.forEach(treasure => {
-                const scenario = this.scenarioRepository.find(id);
                 this.scenarioRepository.unlockTreasure(scenario, treasure);
             });
         });

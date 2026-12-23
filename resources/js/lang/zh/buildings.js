@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "共同出售最多1个{METAL}，获得5金币",
-                "downtime": "共同失去2个{METAL}",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "共同失去2个{METAL}",
                 "passive": "",
                 "rewards": "+1 繁荣度"
             },

@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "Vendi collettivamente fino a 1 {METAL} per 5 monete d'oro",
-                "downtime": "Perdi collettivamente 2 {METAL}",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "Perdi collettivamente 2 {METAL}",
                 "passive": "",
                 "rewards": "+1 prosperità"
             },

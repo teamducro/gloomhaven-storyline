@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "Collectively sell up to 1 {METAL} for 5 gold",
-                "downtime": "Lose 2 collective {METAL}",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "Lose 2 collective {METAL}",
                 "passive": "",
                 "rewards": "+1 prosperity",
             },

@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "Verkauft insgesamt bis zu 1 {METAL} für 5 Gold",
-                "downtime": "Verliert insgesamt 2 {METAL}",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "Verliert insgesamt 2 {METAL}",
                 "passive": "",
                 "rewards": "+1 Wohlstand"
             },

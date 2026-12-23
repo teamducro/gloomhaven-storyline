@@ -593,8 +593,10 @@ describe('Character', () => {
         utilities.openCharacter();
         cy.intercept('**/js/CH-*.js', {forceNetworkError: true});
         cy.window().then((win) => win.sessionStorage.removeItem('reloadedForNewBuild'));
-        let loads = 0;
-        cy.on('window:load', () => loads++);
+        // The chunk is in the HTTP cache by now, which the intercept doesn't see
+        cy.then(() => Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
+        let documents = 0;
+        cy.then(() => cy.on('window:before:load', () => documents++));
         // Still missing after the reload: that error is reported instead of reloading again.
         cy.on('uncaught:exception', (error) => !/dynamically imported module|Importing a module script failed/.test(error.message));
 
@@ -602,9 +604,9 @@ describe('Character', () => {
         cy.reload();
 
         // Then it reloads once more for the new build, and then stays
-        cy.wrap(null).should(() => expect(loads).to.eq(2));
-        cy.wait(2000); // a third load would follow the failed chunk within this time
-        cy.wrap(null).should(() => expect(loads).to.eq(2));
+        cy.wrap(null).should(() => expect(documents).to.eq(2));
+        cy.wait(2000); // a third page load would follow the failed chunk within this time
+        cy.wrap(null).should(() => expect(documents).to.eq(2));
     });
 
     it('It reloads once when several class icons fail at the same moment', () => {
@@ -613,8 +615,10 @@ describe('Character', () => {
         utilities.openCharacter('Brute');
         utilities.openCharacter('Cragheart');
         cy.window().then((win) => win.sessionStorage.removeItem('reloadedForNewBuild'));
+        // The chunk is in the HTTP cache by now, which the intercept doesn't see
+        cy.then(() => Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
         let documents = 0;
-        cy.on('window:before:load', () => documents++);
+        cy.then(() => cy.on('window:before:load', () => documents++));
         cy.intercept('**/js/{BR,CH}-*.js', (req) => documents < 2 ? req.destroy() : req.continue());
 
         // When the page loads and shows both icons
@@ -687,4 +691,36 @@ describe('Character', () => {
         cy.get('body').should('not.have.class', 'mdc-dialog-scroll-lock');
     });
 
+    it('It has no level or retirements of the previous character to roll back to after a switch', () => {
+        // Given a level 2 Brute, and a level 4 Cragheart with 3 retirements that is selected
+        cy.visit('/tracker/#/characters');
+        utilities.openCharacter('Brute');
+        cy.get('input[aria-labelledby="level"]').clear({force: true}).type('2{enter}');
+        utilities.openCharacter('Cragheart');
+        cy.get('input[aria-labelledby="level"]').clear({force: true}).type('4{enter}');
+        cy.get('input[aria-labelledby="retirements"]').clear({force: true}).type('3{enter}');
+        cy.contains('h2', /^Level$/).next().should('contain.text', 'replay');
+        cy.contains('h2', 'Retirement counter').next().should('contain.text', 'replay');
+
+        // When the Brute is selected
+        cy.get('#desktop-character-menu').contains('Brute').click();
+        cy.get('input[aria-labelledby="level"]').should('have.value', '2');
+
+        // Then there is nothing to roll back
+        cy.contains('h2', /^Level$/).next().should('not.contain.text', 'replay');
+        cy.contains('h2', 'Retirement counter').next().should('not.contain.text', 'replay');
+    });
+
+    it('It turns the personal quest card to its front when its images fail to load', () => {
+        // Given a personal quest whose card images can't be loaded, as when offline
+        cy.intercept('**/img/cards/**', {forceNetworkError: true});
+        cy.visit('/tracker/#/characters');
+        cy.window().its('app.scenarios').should('exist');
+
+        // When its card is opened
+        cy.window().then(win => win.app.$bus.$emit('open-default-card', {id: 'Q-510', game: 'gh', images: ['/img/cards/gh/quest/510.jpg']}));
+
+        // Then the front shows, with the quest as its text
+        cy.get('.mdc-dialog--open .flip-card .inner').should('exist').and('not.have.class', 'flipped');
+    });
 });

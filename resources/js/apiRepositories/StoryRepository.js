@@ -326,7 +326,8 @@ export default class StoryRepository extends ApiRepository {
         }
         if (key.startsWith('achievement-')) {
             const id = key.split('-').slice(1).join('-');
-            return window.app.achievements?.firstWhere('id', id)?.name || window.app.$t('sync-achievement', {id});
+            const achievement = window.app.achievements?.firstWhere('id', id);
+            return achievement ? window.app.$t(achievement.name) : window.app.$t('sync-achievement', {id});
         }
         for (const type of ['scenario', 'building', 'overlay']) {
             if (key.startsWith(type + '-')) {

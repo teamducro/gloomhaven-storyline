@@ -579,6 +579,56 @@ describe('Campaigns', () => {
                 .contains('Are you sure you want to transfer all campaign data from Doomed to Local Campaign?');
         });
 
+        it('It tells that a campaign could not be renamed and keeps its old name', () => {
+            // Given a campaign that isn't open, and a server that fails to save
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            cy.intercept('PUT', '**/stories/7', {statusCode: 422, body: {message: 'Invalid'}}).as('rename');
+            visitWithStories({isPatron: true, stories: [ownedStory]});
+
+            // When it is renamed
+            cy.contains('a', 'Edit').click();
+            cy.get('.mdc-dialog--open input').clear().type('Renamed');
+            cy.wait('@rename').its('request.body.name').should('equal', 'Renamed');
+
+            // Then the failure is shown, and the campaign list has the name that is stored
+            cy.get('.mdc-dialog--open').should('contain', 'Failed to save the name, try again later.');
+            cy.contains('h3', 'Doomed').should('exist');
+            cy.contains('h3', 'Renamed').should('not.exist');
+            cy.window().then(win => expect(JSON.parse(win.localStorage.getItem('stories'))[0].name).to.equal('Doomed'));
+        });
+
+        it('It keeps a transfer to a synced campaign that the server fails to save, and sends it again', () => {
+            // Given an open campaign with progress, and an empty one the server first fails to save
+            const target = {...ownedStory, id: 9, name: 'Target'};
+            const pushes = [];
+            cy.intercept('GET', '**/stories/*', {statusCode: 500});
+            cy.intercept('PUT', '**/stories/9', req => {
+                const data = JSON.parse(req.body.data);
+                pushes.push(data);
+                req.reply(pushes.length === 1 ? {statusCode: 500} : {body: {...target, data}});
+            });
+            visitWithStories({
+                isPatron: true, stories: [ownedStory, target], page: 'settings', campaignId: '_7', blobs: {
+                    _7: {sheet: {notes: 'Progress'}}, _9: {},
+                },
+            });
+
+            // When it is transferred to the empty campaign
+            cy.get('#copy .copy-switch .mdc-select__anchor').click();
+            cy.get('#copy .copy-switch li').contains('Target').click();
+            cy.get('#copy button').contains('Transfer').click();
+            cy.get('.mdc-dialog--open button').contains('Transfer').click();
+
+            // Then this device has the progress, and the automatic retry sends it
+            cy.wrap(pushes).should('have.length', 1);
+            cy.window().should(win => expect(JSON.parse(win.localStorage.getItem('_9')).sheet?.notes).to.equal('Progress'));
+            cy.wrap(pushes, {timeout: 10000}).should(pushes => {
+                expect(pushes).to.have.length(2);
+                expect(pushes[1].sheet?.notes).to.equal('Progress');
+            });
+            cy.window().should(win => expect(JSON.parse(win.localStorage.getItem('_9')).sheet?.notes).to.equal('Progress'));
+        });
+
         it('It stores the notes of a scenario', () => {
             // Given a scenario of a cloud campaign
             cy.intercept('GET', '**/stories/*', {statusCode: 500});

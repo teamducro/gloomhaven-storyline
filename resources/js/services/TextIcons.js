@@ -157,9 +157,9 @@ export default function textIcons($t) {
         PRESSURE_OVER_ICON: icon('status/pressure_over', {alt: $t('Over pressure')}),
         PRESSURE_HIGH_ICON: icon('status/pressure_high', {alt: $t('High pressure')}),
         PRESSURE_LOW_ICON: icon('status/pressure_low', {alt: $t('Low pressure')}),
-        PRESSURE_UP_ICON: icon('status/pressure_up', {alt: $t('Low pressure')}),
-        PRESSURE_DOWN_ICON: icon('status/pressure_down', {alt: $t('Low pressure')}),
-        TROPHY_ICON: icon('status/trophy', {alt: $t('Tide')}),
+        PRESSURE_UP_ICON: icon('status/pressure_up', {alt: $t('Pressure up')}),
+        PRESSURE_DOWN_ICON: icon('status/pressure_down', {alt: $t('Pressure down')}),
+        TROPHY_ICON: icon('status/trophy', {alt: $t('Trophy')}),
         TIDE_ICON: icon('status/tide', {alt: $t('Tide')}),
 
         // Damage Modifiers

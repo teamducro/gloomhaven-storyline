@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "全體共同最多出售 1 個 {METAL}，每個 5 金幣",
-                "downtime": "失去 2 個共有 {METAL}",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "失去 2 個共有 {METAL}",
                 "passive": "",
                 "rewards": "+1 繁榮度"
             },

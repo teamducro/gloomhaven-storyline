@@ -67,6 +67,23 @@ describe('Share', () => {
         });
     });
 
+    it('It imports the rest of an old link that names a scenario this device does not have', () => {
+        // Given an old link with a scenario of the Mercenary Pack, which isn't enabled
+        const alert = cy.stub();
+        cy.on('window:alert', alert);
+
+        // When it is opened
+        cy.visit('/tracker?states=1_c-AN1_c-2_c&choices=AN1_2&promptChoices=AN1_1-3_1&treasures=AN1_1-1_7');
+
+        // Then everything else is imported
+        cy.wrap(alert).should('have.been.calledOnce');
+        cy.window().its('app.campaignData').should(campaign => {
+            expect(campaign['scenario-gh-1'].state).to.equal('complete');
+            expect(campaign['scenario-gh-1'].treasures).to.deep.equal([7]);
+            expect(campaign['scenario-gh-2'].state).to.equal('complete');
+        });
+    });
+
     describe('With progress in the local campaign', () => {
         beforeEach(() => {
             cy.visit('/tracker/#/story');
@@ -103,4 +120,16 @@ describe('Share', () => {
         });
     });
 
+    it('It shows one "Copied" tooltip for a copied link', () => {
+        // Given the share window
+        cy.visit('/tracker/#/story');
+        cy.window().its('app.scenarios').should('exist');
+        cy.window().then(win => win.app.$bus.$emit('open-share-modal'));
+
+        // When the copy icon is clicked
+        cy.get('.mdc-dialog--open img[alt="copy-link"]').click();
+
+        // Then there is one tooltip
+        cy.get('.tippy-box').should('have.length', 1).and('have.text', 'Copied');
+    });
 });

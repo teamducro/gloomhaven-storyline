@@ -78,4 +78,12 @@ describe('Home', () => {
         cy.visit('/#/shared');
         utilities.isTracker();
     });
+
+    it('It describes each buy button by a heading that exists', () => {
+        cy.visit('/');
+
+        cy.get('[aria-describedby^="tier-"]').should('have.length', 3).each($button => {
+            cy.get('[id="' + $button.attr('aria-describedby') + '"]').should('have.length', 1);
+        });
+    });
 });

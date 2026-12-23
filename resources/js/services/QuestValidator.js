@@ -59,7 +59,7 @@ export default class QuestValidator {
             }
             // check treasure
             else if (value.includes("t")) {
-                const treasureId = value.slice(id.length + 1, -2)
+                const treasureId = parseInt(value.slice(id.length + 1, -2));
                 result = scenario.isTreasureUnlocked(treasureId);
             }
 

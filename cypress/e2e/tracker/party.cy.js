@@ -418,6 +418,21 @@ describe('Party', () => {
         cy.get('h1').contains('Bladeswarm');
     });
 
+    it('It rolls back the reputation on the Crimson Scales party sheet', () => {
+        // Given the Crimson Scales party sheet
+        utilities.enableGame('cs');
+        utilities.switchGame('cs');
+        cy.visit('/tracker/#/party');
+
+        // When the reputation changes
+        cy.get('input[aria-labelledby="reputation"]').clear().type('3{enter}');
+
+        // Then it can be rolled back
+        cy.contains('h2', 'Reputation').next().contains('replay').should('be.visible').click();
+        cy.get('input[aria-labelledby="reputation"]').should('have.value', '0');
+        cy.window().its('app.campaignData.sheet-cs.reputation').should('eq', 0);
+    });
+
     it('cant update party sheet in read only mode', () => {
         cy.visit('/tracker/#/party');
 

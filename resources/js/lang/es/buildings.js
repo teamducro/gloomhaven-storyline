@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "Vende de forma colectiva hasta 1 {METAL} por 5 de oro",
-                "downtime": "Pierde 2 {METAL} colectivos",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "Pierde 2 {METAL} colectivos",
                 "passive": "",
                 "rewards": "+1 de prosperidad"
             },

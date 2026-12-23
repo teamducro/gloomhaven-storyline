@@ -3,8 +3,8 @@
         <template v-slot:content>
             <p class="mb-2">{{ $t('share-modal.1') }}</p>
             <p class="mb-8">
-                <a v-clipboard:copy="url"
-                   class="copied link">
+                <a ref="copy" v-clipboard:copy="url"
+                   class="link">
                     {{ $t('share-modal.2') }}</a>
                 {{ $t('share-modal.3') }}
             </p>
@@ -44,7 +44,7 @@
                     return;
                 }
 
-                this.copyTippy = this.copyTooltip('.copied');
+                this.copyTippy = this.copyTooltip(this.$refs['copy']);
             }
         }
     }

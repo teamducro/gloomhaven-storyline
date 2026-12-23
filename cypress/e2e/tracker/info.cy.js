@@ -25,4 +25,25 @@ describe('Info', () => {
         });
     });
 
+    it('It opens the last page that is picked while the tracker is still loading', () => {
+        // Given the info page and the items page load slowly
+        const release = {};
+        const hold = (page) => cy.intercept(`**/js/${page}-*.js`, () => new Promise(resolve => release[page] = resolve)).as(page);
+        cy.wrap(null).then(() => Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
+        hold('Info');
+        hold('Items');
+        cy.visit('/tracker/#/info');
+        cy.wrap(release).should('have.property', 'Info');
+
+        // When the items are picked, and the achievements while the items are loading
+        cy.window().then(win => win.location.hash = '#/items');
+        cy.then(() => release.Info());
+        cy.wrap(release).should('have.property', 'Items');
+        cy.window().then(win => win.location.hash = '#/achievements');
+        cy.then(() => release.Items());
+
+        // Then the achievements open
+        cy.window().its('app.$route.path').should('equal', '/achievements');
+        cy.location('hash').should('equal', '#/achievements');
+    });
 });

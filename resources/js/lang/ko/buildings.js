@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "공동으로 {METAL} 최대 1개 판매 (금화 5개)",
-                "downtime": "공동으로 {METAL} 2개를 잃음",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "공동으로 {METAL} 2개를 잃음",
                 "passive": "",
                 "rewards": "+1 번영도"
             },

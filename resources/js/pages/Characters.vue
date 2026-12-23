@@ -166,7 +166,7 @@
                             <div class="mt-8">
                                 <div class="mb-2 flex items-center">
                                     <h2>{{ $t('Retirement counter') }}</h2>
-                                    <rollback v-show="!loading" ref="level-rollback"
+                                    <rollback v-show="!loading" ref="retirements-rollback"
                                               v-model:value="character.retirements"></rollback>
                                 </div>
                                 <number-field v-model:value="character.retirements" :min="0" :max="20"
@@ -381,6 +381,7 @@ export default {
         },
         resetRollback() {
             this.$refs['level-rollback'].reset();
+            this.$refs['retirements-rollback'].reset();
             this.$refs['xp-rollback'].reset();
             this.$refs['gold-rollback'].reset();
             this.$refs['resources']?.reset();

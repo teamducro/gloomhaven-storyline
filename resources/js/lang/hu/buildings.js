@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "Közösen eladhattok legfeljebb 1 {METAL}-t 5 aranyért",
-                "downtime": "Veszíts el közösen 2 {METAL}-t",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "Veszíts el közösen 2 {METAL}-t",
                 "passive": "",
                 "rewards": "+1 Városfejlettség"
             },

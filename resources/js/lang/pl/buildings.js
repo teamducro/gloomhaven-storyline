@@ -398,8 +398,8 @@ export default {
             },
             {
                 "operations": "Możecie wspólnie sprzedać do 1 {METAL} za 5 szt. złota",
-                "downtime": "Tracicie wspólnie 2 {METAL}",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "Tracicie wspólnie 2 {METAL}",
                 "passive": "",
                 "rewards": "+1 do dobrobytu"
             },
