@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "The Study of Plants",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Colete pessoalmente cinco tipos diferentes de ervas por meio de fichas de saque."
         ]
     },
     "fh-2": {
         "name": "Searching for the Oak",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Saqueie pessoalmente um total de oito cartas de madeira por meio de fichas de saque.",
             "Desbloqueie o {SCENARIO 69} e siga-o até a conclusão."
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "Classe Mercante",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Possua 3 itens de {HEAD}.",
             "Possua 3 itens de {BODY}.",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "Greed is Good",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Tenha 80+20xL moedas de ouro em seu poder, onde L é o nível de prosperidade."
         ]
     },
     "fh-5": {
         "name": "Build, not Destroy",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Veja a construção de doze edifícios ou melhorias de edifícios diferentes."
         ]
     },
     "fh-6": {
         "name": "Team Building",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Em oito fases de posto avançado diferentes, leia o nome de uma pessoa em um evento ou seção."
         ]
     },
     "fh-7": {
         "name": "Aesther Outpost",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Desbloqueie imediatamente o {SCENARIO 65}.",
             "Siga o {SCENARIO 65} até a conclusão."
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "Dangerous Game",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Mate dois Algox Guards.",
             "Mate dois Lurker Clawcrushers.",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "Life Lessons",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Ganhe 150 de experiência com cartas de habilidade."
         ]
     },
     "fh-10": {
         "name": "Explore the Reaches",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Conclua cinco cenários diferentes que exijam {BOAT}, {CLIMBING_GEAR} ou {SLED}."
         ]
     },
     "fh-11": {
         "name": "Refined Tastes",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Possua itens cujos custos de criação somem, no total, pelo menos quinze itens."
         ]
     },
     "fh-12": {
         "name": "Threat from the Deep",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "Desbloqueie imediatamente o {SCENARIO 71}.",
             "Siga o {SCENARIO 71} até a conclusão."
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "End the Trickery",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "Mate quinze Diabretes."
         ]
     },
     "fh-14": {
         "name": "Andarilho Eterno",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "Conclua um cenário no Bosque Fogo-Branco.",
             "Conclua um cenário nas Montanhas de Pescoço de Cobre.",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "Continued Prosperity",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "Doe 70 moedas de ouro ao Temple of the Great Oak."
         ]
     },
     "fh-16": {
         "name": "Prepared for the Worst",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "Compre cinco aprimoramentos."
         ]
     },
     "fh-17": {
         "name": "Lenda de Batalha",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Ganhe 16 {CHECK} de objetivos de batalha concluídos."
         ]
     },
     "fh-18": {
         "name": "Let Them Be",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "Conclua oito cenários secundários (numerados 65 ou mais)."
         ]
     },
     "fh-19": {
         "name": "Quiet the Dead Places",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Obtenha o projeto do “Abyss Axe” (Item 039) e use-o para matar dez Frozen Corpses, Ice Wraiths e/ou Living Dooms."
         ]
     },
     "fh-20": {
         "name": "Return to Simplicity",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "Mate quinze Ruined Machines."
         ]
     },
     "fh-21": {
         "name": "The Study of Life",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Capture 8 inimigos."
         ]
     },
     "fh-22": {
         "name": "The Greatest Challenge",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "Conclua doze desafios."
         ]

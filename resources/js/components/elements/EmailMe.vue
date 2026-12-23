@@ -11,8 +11,6 @@ export default {
             mailto: ''
         }
     },
-    mounted() {
-    },
     methods: {
         setMailto() {
             if (!this.mailto) {

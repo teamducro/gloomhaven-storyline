@@ -22,9 +22,6 @@ export default {
         story: {
             type: Object
         }
-    },
-    data() {
-        return {}
     }
 }
 </script>

@@ -5,10 +5,7 @@
             <template v-else>{{ $t('Availability') }}: {{ availability }} / {{ item.count }}</template>
             <template v-if="removedCount">
                 <br>{{ $t('Removed from game') }}: {{ removedCount }}
-                <button type="button" class="restore-item mdc-button ml-1 min-w-0! h-7! px-1! text-sm!" :disabled="appData.read_only" @click="restore">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('Restore') }}</span>
-                </button>
+                <mdc-button type="button" class="restore-item ml-1 min-w-0! h-7! px-1! text-sm!" :disabled="appData.read_only" @click="restore">{{ $t('Restore') }}</mdc-button>
             </template>
         </p>
         <div v-if="character">
@@ -35,39 +32,20 @@
                     <add-links-and-icons class="mr-2" :text="'{COINS}'"/>
                     <span class="mdc-button__label">{{ isNaN(cost) ? $t('Craft') : $t('Buy') }}</span>
                 </button>
-                <button v-if="!owns" class="mdc-button mdc-button--raised"
-                        :disabled="appData.read_only || isOutOfStock" @click="add">
-                    <span class="mdc-button__ripple"></span>
-                    <i class="material-icons mdc-button__icon">add</i>
-                    <span class="mdc-button__label">{{ $t('Add') }}</span>
-                </button>
-                <button v-if="owns" class="mdc-button mdc-button--raised" :disabled="appData.read_only"
-                        @click="sell">
-                    <span class="mdc-button__ripple"></span>
-                    <i class="material-icons mdc-button__icon">local_offer</i>
-                    <span class="mdc-button__label">{{ $t('Sell') }}</span>
-                </button>
-                <button v-if="owns" class="mdc-button mdc-button--raised" :disabled="appData.read_only"
-                        @click="remove">
-                    <span class="mdc-button__ripple"></span>
-                    <i class="material-icons mdc-button__icon">remove</i>
-                    <span class="mdc-button__label">{{ $t('Remove') }}</span>
-                </button>
-                <button v-if="owns" class="remove-from-game mdc-button mdc-button--raised" :disabled="appData.read_only"
-                        @click="removeFromGame">
-                    <span class="mdc-button__ripple"></span>
-                    <i class="material-icons mdc-button__icon">delete_forever</i>
-                    <span class="mdc-button__label">{{ $t('Sacrifice') }}</span>
-                </button>
+                <mdc-button icon="add" v-if="!owns" class="mdc-button--raised"
+                            :disabled="appData.read_only || isOutOfStock" @click="add">{{ $t('Add') }}</mdc-button>
+                <mdc-button icon="local_offer" v-if="owns" class="mdc-button--raised" :disabled="appData.read_only"
+                            @click="sell">{{ $t('Sell') }}</mdc-button>
+                <mdc-button icon="remove" v-if="owns" class="mdc-button--raised" :disabled="appData.read_only"
+                            @click="remove">{{ $t('Remove') }}</mdc-button>
+                <mdc-button icon="delete_forever" v-if="owns" class="remove-from-game mdc-button--raised" :disabled="appData.read_only"
+                            @click="removeFromGame">{{ $t('Sacrifice') }}</mdc-button>
             </div>
 
             <!-- Games are made for up to 4 characters, so the item stock runs out for larger parties. -->
             <div v-if="!owns && isOutOfStock && characters.count() > 4 && !appData.read_only" class="sold-out-hint mt-4 text-sm">
                 <p>{{ $t('item-sold-out-large-party') }}</p>
-                <button type="button" class="ignore-item-stock mt-2 mdc-button origin-left transform scale-90 mdc-button--raised" @click="ignoreStock">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('Ignore item stock') }}</span>
-                </button>
+                <mdc-button type="button" class="ignore-item-stock mt-2 origin-left transform scale-90 mdc-button--raised" @click="ignoreStock">{{ $t('Ignore item stock') }}</mdc-button>
             </div>
         </div>
     </div>

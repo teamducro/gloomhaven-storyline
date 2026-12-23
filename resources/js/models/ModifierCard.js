@@ -1,5 +1,3 @@
-import Helpers from "../services/Helpers";
-
 class ModifierCard {
 
     constructor(data) {
@@ -10,6 +8,25 @@ class ModifierCard {
         this.count = data.count || 0;
         this.path = data.path.toLowerCase(); // p1 / br / etc
         this.label = data.label || null; // Text for perk cards without an image (gh2)
+    }
+
+    // Turns the perks' card data into ModifierCards, in place.
+    static convertPerks(perks, path) {
+        return perks.map((perk) => {
+            perk.cards = perk.cards?.map((card) => {
+                if (card instanceof ModifierCard) {
+                    return card;
+                }
+
+                return new ModifierCard({
+                    path,
+                    count: card.count,
+                    ...card.attackModifier
+                })
+            });
+
+            return perk;
+        });
     }
 
     get code() {

@@ -3,6 +3,8 @@ import GameData from "../services/GameData";
 import ScenarioValidator from "../validators/ScenarioValidator";
 
 export default class OverlayRepository {
+    gameData = new GameData();
+
     fetch(game) {
         return collect(this.gameData.overlays(game)).map((overlay) => {
             return new Overlay(overlay);
@@ -43,26 +45,12 @@ export default class OverlayRepository {
         return this.get().firstWhere('id', id);
     }
 
-    findMany(list) {
-        return collect().wrap(list).map((id) => {
-            return this.find(id);
-        }).filter();
-    }
-
     where(filter) {
         return this.get().filter(filter);
     }
 
-    whereKeyValue(key, value) {
-        return this.get().where(key, value);
-    }
-
     get() {
         return app.overlays || collect();
-    }
-    
-    get gameData() {
-        return this._gameData || (this._gameData = new GameData());
     }
 
     get scenarioValidator() {

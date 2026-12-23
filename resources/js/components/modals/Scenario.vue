@@ -135,7 +135,7 @@
                                         :checked="scenario.isTreasureUnlocked(id)"
                                         @change="treasureChanged"></checkbox-with-label>
                                     <span v-if="scenario.isTreasureUnlocked(id)" class="ml-4">
-                                        <add-links-and-icons :text="$t(`treasures.${scenario.game}-${id}.name`)"/>
+                                        <add-links-and-icons :text="$t(`treasures.${scenario.game}-${id}`)"/>
                                     </span>
                                 </div>
                             </template>
@@ -178,12 +178,9 @@
                                     </h2>
                                     <div v-for="achievement in y" :key="achievement.id"
                                          class="flex items-center">
-                                        <button type="button"
-                                                class="mdc-button normal-case -ml-2"
-                                                @click="openAchievement(achievement.id)">
-                                            <span class="mdc-button__ripple"></span>
-                                            <span class="mdc-button__label">{{ $t(achievement.name) }}</span>
-                                        </button>
+                                        <mdc-button type="button"
+                                                    class="normal-case -ml-2"
+                                                    @click="openAchievement(achievement.id)">{{ $t(achievement.name) }}</mdc-button>
                                         <scenario-number class="ml-2"
                                                          v-for="scenario in requiredBy(achievement)"
                                                          :scenario="scenario" :key="scenario.id"/>
@@ -273,12 +270,8 @@
 
                         <div class="mb-6">
                             <div class="flex flex-wrap gap-2 origin-top-left transform scale-75" style="width: 133.34%">
-                                <button v-if="scenario.pages.length" class="mdc-button mdc-button--raised"
-                                        @click="openPages()">
-                                    <span class="mdc-button__ripple"></span>
-                                    <i class="material-icons mdc-button__icon">menu_book</i>
-                                    <span class="mdc-button__label">{{ $t('Pages') }}</span>
-                                </button>
+                                <mdc-button icon="menu_book" v-if="scenario.pages.length" class="mdc-button--raised"
+                                            @click="openPages()">{{ $t('Pages') }}</mdc-button>
                                 <a v-if="virtualBoardUrl && !scenario.solo && integrations['virtual-board'] !== false" :href="virtualBoardUrl" target="_blank" rel="noopener">
                                     <button class="mdc-button mdc-button--raised">
                                         <span class="mdc-button__ripple"></span>
@@ -286,12 +279,8 @@
                                         <span class="mdc-button__label">{{ $t('Virtual Board') }}</span>
                                     </button>
                                 </a>
-                                <button v-if="!scenario.solo && integrations.ghs !== false" id="ghs-export-scenario"
-                                        class="mdc-button mdc-button--raised" @click="openGhsExport">
-                                    <span class="mdc-button__ripple"></span>
-                                    <i class="material-icons mdc-button__icon">launch</i>
-                                    <span class="mdc-button__label">{{ $t('ghs-export.button') }}</span>
-                                </button>
+                                <mdc-button icon="launch" v-if="!scenario.solo && integrations.ghs !== false" id="ghs-export-scenario"
+                                            class="mdc-button--raised" @click="openGhsExport">{{ $t('ghs-export.button') }}</mdc-button>
                             </div>
                         </div>
                     </template>
@@ -343,7 +332,6 @@ import {ScenarioState} from "../../models/ScenarioState";
 import PreloadImage from "../../services/PreloadImage";
 import MonsterImages from "../../services/MonsterImages";
 import StoryRepository from "../../repositories/StoryRepository";
-import Cards from "../presenters/cards/Cards";
 import StorySyncer from "../../services/StorySyncer";
 
 import md5 from 'js-md5';
@@ -351,7 +339,6 @@ import deviceSettings from "../../services/DeviceSettings";
 
 export default {
     inject: ['appData'],
-    components: {Cards},
     data() {
         return {
             scenario: null,
@@ -375,9 +362,6 @@ export default {
     mounted() {
         this.$listen('open-scenario', (data) => {
             this.open(data.id);
-        });
-        this.$listen('close-scenario', () => {
-            this.close();
         });
         this.$listen('game-selected', () => {
             this.unsetScenario();
@@ -433,7 +417,7 @@ export default {
                 }
             }
 
-            if (state === ScenarioState.complete && this.scenario.prompt && this.prompt?.promptAfter && this.prompt?.show) {
+            if (state === ScenarioState.complete && this.scenario.prompt && this.prompt?.show) {
                 this.$refs['decision-prompt'].open();
             } else if (state === ScenarioState.complete && this.scenario.choices && this.scenario.choices.length > 1) {
                 this.$refs['choose'].open();
@@ -597,10 +581,6 @@ export default {
 </script>
 
 <style lang="scss">
-.mdc-notched-outline__notch {
-    border-right: none;
-    border-left: none;
-}
 .corner-bottom-left {
     &:before {
         position:absolute; left:-1px; bottom:-1px; content:'';

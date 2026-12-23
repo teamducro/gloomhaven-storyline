@@ -1,5 +1,5 @@
 <template>
-    <div class="mdc-checkbox" ref="checkbox">
+    <div class="mdc-checkbox">
         <input type="checkbox"
                class="mdc-checkbox__native-control"
                :name="group"
@@ -22,9 +22,11 @@
 </template>
 
 <script>
+import AutoDisable from "../../mixins/AutoDisable";
+
 export default {
     emits: ['change', 'update:checked'],
-    inject: ['appData'],
+    mixins: [AutoDisable],
     props: {
         id: {
             type: String,
@@ -38,14 +40,6 @@ export default {
             type: Boolean,
             default: false
         },
-        disabled: {
-            type: Boolean,
-            default: false
-        },
-        autoDisable: {
-            type: Boolean,
-            default: true
-        },
         title: {
             type: String,
             default: undefined
@@ -58,11 +52,6 @@ export default {
     },
     mounted() {
         this.isChecked = this.checked;
-    },
-    computed: {
-        isDisabled() {
-            return this.disabled || (this.autoDisable && this.appData.read_only);
-        }
     },
     watch: {
         checked: function (isChecked) {

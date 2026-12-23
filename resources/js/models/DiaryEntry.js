@@ -44,7 +44,6 @@ class DiaryEntry {
 }
 
 Object.assign(DiaryEntry.prototype, Storable);
-Object.assign(DiaryEntry.prototype, {parentStore: Storable.store});
 Object.assign(DiaryEntry.prototype, Versionable);
 
 export default DiaryEntry;

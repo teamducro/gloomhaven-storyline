@@ -3,25 +3,9 @@
         <h2 v-if="combinedResources" class="mb-2">{{ $t('Combined Resources') }}</h2>
 
         <div v-if="combinedResources" class="mb-4 inline-flex flex-wrap gap-4">
-            <div>
-                <add-links-and-icons class="text-white flex items-center gap-2" tag="h2" :text="'{PROSPERITY}' + $t('Prosperity')"/>
-                <span class="font-title ml-2">{{ combinedResources.prosperity }}</span>
-            </div>
-            <div>
-                <add-links-and-icons class="text-white flex items-center gap-2" tag="h2" :text="'{LUMBER}' + $t('Lumber')"/>
-                <span class="font-title ml-2">{{ combinedResources.lumber }}</span>
-            </div>
-            <div>
-                <add-links-and-icons class="text-white flex items-center gap-2" tag="h2" :text="'{METAL}' + $t('Metal')"/>
-                <span class="font-title ml-2">{{ combinedResources.metal }}</span>
-            </div>
-            <div>
-                <add-links-and-icons class="text-white flex items-center gap-2" tag="h2" :text="'{HIDE}' + $t('Hide')"/>
-                <span class="font-title ml-2">{{ combinedResources.hide }}</span>
-            </div>
-            <div>
-                <add-links-and-icons class="text-white flex items-center gap-2" tag="h2" :text="'{COINS}' + $t('Gold')"/>
-                <span class="font-title ml-2">{{ combinedResources.gold }}</span>
+            <div v-for="{key, icon, label} in combinedResourceLabels" :key="key">
+                <add-links-and-icons class="text-white flex items-center gap-2" tag="h2" :text="'{' + icon + '}' + label"/>
+                <span class="font-title ml-2">{{ combinedResources[key] }}</span>
             </div>
         </div>
 
@@ -33,9 +17,7 @@
             @change="toggleOverlay">
             <template v-for="overlay in overlays" v-slot:[slugify(overlay.id)]>
                 <div class="w-full flex items-center justify-between" :key="overlay.id">
-                    <slot name="label" :item="overlay.id">
-                        <span>{{ overlayDisplayName(overlay, false) }}</span>
-                    </slot>
+                    <span>{{ overlayDisplayName(overlay, false) }}</span>
                     <span class="material-icons outlined">
                         {{ overlay.present ? 'check_circle' : 'radio_button_unchecked' }}
                     </span>
@@ -64,9 +46,7 @@
             class="mb-8">
             <template v-for="building in buildings" v-slot:[slugify(building.id)]>
                 <div class="w-full flex items-center justify-between" :key="building.id">
-                    <slot name="label" :item="building.id">
-                        <span>{{ building.id }}</span>
-                    </slot>
+                    <span>{{ building.id }}</span>
                     <span class="material-icons outlined">
                         {{ building.isUnlocked() ? 'check_circle' : 'radio_button_unchecked' }}
                     </span>
@@ -102,16 +82,9 @@
                     <button v-if="!building.completed" :disabled="appData.read_only || building.isWrecked()" @click="upgrade(building)" class="mdc-button mdc-button--raised" :class="{ 'h-auto p-1': !building.lockedUpgrade, 'gray': !building.isWrecked() && !building.checkUpgradeCost(combinedResources) }">
                         <span class="mdc-button__ripple"></span>
                         <add-links-and-icons text="{UPGRADE}"/>
-                        <div v-if="!building.lockedUpgrade" class="bg-dark-background inline-grid grid-cols-4 gap-px ml-1">
-                            <add-links-and-icons text="{PROSPERITY}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{LUMBER}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{METAL}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{HIDE}" class="outline-gray p-1"/>
-                            <div v-for="(cost, i) in building.nextUpgradeCost.slice(0, 4)"
-                                 :key="building.id + '-next-upgrade-cost-' + i"
-                                 class="outline-gray text-center">{{ cost }}</div>
+                        <resource-cost v-if="!building.lockedUpgrade" :icons="upgradeIcons" :costs="building.nextUpgradeCost.slice(0, 4)">
                             <div v-if="building.nextUpgradeCost[5]" class="col-span-4">-{{ building.nextUpgradeCost[5] }} {{ $t('Morale') }}</div>
-                        </div>
+                        </resource-cost>
                         <div v-else>
                             {{ $t('Upgrade') }}
                         </div>
@@ -121,15 +94,7 @@
                             @click="toggleOverlay(overlay)" :disabled="appData.read_only || building.isWrecked()" :key="overlay.id" class="mdc-button mdc-button--raised h-auto p-1" :class="{'gray': !overlay.checkBuildCost(combinedResources) }">
                             <span class="mdc-button__ripple"></span>
                             <add-links-and-icons :text="overlay.icon"/>
-                            <div class="bg-dark-background inline-grid grid-cols-4 gap-px ml-1">
-                                <add-links-and-icons text="{PROSPERITY}" class="outline-gray p-1"/>
-                                <add-links-and-icons text="{LUMBER}" class="outline-gray p-1"/>
-                                <add-links-and-icons text="{METAL}" class="outline-gray p-1"/>
-                                <add-links-and-icons text="{HIDE}" class="outline-gray p-1"/>
-                                <div v-for="(cost, i) in overlay.upgradeCost.slice(0, 4)"
-                                     :key="overlay.id + '-upgrade-cost-' + i"
-                                     class="outline-gray text-center">{{ cost }}</div>
-                            </div>
+                            <resource-cost :icons="upgradeIcons" :costs="overlay.upgradeCost.slice(0, 4)"/>
                         </button>
                     </div>
                     <add-links-and-icons v-if="building.nextUpgradeRequirement" class="inline-icons text-center mt-1" :text="$t(building.nextUpgradeRequirement)"/>
@@ -152,14 +117,7 @@
                     <button v-else :disabled="appData.read_only" @click="repair(building)" class="mdc-button mdc-button--raised h-auto p-1" :class="{'gray': !building.checkWreckedCost(combinedResources) }">
                         <span class="mdc-button__ripple"></span>
                         <add-links-and-icons text="{REPAIR}"/>
-                        <div class="bg-dark-background inline-grid grid-cols-3 gap-px ml-1">
-                            <add-links-and-icons text="{LUMBER}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{METAL}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{HIDE}" class="outline-gray p-1"/>
-                            <div v-for="(cost, i) in building.wreckedCost"
-                                 :key="building.id + '-wrecked-cost-' + i"
-                                 class="outline-gray text-center">{{ cost }}</div>
-                        </div>
+                        <resource-cost :icons="repairIcons" :costs="building.wreckedCost"/>
                     </button>
                 </div>
             </div>
@@ -172,16 +130,7 @@
                     <button :disabled="appData.read_only" @click="upgrade(building)" class="mdc-button mdc-button--raised h-auto p-1" :class="{'gray': !building.checkUpgradeCost(combinedResources)}">
                         <span class="mdc-button__ripple"></span>
                         <add-links-and-icons text="{BUILD}"/>
-                        <div class="bg-dark-background inline-grid grid-cols-5 gap-px ml-1">
-                            <add-links-and-icons text="{PROSPERITY}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{LUMBER}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{METAL}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{HIDE}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{COINS}" class="outline-gray p-1"/>
-                            <div v-for="(cost, i) in building.nextUpgradeCost.slice(0, 5)"
-                                 :key="building.id + '-cost-' + i"
-                                 class="outline-gray text-center">{{ cost }}</div>
-                        </div>
+                        <resource-cost :icons="buildIcons" :costs="building.nextUpgradeCost.slice(0, 5)"/>
                     </button>
                 </div>
             </div>
@@ -195,16 +144,7 @@
                     <button :disabled="appData.read_only" @click="toggleOverlay(overlay)" class="mdc-button mdc-button--raised h-auto p-1" :class="{'gray': !overlay.checkBuildCost(combinedResources)}">
                         <span class="mdc-button__ripple"></span>
                         <add-links-and-icons text="{BUILD}"/>
-                        <div class="bg-dark-background inline-grid grid-cols-5 gap-px ml-1">
-                            <add-links-and-icons text="{PROSPERITY}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{LUMBER}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{METAL}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{HIDE}" class="outline-gray p-1"/>
-                            <add-links-and-icons text="{COINS}" class="outline-gray p-1"/>
-                            <div v-for="(cost, i) in overlay.upgradeCost.slice(0, 5)"
-                                 :key="overlay.id + '-cost-' + i"
-                                 class="outline-gray text-center">{{ cost }}</div>
-                        </div>
+                        <resource-cost :icons="buildIcons" :costs="overlay.upgradeCost.slice(0, 5)"/>
                     </button>
                 </div>
             </div>
@@ -215,10 +155,7 @@
                 <text-field id="boat-name" :label="$t('Boat Name')" v-model:value="boatName" @keyup.enter="saveBoatName" />
             </template>
             <template v-slot:buttons>
-                <button type="button" class="mdc-button mdc-dialog__button mdc-button--raised" data-mdc-dialog-action="yes" @click="saveBoatName">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('Confirm') }}</span>
-                </button>
+                <mdc-button type="button" class="mdc-dialog__button mdc-button--raised" data-mdc-dialog-action="yes" @click="saveBoatName">{{ $t('Confirm') }}</mdc-button>
             </template>
         </modal>
     </div>
@@ -238,12 +175,6 @@ export default {
     emits: ['change', 'enhancer-built'],
     inject: ['appData'],
     mixins: [Slugify, SheetCalculations, Confirm],
-    props: {
-        loading: {
-            type: Boolean,
-            default: false
-        }
-    },
     data() {
         return {
             combinedResources: null,
@@ -252,9 +183,21 @@ export default {
             sheetRepository: new SheetRepository,
             characterRepository: new CharacterRepository,
             boatName: "",
+            upgradeIcons: ['{PROSPERITY}', '{LUMBER}', '{METAL}', '{HIDE}'],
+            buildIcons: ['{PROSPERITY}', '{LUMBER}', '{METAL}', '{HIDE}', '{COINS}'],
+            repairIcons: ['{LUMBER}', '{METAL}', '{HIDE}'],
         };
     },
     computed: {
+        combinedResourceLabels() {
+            return [
+                {key: 'prosperity', icon: 'PROSPERITY', label: this.$t('Prosperity')},
+                {key: 'lumber', icon: 'LUMBER', label: this.$t('Lumber')},
+                {key: 'metal', icon: 'METAL', label: this.$t('Metal')},
+                {key: 'hide', icon: 'HIDE', label: this.$t('Hide')},
+                {key: 'gold', icon: 'COINS', label: this.$t('Gold')},
+            ];
+        },
         buildings() {
             return this.buildingRepository.get();
         },

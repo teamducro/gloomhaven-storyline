@@ -731,6 +731,49 @@ describe('Storyline', () => {
         gpoa().should('eq', 1);
     });
 
+    describe('Conclusion decisions that unlock scenarios', () => {
+        const complete = (game, ids) => Object.fromEntries(ids.map(id => [`scenario-${game}-${id}`, {state: 'complete'}]));
+
+        // Per decision the completed scenarios (its own last), and per option the scenarios it reveals
+        [
+            {game: 'fh', completed: [0, 1, 2, 4], options: {1: [6, 7, 8], 2: [5, 7, 8]}},
+            {game: 'fh', completed: [0, 1, 2, 4, 8, 16, 26, 36, 44], options: {1: [59], 2: [58]}},
+            {game: 'fh', completed: [71, 72, 73, 74, 76], options: {1: [], 2: [77]}},
+            {game: 'fc', completed: [96, 97, 98], options: {1: [102, 103], 2: [102], 3: [103]}},
+            {game: 'fc', completed: [96, 97, 99], options: {1: [104], 2: [104, 105]}},
+        ].forEach(({game, completed, options}) => {
+            const id = completed.at(-1);
+
+            it(`It reveals the scenarios of each option of ${game} ${id}, and hides them on a reset`, () => {
+                // Given
+                utilities.enableGame(game);
+                utilities.switchGame(game);
+                addCampaignData({
+                    ...complete(game, completed),
+                    ...(id === 44 && {'scenario-fh-4': {state: 'complete', choice: '6,7,8', promptChoice: 1}}),
+                });
+                cy.window().its('app.scenarios').should('exist');
+
+                cy.window().then((win) => {
+                    const {scenarioRepository, scenarioValidator} = win.app;
+                    const choose = option => scenarioValidator.choiceService
+                        .getPromptConfig(scenarioRepository.find(id)).callback(option);
+                    const targets = [...new Set(Object.values(options).flat())];
+                    const revealed = () => targets.filter(target => scenarioRepository.find(target).state !== 'hidden');
+
+                    Object.entries(options).forEach(([option, expected]) => {
+                        // When / Then
+                        choose(Number(option));
+                        expect(revealed(), `option ${option}`).to.have.members(expected);
+
+                        choose(null);
+                        expect(revealed(), 'reset').to.deep.equal([]);
+                    });
+                });
+            });
+        });
+    });
+
     it('It offers the three sides of Forgotten Circles scenario 108', () => {
         // Given Forgotten Circles scenario 108 is unlocked
         utilities.enableGame('fc');

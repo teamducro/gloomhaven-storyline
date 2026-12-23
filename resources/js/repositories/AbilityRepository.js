@@ -2,6 +2,7 @@ import GameData from "../services/GameData";
 import Ability from "../models/Ability";
 
 export default class AbilityRepository {
+    gameData = new GameData();
 
     abilities(character) {
         return collect(this.gameData.abilities(character.game))
@@ -11,9 +12,4 @@ export default class AbilityRepository {
                 return ability;
             });
     }
-
-    get gameData() {
-        return this._gameData || (this._gameData = new GameData());
-    }
-
 }

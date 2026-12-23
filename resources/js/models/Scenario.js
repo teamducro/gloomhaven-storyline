@@ -43,7 +43,6 @@ class Scenario {
         this.links_to = markRaw(collect(data.links_to));
         this.linked_from = markRaw(collect(data.linked_from));
         this.coupled = data.coupled;
-        this.unlocked = data.unlocked || [];
         this.required_by = markRaw(collect(data.required_by));
         this.blocks_on = markRaw(collect(data.blocks_on));
         this.treasures = data.treasures || [];
@@ -317,7 +316,6 @@ class Scenario {
 }
 
 Object.assign(Scenario.prototype, Storable);
-Object.assign(Scenario.prototype, {parentStore: Storable.store});
 Object.assign(Scenario.prototype, UsesTranslations);
 Object.assign(Scenario.prototype, Versionable);
 

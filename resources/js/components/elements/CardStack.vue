@@ -23,14 +23,6 @@ export default {
             default: 5
         },
     },
-    data() {
-        return {
-
-        }
-    },
-    mounted() {
-
-    },
     computed: {
         maxCount() {
             return Math.min(this.count, 5);

@@ -57,9 +57,6 @@ export default {
             this.recommendedLevel = this.calculateRecommendedLevel(this.characters);
         }
     },
-    mounted() {
-
-    },
     computed: {
         difficulty() {
             return this.calculateDifficulty(this.level, this.recommendedLevel);

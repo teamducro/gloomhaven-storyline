@@ -20,18 +20,12 @@
 import Scenario from '../../../models/Scenario';
 import {Requirement} from '../../../models/Requirement';
 import OverlayRepository from "../../../repositories/OverlayRepository";
-import requirements from "./Requirements.vue";
 import SheetRepository from "../../../repositories/SheetRepository";
 import SheetCalculations from "../../../services/SheetCalculations";
 
 export default {
     mixins: [SheetCalculations],
     inject: ['appData'],
-    computed: {
-        requirements() {
-            return requirements
-        }
-    },
     props: {
         scenario: {
             type: Scenario

@@ -3,283 +3,89 @@ import ScenarioRepository from "../repositories/ScenarioRepository";
 import AchievementRepository from "../repositories/AchievementRepository";
 import {ScenarioState} from "../models/ScenarioState";
 
+// How many options a prompt offers (2 unless listed); a list holds the option ids in book order.
+const promptOptions = {
+    merchantsBay: 3, floodedCrypt: 3, bloodyWar: 3, mindtheifsWill: 3, embellismentsCompleted: 3, cratesLooted: 4,
+    episodesOvercome: 5, wagonsEscaped: 5, startingMorale: 6, pylonsDestroyed: 7,
+    // 1 and 4–6: all enemies killed, gain one item (section 36); 2 and 3: the secret library, gain one set (section 80)
+    shiftingGears: [1, 4, 5, 6, 2, 3],
+    // Two kills keep one of the two items: option 2 the hammer, option 4 the gloves
+    capstoneTest: [1, 2, 4, 3],
+};
+
+// The choice an option stores on the scenario, as `choose` takes it (a number or a string are stored values, don't unify them).
+// Options without an entry leave the choice alone.
+const optionUnlocks = {
+    merchantsBay: {1: '102,103', 2: 102, 3: 103},
+    shiftingGears: {2: '106,107', 3: '106,107'},
+    aftershocks: {1: 104, 2: '104,105'},
+    algoxAltercation: {1: '6,7,8', 2: '5,7,8'},
+    finalNegotiation: {1: 59, 2: 58},
+    acceptTheAscension: {1: null, 2: 77},
+};
+
 class ChoiceService {
-    constructor() {
-    }
+    scenarioRepository = new ScenarioRepository();
+    achievementRepository = new AchievementRepository();
 
     getPromptConfig(scenario) {
         if (!scenario.prompt) {
             return undefined;
         }
 
-        // Data-driven prompts (gh2): option n unlocks prompt_unlocks[n - 1].
-        if (scenario.prompt_unlocks) {
-            return new PromptConfig(scenario, {
-                options: scenario.prompt_unlocks.length,
-                callback: (value) => {
-                    if (value) {
-                        this.scenarioRepository.choose(scenario, scenario.prompt_unlocks[value - 1].join(',') || null);
-                    } else {
-                        // reset; the validator hides the targets, as a target may have another completed parent
-                        this.scenarioRepository.choose(scenario, null);
-                    }
-                    this.setChoice(scenario, value);
-                }
-            });
-        }
+        // Data-driven prompts (gh2) have one option per prompt_unlocks entry
+        const options = scenario.prompt_unlocks?.length ?? promptOptions[scenario.prompt] ?? 2;
 
-        switch (scenario.prompt) {
-            case 'dragon':
-                let drakesCommand = this.achievementRepository.find('PTDC');
-                let drakesTreasure = this.achievementRepository.find('PTDT');
-
-                return new PromptConfig(scenario, {
-                    options: 2,
-                    // The prompt is shown after completion, so only one of the achievements is required to show the prompt, the other achievement is awarded after the prompt.
-                    show: drakesCommand.awarded || drakesTreasure.awarded,
-                    callback: (value) => {
-                        if (value === 1) {
-                            this.achievementRepository.gain('GTDA');
-                        } else {
-                            this.achievementRepository.lose('GTDA');
-                        }
-                        this.setChoice(scenario, value);
-                    }
-                });
-
-            case 'merchantsBay':
-                return new PromptConfig(scenario, {
-                    options: 3,
-                    callback: (value) => {
-                        if (value) {
-                            if (value === 1) {
-                                this.scenarioRepository.choose(scenario, '102,103');
-                            }
-                            if (value === 2) {
-                                this.scenarioRepository.choose(scenario, 102);
-                            }
-                            if (value === 3) {
-                                this.scenarioRepository.choose(scenario, 103);
-                            }
-                        } else {
-                            // reset
-                            this.scenarioRepository.choose(scenario, null);
-                            this.scenarioRepository.setHidden(102);
-                            this.scenarioRepository.setHidden(103);
-                        }
-
-                        this.setChoice(scenario, value);
-                    }
-                });
-
-            case 'shiftingGears':
-                // Option 1 and 4–6: all enemies killed, gain one item (section 36); 2 and 3: the secret library, gain one set (section 80)
-                return new PromptConfig(scenario, {
-                    options: [1, 4, 5, 6, 2, 3].map(id => ({id, text: `prompts.shiftingGears.${id}`})),
-                    callback: (value) => {
-                        if (value) {
-                            if ([2, 3].includes(value)) {
-                                this.scenarioRepository.choose(scenario, '106,107');
-                            }
-                        } else {
-                            // reset
-                            if ([2, 3].includes(scenario.promptChoice)) {
-                                this.scenarioRepository.choose(scenario, null);
-                                this.scenarioRepository.setHidden(106);
-                                this.scenarioRepository.setHidden(107);
-                            }
-                        }
-
-                        this.setChoice(scenario, value);
-                    }
-                });
-
-            case 'aftershocks':
-                return new PromptConfig(scenario, {
-                    options: 2,
-                    callback: (value) => {
-                        if (value) {
-                            if (value === 1) {
-                                this.scenarioRepository.choose(scenario, 104);
-                            }
-                            if (value === 2) {
-                                this.scenarioRepository.choose(scenario, '104,105');
-                            }
-                        } else {
-                            // reset
-                            this.scenarioRepository.choose(scenario, null);
-                            this.scenarioRepository.setHidden(104);
-                            this.scenarioRepository.setHidden(105);
-                        }
-
-                        this.setChoice(scenario, value);
-                    }
-                });
-
-            case 'capstoneTest':
-                // Two kills keep one of the two items: option 2 the hammer, option 4 the gloves
-                return new PromptConfig(scenario, {
-                    options: [1, 2, 4, 3].map(id => ({id, text: `prompts.capstoneTest.${id}`})),
-                    callback: (value) => {
-                        this.setChoice(scenario, value);
-                    }
-                });
-
-            case 'algoxAltercation':
-                return new PromptConfig(scenario, {
-                    options: 2,
-                    callback: (value) => {
-                        if (value) {
-                            if (value === 1) {
-                                this.scenarioRepository.choose(scenario, '6,7,8');
-                            }
-                            if (value === 2) {
-                                this.scenarioRepository.choose(scenario, '5,7,8');
-                            }
-                        } else {
-                            // reset
-                            this.scenarioRepository.choose(scenario, null);
-                            [5,6,7,8].forEach((id) => this.scenarioRepository.setHidden(id));
-                        }
-
-                        this.setChoice(scenario, value);
-                    }
-                });
-            
-            case 'finalNegotiation':
-                return new PromptConfig(scenario, {
-                    options: 2,
-                    callback: (value) => {
-                        if (value) {
-                            if (value === 1) {
-                                this.scenarioRepository.choose(scenario, 59);
-                            }
-                            if (value === 2) {
-                                this.scenarioRepository.choose(scenario, 58);
-                            }
-                        } else {
-                            // reset
-                            this.scenarioRepository.choose(scenario, null);
-                            [58, 59].forEach((id) => this.scenarioRepository.setHidden(id));
-                        }
-                        this.setChoice(scenario, value);
-                    }
-                });
-
-            case 'acceptTheAscension':
-                return new PromptConfig(scenario, {
-                    options: 2,
-                    callback: (value) => {
-                        if (value) {
-                            if (value === 1) {
-                                this.scenarioRepository.choose(scenario, null);
-                            }
-                            if (value === 2) {
-                                this.scenarioRepository.choose(scenario, 77);
-                            }
-                        } else {
-                            // reset
-                            this.scenarioRepository.choose(scenario, null);
-                            [77].forEach((id) => this.scenarioRepository.setHidden(id));
-                        }
-                        this.setChoice(scenario, value);
-                    }
-                });
-            
-            case 'floodedCrypt':
-            case 'bloodyWar':
-            case 'mindtheifsWill':
-            case 'embellismentsCompleted':
-                return new PromptConfig(scenario, {
-                    options: 3,
-                    callback: (value) => {
-                        this.setChoice(scenario, value);
-                    }
-                });
-            
-            case 'cratesLooted':
-                return new PromptConfig(scenario, {
-                    options: 4,
-                    callback: (value) => {
-                        this.setChoice(scenario, value);
-                    }
-                });
-            
-            case 'episodesOvercome':
-            case 'wagonsEscaped':
-                return new PromptConfig(scenario, {
-                    options: 5,
-                    callback: (value) => {
-                        this.setChoice(scenario, value);
-                    }
-                });
-            
-            case 'startingMorale':
-                return new PromptConfig(scenario, {
-                    options: 6,
-                    callback: (value) => {
-                        this.setChoice(scenario, value);
-                    }
-                });
-            
-            case 'pylonsDestroyed':
-                return new PromptConfig(scenario, {
-                    options: 7,
-                    callback: (value) => {
-                        this.setChoice(scenario, value);
-                    }
-                });
-            
-            case 'burningMountain':
-            case 'searchPiecesOfAnArtifact':
-            case 'escapeFromTheHusk':
-            case 'directingBeams':
-            case 'undeadTerrors':
-            case 'unseenPlight':
-            case 'friendOfTheFishKing':
-            case 'brothersSurvival':
-            case 'rattuscasShare':
-            case 'peaceNegotiations':
-            case 'hungryMawDead':
-            case 'sunAgatesReturned':
-            default:
-                return new PromptConfig(scenario, {
-                    options: 2,
-                    callback: (value) => {
-                        this.setChoice(scenario, value);
-                    }
-                });
-        }
+        return new PromptConfig(scenario, {
+            options: Array.isArray(options) ? options.map(id => ({id, text: `prompts.${scenario.prompt}.${id}`})) : options,
+            // The dragon prompt is shown after completion, so only one of the achievements is required to show it, the other is awarded after it.
+            show: scenario.prompt !== 'dragon' || ['PTDC', 'PTDT'].some(id => this.achievementRepository.find(id).awarded),
+            callback: value => {
+                this.applyOption(scenario, value);
+                this.setChoice(scenario, value);
+            },
+        });
     }
 
-    setChoice(scenario, value, setComplete = true) {
-        this.findScenariosWithChoice(scenario.prompt).each((s) => {
-            s.promptChoice = value;
-        });
+    setChoice(scenario, value) {
+        this.findScenariosWithChoice(scenario.prompt).each(s => s.promptChoice = value);
 
-        if (value !== null && setComplete) {
+        if (value !== null) {
             this.scenarioRepository.changeState(scenario, ScenarioState.complete);
         }
     }
 
-    isChoiceSet(id) {
-        return this.findScenariosWithChoice(id).contains((s) => {
-            return s.promptChoice
-        });
-    }
-
     findScenariosWithChoice(id) {
-        return this.scenarioRepository.where((s) => {
-            return s.prompt === id;
-        });
+        return this.scenarioRepository.where(s => s.prompt === id);
     }
 
-    get scenarioRepository() {
-        return this._scenarioRepository || (this._scenarioRepository = new ScenarioRepository);
-    }
+    applyOption(scenario, value) {
+        if (scenario.prompt === 'dragon') {
+            value === 1 ? this.achievementRepository.gain('GTDA') : this.achievementRepository.lose('GTDA');
+            return;
+        }
 
-    get achievementRepository() {
-        return this._achievementRepository || (this._achievementRepository = new AchievementRepository);
+        if (scenario.prompt_unlocks) {
+            // A reset leaves hiding the targets to the validator, as a target may have another completed parent.
+            this.scenarioRepository.choose(scenario, value ? scenario.prompt_unlocks[value - 1].join(',') || null : null);
+            return;
+        }
+
+        const unlocks = optionUnlocks[scenario.prompt];
+        if (!unlocks) {
+            return;
+        }
+
+        if (value) {
+            // Old share links pass the option as a string and set the choice separately
+            if (typeof value === 'number' && value in unlocks) {
+                this.scenarioRepository.choose(scenario, unlocks[value]);
+            }
+        // Of the shifting gears options only 2 and 3 unlocked something
+        } else if (scenario.prompt !== 'shiftingGears' || [2, 3].includes(scenario.promptChoice)) {
+            this.scenarioRepository.choose(scenario, null);
+            scenario.choices.forEach(id => this.scenarioRepository.setHidden(id));
+        }
     }
 }
 

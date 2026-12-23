@@ -10,6 +10,7 @@ import Checkbox from "./components/elements/Checkbox";
 import ShareIcons from "./components/elements/ShareIcons";
 import Toast from "./components/elements/Toast";
 import Webp from "./components/elements/Webp";
+import MdcButton from "./components/elements/MdcButton";
 import TopMenu from "./pages/sections/TopMenu";
 import SiteFooter from "./pages/sections/SiteFooter";
 import BecomePatronButton from "./components/elements/BecomePatronButton";
@@ -19,6 +20,7 @@ import bus from './services/EventBus';
 import createLegacyI18n from './services/createLegacyI18n';
 import registerGlobals from './services/app/registerGlobals';
 import reloadForNewBuild from "./services/app/reloadForNewBuild";
+import isWebpSupported from "./services/app/isWebpSupported";
 import '../sass/website-theme.scss';
 import '../sass/website.scss';
 
@@ -50,19 +52,10 @@ const vueApp = createApp({
         }
     },
     mounted() {
-        this.webpSupported = this.isWebpSupported();
+        this.webpSupported = isWebpSupported();
         this.shouldRedirectToApp();
     },
     methods: {
-        isWebpSupported() {
-            let elem = document.createElement('canvas');
-
-            if (!!(elem.getContext && elem.getContext('2d'))) {
-                return elem.toDataURL('image/webp').indexOf('data:image/webp') === 0;
-            }
-
-            return false;
-        },
         shouldRedirectToApp() {
             ['story', 'scenarios', 'map', 'achievements', 'info', 'campaigns', 'party', 'login', 'shared', 'states'].forEach(path => {
                 if (location.hash.includes(path) || location.search.includes(path)) {
@@ -84,6 +77,7 @@ vueApp.component('checkbox', Checkbox);
 vueApp.component('share-icons', ShareIcons);
 vueApp.component('toast', Toast);
 vueApp.component('webp', Webp);
+vueApp.component('mdc-button', MdcButton);
 vueApp.component('becomePatronButton', BecomePatronButton);
 
 // Vue page sections

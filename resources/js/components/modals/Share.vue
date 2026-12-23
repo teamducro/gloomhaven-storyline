@@ -16,8 +16,10 @@
 
 <script>
     import ShareState from "../../services/ShareState";
+    import CopyTooltip from "../../mixins/CopyTooltip";
 
     export default {
+        mixins: [CopyTooltip],
         inject: ['appData'],
         data() {
             return {
@@ -42,15 +44,7 @@
                     return;
                 }
 
-                this.copyTippy = this.$tippy('.copied', {
-                    trigger: 'click',
-                    content: this.$t('Copied'),
-                    onShown(tippy) {
-                        setTimeout(() => {
-                            tippy.hide();
-                        }, 1500);
-                    }
-                });
+                this.copyTippy = this.copyTooltip('.copied');
             }
         }
     }

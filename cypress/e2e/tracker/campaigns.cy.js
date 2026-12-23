@@ -249,6 +249,7 @@ describe('Campaigns', () => {
             cy.get('form').submit();
             cy.contains('An email has been sent to your inbox.');
         });
+        cy.get('@csrf.all').should('have.length', 1);
     });
 
     it('It redirects to the checkout url of the purchased games', () => {
@@ -270,6 +271,10 @@ describe('Campaigns', () => {
     });
 
     it('It asks to renew an owned campaign or buy a new one', () => {
+        utilities.startServer();
+        cy.intercept('POST', '**/checkout/1', {
+            body: {session: 'cs_test', url: '/tracker/?payment_success#/campaigns'}
+        }).as('renew');
         cy.visit('/tracker/#/campaigns');
         cy.window().then((win) => {
             win.localStorage.setItem('stories', JSON.stringify([
@@ -290,6 +295,13 @@ describe('Campaigns', () => {
         cy.contains('#campaigns button.mdc-button--raised', 'Buy new shared campaign').click();
         cy.get('.mdc-dialog--open button').contains('Buy new campaign').click();
         cy.get('.mdc-dialog--open').contains('You are purchasing a new shared campaign license');
+        cy.get('.mdc-dialog--open button').contains('Cancel').click();
+
+        // A renewal keeps the games of the campaign
+        cy.contains('#campaigns button.mdc-button--raised', 'Buy new shared campaign').click();
+        cy.get('.mdc-dialog--open').contains('button', 'Extend').click();
+        cy.get('.mdc-dialog--open').contains('button', 'Purchase').click();
+        cy.wait('@renew').its('request.body').should('deep.equal', {games: ['gh']});
     });
 
     const ownedStory = {id: 7, name: 'Doomed', data: {}, games: ['gh'], expires_at: '2099-01-01', hash: 'x'};
@@ -310,6 +322,42 @@ describe('Campaigns', () => {
         });
         cy.visit('/tracker/#/' + page);
     }
+
+    it('It uses the own token again after a failed request with the token of a shared campaign', () => {
+        // Given a player who is logged in
+        cy.intercept('GET', '**/stories/9', {statusCode: 500}).as('shared');
+        cy.intercept('GET', '**/stories/8', {statusCode: 500}).as('own');
+        visitWithStories({isPatron: false, stories: []});
+        cy.window().its('app.scenarios').should('exist');
+
+        // When a request with a shared campaign's token fails, and another request follows
+        cy.window().then(async ({app}) => {
+            const api = app.storyRepository.api;
+            await api.withToken('shared-token').get('/stories/9').catch(() => {});
+            await api.get('/stories/8').catch(() => {});
+        });
+
+        // Then
+        cy.wait('@shared').its('request.headers.authorization').should('eq', 'Bearer shared-token');
+        cy.wait('@own').its('request.headers.authorization').should('eq', 'Bearer secret');
+    });
+
+    it('It shows the sheet of the campaign that is switched to', () => {
+        // Given the party page of the local campaign, next to a synced one
+        cy.intercept('GET', '**/stories/7', {statusCode: 500});
+        cy.intercept('PUT', '**/stories/7', {statusCode: 500});
+        visitWithStories({
+            isPatron: false, stories: [ownedStory], page: 'party',
+            blobs: {local: {sheet: {notes: 'Local notes'}}, _7: {sheet: {notes: 'Synced notes'}}},
+        });
+        cy.get('#notes').should('have.value', 'Local notes');
+
+        // When
+        cy.window().then(win => win.app.$bus.$emit('campaign-selected', '_7'));
+
+        // Then
+        cy.get('#notes').should('have.value', 'Synced notes');
+    });
 
     it('It sends a reset of a synced campaign as deletes and newer versions', () => {
         // Given a synced campaign with versioned progress, and newer progress of another device on the server

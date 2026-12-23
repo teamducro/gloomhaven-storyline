@@ -7,15 +7,9 @@
             </h1>
             <p class="text-base">{{ $t('local-backup.confirm') }}</p>
             <div class="flex flex-wrap justify-end gap-4 mt-6">
-                <button @click="redirect" type="button" class="mdc-button" data-test="shared-cancel">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('Cancel') }}</span>
-                </button>
-                <button @click="importCampaign" type="button" class="mdc-button mdc-button--raised"
-                        data-test="shared-replace">
-                    <span class="mdc-button__ripple"></span>
-                    <span class="mdc-button__label">{{ $t('local-backup.replace') }}</span>
-                </button>
+                <mdc-button @click="redirect" type="button" data-test="shared-cancel">{{ $t('Cancel') }}</mdc-button>
+                <mdc-button @click="importCampaign" type="button" class="mdc-button--raised"
+                            data-test="shared-replace">{{ $t('local-backup.replace') }}</mdc-button>
             </div>
         </div>
     </div>

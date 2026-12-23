@@ -10,11 +10,7 @@
                 <optgroup :label="$t('Characters')">
                     <template v-for="character in orderedCharacters" :key="character.uuid">
                         <option :value="character.uuid">
-                            {{
-                                character.name === character.characterName
-                                    ? $t(character.characterName)
-                                    : character.name
-                            }}
+                            {{ displayName(character) }}
                         </option>
                         <option v-if="character.hasAbilities" :value="character.uuid+'|abilities'">
                             &nbsp;&nbsp;&nbsp;{{ $t('Abilities') }}
@@ -24,7 +20,7 @@
                 <optgroup v-if="!isLocalCampaign && Object.keys(sheet.archivedCharacters).length"
                           :label="$t('Retired')">
                     <option v-for="character in sheet.archivedCharacters" :key="character.uuid" :value="character.uuid">
-                        {{ character.name === character.characterName ? $t(character.characterName) : character.name }}
+                        {{ displayName(character) }}
                     </option>
                 </optgroup>
                 <option value="items">
@@ -38,9 +34,7 @@
                 <character-icon class="shrink-0 w-5 mr-2"
                                 :key="'selected-character-icon-'+selectedCharacter.id"
                                 :character="selectedCharacter"/>
-                <span class="font-title">{{
-                        selectedCharacter.name === selectedCharacter.characterName ? $t(selectedCharacter.characterName) : selectedCharacter.name
-                    }} {{ abilities ? $t('Abilities') : '' }}</span>
+                <span class="font-title">{{ displayName(selectedCharacter) }} {{ abilities ? $t('Abilities') : '' }}</span>
                 <span class="ml-auto material-icons">keyboard_arrow_down</span>
             </label>
         </div>
@@ -55,11 +49,7 @@
                                class="-m-3 p-2 flex items-center rounded-md text-base font-medium hover:bg-black2-50 transition ease-in-out duration-150"
                                :class="[selected === character.uuid && !abilities ? 'text-white bg-black2-25' : 'text-white2-75']">
                                 <character-icon class="shrink-0 w-5 mr-2" :character="character"/>
-                                <span class="overflow-hidden">{{
-                                        character.name === character.characterName
-                                            ? $t(character.characterName)
-                                            : character.name
-                                    }}</span>
+                                <span class="overflow-hidden">{{ displayName(character) }}</span>
                             </a>
                         </span>
                         <span v-if="selected === character.uuid && character.hasAbilities" class="flow-root"
@@ -87,11 +77,7 @@
                                class="-m-3 p-3 flex items-center rounded-md text-base font-medium hover:bg-black2-50 transition ease-in-out duration-150"
                                :class="[selected === character.uuid ? 'text-white bg-black2-25' : 'text-white2-75']">
                                 <character-icon class="shrink-0 w-5 mr-2" :character="character"/>
-                                <span>{{
-                                        character.name === character.characterName
-                                            ? $t(character.characterName)
-                                            : character.name
-                                    }}</span>
+                                <span>{{ displayName(character) }}</span>
                             </a>
                         </li>
                     </ul>
@@ -152,6 +138,12 @@ export default {
         }
     },
     methods: {
+        // A custom name is shown as typed; only the class name is translated.
+        displayName(character) {
+            return character.name === character.characterName
+                ? this.$t(character.characterName)
+                : character.name;
+        },
         updateCharacterOrder() {
             // Update the sort order of the characters
             this.orderedCharacters.forEach((character, index) => {

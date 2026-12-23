@@ -33,6 +33,16 @@ class Character {
         }
     }
 
+    static fillSheetRelations(sheet) {
+        // Copies: read() shares these objects with app.campaignData, which must keep the unknown characters.
+        sheet.characters = {...sheet.characters};
+        sheet.archivedCharacters = {...sheet.archivedCharacters};
+        sheet.unknownCharacters = {};
+        sheet.unknownArchivedCharacters = {};
+        Character.makeForSheet(sheet.characters, sheet.game, sheet.unknownCharacters);
+        Character.makeForSheet(sheet.archivedCharacters, sheet.game, sheet.unknownArchivedCharacters);
+    }
+
     constructor(data = {}) {
         this.uuid = data.uuid;
         this.id = data.id;
@@ -116,21 +126,7 @@ class Character {
             this.abilityCount = data.abilityCount;
             this.masteryDescriptions = (data.masteries || []).map((mastery, index) => this.$tPrefix('masteries.' + index));
 
-            this.perkDescriptions = data.perks.map((perk) => {
-                perk.cards = perk.cards?.map((card) => {
-                    if (card instanceof ModifierCard) {
-                        return card;
-                    }
-
-                    return new ModifierCard({
-                        path: this.id,
-                        count: card.count,
-                        ...card.attackModifier
-                    })
-                });
-
-                return perk;
-            });
+            this.perkDescriptions = ModifierCard.convertPerks(data.perks, this.id);
         }
     }
 
@@ -174,7 +170,7 @@ class Character {
     }
 
     read() {
-        this.parentRead();
+        Storable.read.call(this);
 
         // A class unknown to this version (e.g. stored by a newer one) can't be shown, but must survive a store.
         this.isUnknownClass = !!this.id && !this.gameData.characters(this.game)[this.id];
@@ -191,7 +187,7 @@ class Character {
     }
 
     valuesToStore() {
-        let values = this.parentValuesToStore();
+        let values = Storable.valuesToStore.call(this);
         values.checks = collect({...this.checks}).filter(v => v).all();
         values.masteries = collect({...this.masteries}).filter(v => v).all();
         values.perks = collect({...this.perks}).map(perks => (perks || []).filter(v => v)).filter(v => v.length).all();
@@ -231,9 +227,6 @@ class Character {
 }
 
 Object.assign(Character.prototype, {
-    parentRead: Storable.read,
-    parentValuesToStore: Storable.valuesToStore,
-    parentStore: Storable.store,
     delete: Storable.delete,
 });
 

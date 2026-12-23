@@ -5,6 +5,10 @@ import {ScenarioState} from "../models/ScenarioState";
 import ScenarioValidator from "./ScenarioValidator";
 
 export default class PersonalQuestValidator {
+    scenarioRepository = new ScenarioRepository();
+    characterRepository = new CharacterRepository();
+    buildingRepository = new BuildingRepository();
+
     validate(quest, sheet) {
         const goals = quest.progress.map((progress) => this.isPartialGoalMet(progress));
         const allGoalsMet = goals.every((goal) => goal);
@@ -84,15 +88,5 @@ export default class PersonalQuestValidator {
         if (scenario?.isHidden()) {
             this.scenarioRepository.changeState(scenario, ScenarioState.incomplete);
         }
-    }
-
-    get scenarioRepository() {
-        return this._scenarioRepository || (this._scenarioRepository = new ScenarioRepository);
-    }
-    get characterRepository() {
-        return this._characterRepository || (this._characterRepository = new CharacterRepository);
-    }
-    get buildingRepository() {
-        return this._buildingRepository || (this._buildingRepository = new BuildingRepository);
     }
 }

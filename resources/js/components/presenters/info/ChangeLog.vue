@@ -164,8 +164,5 @@ export default {
             ].reverse()
         }
     },
-    mounted() {
-    },
-    methods: {}
 }
 </script>

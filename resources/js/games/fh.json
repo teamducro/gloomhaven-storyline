@@ -6903,11 +6903,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "Collectively buy up to 1 {METAL} for 2 gold",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         1,
                         4,
@@ -6929,11 +6924,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "Collectively buy up to 2 {METAL} for 2 gold each",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 49.2",
                     "upgrade_cost": [
                         3,
                         6,
@@ -6955,11 +6945,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "Collectively buy up to 3 {METAL} for 2 gold each",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         5,
                         8,
@@ -6981,11 +6966,6 @@
                 },
                 {
                     "level": 4,
-                    "operations": "Collectively buy up to 4 {METAL} for 2 gold each",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         7,
                         10,
@@ -7022,11 +7002,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "Collectively buy up to 1 {HIDE} for 2 gold",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 172.3",
                     "upgrade_cost": [
                         1,
                         4,
@@ -7048,11 +7023,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "Collectively buy up to 2 {HIDE} for 2 gold each",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         3,
                         6,
@@ -7074,11 +7044,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "Collectively buy up to 3 {HIDE} for 2 gold each",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         5,
                         8,
@@ -7100,11 +7065,6 @@
                 },
                 {
                     "level": 4,
-                    "operations": "Collectively buy up to 4 {HIDE} for 2 gold each",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         7,
                         10,
@@ -7141,11 +7101,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "Collectively buy up to 1 {LUMBER} for 2 gold",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         1,
                         2,
@@ -7167,11 +7122,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "Collectively buy up to 2 {LUMBER} for 2 gold each",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         3,
                         4,
@@ -7193,11 +7143,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "Collectively buy up to 3 {LUMBER} for 2 gold each",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         5,
                         6,
@@ -7219,11 +7164,6 @@
                 },
                 {
                     "level": 4,
-                    "operations": "Collectively buy up to 4 {LUMBER} for 2 gold each",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         7,
                         8,
@@ -7259,11 +7199,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "Collectively buy 1 material resource for 2 gold",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 151.2",
                     "upgrade_cost": [
                         2,
                         4,
@@ -7285,11 +7220,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "Collectively buy up to 2 different material resources for 2 gold each",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         4,
                         5,
@@ -7311,11 +7241,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "Collectively buy up to 3 different material resources for 2 gold each",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         5,
                         6,
@@ -7352,11 +7277,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "Plant herbs OR Gain 1 herb from each planted plot",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 78.4",
                     "upgrade_cost": [
                         1,
                         3,
@@ -7378,11 +7298,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "Plant herbs OR Gain 1 herb from each planted plot",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity, +1 plot",
                     "upgrade_cost": [
                         2,
                         4,
@@ -7404,11 +7319,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "Gain 1 collective herb from each planted plot, then plant herbs",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         5,
                         3,
@@ -7430,11 +7340,6 @@
                 },
                 {
                     "level": 4,
-                    "operations": "Gain 1 collective herb from each planted plot, then plant herbs",
-                    "downtime": "",
-                    "wrecked": "",
-                    "passive": "",
-                    "rewards": "+1 prosperity, +1 plot",
                     "upgrade_cost": [
                         7,
                         6,
@@ -7471,11 +7376,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "Craft items",
-                    "wrecked": "Lose 1 collective {HIDE}",
-                    "passive": "",
-                    "rewards": "Add items 001 to 010 to the item supply",
                     "upgrade_cost": [
                         1,
                         0,
@@ -7497,11 +7397,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "",
-                    "downtime": "Craft items",
-                    "wrecked": "Lose 1 collective {HIDE}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, Add items 011 to 015 to the item supply",
                     "upgrade_cost": [
                         1,
                         2,
@@ -7523,11 +7418,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "",
-                    "downtime": "Craft items",
-                    "wrecked": "Lose 1 collective {HIDE}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, Add items 016 to 020 to the item supply",
                     "upgrade_cost": [
                         2,
                         3,
@@ -7549,11 +7439,6 @@
                 },
                 {
                     "level": 4,
-                    "operations": "",
-                    "downtime": "Craft items",
-                    "wrecked": "Lose 2 collective {HIDE}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, Add items 021 to 025 to the item supply",
                     "upgrade_cost": [
                         3,
                         4,
@@ -7575,11 +7460,6 @@
                 },
                 {
                     "level": 5,
-                    "operations": "",
-                    "downtime": "Craft items",
-                    "wrecked": "Lose 2 collective {HIDE}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, Add items 026 to 030 to the item supply",
                     "upgrade_cost": [
                         4,
                         5,
@@ -7601,11 +7481,6 @@
                 },
                 {
                     "level": 6,
-                    "operations": "",
-                    "downtime": "Craft items",
-                    "wrecked": "Lose 2 collective {HIDE}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, Add items 031 to 035 to the item supply",
                     "upgrade_cost": [
                         5,
                         6,
@@ -7627,11 +7502,6 @@
                 },
                 {
                     "level": 7,
-                    "operations": "",
-                    "downtime": "Craft items",
-                    "wrecked": "Lose 3 collective {HIDE}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, Add items 036 to 040 to the item supply",
                     "upgrade_cost": [
                         6,
                         7,
@@ -7653,11 +7523,6 @@
                 },
                 {
                     "level": 8,
-                    "operations": "",
-                    "downtime": "Craft items",
-                    "wrecked": "Lose 3 collective {HIDE}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, Add items 041 to 045 to the item supply",
                     "upgrade_cost": [
                         7,
                         8,
@@ -7679,11 +7544,6 @@
                 },
                 {
                     "level": 9,
-                    "operations": "",
-                    "downtime": "Craft items",
-                    "wrecked": "Lose 3 collective {HIDE}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, Add items 046 to 050 to the item supply",
                     "upgrade_cost": [
                         8,
                         9,
@@ -7720,11 +7580,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "Brew 2-herb potions",
-                    "wrecked": "Characters cannot use potions",
-                    "passive": "",
-                    "rewards": "",
                     "upgrade_cost": [
                         1,
                         0,
@@ -7746,11 +7601,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "",
-                    "downtime": "Brew and distill 2-herb potions",
-                    "wrecked": "Characters cannot use potions",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         1,
                         2,
@@ -7772,11 +7622,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "",
-                    "downtime": "Brew and distill 2- and 3-herb potions",
-                    "wrecked": "Characters cannot use potions",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 183.5",
                     "upgrade_cost": [
                         4,
                         4,
@@ -7812,11 +7657,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "Buy up to one item",
-                    "wrecked": "Lose 5 collective gold",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 25.2",
                     "upgrade_cost": [
                         2,
                         2,
@@ -7838,11 +7678,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "",
-                    "downtime": "Buy up to two items",
-                    "wrecked": "Lose 10 collective gold",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 12.4",
                     "upgrade_cost": [
                         3,
                         3,
@@ -7864,11 +7699,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "",
-                    "downtime": "Buy up to three items",
-                    "wrecked": "Lose 15 collective gold",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 38.3",
                     "upgrade_cost": [
                         5,
                         4,
@@ -7890,11 +7720,6 @@
                 },
                 {
                     "level": 4,
-                    "operations": "",
-                    "downtime": "Buy up to four items",
-                    "wrecked": "Lose 20 collective gold",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 196.2",
                     "upgrade_cost": [
                         7,
                         5,
@@ -7930,11 +7755,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Damage any one building",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 31.3",
                     "upgrade_cost": [
                         4,
                         3,
@@ -7956,11 +7776,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Damage any one building",
-                    "passive": "",
-                    "rewards": "+1 prosperity, Add items 160 to 163 to the item supply",
                     "upgrade_cost": [
                         6,
                         3,
@@ -7982,11 +7797,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Damage any one building",
-                    "passive": "",
-                    "rewards": "+1 prosperity, Add items 164 to 167 to the item supply",
                     "upgrade_cost": [
                         8,
                         2,
@@ -8022,11 +7832,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "Each character may lose 5 gold to start the next scenario with {BLESS.fh}x2",
-                    "downtime": "",
-                    "wrecked": "Each character starts the next scenario with {CURSE.fh}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 192.5",
                     "upgrade_cost": [
                         1,
                         4,
@@ -8048,11 +7853,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "Each character may lose 5 gold to start the next scenario with {BLESS.fh}x2",
-                    "downtime": "",
-                    "wrecked": "Each character starts the next scenario with {CURSE.fh}",
-                    "passive": "",
-                    "rewards": "+3 prosperity",
                     "upgrade_cost": [
                         4,
                         3,
@@ -8074,11 +7874,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "Each character may lose 5 gold to start the next scenario with {BLESS.fh}x2",
-                    "downtime": "",
-                    "wrecked": "Each character starts the next scenario with {CURSE.fh}",
-                    "passive": "",
-                    "rewards": "+5 prosperity",
                     "upgrade_cost": [
                         7,
                         4,
@@ -8123,11 +7918,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "Buy enhancements",
-                    "wrecked": "Each character starts the next scenario with {DISARM.fh}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 193.1",
                     "upgrade_cost": [
                         1,
                         3,
@@ -8149,11 +7939,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "",
-                    "downtime": "Buy enhancements",
-                    "wrecked": "Each character starts the next scenario with {DISARM.fh}",
-                    "passive": "Reduce all enhancement costs by 10 gold",
-                    "rewards": "+1 prosperity, read section 157.2",
                     "upgrade_cost": [
                         3,
                         4,
@@ -8175,11 +7960,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "",
-                    "downtime": "Buy enhancements",
-                    "wrecked": "Each character starts the next scenario with {DISARM.fh}",
-                    "passive": "Reduce all enhancement costs by 10 gold and level penalties by 10 gold per level",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         5,
                         4,
@@ -8201,11 +7981,6 @@
                 },
                 {
                     "level": 4,
-                    "operations": "",
-                    "downtime": "Buy enhancements",
-                    "wrecked": "Each character starts the next scenario with {DISARM.fh}",
-                    "passive": "Reduce all enhancement costs by 10 gold, level penalties by 10 gold per level, and repeat penalties by 25 gold per enhancement",
-                    "rewards": "+1 prosperity, read section 56.3",
                     "upgrade_cost": [
                         7,
                         5,
@@ -8241,11 +8016,7 @@
                 },
                 {
                     "level": 1,
-                    "operations": "Collectively sell up to 1 {METAL} for 5 gold",
-                    "downtime": "",
                     "wrecked": "Lose 2 collective {METAL}",
-                    "passive": "",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         3,
                         2,
@@ -8267,11 +8038,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "Collectively sell up to 2 {METAL} for 5 gold each",
-                    "downtime": "",
-                    "wrecked": "Lose 2 collective {METAL}",
-                    "passive": "",
-                    "rewards": "+2 prosperity",
                     "upgrade_cost": [
                         7,
                         5,
@@ -8307,11 +8073,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "Collectively sell up to 1 {LUMBER} for 5 gold",
-                    "downtime": "",
-                    "wrecked": "Lose 2 collective {LUMBER}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 144.3",
                     "upgrade_cost": [
                         3,
                         6,
@@ -8333,11 +8094,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "Collectively sell up to 2 {LUMBER} for 5 gold each",
-                    "downtime": "",
-                    "wrecked": "Lose 2 collective {LUMBER}",
-                    "passive": "",
-                    "rewards": "+2 prosperity",
                     "upgrade_cost": [
                         7,
                         5,
@@ -8373,11 +8129,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "Collectively sell up to 1 {HIDE} for 5 gold",
-                    "downtime": "",
-                    "wrecked": "Lose 2 collective {HIDE}",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 173.1",
                     "upgrade_cost": [
                         3,
                         2,
@@ -8399,11 +8150,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "Collectively sell up to 2 {HIDE} for 5 gold each",
-                    "downtime": "",
-                    "wrecked": "Lose 2 collective {HIDE}",
-                    "passive": "",
-                    "rewards": "+2 prosperity",
                     "upgrade_cost": [
                         7,
                         5,
@@ -8439,11 +8185,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Lose 1 morale",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 160.2",
                     "upgrade_cost": [
                         2,
                         2,
@@ -8465,11 +8206,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Lose 1 morale",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 35.3",
                     "upgrade_cost": [
                         4,
                         4,
@@ -8491,11 +8227,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Lose 1 morale",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 113.1",
                     "has_requirement": true,
                     "upgrade_cost": [
                         6,
@@ -8532,11 +8263,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Lose 1 morale",
-                    "passive": "When the trials deck is complete, read section 187.1",
-                    "rewards": "+1 prosperity, read section 178.2",
                     "upgrade_cost": [
                         5,
                         6,
@@ -8558,11 +8284,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Lose 1 morale",
-                    "passive": "Access to Tholos’ Favours",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         1,
                         0,
@@ -8598,11 +8319,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Lose 1 inspiration",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 190.3",
                     "upgrade_cost": [
                         2,
                         3,
@@ -8624,11 +8340,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Lose 1 inspiration",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 116.3",
                     "upgrade_cost": [
                         4,
                         4,
@@ -8650,11 +8361,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Lose 1 inspiration",
-                    "passive": "",
-                    "rewards": "+1 prosperity, read section 89.2",
                     "upgrade_cost": [
                         6,
                         2,
@@ -8691,11 +8397,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Lose 1 collective {LUMBER}",
-                    "passive": "Each of the following upgrades (Boat, Sled, Climbing Gear) can be built in any order.",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         1,
                         0,
@@ -8731,11 +8432,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Lose any 1 collective resource",
-                    "passive": "Reduce all construction costs by 1 material resource",
-                    "rewards": "+1 prosperity, read section 7.3",
                     "upgrade_cost": [
                         2,
                         4,
@@ -8757,11 +8453,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Lose any 1 collective resource",
-                    "passive": "Reduce all construction costs by 1 material resource and the extra construction cost by 1 morale",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         5,
                         6,
@@ -8797,11 +8488,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Characters cannot use pets",
-                    "passive": "Bring one pet into each scenario. Capacity: 4",
-                    "rewards": "+1 prosperity, read section 3.1",
                     "upgrade_cost": [
                         2,
                         6,
@@ -8823,11 +8509,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Characters cannot use pets",
-                    "passive": "Bring one pet into each scenario. Capacity: 8",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         4,
                         4,
@@ -8849,11 +8530,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Characters cannot use pets",
-                    "passive": "Bring two pets into each scenario. Capacity: 8",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         6,
                         6,
@@ -8875,11 +8551,6 @@
                 },
                 {
                     "level": 4,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Characters cannot use pets",
-                    "passive": "Bring two pets into each scenario. Capacity: 12",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         8,
                         8,
@@ -8915,11 +8586,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Cannot complete challenges",
-                    "passive": "Draw one challenge and keep up to one. When the challenge deck is complete, read section 190.1",
-                    "rewards": "+1 prosperity, read section 189.1",
                     "upgrade_cost": [
                         2,
                         2,
@@ -8941,11 +8607,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Cannot complete challenges",
-                    "passive": "Draw two challenges and keep up to one. When the challenge deck is complete, read section 190.1",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         4,
                         3,
@@ -8967,11 +8628,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "",
-                    "downtime": "",
-                    "wrecked": "Cannot complete challenges",
-                    "passive": "Draw three challenges and keep up to two. When the challenge deck is complete, read section 190.1",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         6,
                         4,
@@ -9008,11 +8664,6 @@
                 },
                 {
                     "level": 1,
-                    "operations": "Collectively train up to 1 soldier for 3 gold and 1 material resource",
-                    "downtime": "",
-                    "wrecked": "Disadvantage on all attack event resolutions. Cannot use soldiers.",
-                    "passive": "Capacity: 4, Effect: advantage and -5{ATTACK.fh}",
-                    "rewards": "+1 prosperity",
                     "upgrade_cost": [
                         1,
                         0,
@@ -9034,11 +8685,6 @@
                 },
                 {
                     "level": 2,
-                    "operations": "Collectively train up to 1 soldier for 3 gold and 1 material resource",
-                    "downtime": "",
-                    "wrecked": "Disadvantage on all attack event resolutions. Cannot use soldiers.",
-                    "passive": "Capacity: 6, Effect: advantage and -15{ATTACK.fh}",
-                    "rewards": "+1 prosperity, +2 soldiers",
                     "upgrade_cost": [
                         1,
                         0,
@@ -9060,11 +8706,6 @@
                 },
                 {
                     "level": 3,
-                    "operations": "Collectively train up to 2 soldiers for 3 gold and 1 material resource each",
-                    "downtime": "",
-                    "wrecked": "Disadvantage on all attack event resolutions. Cannot use soldiers.",
-                    "passive": "Capacity: 8, Effect: advantage and -25{ATTACK.fh}",
-                    "rewards": "+1 prosperity, +2 soldiers",
                     "upgrade_cost": [
                         1,
                         0,
@@ -9086,11 +8727,6 @@
                 },
                 {
                     "level": 4,
-                    "operations": "Collectively train up to 2 soldiers for 3 gold and 1 material resource each",
-                    "downtime": "",
-                    "wrecked": "Disadvantage on all attack event resolutions. Cannot use soldiers.",
-                    "passive": "Capacity: 10, Effect: advantage and -35{ATTACK.fh}",
-                    "rewards": "+1 prosperity, +2 soldiers",
                     "upgrade_cost": [
                         1,
                         0,
@@ -9362,7 +8998,6 @@
     "quests": [
         {
             "id": 1,
-            "name": "Arrival",
             "checks": [
                 "",
                 "1==c",
@@ -9376,7 +9011,6 @@
         },
         {
             "id": 2,
-            "name": "The Snowspeaker War",
             "checks": [
                 "4'==2",
                 "5==c",
@@ -9391,7 +9025,6 @@
         },
         {
             "id": 3,
-            "name": "Glowing Catacombs",
             "checks": [
                 "4'==2 && 5==c",
                 "9==c",
@@ -9401,7 +9034,6 @@
         },
         {
             "id": 4,
-            "name": "The Icespeaker War",
             "checks": [
                 "4'==1",
                 "6==c",
@@ -9416,7 +9048,6 @@
         },
         {
             "id": 5,
-            "name": "Temple of Liberation",
             "checks": [
                 "4'==1 && 6==c",
                 "12==c",
@@ -9427,7 +9058,6 @@
         },
         {
             "id": 6,
-            "name": "Algox Peace",
             "checks": [
                 "4'==2 && 18==c",
                 "4'==1 && 19==c",
@@ -9449,7 +9079,6 @@
         },
         {
             "id": 7,
-            "name": "The Coral Shard",
             "checks": [
                 "4==c",
                 "7==c",
@@ -9461,7 +9090,6 @@
         },
         {
             "id": 8,
-            "name": "The Coral Crown",
             "checks": [
                 "7==c",
                 "14==c",
@@ -9478,7 +9106,6 @@
         },
         {
             "id": 9,
-            "name": "The Crystal Spire",
             "checks": [
                 "4==c",
                 "8==c",
@@ -9493,7 +9120,6 @@
         },
         {
             "id": 10,
-            "name": "The Orphan",
             "checks": [
                 "8==c",
                 "16==c",
@@ -9519,7 +9145,6 @@
         },
         {
             "id": 11,
-            "name": "The Harbinger’s Seals",
             "checks": [
                 "",
                 "61==c",
@@ -9531,7 +9156,6 @@
         },
         {
             "id": 12,
-            "name": "Voice of Eight",
             "checks": [
                 "",
                 "65==c",
@@ -9542,7 +9166,6 @@
         },
         {
             "id": 13,
-            "name": "The True Oak",
             "checks": [
                 "",
                 "69==c",
@@ -9551,7 +9174,6 @@
         },
         {
             "id": 14,
-            "name": "The Fish King",
             "checks": [
                 "",
                 "71==c",
@@ -9569,7 +9191,6 @@
         },
         {
             "id": 15,
-            "name": "The Relic",
             "checks": [
                 "",
                 "79==c",
@@ -9578,7 +9199,6 @@
         },
         {
             "id": 16,
-            "name": "The Collector",
             "checks": [
                 "",
                 "87==c",
@@ -9587,7 +9207,6 @@
         },
         {
             "id": 17,
-            "name": "Rattusca’s Treasure",
             "checks": [
                 "",
                 "90==c",
@@ -9600,7 +9219,6 @@
         },
         {
             "id": 18,
-            "name": "The Missing Painter",
             "checks": [
                 "",
                 "94==c",
@@ -9609,7 +9227,6 @@
         },
         {
             "id": 19,
-            "name": "The Active Complex",
             "checks": [
                 "",
                 "96==c",
@@ -9619,7 +9236,6 @@
         },
         {
             "id": 20,
-            "name": "Gem and Zu",
             "checks": [
                 "",
                 "99==c",
@@ -9631,7 +9247,6 @@
         },
         {
             "id": 21,
-            "name": "The Rainbow Key",
             "checks": [
                 "",
                 "104==c",
@@ -9641,7 +9256,6 @@
         },
         {
             "id": 22,
-            "name": "The Copperneck Pass",
             "checks": [
                 "",
                 "114==c",
@@ -9651,7 +9265,6 @@
         },
         {
             "id": 23,
-            "name": "The Mindthief",
             "checks": [
                 "",
                 "120==c",
@@ -9663,7 +9276,6 @@
         },
         {
             "id": 24,
-            "name": "The Fracture in Time",
             "checks": [
                 "",
                 "124==c",
@@ -9672,7 +9284,6 @@
         },
         {
             "id": 25,
-            "name": "Nits and Narb",
             "checks": [
                 "",
                 "128==c",
@@ -9684,7 +9295,6 @@
         },
         {
             "id": 26,
-            "name": "The Feline Idol",
             "checks": [
                 "",
                 "132==c",
@@ -9693,7 +9303,6 @@
         },
         {
             "id": 27,
-            "name": "Belara’s Tomes",
             "checks": [
                 "",
                 "134==c",
@@ -9703,7 +9312,6 @@
         },
         {
             "id": 28,
-            "name": "The Pirate Queen",
             "checks": [
                 "",
                 "136==c",
@@ -9713,7 +9321,6 @@
         },
         {
             "id": 78,
-            "name": "The Lurker Problem",
             "checks": [
                 "",
                 "78==c"
@@ -9721,7 +9328,6 @@
         },
         {
             "id": 82,
-            "name": "Expedition North",
             "checks": [
                 "",
                 "82==c"
@@ -9729,7 +9335,6 @@
         },
         {
             "id": 83,
-            "name": "Rising Brine",
             "checks": [
                 "",
                 "83==c"
@@ -9737,7 +9342,6 @@
         },
         {
             "id": 84,
-            "name": "Here There Be Oozes",
             "checks": [
                 "",
                 "84==c"
@@ -9745,7 +9349,6 @@
         },
         {
             "id": 85,
-            "name": "Deadly Pastimes",
             "checks": [
                 "",
                 "85==c"
@@ -9753,7 +9356,6 @@
         },
         {
             "id": 86,
-            "name": "The Lady in White",
             "checks": [
                 "",
                 "86==c"
@@ -9761,7 +9363,6 @@
         },
         {
             "id": 89,
-            "name": "A Contained Fire",
             "checks": [
                 "",
                 "89==c"
@@ -9769,7 +9370,6 @@
         },
         {
             "id": 92,
-            "name": "Sinking Ship",
             "checks": [
                 "",
                 "92==c"
@@ -9777,7 +9377,6 @@
         },
         {
             "id": 93,
-            "name": "Midwinter Brawl",
             "checks": [
                 "",
                 "93==c",
@@ -9787,7 +9386,6 @@
         },
         {
             "id": 107,
-            "name": "My Private Empire",
             "checks": [
                 "",
                 "107==c",
@@ -9797,7 +9395,6 @@
         },
         {
             "id": 108,
-            "name": "Lustrous Pit",
             "checks": [
                 "",
                 "108==c"
@@ -9805,7 +9402,6 @@
         },
         {
             "id": 109,
-            "name": "Furious Factory",
             "checks": [
                 "",
                 "109==c"
@@ -9813,7 +9409,6 @@
         },
         {
             "id": 110,
-            "name": "Guardian’s Temple",
             "checks": [
                 "",
                 "110==c"
@@ -9821,7 +9416,6 @@
         },
         {
             "id": 111,
-            "name": "Ice Cave",
             "checks": [
                 "",
                 "111==c"
@@ -9829,7 +9423,6 @@
         },
         {
             "id": 112,
-            "name": "Raised by Wolves",
             "checks": [
                 "",
                 "112==c"
@@ -9837,7 +9430,6 @@
         },
         {
             "id": 113,
-            "name": "Lush Grotto",
             "checks": [
                 "",
                 "113==c"
@@ -9845,7 +9437,6 @@
         },
         {
             "id": 117,
-            "name": "A Waiting Game",
             "checks": [
                 "",
                 "117==c"
@@ -9853,7 +9444,6 @@
         },
         {
             "id": 118,
-            "name": "Lurker Necromancy",
             "checks": [
                 "",
                 "118==c"
@@ -9861,7 +9451,6 @@
         },
         {
             "id": 119,
-            "name": "Radiant Dust",
             "checks": [
                 "",
                 "119==c"
@@ -9869,7 +9458,6 @@
         },
         {
             "id": 122,
-            "name": "The Eternal Crave",
             "checks": [
                 "",
                 "122==c",
@@ -9879,7 +9467,6 @@
         },
         {
             "id": 123,
-            "name": "The Titan",
             "checks": [
                 "",
                 "123==c"
@@ -9887,7 +9474,6 @@
         },
         {
             "id": 126,
-            "name": "Joseph the Lion",
             "checks": [
                 "",
                 "126==c"
@@ -9895,7 +9481,6 @@
         },
         {
             "id": 127,
-            "name": "Derelict Freighter",
             "checks": [
                 "",
                 "127==c"
@@ -9903,7 +9488,6 @@
         },
         {
             "id": 131,
-            "name": "The Dancing Iceberg",
             "checks": [
                 "",
                 "131==c"
@@ -9921,7 +9505,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Personally collect five different types of herbs through loot tokens.",
                     "value": [
                         0,
                         0,
@@ -9942,7 +9525,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Personally loot eight total lumber cards through loot tokens.",
                     "scenario_unlock": 69,
                     "value": [
                         0,
@@ -9957,7 +9539,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Unlock {SCENARIO 69} and follow it to a conclusion.",
                     "value": [
                         0
                     ]
@@ -9974,7 +9555,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Own 3 {HEAD} items.",
                     "value": [
                         0,
                         0,
@@ -9983,7 +9563,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Own 3 {BODY} items.",
                     "value": [
                         0,
                         0,
@@ -9992,7 +9571,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Own 3 {LEGS} items.",
                     "value": [
                         0,
                         0,
@@ -10001,7 +9579,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Own 3 {ONE-HAND} and/or {TWO-HANDS} items.",
                     "value": [
                         0,
                         0,
@@ -10010,7 +9587,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Own 4 {SMALL-ITEM} items.",
                     "value": [
                         0,
                         0,
@@ -10030,7 +9606,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Have 80+20xL gold in your possession, where L is the prosperity level.",
                     "value": 0,
                     "target": 100
                 }
@@ -10046,7 +9621,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Experience the construction of twelve different buildings or building upgrades.",
                     "value": [
                         0,
                         0,
@@ -10074,7 +9648,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "During eight different outpost phases, read a person's name in an event or section.",
                     "value": [
                         0,
                         0,
@@ -10098,7 +9671,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Immediately unlock {SCENARIO 65}.",
                     "scenario_unlock": 65,
                     "value": [
                         0
@@ -10106,7 +9678,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Follow {SCENARIO 65} to a conclusion.",
                     "value": [
                         0
                     ]
@@ -10123,7 +9694,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Kill two Algox Guards.",
                     "value": [
                         0,
                         0
@@ -10131,7 +9701,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Kill two Lurker Clawcrushers.",
                     "value": [
                         0,
                         0
@@ -10139,7 +9708,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Kill two Robotic Boltshooters.",
                     "value": [
                         0,
                         0
@@ -10157,7 +9725,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Gain 150 experience from ability cards.",
                     "value": 0,
                     "target": 150
                 }
@@ -10173,7 +9740,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Comlete five different scenarios that require {BOAT}, {CLIMBING_GEAR}, or {SLED}.",
                     "value": [
                         0,
                         0,
@@ -10198,7 +9764,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Own items whose crafting costs include a total of at least fifteen items.",
                     "value": 0,
                     "target": 15
                 }
@@ -10218,7 +9783,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Immediately unlock {SCENARIO 71}.",
                     "scenario_unlock": 71,
                     "value": [
                         0
@@ -10226,7 +9790,6 @@
                 },
                 {
                     "type": "checkbox",
-                    "name": "Follow {SCENARIO 71} to a conclusion.",
                     "value": [
                         0
                     ]
@@ -10247,7 +9810,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Kill fifteem Imps.",
                     "value": [
                         0,
                         0,
@@ -10282,35 +9844,30 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Complete a scenario in the Whitefire Wood.",
                     "value": [
                         0
                     ]
                 },
                 {
                     "type": "checkbox",
-                    "name": "Complete a scenario in the Copperneck Mountains.",
                     "value": [
                         0
                     ]
                 },
                 {
                     "type": "checkbox",
-                    "name": "Complete a scenario in the Radiant Forest.",
                     "value": [
                         0
                     ]
                 },
                 {
                     "type": "checkbox",
-                    "name": "Complete a scenario in the Crystal Fields.",
                     "value": [
                         0
                     ]
                 },
                 {
                     "type": "checkbox",
-                    "name": "Complete a scenario in the Biting Sea.",
                     "value": [
                         0
                     ]
@@ -10331,7 +9888,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Donate 70 gold to the Temple of the Great Oak.",
                     "value": 0,
                     "target": 70
                 }
@@ -10351,7 +9907,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Purchase five enhancements.",
                     "value": [
                         0,
                         0,
@@ -10376,7 +9931,6 @@
             "progress": [
                 {
                     "type": "number",
-                    "name": "Earn 16 {CHECK} from completed battle goals.",
                     "value": 0,
                     "target": 16
                 }
@@ -10396,7 +9950,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Complete eight side scenarios (numbered 65 or higher).",
                     "value": [
                         0,
                         0,
@@ -10424,7 +9977,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Gain “Abyss Axe” (Item 039) blueprint and use it to kill ten Frozen Corpses, Ice Wraiths, and/or Living Dooms.",
                     "value": [
                         0,
                         0,
@@ -10454,7 +10006,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Kill fifteen Ruined Machines.",
                     "value": [
                         0,
                         0,
@@ -10489,7 +10040,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Capture 8 enemies.",
                     "value": [
                         0,
                         0,
@@ -10517,7 +10067,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Complete twelve challenges.",
                     "value": [
                         0,
                         0,
@@ -10546,7 +10095,6 @@
             "progress": [
                 {
                     "type": "checkbox",
-                    "name": "Experience 10 allies exhaust during scenarios you otherwise complete.",
                     "value": [
                         0,
                         0,
@@ -10573,7 +10121,6 @@
             },
             "slot": "Head",
             "source": "Craftsman 1",
-            "desc": "During your attack ability, gain advantage on one attack.",
             "spent": true
         },
         {
@@ -10584,8 +10131,7 @@
                 "metal": 1
             },
             "slot": "Head",
-            "source": "Craftsman 1",
-            "desc": "When you are attacked, treat any {2X_MODIFIER} attack modifier card the enemy draws as a {+1_MODIFIER} instead."
+            "source": "Craftsman 1"
         },
         {
             "id": 3,
@@ -10595,8 +10141,7 @@
                 "hide": 1
             },
             "slot": "Body",
-            "source": "Craftsman 1",
-            "desc": "At the start of the scenario increase your maximum hit point value by 1."
+            "source": "Craftsman 1"
         },
         {
             "id": 4,
@@ -10607,7 +10152,6 @@
             },
             "slot": "Body",
             "source": "Craftsman 1",
-            "desc": "On the next two attacks targeting you, the attacker gains disadvantage.",
             "spent": true,
             "minusOneCardsAdded": 1
         },
@@ -10620,7 +10164,6 @@
             },
             "slot": "Legs",
             "source": "Craftsman 1",
-            "desc": "During your move ability, add +1 {MOVE.fh}",
             "spent": true
         },
         {
@@ -10632,7 +10175,6 @@
             },
             "slot": "Legs",
             "source": "Craftsman 1",
-            "desc": "During your end-of-turn looting, loot an adjacent hex instead of the hex you occupy.",
             "spent": true
         },
         {
@@ -10644,7 +10186,6 @@
             },
             "slot": "Two Hands",
             "source": "Craftsman 1",
-            "desc": "During your turn, add +1 {RANGE.fh} to one of your ranged attacks.",
             "spent": true
         },
         {
@@ -10657,7 +10198,6 @@
             },
             "slot": "Two Hands",
             "source": "Craftsman 1",
-            "desc": "During your turn, one of your single-target melee attack abilities may target an enemy two hexes away.",
             "spent": true
         },
         {
@@ -10670,7 +10210,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 1",
-            "desc": "During you turn, grant one ally within {RANGE.fh} 2: {SHIELD.fh} 1. {ROUND}",
             "spent": true
         },
         {
@@ -10682,7 +10221,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 1",
-            "desc": "When an enemy would apply a negative condition to you, prevent the condition",
             "minusOneCardsAdded": 1,
             "consumed": true
         },
@@ -10694,8 +10232,7 @@
                 "metal": 2
             },
             "slot": "Head",
-            "source": "Craftsman 2",
-            "desc": "At the start of the scenario remove one {-1_MODIFIER} modifier card from your attack modifier deck."
+            "source": "Craftsman 2"
         },
         {
             "id": 12,
@@ -10706,7 +10243,6 @@
             },
             "slot": "Body",
             "source": "Craftsman 2",
-            "desc": "When you suffer {DAMAGE.fh} from an attack, gain {SHIELD.fh} 2 for the attack.",
             "spent": true,
             "minusOneCardsAdded": 1
         },
@@ -10720,7 +10256,6 @@
             },
             "slot": "Legs",
             "source": "Craftsman 2",
-            "desc": "After you suffer {DAMAGE.fh} from an attack, perform: {MOVE.fh} 2",
             "spent": true
         },
         {
@@ -10733,7 +10268,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 2",
-            "desc": "During your melee attack ability, add +1 {ATTACK.fh} to one attack.",
             "spent": true
         },
         {
@@ -10748,7 +10282,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 2",
-            "desc": "When an enemy would apply a negative condition to you, prevent the condition.",
             "spent": true,
             "minusOneCardsAdded": 2
         },
@@ -10765,7 +10298,6 @@
             },
             "slot": "Head",
             "source": "Craftsman 3",
-            "desc": "During your turn, grant all adjacent allies: {MOVE.fh} 2",
             "consumed": true
         },
         {
@@ -10780,7 +10312,6 @@
             },
             "slot": "Body",
             "source": "Craftsman 3\nTreasure 50",
-            "desc": "On the next two attacks targeting you, the attacker gains disadvantage.",
             "spent": true
         },
         {
@@ -10795,7 +10326,6 @@
             },
             "slot": "Legs",
             "source": "Craftsman 3",
-            "desc": "During your turn add +1 {MOVE.fh} to all your move abilities.",
             "spent": true
         },
         {
@@ -10809,7 +10339,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 3",
-            "desc": "During your attack ability add {MUDDLE.fh} to all your attacks.",
             "minusOneCardsAdded": 1,
             "spent": true
         },
@@ -10825,7 +10354,6 @@
             },
             "slot": "Two Hands",
             "source": "Craftsman 3",
-            "desc": "During your turn, add +1 {RANGE.fh} to all your ranged attacks.",
             "spent": true
         },
         {
@@ -10838,7 +10366,6 @@
             },
             "slot": "Head",
             "source": "Craftsman 4",
-            "desc": "While you are adjacent to three or more enemies, gain {SHIELD.fh} 1.",
             "minusOneCardsAdded": 1
         },
         {
@@ -10853,7 +10380,6 @@
             },
             "slot": "Body",
             "source": "Craftsman 4",
-            "desc": "When you suffer {DAMAGE.fh} from an attack, gain {SHIELD.fh} 3 for the attack.",
             "minusOneCardsAdded": 2,
             "spent": true
         },
@@ -10867,7 +10393,6 @@
             },
             "slot": "Legs",
             "source": "Craftsman 4",
-            "desc": "At the start of your turn, add -2 {MOVE.fh} to all your move abilities to gain {SHIELD.fh} this round. {ROUND}",
             "minusOneCardsAdded": 2,
             "spent": true
         },
@@ -10883,7 +10408,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 4\nWR-04",
-            "desc": "During your melee attack ability, add {WOUND.fh}, {POISON.fh}, {MUDDLE.fh} to one attack.",
             "consumed": true
         },
         {
@@ -10897,7 +10421,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 4",
-            "desc": "During your turn, perform {REGENERATE.fh} {TARGET.fh} 1 ally, {RANGE.fh} 2",
             "spent": true
         },
         {
@@ -10910,7 +10433,6 @@
             },
             "slot": "Head",
             "source": "Craftsman 5",
-            "desc": "During your attack ability, treat all negative and {NULL_MODIFIER} modifier cards as {+0_MODIFIER} instead.",
             "spent": true
         },
         {
@@ -10926,7 +10448,6 @@
             },
             "slot": "Body",
             "source": "Craftsman 5\nSR-17",
-            "desc": "Immediately after an enemy ends its move ability adjacent to you, perform {PUSH.fh} 1 {TARGET.fh} the enemy",
             "consumed": true
         },
         {
@@ -10941,7 +10462,6 @@
             },
             "slot": "Legs",
             "source": "Craftsman 5",
-            "desc": "During your turn add +1 {MOVE.fh} to all your move abilities and ignor difficult terrain.",
             "spent": true
         },
         {
@@ -10954,7 +10474,6 @@
             },
             "slot": "Two Hands",
             "source": "Craftsman 5",
-            "desc": "After your melee attack, one enemy adjacent to the target suffers {DAMAGE.fh} 2.",
             "spent": true
         },
         {
@@ -10967,7 +10486,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 5",
-            "desc": "Immediately after an enemy ends its move ability adjacent to you, perform {ATTACK.fh} 3 {TARGET.fh} the enemy",
             "consumed": true
         },
         {
@@ -10982,7 +10500,6 @@
             },
             "slot": "Head",
             "source": "Craftsman 6\nWR-37\nSO-11",
-            "desc": "When you suffer {DAMAGE.fh} from any source, negate the {DAMAGE.fh}.",
             "consumed": true
         },
         {
@@ -10996,7 +10513,6 @@
             },
             "slot": "Body",
             "source": "Craftsman 6",
-            "desc": "During yur turn, perform {WARD.fh} self",
             "spent": true
         },
         {
@@ -11012,7 +10528,6 @@
             },
             "slot": "Legs",
             "source": "Craftsman 6",
-            "desc": "Up to once each turn during your move ability, add +1 {MOVE.fh}, then flip this card over at the end of your turn.",
             "backDesc": "Up to once each turn during your move ability, suffer {DAMAGE.fh} 1, then flip this card over at the end of your turn."
         },
         {
@@ -11027,7 +10542,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 6",
-            "desc": "After your ranged attack, all enemies adjacent to the target suffer {DAMAGE.fh} 2.",
             "consumed": true
         },
         {
@@ -11040,7 +10554,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 6",
-            "desc": "When you suffer {DAMAGE.fh} from an attack, gain {SHIELD.fh} 1 for the attack and prevent any negative conditions from the attack.",
             "minusOneCardsAdded": 2,
             "spent": true
         },
@@ -11056,8 +10569,7 @@
                 "snowthistle": 1
             },
             "slot": "Head",
-            "source": "Craftsman 7",
-            "desc": "When you are attacked by an attack with disadvantage, treat all {+0_MODIFIER} and {+1_MODIFIER} attack modifier cards as {-1_MODIFIER}."
+            "source": "Craftsman 7"
         },
         {
             "id": 37,
@@ -11072,7 +10584,6 @@
             },
             "slot": "Body",
             "source": "Craftsman 7\nSR-36",
-            "desc": "During your turn suffer {DAMAGE.fh} 3 to perform {INVISIBLE.fh} self",
             "consumed": true
         },
         {
@@ -11087,7 +10598,6 @@
             },
             "slot": "Legs",
             "source": "Craftsman 7",
-            "desc": "During your turn, perform: {MOVE.fh} 2 This movement must end adjacent to an enemy.",
             "spent": true
         },
         {
@@ -11103,7 +10613,6 @@
             },
             "slot": "Two Hands",
             "source": "Craftsman 7\nPersonal Quest 19",
-            "desc": "During your attack ability, add +3 {ATTACK.fh} and {PIERCE.fh} 1 to one attack targeting a Frozen Corpse, Ice Wraith, or Living Doom.",
             "spent": true
         },
         {
@@ -11119,7 +10628,6 @@
             },
             "slot": "Two Hands",
             "source": "Craftsman 7",
-            "desc": "During your turn, add +1 {ATTACK.fh} and +2 {RANGE.fh} to one of your ranged attacks.",
             "spent": true
         },
         {
@@ -11134,8 +10642,7 @@
                 "metal": 1
             },
             "slot": "Head",
-            "source": "Craftsman 8",
-            "desc": "At the start of the scenario remove one {+0_MODIFIER} and one {-1_MODIFIER} modifier card from your attack modifier deck."
+            "source": "Craftsman 8"
         },
         {
             "id": 42,
@@ -11149,7 +10656,6 @@
             },
             "slot": "Body",
             "source": "Craftsman 8",
-            "desc": "On the next two sources of {DAMAGE.fh} from attacks targeting you gain {SHIELD.fh} 2 for the attacks.",
             "minusOneCardsAdded": 4,
             "spent": true
         },
@@ -11166,7 +10672,6 @@
             },
             "slot": "Legs",
             "source": "Craftsman 8",
-            "desc": "During your melee attack ability, add {PUSH.fh} 2 to one attack.",
             "spent": true
         },
         {
@@ -11181,7 +10686,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 8",
-            "desc": "When you would gain {POISON.fh} or {CURSE.fh}, gain {BLESS.fh} instead.",
             "spent": true
         },
         {
@@ -11196,7 +10700,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 8",
-            "desc": "During your turn, perform: {HEAL.fh} 1 {TARGET.fh} 1 ally, {RANGE.fh} 2, {WARD.fh} ",
             "spent": true
         },
         {
@@ -11212,7 +10715,6 @@
             },
             "slot": "Head",
             "source": "Craftsman 9",
-            "desc": "During your attack ability, gain advantage on all attacks and treat all {+0_MODIFIER} and {-1_MODIFIER} modifier cards as {+1_MODIFIER} instead.",
             "spent": true
         },
         {
@@ -11228,7 +10730,6 @@
             },
             "slot": "Body",
             "source": "Craftsman 9\nWR-34",
-            "desc": "On the next two sources of {DAMAGE.fh} from attacks targeting you, suffer {DAMAGE.fh} 3 to give the attacker {BRITTLE.fh}.",
             "spent": true
         },
         {
@@ -11243,8 +10744,7 @@
                 "flamefruit": 1
             },
             "slot": "Legs",
-            "source": "Craftsman 9",
-            "desc": "After an ally's heal ability targeting you, perform: {MOVE.fh} 2"
+            "source": "Craftsman 9"
         },
         {
             "id": 49,
@@ -11259,7 +10759,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 9",
-            "desc": "During your melee attack ability, add +1 {ATTACK.fh} and {WOUND.fh} to one attack.",
             "spent": true
         },
         {
@@ -11276,7 +10775,6 @@
             },
             "slot": "One Hand",
             "source": "Craftsman 9",
-            "desc": "When you suffer {DAMAGE.fh} from an attack, gain {SHIELD.fh} 1 for the attack and flip this card over.",
             "backDesc": "During your melee attack ability, add {PIERCE.fh} 1 to one attack and flip this card over.",
             "minusOneCardsAdded": 3
         },
@@ -11292,7 +10790,6 @@
             },
             "slot": "Head",
             "source": "Random Blueprint\nSO-48",
-            "desc": "During your turn perform {WOUND.fh} self",
             "spent": true
         },
         {
@@ -11307,7 +10804,6 @@
             },
             "slot": "Head",
             "source": "Random Blueprint",
-            "desc": "During your turn, {FIRE_X} to cause up to two enemies within {RANGE.fh} 4 to suffer {DAMAGE.fh} 1.",
             "spent": true
         },
         {
@@ -11322,8 +10818,7 @@
                 "metal": 1
             },
             "slot": "Legs",
-            "source": "Random Blueprint",
-            "desc": "After you move 4 or more hexes during your turn, gain {RETALIATE.fh} 1 for the round."
+            "source": "Random Blueprint"
         },
         {
             "id": 54,
@@ -11338,7 +10833,6 @@
             },
             "slot": "Legs",
             "source": "Random Blueprint",
-            "desc": "During your short rest, instead of randomly losing one card from your discard pile, randomly draw three cards from your discard pile and choose one to lose.",
             "spent": true
         },
         {
@@ -11354,7 +10848,6 @@
             },
             "slot": "One Hand",
             "source": "Random Blueprint",
-            "desc": "When you are attacked by an adjacent enemy, gain {RETALIATE.fh} 2 for the attack.",
             "spent": true
         },
         {
@@ -11367,7 +10860,6 @@
             },
             "slot": "One Hand",
             "source": "Random Blueprint",
-            "desc": "During your turn, {EARTH_X} to loot one adjacent loot token.",
             "spent": true
         },
         {
@@ -11380,7 +10872,6 @@
             },
             "slot": "One Hand",
             "source": "Random Blueprint",
-            "desc": "During your turn, destroy one adjacent obstacle, hazardous terrain, difficult terrain, icy terrain, or trap tile.",
             "consumed": false
         },
         {
@@ -11396,7 +10887,6 @@
             },
             "slot": "One Hand",
             "source": "Random Blueprint",
-            "desc": "During your melee attack abiluty, add +2 {ATTACK.fh} to one attack. After the ability, gain {DISARM.fh}.",
             "spent": true
         },
         {
@@ -11410,8 +10900,7 @@
                 ]
             },
             "slot": "Head",
-            "source": "Random Blueprint",
-            "desc": "At the start of the scenario, for the scenario, gain one 1-mark perk from your character sheet which you have not yet gained."
+            "source": "Random Blueprint"
         },
         {
             "id": 60,
@@ -11424,8 +10913,7 @@
                 "hide": 3
             },
             "slot": "Body",
-            "source": "Random Blueprint",
-            "desc": "At the start of the scenario, bring up to two additional {SMALL-ITEM} items."
+            "source": "Random Blueprint"
         },
         {
             "id": 61,
@@ -11440,7 +10928,6 @@
             },
             "slot": "Body",
             "source": "Random Blueprint",
-            "desc": "Immediately after you are attacked by an adjacent enemy, that enemy suffers {DAMAGE.fh} X, where is X is your {SHIELD.fh} value for the attack.",
             "spent": true
         },
         {
@@ -11455,7 +10942,6 @@
             },
             "slot": "Legs",
             "source": "Random Blueprint",
-            "desc": "During your move ability, add +1 {MOVE.fh} and gain {REGENERATE.fh}",
             "spent": true
         },
         {
@@ -11470,7 +10956,6 @@
             },
             "slot": "Legs",
             "source": "Random Blueprint",
-            "desc": "During your move ability, {DARK_X} add +2 {MOVE.fh}",
             "spent": true
         },
         {
@@ -11486,7 +10971,6 @@
             },
             "slot": "One Hand",
             "source": "Random Blueprint",
-            "desc": "When one of your summons is killed, all enemies adjacent to it suffer {DAMAGE.fh} 2 and gain {WOUND.fh}.",
             "consumed": true
         },
         {
@@ -11501,7 +10985,6 @@
             },
             "slot": "Small Item",
             "source": "Random Blueprint",
-            "desc": "During your turn, place a character token on one normal or elite enemy within {RANGE.fh} 3.  That enemy gains -1 {SHIELD.fh} for the scenario. {PERSISTENT}",
             "consumed": true
         },
         {
@@ -11515,8 +10998,7 @@
                 ]
             },
             "slot": "Head",
-            "source": "Scenario 188",
-            "desc": "At the start of your rest, perform: {HEAL.fh} 1 self"
+            "source": "Scenario 188"
         },
         {
             "id": 67,
@@ -11531,7 +11013,6 @@
             },
             "slot": "Head",
             "source": "Scenario 36\nScenario 37",
-            "desc": "When you are attacked, add +1 {ATTACK.fh} to attack to instead of drawing an attack modifier card and flip this card over.",
             "backDesc": "During you attack ability add +1 {ATTACK.fh} to one attack instead of drawing an attack modifier card and flip this card over."
         },
         {
@@ -11546,7 +11027,6 @@
             },
             "slot": "Body",
             "source": "Treasure 22",
-            "desc": "On the next three sources of 2 or fewer {DAMAGE.fh} you would suffer, negate the {DAMAGE.fh}.",
             "consumed": true
         },
         {
@@ -11561,7 +11041,6 @@
             },
             "slot": "Body",
             "source": "Scenario 32",
-            "desc": "When you suffer {DAMAGE.fh} from an attack, {WIND_X} to gain {SHIELD.fh} 3 for the attack.",
             "spent": true
         },
         {
@@ -11575,8 +11054,7 @@
                 ]
             },
             "slot": "Body",
-            "source": "Scenario 81",
-            "desc": "When you suffer {DAMAGE.fh} from {RETALIATE.fh}, reduce the {DAMAGE.fh} to 1. If it already 1, reduce it to 0 instead."
+            "source": "Scenario 81"
         },
         {
             "id": 71,
@@ -11590,7 +11068,6 @@
             },
             "slot": "Legs",
             "source": "Treasure 49",
-            "desc": "After your ability where you kill an enemy, perform: {MOVE.fh} 4",
             "consumed": true
         },
         {
@@ -11605,7 +11082,6 @@
             },
             "slot": "Two Hands",
             "source": "Treasure 82",
-            "desc": "During your turn, {LIGHT_X} to perform: {BLESS.fh} {RANGE.fh} 3",
             "spent": true
         },
         {
@@ -11620,7 +11096,6 @@
             },
             "slot": "One Hand",
             "source": "Scenario 44",
-            "desc": "When you apply a positive condition to an ally, a different ally within {RANGE.fh} 3 gains the same condition.",
             "spent": true
         },
         {
@@ -11635,7 +11110,6 @@
             },
             "slot": "One Hand",
             "source": "Scenario 51",
-            "desc": "During your turn, perform {MUDDLE.fh} {RANGE.fh} 2 {AOE.CONE_1_1}",
             "spent": true
         },
         {
@@ -11651,7 +11125,6 @@
             },
             "slot": "One Hand",
             "source": "Scenario 110",
-            "desc": "After any ally within {RANGE.fh} 2 suffers {DAMAGE.fh} from an attack, remove all negative conditions from the ally then perform: {HEAL.fh} 3 {TARGET.fh} the ally, {PULL.fh} 1",
             "consumed": true
         },
         {
@@ -11665,7 +11138,6 @@
             },
             "slot": "One Hand",
             "source": "Treasure 70",
-            "desc": "During one of your summons' turns, decide how it peforms it's abilities.",
             "spent": true
         },
         {
@@ -11680,7 +11152,6 @@
             },
             "slot": "One Hand",
             "source": "Treasure 40",
-            "desc": "During you turn, replace one 1-hex obstacle, hazardous terrain, difficult terrain, or icy terrain tile in an unoccupied hex withing {RANGE.fh} 2 with a different type of tile listed above.",
             "consumed": true
         },
         {
@@ -11696,7 +11167,6 @@
             },
             "slot": "One Hand",
             "source": "Treasure 31",
-            "desc": "Once each turn, during your attack ability, gain advantage on one attack, then flip this card over at the end of your turn.",
             "backDesc": "Once each turn, during your attack ability, gain disadvantage on one attack, then flip this card over at the end of your turn."
         },
         {
@@ -11710,7 +11180,6 @@
             },
             "slot": "Small Item",
             "source": "Scenario 93",
-            "desc": "During you turn, add +1 {ATTACK.fh} to all your attacks and perform: {HEAL.fh} 2 self",
             "consumed": true
         },
         {
@@ -11726,7 +11195,6 @@
             },
             "slot": "Small Item",
             "source": "Treasure 72",
-            "desc": "When you would suffer 4 or fewer {DAMAGE.fh} from attack, negate the {DAMAGE.fh} and perform {HEAL.fh} X self wheee x is the amount of damage you would have suffered.",
             "consumed": true
         },
         {
@@ -11741,7 +11209,6 @@
             },
             "slot": "Small Item",
             "source": "Treasure 59",
-            "desc": "When you suffer 5 or fewer {DAMAGE.fh} from an attack, one enemy within {RANGE.fh} 2 also suffers the same amount of {DAMAGE.fh}.",
             "consumed": true
         },
         {
@@ -11756,7 +11223,6 @@
             },
             "slot": "Small Item",
             "source": "Both Treasure 62 and 69",
-            "desc": "During your move ability, after you enter any one hex, give {IMMOBILIZE.fh} to all adjacent enemies.",
             "consumed": true
         },
         {
@@ -11769,7 +11235,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform {HEAL.fh} 3 self",
             "consumed": true
         },
         {
@@ -11782,7 +11247,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, {RECOVER.fh} one level 1 card from your discard pile.",
             "consumed": true,
             "lost": true
         },
@@ -11796,7 +11260,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, add +1 {ATTACK.fh} to all your attacks.",
             "consumed": true
         },
         {
@@ -11809,7 +11272,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, {ANY}",
             "consumed": true
         },
         {
@@ -11822,7 +11284,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, remove one negative condition you have.  This item can be used while you have {IMPAIR.fh} or {STUN.fh}.",
             "consumed": true
         },
         {
@@ -11835,7 +11296,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn perform {RETALIATE.fh} 1 {RANGE.fh} 3 {ROUND}",
             "consumed": true
         },
         {
@@ -11848,7 +11308,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform {WARD.fh} self",
             "consumed": true
         },
         {
@@ -11861,7 +11320,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform {STRENGTHEN.fh} self",
             "consumed": true
         },
         {
@@ -11874,7 +11332,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform {BLESS.fh} self",
             "consumed": true
         },
         {
@@ -11887,7 +11344,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, {RECOVER.fh} up to two of your spent items.",
             "consumed": true
         },
         {
@@ -11900,7 +11356,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "When you reveal a {NULL_MODIFIER} attack modifier card from your attack modifier deck, treat it as a {+0_MODIFIER} instead.",
             "consumed": true
         },
         {
@@ -11913,7 +11368,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform: {ATTACK.fh} 2",
             "consumed": true
         },
         {
@@ -11926,7 +11380,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy\nSR-14",
-            "desc": "During your turn, perform {POISON.fh} {RANGE.fh} 1",
             "consumed": true
         },
         {
@@ -11939,7 +11392,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform {WOUND.fh} {RANGE.fh} 1",
             "consumed": true
         },
         {
@@ -11952,7 +11404,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, one enemy withing {RANGE.fh} 2 suffers {DAMAGE.fh} 2.",
             "consumed": true
         },
         {
@@ -11964,7 +11415,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy\nWO-10",
-            "desc": "During your turn, perform {WOUND.fh}, {POISON.fh} self",
             "consumed": true
         },
         {
@@ -11978,7 +11428,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform {HEAL.fh} 6 self",
             "consumed": true
         },
         {
@@ -11992,7 +11441,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, {RECOVER.fh} one card from your discard pile.",
             "consumed": true,
             "lost": true
         },
@@ -12007,7 +11455,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, add +2 {ATTACK.fh} to all your attacks.",
             "consumed": true
         },
         {
@@ -12021,7 +11468,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, {ANY} {ANY}",
             "consumed": true
         },
         {
@@ -12035,7 +11481,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, remove all negative conditions you have.  This item can be used while you have {IMPAIR.fh} or {STUN.fh}.",
             "consumed": true
         },
         {
@@ -12049,7 +11494,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your move ability, add +3 {MOVE.fh} and {JUMP.fh}.",
             "consumed": true
         },
         {
@@ -12063,7 +11507,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform, {RETALIATE.fh} 2 {RANGE.fh} 3 {ROUND}",
             "consumed": true
         },
         {
@@ -12077,7 +11520,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform {WARD.fh} {TARGET.fh} 2 adjacent allies and self",
             "consumed": true
         },
         {
@@ -12091,7 +11533,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform {STRENGTHEN.fh} {TARGET.fh} 2 adjacent allies and self",
             "consumed": true
         },
         {
@@ -12105,7 +11546,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform {BLESS.fh} {TARGET.fh} 2 adjacent allies and self",
             "consumed": true
         },
         {
@@ -12119,7 +11559,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, {RECOVER.fh} up to one of your lost 2-herb potions.",
             "consumed": true
         },
         {
@@ -12133,7 +11572,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "When you reveal a {NULL_MODIFIER} attack modifier card from your attack modifier deck, treat it as a {+2_MODIFIER} instead.",
             "consumed": true
         },
         {
@@ -12147,7 +11585,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform: {ATTACK.fh} 4",
             "consumed": true
         },
         {
@@ -12161,7 +11598,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn suffer {DAMAGE.fh} 10.",
             "consumed": true
         },
         {
@@ -12175,7 +11611,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "At the start of your turn, discard one of your played cards to perform both the top and bottom actions of your other played card. At most one action can trigger a {CONSUMED.fh} icon.",
             "consumed": true
         },
         {
@@ -12189,7 +11624,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, reveal the top card of one monster ability deck. You may place the card on the bottom of the deck.",
             "consumed": true
         },
         {
@@ -12203,7 +11637,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, ignore one elemental consumption symbol on an action you played and gain its effect.",
             "consumed": true
         },
         {
@@ -12217,7 +11650,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn perform, {POISON.fh} {RANGE.fh} 1 {AOE.CONE_1_1}",
             "consumed": true
         },
         {
@@ -12231,7 +11663,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn perform, {WOUND.fh} {RANGE.fh} 1 {AOE.CONE_1_1}",
             "consumed": true
         },
         {
@@ -12245,7 +11676,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, one enemy within {RANGE.fh} 2 suffers {DAMAGE.fh} 4.",
             "consumed": true
         },
         {
@@ -12257,7 +11687,6 @@
             },
             "slot": "Small Item",
             "source": "Alchemy",
-            "desc": "During your turn, perform: {WOUND.fh}, {POISON.fh}, {IMMOBILIZE.fh}, {DISARM.fh} self",
             "consumed": true
         },
         {
@@ -12267,7 +11696,6 @@
             "cost": 15,
             "slot": "Head",
             "source": "Initially Available",
-            "desc": "During your turn, perform {HEAL.fh} 1 self",
             "spent": true
         },
         {
@@ -12277,7 +11705,6 @@
             "cost": 25,
             "slot": "Head",
             "source": "Initially Available",
-            "desc": "During your turn, perform {ANY_X}: {ANY}",
             "spent": true
         },
         {
@@ -12287,7 +11714,6 @@
             "cost": 30,
             "slot": "Body",
             "source": "Initially Available",
-            "desc": "When one of your summons suffers {DAMAGE.fh} from an attack, that summons gains {SHIELD.fh} 2 for the attack.",
             "spent": true
         },
         {
@@ -12297,7 +11723,6 @@
             "cost": 15,
             "slot": "Body",
             "source": "Initially Available",
-            "desc": "When you are attacked, before drawing an attack modifier car, the attacker gains disadvantage on the attack.",
             "spent": true
         },
         {
@@ -12307,7 +11732,6 @@
             "cost": 15,
             "slot": "Legs",
             "source": "Initially Available",
-            "desc": "During your turn, add {JUMP.fh} to all your move abilities.",
             "spent": true
         },
         {
@@ -12317,7 +11741,6 @@
             "cost": 30,
             "slot": "Legs",
             "source": "Initially Available",
-            "desc": "During ordering of initiative after all ability card have been revealed, increase or decrease your initiative by 10.",
             "spent": true
         },
         {
@@ -12327,7 +11750,6 @@
             "cost": 20,
             "slot": "Two Hands",
             "source": "Initially Available",
-            "desc": "During your ranged attack ability, add {IMMOBILIZE.fh} to one attack.",
             "spent": true
         },
         {
@@ -12337,7 +11759,6 @@
             "cost": 15,
             "slot": "One Hand",
             "source": "Initially Available",
-            "desc": "During your melee attack ability, add {POISON.fh} to one attack.",
             "spent": true
         },
         {
@@ -12347,7 +11768,6 @@
             "cost": 15,
             "slot": "One Hand",
             "source": "Initially Available",
-            "desc": "When you suffer {DAMAGE.fh} from an attack, gain {SHIELD.fh} 1 for the attack.",
             "spent": true
         },
         {
@@ -12357,7 +11777,6 @@
             "cost": 30,
             "slot": "Head",
             "source": "Trading Post 2",
-            "desc": "During your attack ability, gain advantage on all attacks.",
             "spent": true
         },
         {
@@ -12367,7 +11786,6 @@
             "cost": 20,
             "slot": "Head",
             "source": "Trading Post 2",
-            "desc": "When you are attacked, treat any {2X_MODIFIER} attack modifier card the enemy draws as a {+0_MODIFIER} instead.",
             "minusOneCardsAdded": 1
         },
         {
@@ -12377,7 +11795,6 @@
             "cost": 25,
             "slot": "Body",
             "source": "Trading Post 2",
-            "desc": "On the next three sources of {DAMAGE.fh} from attacks targeting you, you gain {SHIELD.fh} 1 for the attacks.",
             "spent": true,
             "minusOneCardsAdded": 3
         },
@@ -12387,8 +11804,7 @@
             "count": 2,
             "cost": 30,
             "slot": "Body",
-            "source": "Trading Post 2",
-            "desc": "At the start of the scenario, bring one additional {SMALL-ITEM} items."
+            "source": "Trading Post 2"
         },
         {
             "id": 133,
@@ -12397,7 +11813,6 @@
             "cost": 20,
             "slot": "Legs",
             "source": "Trading Post 2",
-            "desc": "When an adjacent ally would be targeted by an attack, you are targeted instead, regardless of range and line-of-sight.",
             "spent": true
         },
         {
@@ -12406,8 +11821,7 @@
             "count": 2,
             "cost": 30,
             "slot": "Legs",
-            "source": "Trading Post 2",
-            "desc": "When you use the basic bottom action of an ability card, perform {MOVE.fh} 3 instead of {MOVE.fh} 2."
+            "source": "Trading Post 2"
         },
         {
             "id": 135,
@@ -12416,7 +11830,6 @@
             "cost": 30,
             "slot": "Two Hands",
             "source": "Trading Post 2",
-            "desc": "During your attack, add {PIERCE.fh} 3 to all your ranged attacks.",
             "consumed": true
         },
         {
@@ -12426,7 +11839,6 @@
             "cost": 20,
             "slot": "Two Hands",
             "source": "Trading Post 2",
-            "desc": "During your single-target melee attack ability, change the targeting of the ability to: {AOE.CONE_0_1}",
             "consumed": true
         },
         {
@@ -12436,7 +11848,6 @@
             "cost": 35,
             "slot": "One Hand",
             "source": "Trading Post 2",
-            "desc": "When you suffer {DAMAGE.fh} from an attack, gain {SHIELD.fh} 2 for the attack.",
             "minusOneCardsAdded": 1,
             "spent": true
         },
@@ -12447,7 +11858,6 @@
             "cost": 30,
             "slot": "Head",
             "source": "Trading Post 3",
-            "desc": "When an enemy would give you {DISARM.fh}, {STUN.fh}, or {MUDDLE.fh}, prevent the condition.",
             "minusOneCardsAdded": 2
         },
         {
@@ -12456,8 +11866,7 @@
             "count": 2,
             "cost": 50,
             "slot": "Head",
-            "source": "Trading Post 3",
-            "desc": "After your move 4 or more hexes on your turn, add +1 {ATTACK.fh} to your next melee attack this turn."
+            "source": "Trading Post 3"
         },
         {
             "id": 140,
@@ -12466,7 +11875,6 @@
             "cost": 40,
             "slot": "Body",
             "source": "Trading Post 3",
-            "desc": "During your turn, grant one of your summons: {SHIELD.fh} 2. {ROUND}",
             "spent": true
         },
         {
@@ -12476,7 +11884,6 @@
             "cost": 20,
             "slot": "Body",
             "source": "Trading Post 3",
-            "desc": "When you are attacked, before drawing an attack modifier car, the attacker gains disadvantage on the attack and you gain {SHIELD.fh} 1 for the attack.",
             "spent": true
         },
         {
@@ -12486,7 +11893,6 @@
             "cost": 50,
             "slot": "Legs",
             "source": "Trading Post 3",
-            "desc": "During ordering of initiative after all ability card have been revealed, increase or decrease your initiative by 20.",
             "spent": true
         },
         {
@@ -12495,8 +11901,7 @@
             "count": 2,
             "cost": 40,
             "slot": "Legs",
-            "source": "Trading Post 3",
-            "desc": "After you move 4 or more hexes during your turn, after the move ability perform: {HEAL.fh} 1 self."
+            "source": "Trading Post 3"
         },
         {
             "id": 144,
@@ -12505,7 +11910,6 @@
             "cost": 50,
             "slot": "Two Hands",
             "source": "Trading Post 3",
-            "desc": "During your turn, {ANY_X} to add +1 {ATTACK.fh} to all your attacks.",
             "spent": true
         },
         {
@@ -12514,8 +11918,7 @@
             "count": 2,
             "cost": 25,
             "slot": "One Hand",
-            "source": "Trading Post 3",
-            "desc": "When you use the basic top action of an ability card, perform {ATTACK.fh} 3 instead of {ATTACK.fh} 2."
+            "source": "Trading Post 3"
         },
         {
             "id": 146,
@@ -12524,7 +11927,6 @@
             "cost": 35,
             "slot": "Two Hands",
             "source": "Trading Post 3",
-            "desc": "Duiring your attack, add {PULL.fh} 2 to all your ranged attacks.",
             "spent": true
         },
         {
@@ -12533,8 +11935,7 @@
             "count": 2,
             "cost": 60,
             "slot": "Head",
-            "source": "Trading Post 4",
-            "desc": "During your melee attack, add {PUSH.fh} 1."
+            "source": "Trading Post 4"
         },
         {
             "id": 148,
@@ -12543,7 +11944,6 @@
             "cost": 45,
             "slot": "Head",
             "source": "Trading Post 4",
-            "desc": "After the next three attacks targeting an ally within {RANGE.fh} 2, flip this card over.",
             "backDesc": "During your turn, perform: {WARD.fh} {RANGE.fh}3 then flip this card over."
         },
         {
@@ -12553,7 +11953,6 @@
             "cost": 50,
             "slot": "Body",
             "source": "Trading Post 4",
-            "desc": "On the next five sources of {DAMAGE.fh} from attacks targeting you, you gain {SHIELD.fh} 1 for the attacks.",
             "spent": true,
             "minusOneCardsAdded": 5
         },
@@ -12564,7 +11963,6 @@
             "cost": 30,
             "slot": "Body",
             "source": "Trading Post 4",
-            "desc": "During your turn, perform: {HEAL.fh} 3 {TARGET.fh} 1 ally, {RANGE.fh} 1 ",
             "spent": true
         },
         {
@@ -12573,8 +11971,7 @@
             "count": 2,
             "cost": 75,
             "slot": "Legs",
-            "source": "Trading Post 4",
-            "desc": "When you use the basic bottom action of an ability card, perform {MOVE.fh} 4 instead of {MOVE.fh} 2."
+            "source": "Trading Post 4"
         },
         {
             "id": 152,
@@ -12583,7 +11980,6 @@
             "cost": 55,
             "slot": "Legs",
             "source": "Trading Post 4",
-            "desc": "At the end of your turn, if you have moved 1 or fewer hexes during your turn, gain {SHIELD.fh} 1 for the round.",
             "minusOneCardsAdded": 2
         },
         {
@@ -12593,7 +11989,6 @@
             "cost": 40,
             "slot": "Two Hands",
             "source": "Trading Post 4",
-            "desc": "During your single-target melee attack ability, change the targeting of the ability to: {AOE.LINE_0_1_1}",
             "spent": true
         },
         {
@@ -12603,7 +11998,6 @@
             "cost": 50,
             "slot": "Two Hands",
             "source": "Trading Post 4",
-            "desc": "During your single-target ranged attack ability, change the targeting of the ability to: {AOE.CONE_1_1}",
             "consumed": true
         },
         {
@@ -12613,7 +12007,6 @@
             "cost": 50,
             "slot": "Two Hands",
             "source": "Trading Post 4",
-            "desc": "When you suffer {DAMAGE.fh} from an attack, gain {SHIELD.fh} 4 for the attack.",
             "spent": true,
             "minusOneCardsAdded": 2
         },
@@ -12624,7 +12017,6 @@
             "cost": 20,
             "slot": "Small Item",
             "source": "Jeweler 1",
-            "desc": "When you short rest, {RECOVER.fh} up to three of your spent items.",
             "consumed": true
         },
         {
@@ -12634,7 +12026,6 @@
             "cost": 20,
             "slot": "Small Item",
             "source": "Jeweler 1",
-            "desc": "When you suffer {DAMAGE.fh} from an attack, gain {SHIELD.fh} 4 for the attack.",
             "consumed": true
         },
         {
@@ -12644,7 +12035,6 @@
             "cost": 30,
             "slot": "Small Item",
             "source": "Jeweler 1",
-            "desc": "During your turn, perform {EARTH_OR_DARK_X}: {HEAL.fh} 3 self, {WARD.fh}",
             "consumed": true
         },
         {
@@ -12654,7 +12044,6 @@
             "cost": 30,
             "slot": "Small Item",
             "source": "Jeweler 1",
-            "desc": "After your attack ability during which one enemy suffered at least {DAMAGE.fh} 6, perform: {BLESS.fh}, {BLESS.fh} self",
             "consumed": true
         },
         {
@@ -12664,7 +12053,6 @@
             "cost": 35,
             "slot": "Small Item",
             "source": "Jeweler 2",
-            "desc": "When you short rest, {RECOVER.fh} up to three of your spent items, and perform {HEAL.fh} 2 self.",
             "consumed": true
         },
         {
@@ -12674,7 +12062,6 @@
             "cost": 30,
             "slot": "Small Item",
             "source": "Jeweler 2",
-            "desc": "At the end of your turn, play one card from your hand and perform all persistent and mandatory abilities on either the top or bottom action of the card.",
             "consumed": true
         },
         {
@@ -12684,7 +12071,6 @@
             "cost": 40,
             "slot": "Small Item",
             "source": "Jeweler 2",
-            "desc": "During your turn, perform {ICE_OR_WIND_X}: {ATTACK.fh} 3 {RANGE.fh} 3, {IMMOBILIZE.fh}",
             "consumed": true
         },
         {
@@ -12694,7 +12080,6 @@
             "cost": 35,
             "slot": "Small Item",
             "source": "Jeweler 2",
-            "desc": "During your turn, give {STUN.fh} to half (rounded up) the enemies adjacent to you.",
             "consumed": true
         },
         {
@@ -12704,7 +12089,6 @@
             "cost": 50,
             "slot": "Small Item",
             "source": "Jeweler 3",
-            "desc": "When you short rest, {RECOVER.fh} up to three of your spent items, choose which card to lose during the rest, and perform {HEAL.fh} 2 self.",
             "consumed": true
         },
         {
@@ -12714,7 +12098,6 @@
             "cost": 40,
             "slot": "Small Item",
             "source": "Jeweler 3",
-            "desc": "At the end of you turn, play one card from your hand and perform the bottom action of the card.",
             "consumed": true
         },
         {
@@ -12724,7 +12107,6 @@
             "cost": 50,
             "slot": "Small Item",
             "source": "Jeweler 3",
-            "desc": "During your turn, perform {FIRE_OR_LIGHT_X}: {ATTACK.fh} 3 {DISARM.fh}",
             "consumed": true
         },
         {
@@ -12734,7 +12116,6 @@
             "cost": 40,
             "slot": "Small Item",
             "source": "Jeweler 3\nWR-10",
-            "desc": "At the start of the enemy's turn, before it determines its focus, perform: {PULL.fh} 4 {TARGET.fh} the enemy, {RANGE.fh} 5, {MUDDLE.fh}",
             "consumed": true
         },
         {
@@ -12744,7 +12125,6 @@
             "cost": 50,
             "slot": "Head",
             "source": "Loot Deck Random",
-            "desc": "During your ranged attack ability, add +1 {TARGET.fh}.",
             "consumed": true
         },
         {
@@ -12754,7 +12134,6 @@
             "cost": 30,
             "slot": "Head",
             "source": "Loot Deck Random",
-            "desc": "During your turn, reveal the top card of your attack modifier deck.  You may place the card on the bottom of the deck.",
             "spent": true
         },
         {
@@ -12764,7 +12143,6 @@
             "cost": 25,
             "slot": "Head",
             "source": "Loot Deck Random",
-            "desc": "During your turn, reveal the top card of each monster ability deck.",
             "consumed": true
         },
         {
@@ -12773,8 +12151,7 @@
             "count": 1,
             "cost": 20,
             "slot": "Head",
-            "source": "Loot Deck Random",
-            "desc": "Whenever you lose a card to negate {DAMAGE.fh}, {RECOVER.fh} up to one card from your discard pile and gain {REGENERATE.fh}."
+            "source": "Loot Deck Random"
         },
         {
             "id": 172,
@@ -12783,7 +12160,6 @@
             "cost": 25,
             "slot": "Head",
             "source": "Loot Deck Random",
-            "desc": "During your turn, look at the top four cards of your attack modifier deck and put them back in any order.",
             "consumed": true
         },
         {
@@ -12793,7 +12169,6 @@
             "cost": 20,
             "slot": "Body",
             "source": "Loot Deck Random",
-            "desc": "When attacked: {ANY}.",
             "spent": true
         },
         {
@@ -12803,7 +12178,6 @@
             "cost": 40,
             "slot": "Body",
             "source": "Loot Deck Random",
-            "desc": "During your turn, perform: {TELEPORT.fh} 20 This teleport must end in a hex adjacent to one of your allies.",
             "consumed": true
         },
         {
@@ -12813,7 +12187,6 @@
             "cost": 35,
             "slot": "Body",
             "source": "Loot Deck Random",
-            "desc": "When you suffer {DAMAGE.fh} from an attack, the attacker suffers and equal amount of {DAMAGE.fh}.",
             "consumed": true,
             "minusOneCardsAdded": 2
         },
@@ -12824,7 +12197,6 @@
             "cost": 50,
             "slot": "Body",
             "source": "Loot Deck Random",
-            "desc": "During your turn, perform: {TELEPORT.fh} 4 This teleport must end in a hex adjacent to one of your enemies.",
             "consumed": true
         },
         {
@@ -12834,7 +12206,6 @@
             "cost": 40,
             "slot": "Legs",
             "source": "Loot Deck Random",
-            "desc": "When you spring a trap by entering its hex, you may apply its effects to a figure withing {RANGE.fh} 3 instead of yourself.",
             "consumed": true
         },
         {
@@ -12843,8 +12214,7 @@
             "count": 1,
             "cost": 40,
             "slot": "Legs",
-            "source": "Loot Deck Random",
-            "desc": "At the start of your turn in which your initiative is 60 or higher and you are not performing a long rest, perform {HEAL.fh} 1 self."
+            "source": "Loot Deck Random"
         },
         {
             "id": 179,
@@ -12853,7 +12223,6 @@
             "cost": 25,
             "slot": "Legs",
             "source": "Loot Deck Random",
-            "desc": "During your move ability, add +4 {MOVE.fh}.  After the move ability gain {IMMOBILIZE.fh}.",
             "consumed": true
         },
         {
@@ -12862,8 +12231,7 @@
             "count": 1,
             "cost": 35,
             "slot": "Legs",
-            "source": "Loot Deck Random",
-            "desc": "When you loot two or more tokens at once, peform: {BLESS.fh} self."
+            "source": "Loot Deck Random"
         },
         {
             "id": 181,
@@ -12872,7 +12240,6 @@
             "cost": 30,
             "slot": "Two Hands",
             "source": "Loot Deck Random",
-            "desc": "During your turn, designate two allies or any two normal or elite monsters. Each designated figure simultaneously {TELEPORT.fh} to the hex occupied by the other designated figure.",
             "consumed": true
         },
         {
@@ -12882,7 +12249,6 @@
             "cost": 40,
             "slot": "Two Hands",
             "source": "Loot Deck Random",
-            "desc": "Afer your melee attack , place a character token on the target. The target loses {FLYING.fh}. {PERSISTENT}",
             "spent": true
         },
         {
@@ -12892,7 +12258,6 @@
             "cost": 35,
             "slot": "One Hand",
             "source": "Loot Deck Random\nTreasure 16",
-            "desc": "During your turn, all figures gain disadvantage on and add 1 {RANGE.fh} to all ranged attacks this round. {ROUND}",
             "consumed": true
         },
         {
@@ -12902,7 +12267,6 @@
             "cost": 20,
             "slot": "One Hand",
             "source": "Loot Deck Random",
-            "desc": "During your multi-target melee attack ability, add +1 {TARGET.fh}.",
             "consumed": true
         },
         {
@@ -12912,7 +12276,6 @@
             "cost": 20,
             "slot": "One Hand",
             "source": "Loot Deck Random",
-            "desc": "During your melee attack ability, add all negative conditions you have except {BRITTLE.fh}, {BANE.fh} and {STUN.fh} to one attack.",
             "spent": true
         },
         {
@@ -12922,7 +12285,6 @@
             "cost": 20,
             "slot": "Small Item",
             "source": "Loot Deck Random",
-            "desc": "During your turn, create one 1-hex obstacle in an adjacent empty hex.",
             "consumed": true
         },
         {
@@ -12932,7 +12294,6 @@
             "cost": 25,
             "slot": "Small Item",
             "source": "Loot Deck Random",
-            "desc": "During your turn, create one {DAMAGE.fh} 3 trap in an adjacent empty hex.",
             "consumed": true
         },
         {
@@ -12942,7 +12303,6 @@
             "cost": 35,
             "slot": "Small Item",
             "source": "Loot Deck Random",
-            "desc": "During your turn, create one 1-hex hazardous terrain, icy terrain, or water tile in an adjacent featureless hex.",
             "consumed": true
         },
         {
@@ -12952,7 +12312,6 @@
             "cost": 50,
             "slot": "Small Item",
             "source": "Loot Deck Random",
-            "desc": "During your, perform {DARK_X} {ANY_X}: {INVISIBLE.fh} self",
             "consumed": true
         },
         {
@@ -12962,7 +12321,6 @@
             "cost": 20,
             "slot": "Small Item",
             "source": "Loot Deck Random",
-            "desc": "During your turn, place a character token on one normal or elite enemy withing {RANGE.fh} 3. This enemy adds -1 {ATTACK.fh} to all its attacks. {PERSISTENT}.",
             "consumed": true
         },
         {
@@ -12972,7 +12330,6 @@
             "cost": 25,
             "slot": "Small Item",
             "source": "Loot Deck Random",
-            "desc": "During your, perform {HEAL.fh} 5 {RANGE.fh} 5 {POISON.fh} {TARGET.fh} the target of the heal ability",
             "consumed": true
         },
         {
@@ -12982,7 +12339,6 @@
             "cost": 25,
             "slot": "Small Item",
             "source": "Loot Deck Random",
-            "desc": "At the end of your turn, designate one enemy withing {RANGE.fh} 3. You are its primary focus and it does not avoid negative hexes when determining movement this round. {ROUND}",
             "consumed": true
         },
         {
@@ -12992,7 +12348,6 @@
             "cost": 30,
             "slot": "Head",
             "source": "Scenario 121",
-            "desc": "During your turn, control one enemy withing {RANGE.fh} 3: {ATTACK.fh} 3",
             "consumed": true
         },
         {
@@ -13001,8 +12356,7 @@
             "count": 1,
             "cost": 30,
             "slot": "Head",
-            "source": "Scenario 125",
-            "desc": "During ordering of initiative after all ability card have been revealed, increase or decrease a monster set's initiative by 30."
+            "source": "Scenario 125"
         },
         {
             "id": 195,
@@ -13011,7 +12365,6 @@
             "cost": 30,
             "slot": "Head",
             "source": "Treasure 83\nScenario 127",
-            "desc": "During your turn add +1 {RANGE.fh} and {PIERCE.fh} 1 to one of your ranged attacks.",
             "spent": true
         },
         {
@@ -13021,7 +12374,6 @@
             "cost": 30,
             "slot": "Head",
             "source": "SR-26",
-            "desc": "During your turn, discard one loot card except Random Item to perform: {HEAL.fh} 5 {RANGE.fh} 2, {WARD.fh}",
             "consumed": true
         },
         {
@@ -13031,7 +12383,6 @@
             "cost": 30,
             "slot": "Head",
             "source": "WO-77",
-            "desc": "After ordering of initiative, exchange a card in your hand for one which you have played. Your initiative is unaffected.",
             "consumed": true
         },
         {
@@ -13041,7 +12392,6 @@
             "cost": 35,
             "slot": "Head",
             "source": "WR-36",
-            "desc": "During your turn, perform {PULL.fh} 3 {RANGE.fh} 4",
             "consumed": true
         },
         {
@@ -13050,8 +12400,7 @@
             "count": 2,
             "cost": 30,
             "slot": "Legs",
-            "source": "Treasure 6\nTreasure 78",
-            "desc": "At the start of the scenario, consider yourself to be your summons in initiative order when determining monster focus for the remainder of the scenario."
+            "source": "Treasure 6\nTreasure 78"
         },
         {
             "id": 200,
@@ -13060,7 +12409,6 @@
             "cost": 50,
             "slot": "One Hand",
             "source": "Treasure 4",
-            "desc": "During your heal ability targeting an ally, {LIGHT_X} to add {REGENERATE.fh} to one heal and flip this card over.",
             "backDesc": "During your attack ability, {DARK_X} to add {CURSE.fh} to one attack and flip this card over."
         },
         {
@@ -13070,7 +12418,6 @@
             "cost": 50,
             "slot": "Two Hands",
             "source": "Scenario 76\nScenario 77",
-            "desc": "Diromg your attack ability performed while occupying or ad adjacent to a hex with a water tile, add {PUSH.fh} 1 and {IMMOBILIZE.fh} to one attack.",
             "spent": true
         },
         {
@@ -13080,7 +12427,6 @@
             "cost": 40,
             "slot": "Two Hands",
             "source": "Scenario 83",
-            "desc": "During your melee attack ability, add {PIERCE.fh} 2 and {WOUND.fh} to one attack.",
             "spent": true
         },
         {
@@ -13090,7 +12436,6 @@
             "cost": 50,
             "slot": "One Hand",
             "source": "Scenario 119",
-            "desc": "After your ability control one target: {MOVE.fh} 2",
             "consumed": true
         },
         {
@@ -13100,7 +12445,6 @@
             "cost": 35,
             "slot": "One Hand",
             "source": "Treasure 5",
-            "desc": "During your turn, one adjacent normal or elite enemy suffers {DAMAGE.fh} to their {SHIELD.fh} value.",
             "consumed": true,
             "minusOneCardsAdded": 1
         },
@@ -13111,7 +12455,6 @@
             "cost": 30,
             "slot": "Two Hands",
             "source": "Treasure 55",
-            "desc": "During your, perform {ATTACK.fh} 2 {RANGE.fh}, {PULL.fh} 2",
             "consumed": true
         },
         {
@@ -13121,7 +12464,6 @@
             "cost": 40,
             "slot": "Two Hands",
             "source": "Treasure 42\nSO-30",
-            "desc": "During your melee attack ability, if you have not move this round, add +2 {ATTACK.fh} to one attack, and you may perform no move abilites this turn.",
             "spent": true,
             "minusOneCardsAdded": 3
         },
@@ -13132,7 +12474,6 @@
             "cost": 25,
             "slot": "Two Hands",
             "source": "Treasure 13",
-            "desc": "After your attack, if the target's current hit point is 3 or less, give the target {BANE.fh}",
             "spent": true
         },
         {
@@ -13142,7 +12483,6 @@
             "cost": 35,
             "slot": "Two Hands",
             "source": "Treasure 52",
-            "desc": "During your attack ability add {PIERCE.fh} 3 to one attack targeting an enemy whose current hit point value is 4 or less.",
             "spent": true
         },
         {
@@ -13152,7 +12492,6 @@
             "cost": 60,
             "slot": "Two Hands",
             "source": "SR-35",
-            "desc": "During your melee attack ability, give advantage on one atrack.  For each master you have completed also add one following to the attack: +1 {ATTACK.fh}, {WOUND.fh}, or {POISON.fh}. ",
             "spent": true
         },
         {
@@ -13162,7 +12501,6 @@
             "cost": 30,
             "slot": "Two Hands",
             "source": "SO-39",
-            "desc": "During your turn, add +3 {ATTACK.fh} to all your attacks performed by Lurkers targeting you this round. {ROUND}",
             "spent": true
         },
         {
@@ -13172,7 +12510,6 @@
             "cost": 30,
             "slot": "Two Hands",
             "source": "B-11",
-            "desc": "During your turn, designate one adjacent hex.  At the end of your turn, all figures withing {RANGE.fh} 2 of the designated hex suffer {DAMAGE.fh} 1.",
             "consumed": true
         },
         {
@@ -13182,7 +12519,6 @@
             "cost": 30,
             "slot": "One Hand",
             "source": "Scenario 66",
-            "desc": "After ordering of initiative, choose one element. This element cannot be infused or consume by any monster this round. {ROUND}",
             "spent": true
         },
         {
@@ -13192,7 +12528,6 @@
             "cost": 70,
             "slot": "One Hand",
             "source": "Scenario 106",
-            "desc": "During your attack ability {ICE_X} to add {IMMOBILIZE.fh} to one attack, then flip this card over at the end of your turn.",
             "backDesc": "During your attack ability {FIRE_X} to add {WOUND.fh} to one attack, then flip this card over at the end of your turn."
         },
         {
@@ -13202,7 +12537,6 @@
             "cost": 30,
             "slot": "One Hand",
             "source": "Scenario 107",
-            "desc": "During your heal ability add one positive condition you have to one heal.",
             "spent": true
         },
         {
@@ -13212,7 +12546,6 @@
             "cost": 30,
             "slot": "One Hand",
             "source": "Scenario 128",
-            "desc": "During your, add +1 {ATTACK.fh} and {MUDDLE.fh} to all your attacks. At the end of your turn, perform: {MUDDLE.fh} self",
             "consumed": true
         },
         {
@@ -13222,7 +12555,6 @@
             "cost": 50,
             "slot": "One Hand",
             "source": "SR-48 or WR-46 Event Chain",
-            "desc": "During your turn, {FIRE} {ICE} {WIND} {EARTH} {LIGHT} {DARK} Elements do not move from strong to waning at the end of this round. {ROUND}",
             "consumed": true
         },
         {
@@ -13232,7 +12564,6 @@
             "cost": 50,
             "slot": "One Hand",
             "source": "SR-49 or WR-47 Event Chain",
-            "desc": "During ordering of initiative after all ability card have been revealed, shuffle all monster ability decks and draw a new card for each active monster set.",
             "consumed": true
         },
         {
@@ -13242,7 +12573,6 @@
             "cost": 50,
             "slot": "One Hand",
             "source": "SR-47 or WR-45 Event Chain",
-            "desc": "During your turn, remove all conditions from all figures then grant all figures: {HEAL.fh} 2 self",
             "consumed": true
         },
         {
@@ -13252,7 +12582,6 @@
             "cost": 50,
             "slot": "One Hand",
             "source": "Scenario 134\n",
-            "desc": "During your turn all figures gain {STRENGTHEN.fh}. Until any monster is killed, the first attack modifier card drawn for every attack is treated as rolling. {PERSISTENT}",
             "consumed": true
         },
         {
@@ -13262,7 +12591,6 @@
             "cost": 50,
             "slot": "One Hand",
             "source": "Scenario 135",
-            "desc": "During your turn, {RECOVER.fh} up to one Tome item.",
             "consumed": true
         },
         {
@@ -13272,7 +12600,6 @@
             "cost": 30,
             "slot": "One Hand",
             "source": "Treasure 84",
-            "desc": "During your melee attack ability, {ICE_X} to add {PIERCE.fh} 3 to one attack.",
             "spent": true
         },
         {
@@ -13282,7 +12609,6 @@
             "cost": 30,
             "slot": "One Hand",
             "source": "Treasure 36",
-            "desc": "During yor turn, discard two cards from your hand to perform: {HEAL.fh} 6 self",
             "spent": true
         },
         {
@@ -13292,7 +12618,6 @@
             "cost": 20,
             "slot": "One Hand",
             "source": "Treasure 26",
-            "desc": "After ordering of initiative, all monsters consider you to be first in initiative order when determining focus this round. {ROUND}",
             "spent": true
         },
         {
@@ -13302,7 +12627,6 @@
             "cost": 40,
             "slot": "Body",
             "source": "Scenario 60",
-            "desc": "After the next three attacks targeting you, flip this card over.",
             "backDesc": "During your turn, perform {HEAL.fh} 3 {TARGET.fh} 1 ally, {RANGE.fh} 3, {BLESS.fh} then flip this card over."
         },
         {
@@ -13312,7 +12636,6 @@
             "cost": 60,
             "slot": "One Hand",
             "source": "Treasure 41",
-            "desc": "During your melee attack ability, {EARTH_X} to add +1 {ATTACK.fh} to one attack and flip this card over.",
             "backDesc": "During your melee attack ability, {WIND_X} to add {PUSH.fh} 2 to one attack and flip this card over."
         },
         {
@@ -13322,7 +12645,6 @@
             "cost": 20,
             "slot": "One Hand",
             "source": "Treasure 81\nWR-22",
-            "desc": "During your attack ability, double the numerical value of the next attack modifier card you draw. {2X_MODIFIER} and {NULL_MODIFIER} modifier cards are unaffected.",
             "spent": true
         },
         {
@@ -13332,7 +12654,6 @@
             "cost": 40,
             "slot": "One Hand",
             "source": "Treasure 7",
-            "desc": "When you short rest, place half (rounded down) of your discard pile on this item, lose of the remaining cards randomly as normal, then draw the cards on this item.",
             "spent": true
         },
         {
@@ -13342,7 +12663,6 @@
             "cost": 20,
             "slot": "One Hand",
             "source": "Treasure 35",
-            "desc": "During your turn, open one unlocked door while withing {RANGE.fh} 2.",
             "spent": true
         },
         {
@@ -13352,7 +12672,6 @@
             "cost": 50,
             "slot": "One Hand",
             "source": "SO-42",
-            "desc": "During your turn grant one ally withing {RANGE.fh} 3: {MOVE.fh} 3",
             "consumed": true
         },
         {
@@ -13362,7 +12681,6 @@
             "cost": 20,
             "slot": "One Hand",
             "source": "SR-26",
-            "desc": "After you draw one loot card, draw one additional card, keep one, and place the other on either the top or bottom of the loot deck.",
             "consumed": true
         },
         {
@@ -13372,7 +12690,6 @@
             "cost": 15,
             "slot": "One Hand",
             "source": "WR-16",
-            "desc": "When you gain a loot token, gain 3 `hide` instead of drawning a loot card.",
             "consumed": true
         },
         {
@@ -13382,7 +12699,6 @@
             "cost": 20,
             "slot": "One Hand",
             "source": "WR-12",
-            "desc": "During your turn lose 1 morale to perform: {BLESS.fh} {TARGET.fh} all allies and self",
             "consumed": true
         },
         {
@@ -13392,7 +12708,6 @@
             "cost": 30,
             "slot": "Small Item",
             "source": "Scenario 13",
-            "desc": "During you ally's ranged attack ability, add {MUDDLE.fh} and {CURSE.fh} to one attack.",
             "consumed": true
         },
         {
@@ -13402,7 +12717,6 @@
             "cost": 30,
             "slot": "Small Item",
             "source": "Scenario 84",
-            "desc": "During your turn, create one {POISON.fh}, {IMMOBILIZE.fh} trap in an empty hex within {RANGE.fh} 2.",
             "consumed": true
         },
         {
@@ -13412,7 +12726,6 @@
             "cost": 10,
             "slot": "Small Item",
             "source": "Scenario 93",
-            "desc": "During your turn, loot one loot token within {RANGE.fh} 2.",
             "consumed": true
         },
         {
@@ -13422,7 +12735,6 @@
             "cost": 30,
             "slot": "Small Item",
             "source": "Scenario 111",
-            "desc": "During your turn, lose one card from your hand to {RECOVER.fh} one card from your loot pile of equal of lower level.",
             "consumed": true
         },
         {
@@ -13432,7 +12744,6 @@
             "cost": 45,
             "slot": "Small Item",
             "source": "Scenario 131",
-            "desc": "During your turn, choose one of six directions. You and all figures withing {RANGE.fh} 2 are forced to simultaneously move 2 hexes in the chosen directon.",
             "consumed": true
         },
         {
@@ -13442,7 +12753,6 @@
             "cost": 30,
             "slot": "Small Item",
             "source": "Scenario 133",
-            "desc": "When you would become exhausted from suffering {DAMAGE.fh}, set your hit point value to 1 instead.",
             "consumed": true
         },
         {
@@ -13452,7 +12762,6 @@
             "cost": 40,
             "slot": "Small Item",
             "source": "Treasure 53",
-            "desc": "During your turn, all allies and enemies within {RANGE.fh} 2 suffer {DAMAGE.fh} 1.",
             "consumed": true
         },
         {
@@ -13462,7 +12771,6 @@
             "cost": 15,
             "slot": "Small Item",
             "source": "SO-53 event chain",
-            "desc": "When you fail a scenario, still earn all {CHECK} from your battle goal if it was completed.",
             "consumed": true
         },
         {
@@ -13472,7 +12780,6 @@
             "cost": 40,
             "slot": "Small Item",
             "source": "SR-26",
-            "desc": "After you draw one loot card, draw one additional loot card.",
             "consumed": true
         },
         {
@@ -13482,7 +12789,6 @@
             "cost": 30,
             "slot": "Small Item",
             "source": "SO-4",
-            "desc": "During your attack ability, treat the next three attack modifier cards you draw as rolling",
             "consumed": true
         },
         {
@@ -13492,7 +12798,6 @@
             "cost": 10,
             "slot": "Small Item",
             "source": "WR-3",
-            "desc": "This item cannot be sold and must be brought into and used every scenario. At the start of the scenario perform: {CURSE.fh}, {BLESS.fh} self",
             "consumed": true
         },
         {
@@ -13502,7 +12807,6 @@
             "cost": 50,
             "slot": "Small Item",
             "source": "Scenario 33",
-            "desc": "During your turn, increase the printed {ATTACK.fh}, {MOVE.fh}, {TARGET.fh}, or {RANGE.fh} numerical value on one of your abilities by 1.",
             "consumed": true
         },
         {
@@ -13510,16 +12814,14 @@
             "name": "Ancient Coin",
             "count": 4,
             "cost": 0,
-            "source": "Scenario 136\nBuilding 74\nLoot Cards",
-            "desc": ""
+            "source": "Scenario 136\nBuilding 74\nLoot Cards"
         },
         {
             "id": 246,
             "name": "Key Card",
             "count": 1,
             "cost": 0,
-            "source": "Scenario 58\nScenario 59",
-            "desc": ""
+            "source": "Scenario 58\nScenario 59"
         },
         {
             "id": 247,
@@ -13528,7 +12830,6 @@
             "cost": 10,
             "slot": "One Hand",
             "source": "Stables",
-            "desc": "During your turn, capture an adjacent enemy whose hit point value is 1 or 2.",
             "consumed": true
         },
         {
@@ -13538,7 +12839,6 @@
             "cost": 0,
             "slot": "One Hand",
             "source": "Reward from Solo Scenario - {DF}",
-            "desc": "Duing your attack ability, move one character token on one of your peristent abilities backward one slot and add +X {ATTACK.fh} to one attack, where X is the nuber of active peristent abilities.",
             "consumed": true
         },
         {
@@ -13548,7 +12848,6 @@
             "cost": 0,
             "slot": "Small Item",
             "source": "Reward from Solo Scenario - {BB}",
-            "desc": "During our turn, perform one of the two following abilities: Lose one card from your hand to gain 3 {TIME_ICON}. -2 {TIME_ICON} : {RECOVER.fh} up to two of your discarded cards",
             "lost": true,
             "consumed": true
         },
@@ -13559,7 +12858,6 @@
             "cost": 0,
             "slot": "One Hand",
             "source": "Reward from Solo Scenario - {BN}",
-            "desc": "During your turn perform: {ATTACK.fh} 2 {RANGE.fh} 3. All your banners are treated as additionally occupying the hex of the attack target of their bonuses and that hex is treated as occupied by an ally this round. {ROUND}",
             "consumed": true
         },
         {
@@ -13569,7 +12867,6 @@
             "cost": 0,
             "slot": "One Hand",
             "source": "Reward from Solo Scenario - {DW}",
-            "desc": "Place one {SHADOW_ICON} in an adjacent hex. {DARK}",
             "consumed": true
         },
         {
@@ -13579,7 +12876,6 @@
             "cost": 0,
             "slot": "One Hand",
             "source": "Reward from Solo Scenario - {BO}",
-            "desc": "On the next three deaths of any of your summons, {EARTH_OR_DARK} and perform: {HEAL.fh} 2 self",
             "consumed": true
         },
         {
@@ -13589,7 +12885,6 @@
             "cost": 0,
             "slot": "Head",
             "source": "Reward from Solo Scenario - {GE}",
-            "desc": "During your ranged attack ability while in {RANGED_ICON}, gain advantage for one attack, then flip this card over.",
             "backDesc": "When an enemy performs an attack targeting you while you are in {MELEE_ICON}, the attacker gains disadvantage, then flip this card over."
         },
         {
@@ -13599,7 +12894,6 @@
             "cost": 0,
             "slot": "Two Hands",
             "source": "Reward from Solo Scenario - {IF}",
-            "desc": "During your turn, activate all your {INFUSION_ICON} as if you just performed a {INFUSION_ICON} action.",
             "consumed": true
         },
         {
@@ -13609,7 +12903,6 @@
             "cost": 0,
             "slot": "Small Item",
             "source": "Reward from Solo Scenario - {PY}",
-            "desc": "During your turn, you may create either one 1-hex obstacle or hazardous terrain tile in an empty tile within {RANGE.fh} 2. {FIRE_OR_EARTH}",
             "consumed": true
         },
         {
@@ -13619,7 +12912,6 @@
             "cost": 0,
             "slot": "Small Item",
             "source": "Reward from Solo Scenario - {SH}",
-            "desc": "Gain 3 {RESONANCE_ICON}. {WIND_OR_EARTH}",
             "lost": true,
             "consumed": true
         },
@@ -13630,7 +12922,6 @@
             "cost": 0,
             "slot": "One Hand",
             "source": "Reward from Solo Scenario - {TA}",
-            "desc": "When you create a trap, place a character token on it.  Monsters do not treat the trap as negative. Remvoe the token when you {RECOVER.fh} this item. {PERSISTENT}",
             "spent": true
         },
         {
@@ -13640,7 +12931,6 @@
             "cost": 0,
             "slot": "Small Item",
             "source": "Reward from Solo Scenario - {PC}",
-            "desc": "When you suffer damage, if your hit point value is reduced to below half your maximum, perform: {HEAL.fh} 7 self, {CURSE.fh} This heal is not affect by and cannot remove negative conditions.",
             "consumed": true
         },
         {
@@ -13650,7 +12940,6 @@
             "cost": 0,
             "slot": "One Hand",
             "source": "Reward from Solo Scenario - {SD}",
-            "desc": "During an attack ability you grant an ally, add {PUSH.fh} 2 to one of their attacks, then flip this card over.",
             "backDesc": "During your attack ability you, add {PULL.fh} 2 to one attack, then flip this card over."
         },
         {
@@ -13660,7 +12949,6 @@
             "cost": 0,
             "slot": "One Hand",
             "source": "Reward from Solo Scenario - {FF}",
-            "desc": "During your attack ability, add {BRITTLE.fh} to one attack and create one 1-hex icy terrain tile in the featureless hex occupied by the target.",
             "consumed": true
         },
         {
@@ -13670,7 +12958,6 @@
             "cost": 0,
             "slot": "Small Item",
             "source": "Reward from Solo Scenario - {HV}",
-            "desc": "Remove all damage and negative conditions from one of your summons, then {TRANSFER_ICON} to that summon.",
             "consumed": true
         },
         {
@@ -13680,7 +12967,6 @@
             "cost": 0,
             "slot": "Legs",
             "source": "Reward from Solo Scenario - {ME}",
-            "desc": "During your move ability, when you have {PRESSURE_HIGH_ICON} or {PRESSURE_OVER_ICON}, add +1 {MOVE.fh}, then flip this card over at the end of your turn.",
             "backDesc": "During your turn when you have {PRESSURE_LOW_ICON}, perform: {MUDDLE.fh} {RANGE.fh} 1 then flip this card over at the end of your turn."
         },
         {
@@ -13689,8 +12975,7 @@
             "count": 1,
             "cost": 0,
             "slot": "One Hand",
-            "source": "Reward from Solo Scenario - {DT}",
-            "desc": "Whenever you gain {INVISIBLE.fh} or peform a teleport ability while you have {INVISIBLE.fh}, after the ability perform: {MUDDLE.fh} {RANGE.fh} 1"
+            "source": "Reward from Solo Scenario - {DT}"
         },
         {
             "id": 264,
@@ -13699,7 +12984,6 @@
             "cost": 0,
             "slot": "Head",
             "source": "Reward from Solo Scenario - {CR}",
-            "desc": "When you rest, you may keep up to three {TIDE_ICON} cards in your active area. {LIGHT_OR_DARK}",
             "lost": true,
             "consumed": true
         }
@@ -17755,7 +17039,6 @@
             "perks": [
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} card",
                     "count": 3,
                     "cards": [
                         {
@@ -17774,7 +17057,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-2_WHITE} card with one {+0_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -17793,7 +17075,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+1_WHITE} card with two {+0_WHITE} “Move one of your character tokens backward one slot” cards",
                     "count": 2,
                     "cards": [
                         {
@@ -17812,7 +17093,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+0_WHITE} cards with two {PIERCE.fh}3 {AGAIN} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -17831,7 +17111,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+0_WHITE} cards with two {PUSH.fh}2 {AGAIN} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -17850,7 +17129,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+3_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -17863,7 +17141,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+2_WHITE} {IMMOBILIZE.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -17876,7 +17153,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two “{HEAL.fh}1, self” {AGAIN} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -17889,7 +17165,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Ignore scenario effects and add one {+1_WHITE} card",
                     "count": 1,
                     "custom": "ignoreNegativeScenario",
                     "cards": [
@@ -17903,7 +17178,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Ignore item {-1} effects and add one {+1_WHITE} card",
                     "count": 1,
                     "custom": "ignoreNegativeItem",
                     "cards": [
@@ -17917,7 +17191,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you long rest, you may move one of your character tokens backward one slot",
                     "count": 2,
                     "linked": true,
                     "cards": [
@@ -17931,7 +17204,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "You may bring one additional {ONE-HAND} item into each scenario",
                     "count": 1,
                     "cards": [
                         {
@@ -17944,7 +17216,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "At the end of each scenario, you may discard up to two loot cards, except Random Item, to draw that many new loot cards",
                     "count": 1,
                     "cards": [
                         {
@@ -17973,7 +17244,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove one {-2_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -17986,7 +17256,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18005,7 +17274,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {WOUND.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18024,7 +17292,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {IMMOBILIZE.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18043,7 +17310,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one “Place this card in your active area. On your next attack, discard this card to add +2{ATTACK.fh}” {AGAIN} card",
                     "count": 3,
                     "cards": [
                         {
@@ -18062,7 +17328,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+1_WHITE} cards with two {+2_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -18081,7 +17346,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {-1_WHITE} “Gain 1{TIME_ICON}” card",
                     "count": 2,
                     "cards": [
                         {
@@ -18094,7 +17358,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+2_WHITE} “{REGENERATE.fh}, self” {AGAIN} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18107,7 +17370,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you short rest, you may spend one unspent {SPENT.fh} item for no effect to {RECOVER.fh} a different spent item",
                     "count": 1,
                     "cards": [
                         {
@@ -18120,7 +17382,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "At the start of your first turn each scenario, you may perform {MOVE.fh}3",
                     "count": 1,
                     "cards": [
                         {
@@ -18133,7 +17394,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you would gain {IMMOBILIZE.fh}, prevent the condition",
                     "count": 1,
                     "cards": [
                         {
@@ -18162,7 +17422,6 @@
             "perks": [
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one “{SHIELD.fh}1” {AGAIN} card",
                     "count": 3,
                     "cards": [
                         {
@@ -18181,7 +17440,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} “Add +1{ATTACK.fh} for each ally adjacent to the target” card",
                     "count": 2,
                     "cards": [
                         {
@@ -18200,7 +17458,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+1_WHITE} {DISARM.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18213,7 +17470,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+2_WHITE} {PUSH.fh}1 card",
                     "count": 2,
                     "cards": [
                         {
@@ -18226,7 +17482,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two {+1_WHITE} {AGAIN} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -18239,7 +17494,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two “{HEAL.fh}1, self” {AGAIN} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -18252,7 +17506,6 @@
                 },
                 {
                     "type": "remove",
-                    "desc": "Ignore item {-1} effects and remove one {-1_WHITE} card",
                     "count": 1,
                     "custom": "ignoreNegativeItem",
                     "cards": [
@@ -18266,7 +17519,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "At the end of each of your long rests, grant one ally within {RANGE.fh}3: {MOVE.fh}2",
                     "count": 1,
                     "cards": [
                         {
@@ -18279,7 +17531,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you open a door with a move ability, add +3{MOVE.fh}",
                     "count": 1,
                     "cards": [
                         {
@@ -18292,7 +17543,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Once each scenario, during your turn, gain {SHIELD.fh}2 for the round",
                     "count": 2,
                     "linked": true,
                     "cards": [
@@ -18322,7 +17572,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove two {-1_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -18335,7 +17584,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-2_WHITE} card with one {+0_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -18354,7 +17602,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} card",
                     "count": 3,
                     "cards": [
                         {
@@ -18373,7 +17620,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {CURSE} card",
                     "count": 3,
                     "cards": [
                         {
@@ -18392,7 +17638,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+2_WHITE} {DARK} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18405,7 +17650,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {DISARM.fh} {AGAIN} card and one {MUDDLE.fh} {AGAIN} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18424,7 +17668,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two “{HEAL.fh}1, {TARGET.fh}1 ally” {AGAIN} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -18437,13 +17680,11 @@
                 },
                 {
                     "type": "custom",
-                    "desc": "Ignore scenario effects",
                     "count": 1,
                     "custom": "ignoreNegativeScenario"
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you long rest, you may move one {SHADOW_ICON} up to three hexes",
                     "count": 1,
                     "cards": [
                         {
@@ -18456,7 +17697,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you short rest, you may {DARK_X} to perform {MUDDLE.fh}, {CURSE.fh}, {RANGE.fh}2 as if you were occupying a hex with a {SHADOW_ICON}",
                     "count": 1,
                     "cards": [
                         {
@@ -18469,7 +17709,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "While you are occupying a hex with a {SHADOW_ICON}, all attacks targeting you gain disadvantage",
                     "count": 1,
                     "cards": [
                         {
@@ -18498,7 +17737,6 @@
             "perks": [
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {CURSE.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18517,7 +17755,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {POISON.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18536,7 +17773,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-2_WHITE} card with one {+0_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -18555,7 +17791,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} “Kill the attacking summon to instead add {+4_WHITE}” card",
                     "count": 3,
                     "cards": [
                         {
@@ -18574,7 +17809,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add three “{HEAL.fh}1, {TARGET.fh} {BO}” {AGAIN} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -18587,7 +17821,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+2_WHITE} {EARTH_OR_DARK} card",
                     "count": 3,
                     "cards": [
                         {
@@ -18600,7 +17833,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Ignore scenario effects and add two {+1_WHITE} cards",
                     "count": 1,
                     "custom": "ignoreNegativeScenario",
                     "cards": [
@@ -18614,7 +17846,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Immediately berfore each of your rests, you may kill one of your summons to perform {BLESS.fh}, self",
                     "count": 1,
                     "cards": [
                         {
@@ -18627,7 +17858,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Once each scenario, when any character ally would become exhausted by suffering {DAMAGE.fh}, you may suffer {DAMAGE.fh}2 to reduce their hit point value to 1 instead",
                     "count": 1,
                     "cards": [
                         {
@@ -18640,7 +17870,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "At the start of each scenario, you may play a level 1 card from your hand to perform a summon action of the card",
                     "count": 2,
                     "linked": true,
                     "cards": [
@@ -18670,7 +17899,6 @@
             "perks": [
                 {
                     "type": "replace",
-                    "desc": "Replace one {-2_WHITE} card with one {+0_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -18689,7 +17917,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} with one {+0_WHITE} “{ANY_X}: {ANY}” card",
                     "count": 3,
                     "cards": [
                         {
@@ -18708,7 +17935,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {POISON.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18727,7 +17953,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {WOUND.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18746,7 +17971,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+0_WHITE} cards with two {PIERCE.fh}3 {AGAIN} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -18765,7 +17989,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two {+1_WHITE} {PUSH.fh}3 cards",
                     "count": 1,
                     "cards": [
                         {
@@ -18778,7 +18001,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {2X_WHITE} “{BRITTLE.fh}, self” card",
                     "count": 1,
                     "cards": [
                         {
@@ -18791,7 +18013,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+1_WHITE} “{REGENERATE.fh}, self” {AGAIN} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18804,13 +18025,11 @@
                 },
                 {
                     "type": "custom",
-                    "desc": "Ignore scenario effects",
                     "count": 1,
                     "custom": "ignoreNegativeScenario"
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you short rest, you may remove one negative condition from one ally within {RANGE.fh}3",
                     "count": 1,
                     "cards": [
                         {
@@ -18823,7 +18042,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Once each scenario, when you would give yourself a negative condition, prevent the condition",
                     "count": 1,
                     "cards": [
                         {
@@ -18836,7 +18054,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you perform an action with a lost icon, you may discard one card to {RECOVER.fh} one card from your discard pile of equal or lower level",
                     "count": 2,
                     "linked": true,
                     "cards": [
@@ -18866,7 +18083,6 @@
             "perks": [
                 {
                     "type": "replace",
-                    "desc": "Replace one {-2_WHITE} card with one {-1_WHITE} card and one {-1_WHITE} {WIND} {EARTH} {DARK} card",
                     "count": 1,
                     "cards": [
                         {
@@ -18885,7 +18101,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {WIND_OR_EARTH} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18904,7 +18119,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {WIND_OR_DARK} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18923,7 +18137,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {EARTH_OR_DARK} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18942,7 +18155,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+2_WHITE} card",
                     "count": 2,
                     "cards": [
                         {
@@ -18961,7 +18173,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with three “Move one waning element to strong” {AGAIN} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -18980,7 +18191,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two “+1{ATTACK.fh} for each pair of active {INFUSION_ICON}” {AGAIN} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -18993,13 +18203,11 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Ignore scenario effects",
                     "count": 1,
                     "custom": "ignoreNegativeScenario"
                 },
                 {
                     "type": "add",
-                    "desc": "Ignore item {-1} effects. Whenever you become exhausted, keep all your active bonuses in play, with your summons acting on initiative 99 each round",
                     "count": 2,
                     "linked": true,
                     "cards": [
@@ -19013,7 +18221,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you short rest, you may {ANY_X} to {RECOVER.fh} one spent {ONE-HAND} or {TWO-HANDS} item",
                     "count": 1,
                     "cards": [
                         {
@@ -19026,7 +18233,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Once each scenario, during ordering of initiative, after all ability cards have been revealed, {ANY}",
                     "count": 1,
                     "cards": [
                         {
@@ -19055,7 +18261,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove two {-1_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -19068,7 +18273,6 @@
                 },
                 {
                     "type": "remove",
-                    "desc": "Remove one {-2_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -19081,7 +18285,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {WOUND.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -19100,7 +18303,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “Create one 1-hex hazardous terrain tile in a featureless hex adjacent to the target” card",
                     "count": 2,
                     "cards": [
                         {
@@ -19119,7 +18321,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+0_WHITE} cards with two {PUSH.fh}2 {AGAIN} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -19138,7 +18339,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+1_WHITE} cards with two {+2_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -19157,7 +18357,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two {+1_WHITE} {FIRE_OR_EARTH} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -19170,7 +18369,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two {+1_WHITE} {MUDDLE.fh} {AGAIN} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -19183,13 +18381,11 @@
                 },
                 {
                     "type": "custom",
-                    "desc": "Ignore scenario effects",
                     "count": 1,
                     "custom": "ignoreNegativeScenario"
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you long rest, you may destroy one adjacent obstacle to gain {WARD.fh}",
                     "count": 1,
                     "cards": [
                         {
@@ -19202,7 +18398,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you short rest, you may {FIRE_X} to perform {WOUND.fh}, {TARGET.fh}1 enemy occupying or adjacent to hazardous terrain",
                     "count": 1,
                     "cards": [
                         {
@@ -19215,7 +18410,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "You and all allies are unaffected by hazardous terrain you create",
                     "count": 3,
                     "linked": true,
                     "cards": [
@@ -19245,7 +18439,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove four {+0_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -19258,7 +18451,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {-1_WHITE} cards with two {+0_WHITE} “Reveal the top card of the target's monster ability deck” cards",
                     "count": 2,
                     "cards": [
                         {
@@ -19277,7 +18469,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-2_WHITE} card with one {-1_WHITE} {STUN.fh} card",
                     "count": 1,
                     "cards": [
                         {
@@ -19296,7 +18487,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+0_WHITE} {BRITTLE.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -19315,7 +18505,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+1_WHITE} cards with two {+2_WHITE} {WIND_OR_LIGHT} card",
                     "count": 2,
                     "cards": [
                         {
@@ -19334,7 +18523,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one “{HEAL.fh}2, {BLESS.fh}, {TARGET.fh}1 ally” {AGAIN} card",
                     "count": 2,
                     "cards": [
                         {
@@ -19347,7 +18535,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+1_WHITE} “Gain 1 {RESONANCE_ICON}” card",
                     "count": 3,
                     "cards": [
                         {
@@ -19360,13 +18547,11 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Ignore scenario effects",
                     "count": 1,
                     "custom": "ignoreNegativeScenario"
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you short rest, you may {WIND_X} to perform {STRENGTHEN.fh}, {RANGE.fh}3 and {LIGHT_X} to perform {BLESS.fh}, {RANGE.fh}3",
                     "count": 2,
                     "linked": true,
                     "cards": [
@@ -19380,7 +18565,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "At the start of each scenario, you may gain {BRITTLE.fh} to gain 2 {RESONANCE_ICON}",
                     "count": 1,
                     "cards": [
                         {
@@ -19393,7 +18577,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever a new room is revealed, you may reveal the top card of both the monster attack modifier deck and all allies' attack modifier decks",
                     "count": 1,
                     "cards": [
                         {
@@ -19422,7 +18605,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove one {-2_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -19435,7 +18617,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “Create one {HEAL.fh}2 trap in an empty hex adjacent to the target” card",
                     "count": 2,
                     "cards": [
                         {
@@ -19454,7 +18635,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “Create one {DAMAGE.fh}1 trap in an empty hex adjacent to the target” card",
                     "count": 3,
                     "cards": [
                         {
@@ -19473,7 +18653,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+0_WHITE} cards with two {+0_WHITE} “Add {DAMAGE.fh}2 or {HEAL.fh}2 to a trap within {RANGE.fh}2 of you” cards",
                     "count": 3,
                     "cards": [
                         {
@@ -19492,7 +18671,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+1_WHITE} cards with two {+2_WHITE} {IMMOBILIZE.fh} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -19511,7 +18689,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two “Add {PUSH.fh}2 or {PULL.fh}2” {AGAIN} cards",
                     "count": 3,
                     "cards": [
                         {
@@ -19524,13 +18701,11 @@
                 },
                 {
                     "type": "custom",
-                    "desc": "Ignore scenario effects",
                     "count": 1,
                     "custom": "ignoreNegativeScenario"
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you long rest, you may create one {DAMAGE.fh}1 trap in an adjacent emty hex",
                     "count": 1,
                     "cards": [
                         {
@@ -19543,7 +18718,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you enter a hex with a trap, you may choose to not spring the trap",
                     "count": 1,
                     "cards": [
                         {
@@ -19556,7 +18730,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "At the start of each scenario, you may create one {DAMAGE.fh}2 trap in an adjacent empty hex",
                     "count": 1,
                     "cards": [
                         {
@@ -19585,7 +18758,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove two {-1_WHITE} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -19598,7 +18770,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-2_WHITE} card with one {+2_WHITE} {CURSE.fh} {CURSE.fh} card",
                     "count": 1,
                     "cards": [
                         {
@@ -19617,7 +18788,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {DISARM.fh} card",
                     "count": 1,
                     "cards": [
                         {
@@ -19636,7 +18806,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {FIRE_OR_WIND} card",
                     "count": 3,
                     "cards": [
                         {
@@ -19655,7 +18824,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+2_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -19674,7 +18842,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace three {+1_WHITE} cards with three {+1_WHITE} {CURSE.fh} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -19693,7 +18860,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add three “{HEAL.fh}1, self” {AGAIN} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -19706,7 +18872,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+0_WHITE} “Add +1{ATTACK.fh} for each negative condition you have” card",
                     "count": 2,
                     "cards": [
                         {
@@ -19719,7 +18884,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Ignore scenario effects and add two {+1_WHITE} cards",
                     "count": 1,
                     "custom": "ignoreNegativeScenario",
                     "cards": [
@@ -19733,7 +18897,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Each round in which you long rest, you may ignore all negative conditions you have. If you do, they cannot be removed that round",
                     "count": 1,
                     "cards": [
                         {
@@ -19746,7 +18909,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you become exhausted, first perform {CURSE.fh}, {TARGET} all, {RANGE.fh}3",
                     "count": 1,
                     "cards": [
                         {
@@ -19759,7 +18921,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Increase your maximum hit point value by 5",
                     "count": 2,
                     "linked": true,
                     "cards": [
@@ -19789,7 +18950,6 @@
             "perks": [
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “{HEAL.fh}1, {TARGET.fh}1 ally” card",
                     "count": 3,
                     "cards": [
                         {
@@ -19808,7 +18968,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {IMMOBILIZE.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -19827,7 +18986,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two {+1_WHITE} {ICE_OR_WIND} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -19840,7 +18998,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+0_WHITE} cards with two “If this action forces the target to move, it suffers {DAMAGE.fh}1” {AGAIN} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -19859,7 +19016,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} “{STRENGTHEN.fh}, {TARGET.fh}1 ally” card",
                     "count": 2,
                     "cards": [
                         {
@@ -19878,7 +19034,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one “{HEAL.fh}1, {WARD.fh}, {TARGET.fh}1 ally” {AGAIN} card",
                     "count": 2,
                     "cards": [
                         {
@@ -19891,7 +19046,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you long rest, you may {ICE_OR_WIND}",
                     "count": 1,
                     "cards": [
                         {
@@ -19904,7 +19058,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you short rest, you may {ICE_X} to perform {REGENERATE.fh}, {RANGE.fh}3 and {WIND_X} tp perform {WARD.fh}, {RANGE.fh}3",
                     "count": 2,
                     "linked": true,
                     "cards": [
@@ -19918,7 +19071,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "At the start of each scenario, all enemies gain {MUDDLE.fh}. Whenever a new room is revealed, all enemies in the newly revealed room gain {MUDDLE.fh}",
                     "count": 2,
                     "linked": true,
                     "cards": [
@@ -19948,7 +19100,6 @@
             "perks": [
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {DISARM.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -19967,7 +19118,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -19986,7 +19136,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-2_WHITE} card with one {+0_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -20005,7 +19154,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} “{SHIELD.fh}1” {AGAIN} card",
                     "count": 2,
                     "cards": [
                         {
@@ -20024,7 +19172,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {ICE_OR_EARTH} card",
                     "count": 2,
                     "cards": [
                         {
@@ -20043,7 +19190,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+2_WHITE} “Create one 1-hex icy terrain tile in a featureless hex adjacent to the target” card",
                     "count": 2,
                     "cards": [
                         {
@@ -20062,7 +19208,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+3_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -20075,7 +19220,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two “{HEAL.fh}1, self” {AGAIN} cards",
                     "count": 3,
                     "cards": [
                         {
@@ -20088,7 +19232,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Ignore item {-1} effects, and, whenever you enter icy terrain with a move ability, you may ignore the effect to add +1{MOVE.fh}",
                     "count": 1,
                     "custom": "ignoreNegativeItem",
                     "cards": [
@@ -20102,7 +19245,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you heal from a long rest, you may {ICE_OR_EARTH_X} to add +2{HEAL.fh}",
                     "count": 1,
                     "cards": [
                         {
@@ -20115,7 +19257,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Once each scenario, when you would suffer {DAMAGE.fh}, you may negate the {DAMAGE.fh}",
                     "count": 2,
                     "linked": true,
                     "cards": [
@@ -20145,7 +19286,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove one {-2_WHITE} card and one {+1_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -20164,7 +19304,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “After this attack ability, grant one of your summons: {MOVE.fh}2” card",
                     "count": 3,
                     "cards": [
                         {
@@ -20183,7 +19322,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} “After this attack ability, {TRANSFER_ICON}” card",
                     "count": 3,
                     "cards": [
                         {
@@ -20202,7 +19340,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+1_WHITE} “{HEAL.fh}1, self” card",
                     "count": 3,
                     "cards": [
                         {
@@ -20215,7 +19352,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+2_WHITE} {MUDDLE.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -20228,7 +19364,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two {POISON.fh} {AGAIN} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -20241,7 +19376,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two {WOUND.fh} {AGAIN} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -20254,7 +19388,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you long rest, you may do so on any initiative value, choosing your initiative after all ability cards have been revealed, and you decide how your summons perform their abilities for the round",
                     "count": 2,
                     "linked": true,
                     "cards": [
@@ -20268,7 +19401,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "At the end of each of your short rests, you may {TRANSFER_ICON}",
                     "count": 1,
                     "cards": [
                         {
@@ -20281,7 +19413,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you would gain {WOUND.fh}, prevent the condition",
                     "count": 1,
                     "cards": [
                         {
@@ -20310,7 +19441,6 @@
             "perks": [
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “{PRESSURE_UP_ICON} or {PRESSURE_DOWN_ICON}” card",
                     "count": 3,
                     "cards": [
                         {
@@ -20329,7 +19459,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one “{SHIELD.fh}1” {AGAIN} card",
                     "count": 2,
                     "cards": [
                         {
@@ -20348,7 +19477,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+0_WHITE} “The target and all enemies adjacent to it suffer {DAMAGE.fh}1” card",
                     "count": 2,
                     "cards": [
                         {
@@ -20367,7 +19495,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+0_WHITE} cards with one {PIERCE.fh}3 {AGAIN} and one “{RETALIATE.fh}2” {AGAIN} card",
                     "count": 2,
                     "cards": [
                         {
@@ -20392,7 +19519,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+1_WHITE} “{HEAL.fh}2, self” card",
                     "count": 2,
                     "cards": [
                         {
@@ -20405,7 +19531,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+3_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -20418,7 +19543,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Ignore item {-1} effects and add two {+1_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -20431,7 +19555,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you long rest, you may {PRESSURE_UP_ICON} or {PRESSURE_DOWN_ICON}",
                     "count": 1,
                     "cards": [
                         {
@@ -20444,7 +19567,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you would gain {POISON.fh}, you may suffer {DAMAGE.fh}1 to prevent the condition",
                     "count": 1,
                     "cards": [
                         {
@@ -20457,7 +19579,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Once each scenario, when you would become exhausted, instead gain {BRITTLE.fh} and {INVISIBLE.fh}, lose all your cards, {RECOVER.fh} four lost cards, and then discard the recovered cards",
                     "count": 3,
                     "linked": true,
                     "cards": [
@@ -20487,7 +19608,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove two {-1_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -20500,7 +19620,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {DISARM.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -20519,7 +19638,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-2_WHITE} card with one {+1_WHITE} {STUN.fh} card",
                     "count": 1,
                     "cards": [
                         {
@@ -20538,7 +19656,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+0_WHITE} “{INVISIBLE.fh}, self” card",
                     "count": 2,
                     "cards": [
                         {
@@ -20557,7 +19674,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+0_WHITE} cards with two {PIERCE.fh}3 {AGAIN} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -20576,7 +19692,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+1_WHITE} cards with two {+2_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -20595,7 +19710,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace three {+1_WHITE} cards with three {+1_WHITE} {CURSE.fh} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -20614,7 +19728,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two {+1_WHITE} “Gain 1{TROPHY_ICON}” cards",
                     "count": 3,
                     "cards": [
                         {
@@ -20627,7 +19740,6 @@
                 },
                 {
                     "type": "remove",
-                    "desc": "Ignore scenario effects and remove two {+0_WHITE} cards",
                     "count": 1,
                     "custom": "ignoreNegativeScenario",
                     "cards": [
@@ -20641,7 +19753,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you long rest, you may {LOOT.fh}1 one adjacent hex. If you gain any loot tokens, gain 1 {TROPHY_ICON}",
                     "count": 1,
                     "cards": [
                         {
@@ -20654,7 +19765,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "At the start of each scenario, gain 2 {TROPHY_ICON}",
                     "count": 1,
                     "cards": [
                         {
@@ -20667,7 +19777,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "While you have {INVISIBLE.fh}, gain advantage on all your attacks",
                     "count": 3,
                     "linked": true,
                     "cards": [
@@ -20697,7 +19806,6 @@
             "perks": [
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with two {PIERCE.fh}3 {AGAIN} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -20716,7 +19824,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} “+1{TARGET.fh}” card",
                     "count": 2,
                     "cards": [
                         {
@@ -20735,7 +19842,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} “{SHIELD.fh}1” {AGAIN} card",
                     "count": 2,
                     "cards": [
                         {
@@ -20754,7 +19860,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two {+1_WHITE} “If you performed a {TIDE_ICON} action this round, {+2_WHITE} instead” cards",
                     "count": 2,
                     "cards": [
                         {
@@ -20767,7 +19872,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+2_WHITE} {MUDDLE.fh} card",
                     "count": 2,
                     "cards": [
                         {
@@ -20780,7 +19884,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+1_WHITE} {DISARM.fh} card",
                     "count": 1,
                     "cards": [
                         {
@@ -20793,7 +19896,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two “{HEAL.fh}1, self” {AGAIN} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -20806,7 +19908,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Ignore item {-1} effects, and, whenever you would gain {IMPAIR.fh}, prevent the condition",
                     "count": 1,
                     "custom": "ignoreNegativeItem",
                     "cards": [
@@ -20820,7 +19921,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Whenever you declare a long rest during card selection, gain {SHIELD.fh}1 for the round",
                     "count": 1,
                     "cards": [
                         {
@@ -20833,7 +19933,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Gain advantage on all your attacks performed while occupying or targeting enemies occupying water hexes",
                     "count": 3,
                     "linked": true,
                     "cards": [
@@ -21100,7 +20199,6 @@
         "perks": [
             {
                 "type": "replace",
-                "desc": "Replace one {-10_WHITE} card with one {+30_WHITE} card and one {-20_WHITE} “Gain any one material resource” card.",
                 "count": 2,
                 "sections": [
                     19.2,
@@ -21135,7 +20233,6 @@
             },
             {
                 "type": "replace",
-                "desc": "Replace two {+10_WHITE} cards with two {+30_WHITE} cards and one {-20_WHITE} “Gain any two material resources” card.",
                 "count": 2,
                 "sections": [
                     17.2,
@@ -21170,7 +20267,6 @@
             },
             {
                 "type": "replace",
-                "desc": "Replace one {-10_WHITE} card with one {+10_WHITE} card.",
                 "count": 2,
                 "sections": [
                     151.3,
@@ -21193,7 +20289,6 @@
             },
             {
                 "type": "replace",
-                "desc": "Replace two {+0_WHITE} cards with one {+10_WHITE} card.",
                 "count": 2,
                 "sections": [
                     91.4,
@@ -21216,7 +20311,6 @@
             },
             {
                 "type": "replace",
-                "desc": "Replace two {+10_WHITE} cards with two {AGAIN}{+10_WHITE} “Gain Advantage on this target” cards.",
                 "count": 2,
                 "sections": [
                     130.3,
@@ -21247,7 +20341,6 @@
             },
             {
                 "type": "add",
-                "desc": "Add one {+30_WHITE} card.",
                 "count": 2,
                 "sections": [
                     167.2,
@@ -21264,7 +20357,6 @@
             },
             {
                 "type": "add",
-                "desc": "Add two {AGAIN}{+0_WHITE} “Gain one Hide” cards.",
                 "count": 1,
                 "sections": [
                     180.3
@@ -21287,7 +20379,6 @@
             },
             {
                 "type": "add",
-                "desc": "Add two {AGAIN}{+0_WHITE} “Gain one Lumber” cards.",
                 "count": 1,
                 "sections": [
                     41.1
@@ -21310,7 +20401,6 @@
             },
             {
                 "type": "add",
-                "desc": "Add two {AGAIN}{+0_WHITE} “Gain one Metal” cards.",
                 "count": 1,
                 "sections": [
                     192.1

@@ -25,9 +25,10 @@
 
 <script>
     import BaseUrl from "../../mixins/BaseUrl";
+    import CopyTooltip from "../../mixins/CopyTooltip";
 
     export default {
-        mixins: [BaseUrl],
+        mixins: [BaseUrl, CopyTooltip],
         props: {
             url: {
                 type: String
@@ -100,20 +101,8 @@
                     return;
                 }
 
-                this.copyTippy = this.$tippy('.copied', {
-                    trigger: 'click',
-                    content: this.$t('Copied'),
-                    onShown(tippy) {
-                        setTimeout(() => {
-                            tippy.hide();
-                        }, 1500);
-                    }
-                });
+                this.copyTippy = this.copyTooltip('.copied');
             }
         }
     }
 </script>
-
-<style scoped>
-
-</style>

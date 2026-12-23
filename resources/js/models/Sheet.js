@@ -1,44 +1,26 @@
 import Storable from './Storable'
 import store from "store/dist/store.modern";
 import Character from "./Character";
-import Helpers from "../services/Helpers";
+import BaseSheet from "./BaseSheet";
 import CharacterRepository from "../repositories/CharacterRepository";
-import Versionable from "./Versionable";
-import DrawsEvents from "./DrawsEvents";
-import GameData from "../services/GameData";
 import DeckFiller from "../services/DeckFiller";
 import SheetCalculations from "../services/SheetCalculations";
 import AchievementRepository from "../repositories/AchievementRepository";
 
-class Sheet {
-
-    static make(game) {
-        return new Sheet({game: game});
-    }
+class Sheet extends BaseSheet {
 
     constructor(data = {}) {
-        this.version = data.version;
-        this.hash = data.hash;
+        super(data);
 
         // Sheet fields
         this.reputation = data.reputation || 0;
         this.donations = data.donations || 0;
-        this.prosperityIndex = data.prosperityIndex || 1;
         this.city = {...data.city};
         this.road = {...data.road};
         this.rift = {...data.rift}; // FC
-        this.notes = data.notes || '';
-        // Event deck card ids top to bottom, per card type.
-        this.deckOrder = {...data.deckOrder};
-        this.unlocks = {...data.unlocks};
-        this.scenarioLevel = data.scenarioLevel || 0;
-
-        // Drawn event cards: [{card: 'C-12', choice: 'A', removed: false, date: ISO string}]
-        this.eventHistory = [...(data.eventHistory || [])];
 
         // GH2e
         this.factionReputation = {...data.factionReputation};
-        this.inspiration = data.inspiration || 0;
         this.imbuement = data.imbuement || 0;
 
         // Gloomhaven edition played in this campaign (gh sheet only), 2 = GH2e
@@ -46,32 +28,12 @@ class Sheet {
         // Offer the classes of both Gloomhaven editions (gh sheet only)
         this.bothEditions = data.bothEditions || false;
 
-        // Items
-        this.itemDesigns = {...data.itemDesigns};
-        this.crossGameItemsEnabled = data.crossGameItemsEnabled || false;
-        this.crossGameItems = {...data.crossGameItems};
-        // Item id => count removed from the game, e.g. sacrificed in a scenario.
-        this.removedItems = {...data.removedItems};
-        // Any number of characters can own the same item, for parties of 5+.
-        this.ignoreItemStock = data.ignoreItemStock || false;
-
-        // Characters
         this.xResult = data.xResult || '';
-        this.characterUnlocks = {...data.characterUnlocks};
-        this.characters = {...data.characters};
-        this.archivedCharacters = {...data.archivedCharacters};
-        this.hidePersonalQuests = data.hidePersonalQuests || false;
-
-        // Ability enhancements, keyed by character class id so they survive retirement.
-        this.enhancementsEnabled = data.enhancementsEnabled || false;
-        this.enhancements = {...data.enhancements};
 
         // Class ids => ['unlock', 'retire'], the class events already added, so they're added once.
         this.classEventsAdded = {...data.classEventsAdded};
 
-        this.game = data.game;
         this.characterRepository = new CharacterRepository();
-        this.gameData = new GameData();
 
         this.fieldsToStore = {
             version: 'version',
@@ -248,40 +210,6 @@ class Sheet {
         return [decks[type], isNaN(number) ? number : parseInt(number)];
     }
 
-    fillRelations() {
-        // Copies: read() shares these objects with app.campaignData, which must keep the unknown characters.
-        this.characters = {...this.characters};
-        this.archivedCharacters = {...this.archivedCharacters};
-        this.unknownCharacters = {};
-        this.unknownArchivedCharacters = {};
-        Character.makeForSheet(this.characters, this.game, this.unknownCharacters);
-        Character.makeForSheet(this.archivedCharacters, this.game, this.unknownArchivedCharacters);
-    }
-
-    fillCharacterUnlocks() {
-        // Ensures character order is reloaded, needed to reveal hidden characters
-        this._characterOrder = undefined;
-
-        const characterOrder = this.characterRepository.ids(this.game);
-        for (const i in characterOrder) {
-            const id = characterOrder[i];
-            if (id) {
-                this.characterUnlocks[id] = this.starterCharacters.includes(id)
-                    ? true
-                    : (this.characterUnlocks[id] || this.characterUnlocks[i] || false);
-            }
-        }
-
-        // Remove old character unlocks from party sheet, keys are ids now.
-        // Hidden classes are kept, so switching games or editions doesn't lose their unlocks.
-        const allCharacters = this.characterRepository.gameData.characters();
-        this.characterUnlocks = _.each(this.characterUnlocks, (characterUnlock, id) => {
-            if (!(id in allCharacters)) {
-                delete this.characterUnlocks[id];
-            }
-        });
-    }
-
     fillDefaultCrossGameItems() {
         if (_.isEmpty(this.crossGameItems)) {
                 this.crossGameItems = {
@@ -294,7 +222,7 @@ class Sheet {
     }
 
     read() {
-        this.parentRead();
+        Storable.read.call(this);
         this.migrateCharacterUnlocks();
 
         this.fillBlanks();
@@ -311,7 +239,7 @@ class Sheet {
         }
 
         this.fillCharacterUnlocks();
-        this.fillRelations();
+        Character.fillSheetRelations(this);
         this.fillDefaultCrossGameItems();
     }
 
@@ -405,38 +333,14 @@ class Sheet {
     }
 
     valuesToStore() {
-        let values = this.parentValuesToStore();
-        values.itemDesigns = collect({...this.itemDesigns}).filter(v => v).all();
-        values.city = collect({...this.city, ...this.hiddenCity}).filter(v => v).all();
-        values.road = collect({...this.road}).filter(v => v).all();
-        values.rift = collect({...this.rift}).filter(v => v).all();
-        values.unlocks = collect({...this.unlocks}).filter(v => v).all();
-        values.characterUnlocks = collect({...this.characterUnlocks}).filter(v => v).all();
-        values.characters = {
-            ...collect({...this.characters}).mapWithKeys(character => [character.uuid, character.id]).all(),
-            ...this.unknownCharacters,
-        };
-        values.archivedCharacters = {
-            ...collect({...this.archivedCharacters}).mapWithKeys(character => [character.uuid, character.id]).all(),
-            ...this.unknownArchivedCharacters,
-        };
-        values.enhancements = collect({...this.enhancements}).map(perAbility =>
-            collect(perAbility).filter(list => list.length).all()
-        ).filter(perAbility => Object.keys(perAbility).length).all();
+        const values = Storable.valuesToStore.call(this);
+        values.itemDesigns = _.pickBy({...this.itemDesigns});
+        values.city = _.pickBy({...this.city, ...this.hiddenCity});
+        values.road = _.pickBy({...this.road});
+        values.rift = _.pickBy({...this.rift});
+        this.withSharedValues(values);
 
         // Left out while unset, so adding these fields doesn't change existing campaigns' sync hash.
-        if (!Object.keys(values.enhancements).length) {
-            delete values.enhancements;
-        }
-        if (!values.enhancementsEnabled) {
-            delete values.enhancementsEnabled;
-        }
-        if (!Object.keys(values.deckOrder || {}).length) {
-            delete values.deckOrder;
-        }
-        if (!values.hidePersonalQuests) {
-            delete values.hidePersonalQuests;
-        }
         if (!values.bothEditions) {
             delete values.bothEditions;
         }
@@ -452,26 +356,7 @@ class Sheet {
         if (!Object.keys(values.classEventsAdded || {}).length) {
             delete values.classEventsAdded;
         }
-        if (!Object.keys(values.removedItems || {}).length) {
-            delete values.removedItems;
-        }
         return values;
-    }
-
-    get starterCharacters() {
-        return this.gameData.startingClasses(this.game, this.characterRepository.sheetRepository.gloomhavenGame());
-    }
-
-    get characterOrder() {
-        if (this._characterOrder) {
-            return this._characterOrder;
-        }
-
-        const characterOrder = this.characterRepository.ids(this.game);
-        const characterOrderWithStartersFirst = Helpers.unique([...this.starterCharacters, ...characterOrder]);
-        this._characterOrder = Helpers.reverse(Object.assign({}, characterOrderWithStartersFirst));
-
-        return this._characterOrder;
     }
 
     // The key used in local storage
@@ -485,14 +370,5 @@ class Sheet {
         }
     }
 }
-
-Object.assign(Sheet.prototype, {
-    parentRead: Storable.read,
-    parentValuesToStore: Storable.valuesToStore,
-    parentStore: Storable.store,
-});
-
-Object.assign(Sheet.prototype, Versionable);
-Object.assign(Sheet.prototype, DrawsEvents);
 
 export default Sheet;

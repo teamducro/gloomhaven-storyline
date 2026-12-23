@@ -3,10 +3,8 @@ export default {
         "name": "Mining Camp",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "全體共同最多購買 1 個 {METAL}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -14,7 +12,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 2,
                 "operations": "全體共同最多購買 2 個 {METAL}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -22,7 +19,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 49.2"
             },
             {
-                "level": 3,
                 "operations": "全體共同最多購買 3 個 {METAL}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -30,7 +26,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 4,
                 "operations": "全體共同最多購買 4 個 {METAL}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -43,10 +38,8 @@ export default {
         "name": "Hunting Lodge",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "全體共同最多購買 1 個 {HIDE}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -54,7 +47,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 172.3"
             },
             {
-                "level": 2,
                 "operations": "全體共同最多購買 2 個 {HIDE}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -62,7 +54,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 3,
                 "operations": "全體共同最多購買 3 個 {HIDE}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -70,7 +61,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 4,
                 "operations": "全體共同最多購買 4 個 {HIDE}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -83,10 +73,8 @@ export default {
         "name": "Logging Camp",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "全體共同最多購買 1 個 {LUMBER}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -94,7 +82,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 2,
                 "operations": "全體共同最多購買 2 個 {LUMBER}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -102,7 +89,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 3,
                 "operations": "全體共同最多購買 3 個 {LUMBER}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -110,7 +96,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 4,
                 "operations": "全體共同最多購買 4 個 {LUMBER}，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -123,10 +108,8 @@ export default {
         "name": "Inn",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "全體共同購買 1 個材料資源，花費 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -134,7 +117,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 151.2"
             },
             {
-                "level": 2,
                 "operations": "全體共同最多購買 2 種不同的材料資源，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -142,7 +124,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 3,
                 "operations": "全體共同最多購買 3 種不同的材料資源，每個 2 金幣",
                 "downtime": "",
                 "wrecked": "",
@@ -155,10 +136,8 @@ export default {
         "name": "Garden",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "種植草藥，或從每個已種植的地塊獲得 1 個草藥",
                 "downtime": "",
                 "wrecked": "",
@@ -166,7 +145,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 78.4"
             },
             {
-                "level": 2,
                 "operations": "種植草藥，或從每個已種植的地塊獲得 1 個草藥",
                 "downtime": "",
                 "wrecked": "",
@@ -174,7 +152,6 @@ export default {
                 "rewards": "+1 繁榮度，+1 地塊"
             },
             {
-                "level": 3,
                 "operations": "從每個已種植的地塊獲得 1 個共有草藥，然後種植草藥",
                 "downtime": "",
                 "wrecked": "",
@@ -182,7 +159,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 4,
                 "operations": "從每個已種植的地塊獲得 1 個共有草藥，然後種植草藥",
                 "downtime": "",
                 "wrecked": "",
@@ -195,10 +171,8 @@ export default {
         "name": "Craftsman",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "製作道具",
                 "wrecked": "失去 1 個共有 {HIDE}",
@@ -206,7 +180,6 @@ export default {
                 "rewards": "將道具 001 至 010 加入道具庫"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "製作道具",
                 "wrecked": "失去 1 個共有 {HIDE}",
@@ -214,7 +187,6 @@ export default {
                 "rewards": "+1 繁榮度，將道具 011 至 015 加入道具庫"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "製作道具",
                 "wrecked": "失去 1 個共有 {HIDE}",
@@ -222,7 +194,6 @@ export default {
                 "rewards": "+1 繁榮度，將道具 016 至 020 加入道具庫"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "製作道具",
                 "wrecked": "失去 2 個共有 {HIDE}",
@@ -230,7 +201,6 @@ export default {
                 "rewards": "+1 繁榮度，將道具 021 至 025 加入道具庫"
             },
             {
-                "level": 5,
                 "operations": "",
                 "downtime": "製作道具",
                 "wrecked": "失去 2 個共有 {HIDE}",
@@ -238,7 +208,6 @@ export default {
                 "rewards": "+1 繁榮度，將道具 026 至 030 加入道具庫"
             },
             {
-                "level": 6,
                 "operations": "",
                 "downtime": "製作道具",
                 "wrecked": "失去 2 個共有 {HIDE}",
@@ -246,7 +215,6 @@ export default {
                 "rewards": "+1 繁榮度，將道具 031 至 035 加入道具庫"
             },
             {
-                "level": 7,
                 "operations": "",
                 "downtime": "製作道具",
                 "wrecked": "失去 3 個共有 {HIDE}",
@@ -254,7 +222,6 @@ export default {
                 "rewards": "+1 繁榮度，將道具 036 至 040 加入道具庫"
             },
             {
-                "level": 8,
                 "operations": "",
                 "downtime": "製作道具",
                 "wrecked": "失去 3 個共有 {HIDE}",
@@ -262,7 +229,6 @@ export default {
                 "rewards": "+1 繁榮度，將道具 041 至 045 加入道具庫"
             },
             {
-                "level": 9,
                 "operations": "",
                 "downtime": "製作道具",
                 "wrecked": "失去 3 個共有 {HIDE}",
@@ -275,10 +241,8 @@ export default {
         "name": "Alchemist",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "調製 2 草藥藥水",
                 "wrecked": "角色無法使用藥水",
@@ -286,7 +250,6 @@ export default {
                 "rewards": ""
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "調製並蒸餾 2 草藥藥水",
                 "wrecked": "角色無法使用藥水",
@@ -294,7 +257,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "調製並蒸餾 2 草藥與 3 草藥藥水",
                 "wrecked": "角色無法使用藥水",
@@ -307,10 +269,8 @@ export default {
         "name": "Trading Post",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "最多購買一件道具",
                 "wrecked": "失去 5 共有金幣",
@@ -318,7 +278,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 25.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "最多購買兩件道具",
                 "wrecked": "失去 10 共有金幣",
@@ -326,7 +285,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 12.4"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "最多購買三件道具",
                 "wrecked": "失去 15 共有金幣",
@@ -334,7 +292,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 38.3"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "最多購買四件道具",
                 "wrecked": "失去 20 共有金幣",
@@ -347,10 +304,8 @@ export default {
         "name": "Jeweler",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "損傷任一建築",
@@ -358,7 +313,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 31.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "損傷任一建築",
@@ -366,7 +320,6 @@ export default {
                 "rewards": "+1 繁榮度，將道具 160 至 163 加入道具庫"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "損傷任一建築",
@@ -379,10 +332,8 @@ export default {
         "name": "Temple of the Great Oak",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "每名角色可失去 5 金幣，以在下個劇本開始時獲得 {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "每名角色在下個劇本開始時獲得 {CURSE.fh}",
@@ -390,7 +341,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 192.5"
             },
             {
-                "level": 2,
                 "operations": "每名角色可失去 5 金幣，以在下個劇本開始時獲得 {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "每名角色在下個劇本開始時獲得 {CURSE.fh}",
@@ -398,7 +348,6 @@ export default {
                 "rewards": "+3 繁榮度"
             },
             {
-                "level": 3,
                 "operations": "每名角色可失去 5 金幣，以在下個劇本開始時獲得 {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "每名角色在下個劇本開始時獲得 {CURSE.fh}",
@@ -411,10 +360,8 @@ export default {
         "name": "Enhancer",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "購買附魔",
                 "wrecked": "每名角色在下個劇本開始時獲得 {DISARM.fh}",
@@ -422,7 +369,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 193.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "購買附魔",
                 "wrecked": "每名角色在下個劇本開始時獲得 {DISARM.fh}",
@@ -430,7 +376,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 157.2"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "購買附魔",
                 "wrecked": "每名角色在下個劇本開始時獲得 {DISARM.fh}",
@@ -438,7 +383,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "購買附魔",
                 "wrecked": "每名角色在下個劇本開始時獲得 {DISARM.fh}",
@@ -451,10 +395,8 @@ export default {
         "name": "Metal Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "全體共同最多出售 1 個 {METAL}，每個 5 金幣",
                 "downtime": "失去 2 個共有 {METAL}",
                 "wrecked": "",
@@ -462,7 +404,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 2,
                 "operations": "全體共同最多出售 2 個 {METAL}，每個 5 金幣",
                 "downtime": "",
                 "wrecked": "失去 2 個共有 {METAL}",
@@ -475,10 +416,8 @@ export default {
         "name": "Lumber Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "全體共同最多出售 1 個 {LUMBER}，每個 5 金幣",
                 "downtime": "",
                 "wrecked": "失去 2 個共有 {LUMBER}",
@@ -486,7 +425,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 144.3"
             },
             {
-                "level": 2,
                 "operations": "全體共同最多出售 2 個 {LUMBER}，每個 5 金幣",
                 "downtime": "",
                 "wrecked": "失去 2 個共有 {LUMBER}",
@@ -499,10 +437,8 @@ export default {
         "name": "Hide Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "全體共同最多出售 1 個 {HIDE}，每個 5 金幣",
                 "downtime": "",
                 "wrecked": "失去 2 個共有 {HIDE}",
@@ -510,7 +446,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 173.1"
             },
             {
-                "level": 2,
                 "operations": "全體共同最多出售 2 個 {HIDE}，每個 5 金幣",
                 "downtime": "",
                 "wrecked": "失去 2 個共有 {HIDE}",
@@ -523,10 +458,8 @@ export default {
         "name": "Tavern",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 士氣",
@@ -534,7 +467,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 160.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 士氣",
@@ -542,7 +474,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 35.3"
             },
             {
-                "level": 3,
                 "requires": "需要 3 枚 Ancient Coin（道具 245）",
                 "operations": "",
                 "downtime": "",
@@ -556,10 +487,8 @@ export default {
         "name": "Hall of Revelry",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 士氣",
@@ -567,7 +496,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 178.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 士氣",
@@ -580,10 +508,8 @@ export default {
         "name": "Library",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 靈感",
@@ -591,7 +517,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 190.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 靈感",
@@ -599,7 +524,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 116.3"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 靈感",
@@ -612,10 +536,8 @@ export default {
         "name": "Workshop",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去 1 個共有 {LUMBER}",
@@ -628,10 +550,8 @@ export default {
         "name": "Carpenter",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去任意 1 個共有資源",
@@ -639,7 +559,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 7.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "失去任意 1 個共有資源",
@@ -652,10 +571,8 @@ export default {
         "name": "Stables",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "角色無法使用寵物",
@@ -663,7 +580,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 3.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "角色無法使用寵物",
@@ -671,7 +587,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "角色無法使用寵物",
@@ -679,7 +594,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "角色無法使用寵物",
@@ -692,10 +606,8 @@ export default {
         "name": "Town Hall",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "無法完成挑戰",
@@ -703,7 +615,6 @@ export default {
                 "rewards": "+1 繁榮度，閱讀段落 189.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "無法完成挑戰",
@@ -711,7 +622,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "無法完成挑戰",
@@ -724,10 +634,8 @@ export default {
         "name": "Barracks",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "全體共同最多訓練 1 名士兵，花費 3 金幣和 1 個材料資源",
                 "downtime": "",
                 "wrecked": "所有攻擊事件結算具有劣勢。無法使用士兵。",
@@ -735,7 +643,6 @@ export default {
                 "rewards": "+1 繁榮度"
             },
             {
-                "level": 2,
                 "operations": "全體共同最多訓練 1 名士兵，花費 3 金幣和 1 個材料資源",
                 "downtime": "",
                 "wrecked": "所有攻擊事件結算具有劣勢。無法使用士兵。",
@@ -743,7 +650,6 @@ export default {
                 "rewards": "+1 繁榮度，+2 名士兵"
             },
             {
-                "level": 3,
                 "operations": "全體共同最多訓練 2 名士兵，每名花費 3 金幣和 1 個材料資源",
                 "downtime": "",
                 "wrecked": "所有攻擊事件結算具有劣勢。無法使用士兵。",
@@ -751,7 +657,6 @@ export default {
                 "rewards": "+1 繁榮度，+2 名士兵"
             },
             {
-                "level": 4,
                 "operations": "全體共同最多訓練 2 名士兵，每名花費 3 金幣和 1 個材料資源",
                 "downtime": "",
                 "wrecked": "所有攻擊事件結算具有劣勢。無法使用士兵。",

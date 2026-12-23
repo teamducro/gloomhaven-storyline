@@ -15,6 +15,9 @@ const fcHandlers = {
 };
 
 class ScenarioCompletedService {
+    scenarioRepository = new ScenarioRepository();
+    achievementRepository = new AchievementRepository();
+
     // Read per call: the repositories caching this service outlive a game switch
     get scenarios() {
         return [Game.gh, Game.fc].includes(app.game) ? fcHandlers : {};
@@ -86,14 +89,6 @@ class ScenarioCompletedService {
 
     findScenariosWithChosenScenario(id) {
         return this.scenarioRepository.whereKeyValue('_choice', id);
-    }
-
-    get scenarioRepository() {
-        return this._scenarioRepository || (this._scenarioRepository = new ScenarioRepository);
-    }
-
-    get achievementRepository() {
-        return this._achievementRepository || (this._achievementRepository = new AchievementRepository);
     }
 }
 

@@ -29,12 +29,8 @@
                             </div>
                         </div>
 
-                        <button v-if="!enhancing" @click="enhancing = true" type="button"
-                                class="mdc-button mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">add</i>
-                            <span class="mdc-button__label">{{ $t('Enhance') }}</span>
-                        </button>
+                        <mdc-button icon="add" v-if="!enhancing" @click="enhancing = true" type="button"
+                                    class="mdc-button--raised">{{ $t('Enhance') }}</mdc-button>
 
                         <div v-else class="flex flex-col space-y-2">
                             <label class="flex flex-col">
@@ -90,16 +86,9 @@
                                     <add-links-and-icons class="mr-2" :text="'{COINS}'"/>
                                     <span class="mdc-button__label">{{ $t('Buy') }}</span>
                                 </button>
-                                <button @click="addFree" type="button" class="mdc-button mdc-button--raised"
-                                        :disabled="appData.read_only">
-                                    <span class="mdc-button__ripple"></span>
-                                    <i class="material-icons mdc-button__icon">add</i>
-                                    <span class="mdc-button__label">{{ $t('Add') }}</span>
-                                </button>
-                                <button @click="enhancing = false" type="button" class="mdc-button">
-                                    <span class="mdc-button__ripple"></span>
-                                    <span class="mdc-button__label">{{ $t('Cancel') }}</span>
-                                </button>
+                                <mdc-button icon="add" @click="addFree" type="button" class="mdc-button--raised"
+                                            :disabled="appData.read_only">{{ $t('Add') }}</mdc-button>
+                                <mdc-button @click="enhancing = false" type="button">{{ $t('Cancel') }}</mdc-button>
                             </div>
                         </div>
                     </div>
@@ -132,9 +121,7 @@ export default {
         }
     },
     mounted() {
-        this.$listen('open-ability-card', (payload) => {
-            this.open(payload);
-        });
+        this.$listen('open-ability-card', this.open);
     },
     computed: {
         canEnhance() {
@@ -191,10 +178,6 @@ export default {
             this.multiTarget = false;
             this.hexCount = 1;
             this.$refs['modal'].open();
-        },
-        close() {
-            this.ability = null;
-            this.$refs['modal'].close();
         },
         drag(id, x, y) {
             const enhancement = this.enhancements.find(e => e.id === id);

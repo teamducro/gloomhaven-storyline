@@ -6,16 +6,8 @@
             <template #content>
                 <div v-if="character" id="character-mat" class="w-full h-full flex flex-col outline-hidden">
                     <div class="relative w-full cursor-pointer" @click="flip">
-                        <flip-card :flipped="flipped">
-                            <template v-slot:front>
-                                <webp :src="character.matImages[0]" :alt="$t(character.characterName)"
-                                      class="w-full rounded-lg sm:rounded-xl"/>
-                            </template>
-                            <template v-slot:back>
-                                <webp :src="character.matImages[1]" :alt="$t(character.characterName)"
-                                      class="w-full rounded-lg sm:rounded-xl"/>
-                            </template>
-                        </flip-card>
+                        <flip-card :flipped="flipped" :front="character.matImages[0]" :back="character.matImages[1]"
+                                   :alt="$t(character.characterName)"/>
                     </div>
                 </div>
             </template>
@@ -31,11 +23,9 @@
 </template>
 
 <script>
-import FlipCard from "../elements/FlipCard";
 import Helpers from "../../services/Helpers";
 
 export default {
-    components: {FlipCard},
     data() {
         return {
             character: null,

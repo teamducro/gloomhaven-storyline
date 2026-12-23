@@ -1,9 +1,7 @@
 <template>
     <div class="">
         <div class="mb-2 flex items-center">
-            <slot name="title">
-                <add-links-and-icons class="text-white flex items-center gap-2" tag="h2" :text="title"/>
-            </slot>
+            <add-links-and-icons class="text-white flex items-center gap-2" tag="h2" :text="title"/>
             <rollback :loading="loading" ref="rollback"
                       v-model:value="currentValue"/>
         </div>
@@ -13,10 +11,11 @@
 
 <script>
 import Slugify from "../../../services/Slugify";
+import HasRollback from "../../../mixins/HasRollback";
 
 export default {
     emits: ['change', 'update:value'],
-    mixins: [Slugify],
+    mixins: [Slugify, HasRollback],
     props: {
         title: {
             type: String,
@@ -25,10 +24,6 @@ export default {
         value: {
             type: Number,
             default: 0
-        },
-        loading: {
-            type: Boolean,
-            default: false
         },
         step: {
             type: Number,
@@ -59,11 +54,6 @@ export default {
             // Update the parent component's value
             this.$emit('update:value', value);
             this.$emit('change', value);
-        }
-    },
-    methods: {
-        reset() {
-            this.$refs['rollback']?.reset();
         }
     }
 }

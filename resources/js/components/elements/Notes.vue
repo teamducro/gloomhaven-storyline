@@ -31,11 +31,12 @@
 </template>
 
 <script>
+import AutoDisable from "../../mixins/AutoDisable";
 import {MDCTextField} from "@material/textfield/component";
 
 export default {
     emits: ['change', 'update:value'],
-    inject: ['appData'],
+    mixins: [AutoDisable],
     props: {
         id: {
             type: String
@@ -46,14 +47,6 @@ export default {
         value: {
             type: String,
             default: ''
-        },
-        disabled: {
-            type: Boolean,
-            default: false
-        },
-        autoDisable: {
-            type: Boolean,
-            default: true
         },
         isLocalCampaign: {
             type: Boolean,
@@ -83,9 +76,6 @@ export default {
     computed: {
         max() {
             return this.isLocalCampaign ? 140 : 1000;
-        },
-        isDisabled() {
-            return this.disabled || (this.autoDisable && this.appData.read_only);
         }
     },
     watch: {

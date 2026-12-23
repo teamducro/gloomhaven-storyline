@@ -6,10 +6,9 @@ class Card {
 
     constructor(str, game) {
         // TYPE-ID[-Title]: ids can hold a dash (CS class quests "aa-001"), titles start with a letter.
-        const [, type, id, title] = str.match(/^([^-]+)-(.+?)(?:-(\D.*))?$/);
+        const [, type, id] = str.match(/^([^-]+)-(.+?)(?:-(\D.*))?$/);
         this.id = id;
         this.type = type.toUpperCase(); // R, C, Q, RIFT, SR, SO, WR, WO, B
-        this._title = title ?? null;
         this.game = game;
     }
 

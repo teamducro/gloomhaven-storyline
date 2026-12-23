@@ -11,7 +11,6 @@ class PersonalQuest {
         this.events_on_choose = data.events_on_choose || [];
         this.starting = data.starting || false;
         this.building_unlocks = data.building_unlocks;
-        this._unlock = data.unlock;
         this.requiredBuildingLevel = data.required_building_level;
         this.requiredProsperity = data.required_prosperity;
         // Deep copy: progress is mutated in place and the imported JSON is shared by every instance

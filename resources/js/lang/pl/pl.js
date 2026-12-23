@@ -16,40 +16,16 @@ import campaign_sheet from "./campaign_sheet"
 export default {
     ...general,
     ...storyline,
-    "scenarios": {
-        ...scenarios
-    },
-    "achievements": {
-        ...achievements
-    },
-    "items": {
-        ...items
-    },
-    "treasures": {
-        ...treasures
-    },
-    "monsters": {
-        ...monsters
-    },
-    "personal_quests": {
-        ...personal_quests
-    },
-    "characters": {
-        ...characters
-    },
-    "prompts": {
-        ...prompts
-    },
-    "abilities": {
-        ...abilities
-    },
-    "buildings": {
-        ...buildings
-    },
-    "overlays": {
-        ...overlays
-    },
-    "campaign_sheet": {
-        ...campaign_sheet
-    }
+    scenarios,
+    achievements,
+    items,
+    treasures,
+    monsters,
+    personal_quests,
+    characters,
+    prompts,
+    abilities,
+    buildings,
+    overlays,
+    campaign_sheet,
 }

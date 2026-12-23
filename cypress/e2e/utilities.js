@@ -7,31 +7,15 @@ export default {
     },
 
     scenarios() {
-        return cy.wrap(
-            new Promise((fulfilled) => {
-                cy.window().then((window) => {
-                    fulfilled(window.app.scenarios);
-                });
-            })
-        );
+        return cy.window().then((window) => window.app.scenarios);
     },
 
     achievements() {
-        return cy.wrap(
-            new Promise((fulfilled) => {
-                cy.window().then((window) => {
-                    fulfilled(window.app.achievements);
-                });
-            })
-        );
+        return cy.window().then((window) => window.app.achievements);
     },
 
     store() {
-        return cy.wrap(
-            new Promise((fulfilled) => {
-                cy.window().then((window) => fulfilled(window.localStorage));
-            })
-        );
+        return cy.window().then((window) => window.localStorage);
     },
 
     // Shared links import the campaign asynchronously and then redirect; wait for that before continuing.
@@ -40,17 +24,14 @@ export default {
         cy.location('hash').should('not.include', '#/shared/');
     },
 
+    // Waits for the re-render, so assertions that don't retry see the read-only page.
     setReadOnly() {
-        return cy.wrap(
-            new Promise((fulfilled) => {
-                cy.window().then((window) => {
-                    window.app.story = {
-                        read_only: true
-                    }
-                    fulfilled();
-                });
-            })
-        );
+        return cy.window().then((window) => {
+            window.app.story = {
+                read_only: true
+            };
+            return window.app.$nextTick();
+        });
     },
 
     isNodeVisible(id) {
@@ -194,6 +175,8 @@ export default {
             cy.get('.' + game).click();
             if (reload) {
                 cy.reload();
+                // The router ignores URL changes until its first page is open
+                cy.window().its('app.$route.matched').should('not.be.empty');
             } else {
                 cy.window().its('app.game').should('eq', game);
             }

@@ -5,15 +5,9 @@
             <p v-if="note">{{ note }}</p>
         </template>
         <template v-slot:buttons>
-            <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="no">
-                <span class="mdc-button__ripple"></span>
-                <span class="mdc-button__label">{{ $t('Cancel') }}</span>
-            </button>
-            <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="yes"
-                    @click="confirm">
-                <span class="mdc-button__ripple"></span>
-                <span class="mdc-button__label">{{ confirmLabel || $t('Confirm') }}</span>
-            </button>
+            <mdc-button type="button" class="mdc-dialog__button" data-mdc-dialog-action="no">{{ $t('Cancel') }}</mdc-button>
+            <mdc-button type="button" class="mdc-dialog__button" data-mdc-dialog-action="yes"
+                        @click="confirm">{{ confirmLabel || $t('Confirm') }}</mdc-button>
         </template>
     </modal>
 </template>

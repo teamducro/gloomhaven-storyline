@@ -870,8 +870,7 @@
             "cost": 30,
             "slot": "Head",
             "source": "Reward from Scenario #2",
-            "spent": true,
-            "desc": "During your attack, gain Advantage on the entire Attack action."
+            "spent": true
         },
         {
             "id": 2,
@@ -879,8 +878,7 @@
             "count": 2,
             "cost": 20,
             "slot": "Head",
-            "source": "Reward from Scenario #2",
-            "desc": "When attacked, consider any {2X_WHITE} attack modifier card the enemy draws to be a {+0_WHITE} instead."
+            "source": "Reward from Scenario #2"
         },
         {
             "id": 3,
@@ -889,7 +887,6 @@
             "cost": 30,
             "slot": "Body",
             "source": "Reward from Scenario #2",
-            "desc": "During your turn gain {SHIELD} 1 for the rest of the round",
             "spent": true
         },
         {
@@ -899,8 +896,7 @@
             "cost": 30,
             "slot": "Body",
             "source": "Reward from Scenario #2",
-            "spent": true,
-            "desc": "When attacked, the attacker gains Disadvantage on the attack and you gain {SHIELD} 1 for the attack."
+            "spent": true
         },
         {
             "id": 5,
@@ -909,8 +905,7 @@
             "cost": 15,
             "slot": "Legs",
             "source": "Reward from Scenario #2",
-            "spent": true,
-            "desc": "During your movement add +1 {MOVE} to a single movement."
+            "spent": true
         },
         {
             "id": 6,
@@ -920,7 +915,6 @@
             "slot": "Legs",
             "source": "Reward from Scenario #2",
             "spent": true,
-            "desc": "During your movement, add {JUMP} to the entire Move Action.",
             "faq": "Winged Shoes may be used for only a single movement ability, not for multiple movement abilities of an action (ex: Action with Move, Attack, Move)."
         },
         {
@@ -930,8 +924,7 @@
             "cost": 20,
             "slot": "One Hand",
             "source": "Reward from Scenario #2",
-            "spent": true,
-            "desc": "When damaged by an attack, gain {SHIELD} 1 for the attack."
+            "spent": true
         },
         {
             "id": 8,
@@ -940,7 +933,6 @@
             "cost": 30,
             "slot": "One Hand",
             "source": "Reward from Scenario #2",
-            "desc": "During your ranged attack, add {STUN} to a single attack",
             "consumed": true
         },
         {
@@ -950,8 +942,7 @@
             "cost": 20,
             "slot": "One Hand",
             "source": "Reward from Scenario #2",
-            "spent": true,
-            "desc": "During your melee attack, add {POISON} to a single attack."
+            "spent": true
         },
         {
             "id": 10,
@@ -960,7 +951,6 @@
             "cost": 20,
             "slot": "One Hand",
             "source": "Reward from Scenario #2",
-            "desc": "During your single-target melee Attack ability, attack any one enemy within 2 hexes",
             "spent": true
         },
         {
@@ -970,8 +960,7 @@
             "cost": 10,
             "slot": "Small Item",
             "source": "Reward from Scenario #2",
-            "consumed": true,
-            "desc": "During your turn, perform a “{HEAL} 3, Self” action."
+            "consumed": true
         },
         {
             "id": 12,
@@ -980,8 +969,7 @@
             "cost": 10,
             "slot": "Small Item",
             "source": "Reward from Scenario #2",
-            "consumed": true,
-            "desc": "During your turn, return one of your discarded cards to your hand."
+            "consumed": true
         },
         {
             "id": 13,
@@ -990,8 +978,7 @@
             "cost": 10,
             "slot": "Small Item",
             "source": "Reward from Scenario #2",
-            "consumed": true,
-            "desc": "During your attack, add +1 {ATTACK} to your entire Attack action."
+            "consumed": true
         },
         {
             "id": 14,
@@ -1000,8 +987,7 @@
             "cost": 10,
             "slot": "Small Item",
             "source": "Reward from Scenario #4\n Scenario #4 (Treasure #16)",
-            "consumed": true,
-            "desc": "During your turn, infuse any one element. {ANY}"
+            "consumed": true
         },
         {
             "id": 15,
@@ -1010,8 +996,7 @@
             "cost": 20,
             "slot": "Head",
             "source": "Reward from Scenario #9",
-            "spent": true,
-            "desc": "During your turn, “{HEAL} 1, Self” action."
+            "spent": true
         },
         {
             "id": 16,
@@ -1020,8 +1005,7 @@
             "cost": 40,
             "slot": "Body",
             "source": "Reward from Scenario #9",
-            "spent": true,
-            "desc": "During your attack, {ANY_X} to add +1 {ATTACK} to the entire Attack action."
+            "spent": true
         },
         {
             "id": 17,
@@ -1029,8 +1013,7 @@
             "count": 1,
             "cost": 30,
             "slot": "Legs",
-            "source": "Reward from Scenario #9",
-            "desc": "Whenever you use the default bottom of an ability card, perform a {MOVE} 3 action instead of a {MOVE} 2 action."
+            "source": "Reward from Scenario #9"
         },
         {
             "id": 18,
@@ -1039,8 +1022,7 @@
             "cost": 25,
             "slot": "One Hand",
             "source": "Reward from Scenario #9",
-            "consumed": true,
-            "desc": "During your single-target melee attack action, turn the attack into the following: {AOE.CONE_0_1}"
+            "consumed": true
         },
         {
             "id": 19,
@@ -1049,8 +1031,7 @@
             "cost": 40,
             "slot": "One Hand",
             "source": "Reward from Scenario #9",
-            "spent": true,
-            "desc": "During your ranged attack, add {CURSE} to a single attack."
+            "spent": true
         },
         {
             "id": 20,
@@ -1059,8 +1040,7 @@
             "cost": 20,
             "slot": "Small Item",
             "source": "Reward from Scenario #9",
-            "consumed": true,
-            "desc": "During your attack, add {STUN} to a single attack."
+            "consumed": true
         },
         {
             "id": 21,
@@ -1069,8 +1049,7 @@
             "cost": 20,
             "slot": "Head",
             "source": "Reward from Scenario #15",
-            "spent": true,
-            "desc": "During your ranged attack, add +1 {RANGE} to your entire Attack action."
+            "spent": true
         },
         {
             "id": 22,
@@ -1079,8 +1058,7 @@
             "cost": 45,
             "slot": "Body",
             "source": "Reward from Scenario #15",
-            "spent": true,
-            "desc": "When damaged by an attack, gain {SHIELD} 2 for the attack and the attacker suffers 2 damage."
+            "spent": true
         },
         {
             "id": 23,
@@ -1089,8 +1067,7 @@
             "count": 1,
             "slot": "Legs",
             "source": "Reward from Scenario #15",
-            "spent": true,
-            "desc": "During your movement, add +2 {MOVE} to a single movement."
+            "spent": true
         },
         {
             "id": 24,
@@ -1099,8 +1076,7 @@
             "cost": 40,
             "slot": "One Hand",
             "source": "Reward from Scenario #15",
-            "consumed": true,
-            "desc": "During your single-target ranged attack action, turn the attack into the following: {AOE.CONE_1_1}"
+            "consumed": true
         },
         {
             "id": 25,
@@ -1109,8 +1085,7 @@
             "cost": 30,
             "slot": "One Hand",
             "source": "Reward from Scenario #15",
-            "spent": true,
-            "desc": "During your ranged attack, add {PULL} 2 to a single attack."
+            "spent": true
         },
         {
             "id": 26,
@@ -1119,8 +1094,7 @@
             "cost": 30,
             "slot": "Small Item",
             "source": "Reward from Scenario #15",
-            "consumed": true,
-            "desc": "During your turn, perform a “{BLESS}, {RANGE} 5” action."
+            "consumed": true
         },
         {
             "id": 27,
@@ -1129,8 +1103,7 @@
             "cost": 25,
             "slot": "Small Item",
             "source": "Scenario #3 (Treasure #10)",
-            "consumed": true,
-            "desc": "During your turn, force one enemy within {RANGE} 3 to peform a “{MOVE} 2” action with you controlling the action."
+            "consumed": true
         },
         {
             "id": 28,
@@ -1139,7 +1112,6 @@
             "cost": 10,
             "slot": "Body",
             "source": "Reward from Scenario #11\nReward from Scenario #12",
-            "desc": "You are considered to have an initiative of 99 for the purpose of enemy focusing.",
             "faq": "The item does not actually change a character's initiative so it doesn't affect their summons' initiative. It only changes how monster's treat the character during focus evaluation."
         },
         {
@@ -1149,8 +1121,7 @@
             "cost": 40,
             "slot": "One Hand",
             "source": "Reward from Scenario #16",
-            "spent": true,
-            "desc": "When damaged by an attack, gain {SHIELD} 2 for the attack."
+            "spent": true
         },
         {
             "id": 30,
@@ -1159,8 +1130,7 @@
             "cost": 40,
             "slot": "Small Item",
             "source": "Scenario #21 (Treasure #11)",
-            "consumed": true,
-            "desc": "At the end of your turn, play one card from your hand and immediately perform the bottom action of that card."
+            "consumed": true
         },
         {
             "id": 31,
@@ -1169,8 +1139,7 @@
             "cost": 40,
             "slot": "Small Item",
             "source": "Reward from Scenario #19\nScenario #18 (Treasure #2)",
-            "consumed": true,
-            "desc": "During your turn, gain {STRENGTHEN}."
+            "consumed": true
         },
         {
             "id": 32,
@@ -1179,8 +1148,7 @@
             "cost": 40,
             "slot": "Small Item",
             "source": "Misplaced Good #F from Scenario #20",
-            "consumed": true,
-            "desc": "During your turn, perform a “{HEAL} 3, {RANGE} 5” action."
+            "consumed": true
         },
         {
             "id": 33,
@@ -1189,8 +1157,7 @@
             "cost": 30,
             "slot": "Small Item",
             "source": "Reward from Scenario #22",
-            "consumed": true,
-            "desc": "When damaged by an attack, gain {SHIELD} 4 for the attack."
+            "consumed": true
         },
         {
             "id": 34,
@@ -1199,8 +1166,7 @@
             "cost": 40,
             "slot": "One Hand",
             "source": "Reward from Scenario #34",
-            "consumed": true,
-            "desc": "During your attack, add {WOUND} to the entire Attack Action."
+            "consumed": true
         },
         {
             "id": 35,
@@ -1209,8 +1175,7 @@
             "cost": 40,
             "slot": "Body",
             "source": "Reward from Scenario #24",
-            "spent": true,
-            "desc": "During your turn, one adjacent ally may perform and “{ATTACK} 2” Action."
+            "spent": true
         },
         {
             "id": 36,
@@ -1219,8 +1184,7 @@
             "cost": 30,
             "slot": "Legs",
             "source": "Reward from Scenario #25",
-            "spent": true,
-            "desc": "During your movement, add “+1 {MOVE} and {JUMP}” to a single movement."
+            "spent": true
         }
     ],
     "abilities": [
@@ -2102,7 +2066,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove four {+0_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -2115,7 +2078,6 @@
                 },
                 {
                     "type": "remove",
-                    "desc": "Remove two {-1_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -2128,7 +2090,6 @@
                 },
                 {
                     "type": "remove",
-                    "desc": "Remove one {-2_WHITE} card and one {+1_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2147,7 +2108,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} card",
                     "count": 2,
                     "cards": [
                         {
@@ -2166,7 +2126,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+1_WHITE} card with one {+2_WHITE} {FIRE} card",
                     "count": 2,
                     "cards": [
                         {
@@ -2191,7 +2150,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+1_WHITE} card with one {+2_WHITE} {LIGHT} card",
                     "count": 2,
                     "cards": [
                         {
@@ -2216,7 +2174,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+1_WHITE} {FIRE_LIGHT} card",
                     "count": 2,
                     "cards": [
                         {
@@ -2239,7 +2196,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+1_WHITE} {SHIELD} 1 card",
                     "count": 2,
                     "cards": [
                         {
@@ -2264,7 +2220,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {IMMOBILIZE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2289,7 +2244,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {WOUND} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2326,7 +2280,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove four {+0_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -2339,7 +2292,6 @@
                 },
                 {
                     "type": "remove",
-                    "desc": "Remove two {-1_WHITE} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -2352,7 +2304,6 @@
                 },
                 {
                     "type": "remove",
-                    "desc": "Remove one {-2_WHITE} card and one {+1_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2371,7 +2322,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+2_WHITE} {MUDDLE} card",
                     "count": 2,
                     "cards": [
                         {
@@ -2396,7 +2346,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+0_WHITE} {POISON} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2421,7 +2370,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+2_WHITE} card",
                     "count": 2,
                     "cards": [
                         {
@@ -2434,7 +2382,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+1_WHITE} card with one {+2_WHITE} {EARTH} card",
                     "count": 2,
                     "cards": [
                         {
@@ -2459,7 +2406,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+1_WHITE} card with one {+2_WHITE} {FIRE} card",
                     "count": 2,
                     "cards": [
                         {
@@ -2484,7 +2430,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+0_WHITE} All adjacent enemies suffer 1 damage card",
                     "count": 2,
                     "cards": [
                         {
@@ -2515,7 +2460,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove two {-1_WHITE} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -2528,7 +2472,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+2_WHITE} {MUDDLE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2553,7 +2496,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {POISON} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2578,7 +2520,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {WOUND} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2603,7 +2544,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {IMMOBILIZE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2628,7 +2568,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {PUSH}2 card",
                     "count": 1,
                     "cards": [
                         {
@@ -2653,7 +2592,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+0_WHITE} {STUN} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2678,7 +2616,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+1_WHITE} card with one {+1_WHITE} {STUN} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2703,7 +2640,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+2_WHITE} {WIND} card",
                     "count": 3,
                     "cards": [
                         {
@@ -2722,7 +2658,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+1_WHITE} with one {+3_WHITE} card",
                     "count": 3,
                     "cards": [
                         {
@@ -2753,7 +2688,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove two {-1_WHITE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -2766,7 +2700,6 @@
                 },
                 {
                     "type": "remove",
-                    "desc": "Remove one {-2_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2779,7 +2712,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} with one {+1_WHITE} {DARK} card",
                     "count": 2,
                     "cards": [
                         {
@@ -2804,7 +2736,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} with one {+1_WHITE} {ICE} card",
                     "count": 2,
                     "cards": [
                         {
@@ -2829,7 +2760,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} with one {+0_WHITE} {HEAL}1 (Ally) card",
                     "count": 2,
                     "cards": [
                         {
@@ -2860,7 +2790,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+1_WHITE} {HEAL}1 (Ally) card",
                     "count": 3,
                     "cards": [
                         {
@@ -2885,7 +2814,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+1_WHITE} {POISON} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2904,7 +2832,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+3_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -2917,7 +2844,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add one {+1_WHITE} {CURSE} card",
                     "count": 2,
                     "cards": [
                         {

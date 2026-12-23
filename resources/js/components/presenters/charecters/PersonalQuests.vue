@@ -21,11 +21,8 @@
 
             <div class="mx-4">{{ $t('or') }}</div>
 
-            <button @click="random" :disabled="appData.read_only" class="mdc-button origin-left transform scale-90 mdc-button--raised">
-                <span class="mdc-button__ripple"></span>
-                <i class="material-icons mdc-button__icon">casino</i>
-                <span class="mdc-button__label">{{ $t('Draw') }}</span>
-            </button>
+            <mdc-button @click="random" :disabled="appData.read_only" icon="casino"
+                        class="origin-left transform scale-90 mdc-button--raised">{{ $t('Draw') }}</mdc-button>
         </div>
 
         <div v-if="quest.id && (!sheet.hidePersonalQuests || !hidden)" class="flex justify-between">
@@ -130,14 +127,7 @@ export default {
             return this.personalQuestRepository.unlockedQuests(this.sheet.game, this.sheet).keyBy('id').items;
         },
         unavailableQuests() {
-            let unavailable = [];
-            Object.entries(this.sheet.characters).forEach(([id, character]) => {
-                if (character.quest?.id) {
-                    unavailable.push(character.quest?.id);
-                }
-            });
-
-            return unavailable;
+            return Object.values(this.sheet.characters).map(character => character.quest?.id).filter(Boolean);
         }
     },
     methods: {
@@ -150,11 +140,8 @@ export default {
                 // ConQuests cards are shuffled in like in GH.
                 .filter(id => this.sheet.game !== 'gh2' || this.quests[id].starting || this.quests[id].game === 'cq')
                 .sort((a, b) => 0.5 - Math.random())[0];
-            const quest = this.quests[id];
-            this.hidden = false;
-            this.update(quest);
-            this.addEventsOnChoose(quest);
-            this.goalMet = false;
+
+            this.select(id);
         },
         select(questId) {
             const quest = this.quests[questId];
@@ -174,8 +161,7 @@ export default {
         remove() {
             this.quest.resetProgress();
             this.update(this.quest);
-            this.$emit('update:quest', {});
-            this.$emit('change', {});
+            this.update({});
         },
         update(quest) {
             this.$emit('update:quest', quest);

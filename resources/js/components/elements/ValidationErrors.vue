@@ -18,10 +18,7 @@
 </template>
 
 <script>
-import InlineSvg from "./InlineSvg";
-
 export default {
-    components: {InlineSvg},
     props: {
         response: {
             type: Object,

@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "Pflanzenstudien",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Sammle persönlich fünf verschiedene Kräutersorten durch Beutemarker."
         ]
     },
     "fh-2": {
         "name": "Suche nach der Eiche",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Plündere persönlich insgesamt acht Holzkarten durch Beutemarker.",
             "Schalte {SCENARIO 69} frei und schließe es ab."
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "Kaufmannsgilde",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Besitze 3 {HEAD}-Gegenstände.",
             "Besitze 3 {BODY}-Gegenstände.",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "Gute Gier",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Besitze 80+20xS Gold, wobei S die Wohlstandsstufe ist."
         ]
     },
     "fh-5": {
         "name": "Aufbau statt Zerstörung",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Erlebe den Bau von zwölf verschiedenen Gebäuden oder Gebäudeverbesserungen."
         ]
     },
     "fh-6": {
         "name": "Gruppengefühl",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Lies in acht verschiedenen Außenpostenphasen den Namen einer Person in einem Ereignis oder Abschnitt."
         ]
     },
     "fh-7": {
         "name": "Aesther-Außenposten",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Schalte sofort {SCENARIO 65} frei.",
             "Schließe {SCENARIO 65} ab."
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "Gefährliches Spiel",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Töte zwei Algox-Wachen.",
             "Töte zwei Pirscher-Schmetterscheren.",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "Lebenserfahrung",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Erhalte 150 Erfahrung durch Fertigkeitskarten."
         ]
     },
     "fh-10": {
         "name": "Erkundung der Weite",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Schließe fünf verschiedene Szenarien ab, die {BOAT}, {CLIMBING_GEAR} oder {SLED} erfordern."
         ]
     },
     "fh-11": {
         "name": "Refined Tastes",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Besitze Gegenstände, deren Herstellungskosten insgesamt mindestens fünfzehn Gegenstände umfassen."
         ]
     },
     "fh-12": {
         "name": "Bedrohung aus der Tiefe",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "Schalte sofort {SCENARIO 71} frei.",
             "Schließe {SCENARIO 71} ab."
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "End the Trickery",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "Töte fünfzehn Wichte."
         ]
     },
     "fh-14": {
         "name": "Ewige Wanderschaft",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "Schließe ein Szenario im Weißfeuerwald ab.",
             "Schließe ein Szenario im Kupferkammgebirge ab.",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "Strahlende Zukunft",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "Spende 70 Gold an den Tempel der Großen Eiche."
         ]
     },
     "fh-16": {
         "name": "Prepared for the Worst",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "Kaufe fünf Verbesserungen."
         ]
     },
     "fh-17": {
         "name": "Kampflegende",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Verdiene 16 {CHECK} durch abgeschlossene Kampfziele."
         ]
     },
     "fh-18": {
         "name": "Let Them Be",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "Schließe acht Nebenszenarien ab (Nummer 65 oder höher)."
         ]
     },
     "fh-19": {
         "name": "Quiet the Dead Places",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Erhalte den Gegenstandsplan “Abgrundaxt” (Gegenstand 039) und töte damit zehn Gefrorene Leichen, Eisspuke und/oder Wandelnde Schicksale."
         ]
     },
     "fh-20": {
         "name": "Return to Simplicity",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "Töte fünfzehn Schrottmaschinen."
         ]
     },
     "fh-21": {
         "name": "The Study of Life",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Fange 8 Gegner."
         ]
     },
     "fh-22": {
         "name": "Größte Herausforderung",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "Schließe zwölf Herausforderungen ab."
         ]

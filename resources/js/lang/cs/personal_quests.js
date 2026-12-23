@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "The Study of Plants",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Osobně nasbírejte pět různých druhů bylin pomocí žetonů kořisti."
         ]
     },
     "fh-2": {
         "name": "Hledání dubu",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Osobně seberte celkem osm karet dřeva pomocí žetonů kořisti.",
             "Odemkněte {SCENARIO 69} a dovedte jej k závěru."
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "Merchant Class",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Vlastněte 3 předměty {HEAD}.",
             "Vlastněte 3 předměty {BODY}.",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "Greed is Good",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Mějte u sebe 80+20xL zlaťáků, kde L je úroveň blahobytu."
         ]
     },
     "fh-5": {
         "name": "Buduj stavby, posílíš mír",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Zažijte výstavbu dvanácti různých budov nebo vylepšení budov."
         ]
     },
     "fh-6": {
         "name": "Stmelovačka",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Během osmi různých fází osady si přečtěte jméno osoby v události nebo oddílu."
         ]
     },
     "fh-7": {
         "name": "Tábor aestherů",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Okamžitě odemkněte {SCENARIO 65}.",
             "Dovedte {SCENARIO 65} k závěru."
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "Dangerous Game",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Zabijte dva Algoxské Strážce.",
             "Zabijte dvě nestvůry typu Lurker Clawcrusher.",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "Life Lessons",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Získejte 150 zkušeností z karet schopností."
         ]
     },
     "fh-10": {
         "name": "Prozkoumej dálavy",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Dokončete pět různých scénářů, které vyžadují {BOAT}, {CLIMBING_GEAR} nebo {SLED}."
         ]
     },
     "fh-11": {
         "name": "Refined Tastes",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Vlastněte předměty, jejichž výrobní náklady zahrnují celkem alespoň patnáct předmětů."
         ]
     },
     "fh-12": {
         "name": "Threat from the Deep",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "Okamžitě odemkněte {SCENARIO 71}.",
             "Dovedte {SCENARIO 71} k závěru."
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "End the Trickery",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "Zabijte patnáct Rarachů."
         ]
     },
     "fh-14": {
         "name": "Eternal Wanderer",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "Dokončete scénář v Lese Bílého ohně.",
             "Dokončete scénář v Měděných horách.",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "Continued Prosperity",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "Darujte 70 zlaťáků do Temple of the Great Oak."
         ]
     },
     "fh-16": {
         "name": "Prepared for the Worst",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "Zakupte pět vylepšení."
         ]
     },
     "fh-17": {
         "name": "Battle Legend",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Získejte 16 {CHECK} za splněné malé úkoly."
         ]
     },
     "fh-18": {
         "name": "Let Them Be",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "Dokončete osm vedlejších scénářů (s číslem 65 nebo vyšším)."
         ]
     },
     "fh-19": {
         "name": "Quiet the Dead Places",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Získejte nákres předmětu „Sekera propasti“ (předmět 039) a zabijte s ní deset nestvůr typu Frozen Corpse, Ledový Přízrak a/nebo Living Doom."
         ]
     },
     "fh-20": {
         "name": "Return to Simplicity",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "Zabijte patnáct nestvůr typu Ruined Machine."
         ]
     },
     "fh-21": {
         "name": "The Study of Life",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Zajměte 8 nepřátel."
         ]
     },
     "fh-22": {
         "name": "The Greatest Challenge",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "Dokončete dvanáct výzev."
         ]

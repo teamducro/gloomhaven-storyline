@@ -5,16 +5,8 @@
             <template #content>
                 <div v-if="card" class="w-full h-full flex flex-col outline-hidden">
                     <div class="relative w-full" style="max-width: 300px;">
-                        <flip-card :flipped="flipped">
-                            <template v-slot:front>
-                                <webp :src="card.images[0]" :alt="$t(card.translatedType) + ' ' + (card.label || '#' + card.id)"
-                                      class="w-full rounded-lg sm:rounded-xl"/>
-                            </template>
-                            <template v-slot:back>
-                                <webp :src="card.images[1]" :alt="$t(card.translatedType) + ' ' + (card.label || '#' + card.id)"
-                                      class="w-full rounded-lg sm:rounded-xl"/>
-                            </template>
-                        </flip-card>
+                        <flip-card :flipped="flipped" :front="card.images[0]" :back="card.images[1]"
+                                   :alt="$t(card.translatedType) + ' ' + (card.label || '#' + card.id)"/>
 
                     </div>
                 </div>
@@ -26,12 +18,10 @@
 <script>
 
 import Card from "../../models/Card";
-import FlipCard from "../elements/FlipCard";
 import PreloadImage from "../../services/PreloadImage";
 import Helpers from "../../services/Helpers";
 
 export default {
-    components: {FlipCard},
     data() {
         return {
             card: null,
@@ -41,9 +31,7 @@ export default {
         }
     },
     mounted() {
-        this.$listen('open-default-card', (card) => {
-            this.open(card);
-        });
+        this.$listen('open-default-card', this.open);
     },
     methods: {
         async open(card) {
@@ -62,10 +50,6 @@ export default {
             // animation done
             await Helpers.sleep(600);
             this.animating = false;
-        },
-        close() {
-            this.card = null;
-            this.$refs['modal'].close();
         }
     }
 }

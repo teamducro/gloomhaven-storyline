@@ -26,10 +26,6 @@ export default {
         calendar: {
             type: Object,
             required: true
-        },
-        loading: {
-            type: Boolean,
-            default: false
         }
     },
     data() {

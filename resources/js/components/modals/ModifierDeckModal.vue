@@ -31,19 +31,13 @@ export default {
         }
     },
     mounted() {
-        this.$listen('open-modifier-deck', (args) => {
-            this.open(args);
-        });
+        this.$listen('open-modifier-deck', this.open);
     },
     methods: {
         async open(args) {
             this.title = args.title;
             this.deck = args.deck;
             this.$refs['modal'].open();
-        },
-        close() {
-            this.deck = null;
-            this.$refs['modal'].close();
         }
     }
 }

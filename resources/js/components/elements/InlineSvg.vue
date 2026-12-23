@@ -13,7 +13,6 @@ export default {
         src: String,
         classes: [Array, String],
         width: Number,
-        height: Number,
         id: String,
     },
 
@@ -42,12 +41,21 @@ export default {
                 return null;
             }
 
-            return new Svg(svgs[this.path])
-                .classes(this.classes)
-                .width(this.width)
-                .height(this.height)
-                .id(this.id)
-                .toString();
+            const container = document.createElement('div');
+            container.innerHTML = svgs[this.path];
+            const svg = container.querySelector('svg');
+
+            const classes = [this.classes].flat().join(' ').split(/\s+/).filter(Boolean);
+            svg.classList.add(...classes);
+            if (this.width) {
+                svg.setAttribute('width', this.width);
+            }
+            if (this.id) {
+                svg.setAttribute('id', this.id);
+            }
+            svg.querySelectorAll('defs, script, style').forEach(el => el.remove());
+
+            return container.outerHTML;
         },
         // A new component object per render made Vue remount the whole svg on every parent update.
         component() {
@@ -55,67 +63,4 @@ export default {
         },
     }
 };
-
-class Svg {
-    constructor(raw) {
-        let div = document.createElement('div');
-        div.innerHTML = raw;
-
-        let fragment = document.createDocumentFragment();
-        fragment.appendChild(div);
-
-        this.svg = fragment.querySelector('svg');
-        this.container = div;
-    }
-
-    classes(classes) {
-        if (classes) {
-            if (Array.isArray(classes)) {
-                classes.forEach((c) => {
-                    this.svg.classList.add(c);
-                });
-            } else {
-                this.svg.classList.add(classes);
-            }
-        }
-
-        return this;
-    }
-
-    width(width) {
-        if (width) {
-            this.svg.setAttribute('width', width);
-        }
-
-        return this;
-    }
-
-    height(height) {
-        if (height) {
-            this.svg.setAttribute('height', height);
-        }
-
-        return this;
-    }
-
-    id(id) {
-        if (id) {
-            this.svg.setAttribute('id', id);
-        }
-
-        return this;
-    }
-
-    toString() {
-        this.stripScriptsAndStyles();
-        return this.container.outerHTML;
-    }
-
-    stripScriptsAndStyles() {
-        ['defs', 'script', 'style'].forEach((tag) => {
-            Array.from(this.svg.getElementsByTagName(tag))
-                .forEach((el) => this.svg.removeChild(el));
-        })
-    }
-}
 </script>

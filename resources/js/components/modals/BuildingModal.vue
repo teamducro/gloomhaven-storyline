@@ -51,9 +51,7 @@ export default {
         }
     },
     mounted() {
-        this.$listen('open-building-card', (building) => {
-            this.open(building);
-        });
+        this.$listen('open-building-card', this.open);
         this.$listen('close-building-card', this.close);
     },
     methods: {

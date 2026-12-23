@@ -5,10 +5,8 @@ import StoryRepository, {unsynced} from "../../apiRepositories/StoryRepository";
 import {flushSync} from "../StorySyncer";
 
 export default class EchoService {
-
-    constructor() {
-        this.listens = [];
-    }
+    storyRepository = new StoryRepository();
+    listens = [];
 
     init() {
         let auth = new AuthRepository();
@@ -76,9 +74,5 @@ export default class EchoService {
             }
             return null;
         }
-    }
-
-    get storyRepository() {
-        return this._storyRepository || (this._storyRepository = new StoryRepository());
     }
 }

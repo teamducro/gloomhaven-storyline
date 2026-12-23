@@ -1,18 +1,14 @@
 <template>
     <div class="w-full mt-8">
         <div class="mb-2 flex items-center">
-            <slot name="title">
-                <h2>{{ $t('Sanctuary of the Great Oak') }}</h2>
-            </slot>
+            <h2>{{ $t('Sanctuary of the Great Oak') }}</h2>
             <rollback :loading="loading" ref="rollback"
                       v-model:value="sheet.donations"/>
         </div>
-        <number-field v-model:value="sheet.donations" :min="min" :step="step" :id="'donations'"
+        <number-field v-model:value="sheet.donations" :min="0" :step="10" :id="'donations'"
                       @change="$emit('change')"></number-field>
         <p v-if="threshold && sheet.donations <= threshold" class="mt-2 text-sm">
-            <slot name="threshold">
-                {{ $t('When 100 gold is donated, open envelope') }} <span class="font-title">B</span>
-            </slot>
+            {{ $t('When 100 gold is donated, open envelope') }} <span class="font-title">B</span>
         </p>
         <p class="mt-2" v-if="donationProsperity">
             <span class="font-title">{{ donationProsperity }}</span>
@@ -27,32 +23,16 @@
 
 <script>
 import Sheet from "../../../models/Sheet";
-import ScenarioRepository from "../../../repositories/ScenarioRepository";
 import SheetCalculations from "../../../services/SheetCalculations";
+import HasRollback from "../../../mixins/HasRollback";
 
 export default {
     emits: ['change'],
-    mixins: [SheetCalculations],
+    mixins: [SheetCalculations, HasRollback],
     props: {
         sheet: {
             type: Sheet,
             required: true
-        },
-        loading: {
-            type: Boolean,
-            default: false
-        },
-        min: {
-            type: Number,
-            default: 0
-        },
-        step: {
-            type: Number,
-            default: 10
-        },
-        max: {
-            type: Number,
-            default: 20
         },
         threshold: {
             type: Number,
@@ -61,18 +41,12 @@ export default {
     },
     data() {
         return {
-            donationProsperity: this.calculateDonationProsperity(this.sheet.donations, this.sheet.game),
-            scenarioRepository: new ScenarioRepository
+            donationProsperity: this.calculateDonationProsperity(this.sheet.donations, this.sheet.game)
         }
     },
     watch: {
         'sheet.donations': function () {
             this.donationProsperity = this.calculateDonationProsperity(this.sheet.donations, this.sheet.game);
-        }
-    },
-    methods: {
-        reset() {
-            this.$refs['rollback']?.reset();
         }
     }
 }

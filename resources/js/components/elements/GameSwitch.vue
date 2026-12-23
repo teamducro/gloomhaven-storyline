@@ -1,6 +1,6 @@
 <template>
     <div>
-        <material-select class="game-switch" :class="{'with-transparency': withTransparency}"
+        <material-select class="game-switch with-transparency"
                          :hint="$t('Selected Game')" :options="options"
                          :model-value="current || ''" @update:model-value="selected">
             <template #selected>{{ current ? $t(current) : $t('gh') }}</template>
@@ -19,12 +19,6 @@ import {Game} from "../../models/Game"
 
 export default {
     inject: ['appData'],
-    props: {
-        withTransparency: {
-            type: Boolean,
-            default: true
-        }
-    },
     data() {
         return {
             current: null,
@@ -46,9 +40,6 @@ export default {
         this.$listen('enabled-games-changed', this.setGames)
     },
     methods: {
-        open() {
-            document.querySelector('.game-switch .mdc-select__anchor').click()
-        },
         setCurrent() {
             this.setGames()
             this.current = this.appData.game
