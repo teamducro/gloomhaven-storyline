@@ -25,7 +25,7 @@ export default defineConfig(({mode}) => {
                     compilerOptions: {whitespace: 'preserve'},
                 },
             }),
-            postBuild(bundle, mainGame, inProduction),
+            postBuild(bundle, mainGame, inProduction, env.MIX_CDN_URL || ''),
         ],
         resolve: {
             extensions: ['.mjs', '.js', '.json', '.vue'],
@@ -75,7 +75,7 @@ export default defineConfig(({mode}) => {
 });
 
 // Port of the old webpack.mix.js post-build steps.
-function postBuild(bundle, mainGame, inProduction) {
+function postBuild(bundle, mainGame, inProduction, cdnUrl) {
     let buildFiles = [];
     let languageFiles = [];
     let entryFile;
@@ -114,6 +114,8 @@ function postBuild(bundle, mainGame, inProduction) {
             }
 
             await replaceInHtml(new RegExp(`/js/${bundle}(-[\\w-]+)?\\.js`, 'g'), `/${entryFile}`);
+            // The app loads its images from the CDN: a preload of the site's own copy would be downloaded for nothing
+            await replaceInHtml(/(rel="preload" href=")(?=\/img\/)/g, `$1${cdnUrl}`);
             const css = await versionFile(`public/css/${bundle}.css`, inProduction);
             if (bundle === 'app') {
                 // Precache the url the page requests: the worker matches the query too.

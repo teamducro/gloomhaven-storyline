@@ -170,6 +170,43 @@ describe('Campaigns', () => {
             cy.location('hash').should('eq', '#/campaigns');
         });
 
+        it('It takes the campaign of the owner when a read-only player with a newer copy gets edit access', () => {
+            // Given a read-only campaign with other progress transferred into it, whose link the owner has reset
+            const remote = {...joined, updated_at: '2026-01-01T00:00:00Z', read_only: false, data: {sheet: {notes: 'Notes of the owner'}}};
+            const transferred = {sheet: {notes: 'Transferred notes'}};
+            utilities.startServer();
+            cy.intercept('POST', '**/login/story-link', {body: {access_token: 'edit-token'}});
+            cy.intercept('GET', '**/user', {statusCode: 500});
+            cy.intercept('GET', '**/stories', {body: {data: [remote]}});
+            cy.intercept('GET', '**/stories/9', req => req.reply(req.headers.authorization === 'Bearer edit-token' ? {body: remote} : {statusCode: 401}));
+            const pushedNotes = [];
+            cy.intercept('PUT', '**/stories/9', req => {
+                const data = JSON.parse(req.body.data);
+                pushedNotes.push(data.sheet.notes);
+                req.reply({body: {...remote, updated_at: '2026-07-01T00:00:00Z', data}});
+            });
+            cy.visit('/');
+            cy.window().then(win => {
+                win.localStorage.setItem('stories', JSON.stringify([
+                    {...remote, read_only: true, token: 'read-token', is_shared: true, updated_at: '2026-06-01T00:00:00Z', data: transferred}
+                ]));
+                win.localStorage.setItem('_9', JSON.stringify(transferred));
+            });
+
+            // When the player opens the edit link
+            cy.visit('/tracker/?join=EditLink#/campaigns');
+
+            // Then the campaign of the owner is opened for editing, and the transferred progress isn't sent
+            cy.location('hash').should('eq', '#/story');
+            cy.window().should(win => {
+                const stored = JSON.parse(win.localStorage.getItem('stories'));
+                expect(win.app.campaignData.sheet.notes).to.equal('Notes of the owner');
+                expect(stored[0].token).to.equal('edit-token');
+                expect(stored[0].read_only).to.equal(false);
+                expect(pushedNotes).not.to.include('Transferred notes');
+            });
+        });
+
         it('It pushes newer local edits instead of overwriting them when joining with a read-only link', () => {
             // Given a local copy edited after the server's, with an edit token
             const remote = {...joined, updated_at: '2026-01-01T00:00:00Z', read_only: true};
