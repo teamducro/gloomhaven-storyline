@@ -158,8 +158,7 @@ export default {
         "following_free": "Následující hry jsou zahrnuty zdarma",
         "expand_title": {
             "gh": "Odemkněte Gloomhaven pro nové dobrodružství",
-            "fh": "Odemkněte Frosthaven pro nové dobrodružství",
-            "gh2": "Odemkněte Gloomhaven 2. vydání pro nové dobrodružství"
+            "fh": "Odemkněte Frosthaven pro nové dobrodružství"
         },
         "expand_text": {
             "gh": "Vybrali jste Gloomhaven, ale zatím k němu nemáte přístup.",
@@ -170,6 +169,7 @@ export default {
         "local": "Nebo místo toho použijte bezplatnou lokální verzi.",
         "Go to local": "Přejít na lokální",
         "per_year": "/ rok",
+        "editions": "(1st & 2nd Edition)",
         "years": "Roky",
         "total": "Celkem"
     },

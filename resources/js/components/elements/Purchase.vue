@@ -38,8 +38,8 @@
                                       :auto-disable="false"
                                       @change="(id, isChecked) => {changedGames(game, isChecked)}"></checkbox>
                         </td>
-                        <td class="pr-2"><label :for="idPrefix+game">{{ $t(game) }}</label></td>
-                        <td><span class="font-title text-md text-white2-87">{{ price(1) }}</span> {{ $t('purchase.per_year') }}</td>
+                        <td class="pr-2"><label :for="idPrefix+game">{{ $t(game) + (game === 'gh' ? ' ' + $t('purchase.editions') : '') }}</label></td>
+                        <td class="whitespace-nowrap"><span class="font-title text-md text-white2-87">{{ price(1) }}</span> {{ $t('purchase.per_year') }}</td>
                     </tr>
                 </table>
 
@@ -60,7 +60,7 @@
                 </button>
             </template>
         </modal>
-        <modal ref="expand-modal" :title="$t('purchase.expand_title.'+expand)">
+        <modal ref="expand-modal" :title="$t('purchase.expand_title.'+gameData.accessGame(expand))">
             <template v-slot:content>
                 <p>{{ $t('purchase.expand_text.'+expand) }} {{ $t('purchase.expand_text.general') }}</p>
                 <div class="flex items-center justify-between mt-4">

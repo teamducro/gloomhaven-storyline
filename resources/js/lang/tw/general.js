@@ -158,8 +158,7 @@ export default {
         "following_free": "以下遊戲免費包含",
         "expand_title": {
             "gh": "解鎖幽港迷城，展開新冒險",
-            "fh": "解鎖霜港迷城，展開新冒險",
-            "gh2": "解鎖幽港迷城第二版，展開新冒險"
+            "fh": "解鎖霜港迷城，展開新冒險"
         },
         "expand_text": {
             "gh": "你選擇了幽港迷城，但尚未取得使用權限。",
@@ -170,6 +169,7 @@ export default {
         "local": "或改用免費的本機版本。",
         "Go to local": "前往本機",
         "per_year": "/ 年",
+        "editions": "(1st & 2nd Edition)",
         "years": "年數",
         "total": "總計"
     },

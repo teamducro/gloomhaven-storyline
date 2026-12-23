@@ -158,8 +158,7 @@ export default {
         "following_free": "Os jogos seguintes estão incluídos gratuitamente",
         "expand_title": {
             "gh": "Desbloqueia Gloomhaven para uma Nova Aventura",
-            "fh": "Desbloqueia Frosthaven para uma Nova Aventura",
-            "gh2": "Desbloqueia Gloomhaven 2.ª Edição para uma Nova Aventura"
+            "fh": "Desbloqueia Frosthaven para uma Nova Aventura"
         },
         "expand_text": {
             "gh": "Escolheste Gloomhaven, mas ainda não tens acesso a este jogo.",
@@ -170,6 +169,7 @@ export default {
         "local": "Ou utiliza a versão local gratuita.",
         "Go to local": "Ir para a campanha local",
         "per_year": "/ ano",
+        "editions": "(1st & 2nd Edition)",
         "years": "Anos",
         "total": "Total"
     },

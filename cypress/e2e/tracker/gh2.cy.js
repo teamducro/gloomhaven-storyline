@@ -53,7 +53,8 @@ describe('Gloomhaven 2nd Edition', () => {
         cy.get('button').contains('menu').click();
         cy.get('.game-switch .mdc-select__anchor').click();
         cy.get('.gh2').click();
-        cy.get('.mdc-dialog--open').contains('Gloomhaven 2nd Edition');
+        cy.get('.mdc-dialog--open').contains('Unlock Gloomhaven for a New Adventure');
+        cy.get('.mdc-dialog--open').contains('It includes both the 1st and 2nd Edition.');
         cy.window().its('app.game').should('not.eq', 'gh2');
 
         // The added game is bought for the chosen number of years

@@ -158,8 +158,7 @@ export default {
         "following_free": "Az alábbi játékok elérhetőek ingyen",
         "expand_title": {
             "gh": "Old fel Homályrévet egy Új Kalandért",
-            "fh": "Old fel Frosthavent egy új kalandért",
-            "gh2": "Old fel a Homályrév 2. kiadást egy új kalandért"
+            "fh": "Old fel Frosthavent egy új kalandért"
         },
         "expand_text": {
             "gh": "Homályrévet választottad, de még nincs hozzáférésed.",
@@ -170,6 +169,7 @@ export default {
         "local": "Vagy használd az ingyenes helyi verziót helyette.",
         "Go to local": "Helyi verzió",
         "per_year": "/ év",
+        "editions": "(1st & 2nd Edition)",
         "years": "Évek",
         "total": "Összesen"
     },

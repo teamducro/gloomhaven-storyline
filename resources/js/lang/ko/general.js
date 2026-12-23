@@ -158,8 +158,7 @@ export default {
         "following_free": "다음 게임은 무료로 포함되어 있습니다",
         "expand_title": {
             "gh": "새로운 모험을 위해 글룸헤이븐 해제",
-            "fh": "새로운 모험을 위해 프로스트헤이븐 해제",
-            "gh2": "새로운 모험을 위해 글룸헤이븐 2판 해제"
+            "fh": "새로운 모험을 위해 프로스트헤이븐 해제"
         },
         "expand_text": {
             "gh": "글룸헤이븐을 선택했지만 아직 이용 권한이 없습니다.",
@@ -170,6 +169,7 @@ export default {
         "local": "또는 무료 로컬 버전을 대신 사용하세요.",
         "Go to local": "로컬로 이동",
         "per_year": "/ 년",
+        "editions": "(1st & 2nd Edition)",
         "years": "년",
         "total": "합계"
     },

@@ -158,8 +158,7 @@ export default {
         "following_free": "Poniższe gry są dołączone za darmo",
         "expand_title": {
             "gh": "Odblokuj Gloomhaven i wyrusz w nową przygodę",
-            "fh": "Odblokuj Frosthaven i wyrusz w nową przygodę",
-            "gh2": "Odblokuj Gloomhaven 2. edycja i wyrusz w nową przygodę"
+            "fh": "Odblokuj Frosthaven i wyrusz w nową przygodę"
         },
         "expand_text": {
             "gh": "Wybrano Gloomhaven, ale nie masz jeszcze do niego dostępu.",
@@ -170,6 +169,7 @@ export default {
         "local": "Albo skorzystaj z darmowej wersji lokalnej.",
         "Go to local": "Przejdź do wersji lokalnej",
         "per_year": "/ rok",
+        "editions": "(1st & 2nd Edition)",
         "years": "Lata",
         "total": "Razem"
     },

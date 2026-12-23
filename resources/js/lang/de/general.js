@@ -158,8 +158,7 @@ export default {
         "following_free": "Die folgenden Spiele sind kostenlos enthalten",
         "expand_title": {
             "gh": "Schalte Gloomhaven für ein neues Abenteuer frei",
-            "fh": "Schalte Frosthaven für ein neues Abenteuer frei",
-            "gh2": "Schalte Gloomhaven 2. Edition für ein neues Abenteuer frei"
+            "fh": "Schalte Frosthaven für ein neues Abenteuer frei"
         },
         "expand_text": {
             "gh": "Du hast Gloomhaven ausgewählt, hast aber noch keinen Zugriff darauf.",
@@ -170,6 +169,7 @@ export default {
         "local": "Oder nutze stattdessen die kostenlose lokale Version.",
         "Go to local": "Zur lokalen Version",
         "per_year": "/ Jahr",
+        "editions": "(1st & 2nd Edition)",
         "years": "Jahre",
         "total": "Gesamt"
     },
