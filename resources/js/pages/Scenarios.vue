@@ -159,8 +159,8 @@ export default {
             regions: [],
             columns: [],
             sortFunctions: {
-                image: 'id',
-                name: 'id',
+                image: this.sortNumber,
+                name: this.sortNumber,
                 regions: this.sortRegion,
                 chapter_name: this.sortChapter
             },
@@ -269,6 +269,10 @@ export default {
             }
 
             return true;
+        },
+        // On position, the data is in order: bonus scenarios have ids that aren't numbers (SoX1)
+        sortNumber(a, b) {
+            return this.scenarios.items.indexOf(a) - this.scenarios.items.indexOf(b);
         },
         sortRegion(a, b) {
             let regionA = a.regions ? a.regions.pluck('name').first() : null;

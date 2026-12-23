@@ -608,7 +608,7 @@ test('every locale has the keys, tokens and plural forms of English', () => {
 });
 
 test('every ability has a name', () => {
-    // Mirrors Ability.code; the slug is the one the image test uses.
+    // Mirrors Ability.code for the names in use; import slugify if a new name differs.
     const code = name => name.replace(/['.]/g, '').trim().replace(/\s+/g, '-').toLowerCase();
     const names = messages('en').abilities;
     const missing = Object.values(games).flatMap(data => data.abilities)
