@@ -473,7 +473,7 @@ test('components clean up their timers and listeners', () => {
 const usedOnceAwaited = isUse => {
     const isFunction = node => /Function|Method/.test(node.type);
     const isDeferred = node => node.type === 'CallExpression' && (
-        ['then', 'catch', 'finally'].includes(node.callee.property?.name)
+        ['then', 'catch', 'finally', '$nextTick', 'setTimeout', 'requestAnimationFrame'].includes(node.callee.property?.name)
         || ['setTimeout', 'requestAnimationFrame'].includes(node.callee.name));
 
     return vue.flatMap(file => {
@@ -565,12 +565,12 @@ test('every v-for has a key', () => {
 test('a ref is used once per template', () => {
     const found = vue.flatMap(file => {
         const refs = templateNodes(file).flatMap(([node]) => (node.props || [])
-            .filter(prop => prop.type === ATTRIBUTE && prop.name === 'ref').map(prop => prop.value.content));
+            .filter(prop => prop.type === ATTRIBUTE && prop.name === 'ref').map(prop => prop.value?.content));
 
         return refs.filter((ref, index) => refs.indexOf(ref) !== index).map(ref => `${file}: ${ref}`);
     });
 
-    assert.deepEqual(found, [], '$refs only holds the last element with that name: give each its own ref, or remove it when nothing reads it');
+    assert.deepEqual(found, [], 'when both are on the page, $refs only holds the last one: give each its own ref, or remove it when nothing reads it');
 });
 
 test('template text goes through $t', () => {
