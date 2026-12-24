@@ -103,20 +103,21 @@ import AchievementRepository from "../repositories/AchievementRepository";
 import SheetRepository from "../repositories/SheetRepository";
 import {MDCList} from "@material/list/component";
 
+// What each list (`ref` name + '-list') shows; the template filters the same way.
+const listedAchievements = {
+    global: a => a.isGlobal() && a.awarded && !a.hidden,
+    party: a => a.isParty() && a.awarded,
+    campaign: a => a.isCampaign() && a.awarded && !a.hidden,
+};
+
 export default {
     inject: ['appData'],
     data() {
         return {
             enabled: true,
             game: 'gh',
-            globalList: null,
-            partyList: null,
-            campaignList: null,
+            mdcLists: {},
             achievements: null,
-            regionFilter: null,
-            missedTreasuresFilter: null,
-            stateFilter: null,
-            filter: null,
             achievementQuery: '',
             achievementsToAdd: collect(),
             dropDownClose: false,
@@ -131,15 +132,7 @@ export default {
         this.$listen('achievements-updated', this.setAchievements);
     },
     unmounted() {
-        if (this.globalList) {
-            this.globalList.destroy();
-        }
-        if (this.partyList) {
-            this.partyList.destroy();
-        }
-        if (this.campaignList) {
-            this.campaignList.destroy();
-        }
+        Object.values(this.mdcLists).forEach(list => list.destroy());
     },
     methods: {
         async setAchievements() {
@@ -153,43 +146,16 @@ export default {
 
             await this.$nextTick();
 
-            if (this.globalList) {
-                this.globalList.destroy();
-            }
-            if (this.$refs['global-list']) {
-                this.globalList = MDCList.attachTo(this.$refs['global-list']);
-                this.globalList.listen('MDCList:action', (event) => {
-                    const id = this.achievements.filter((a) => {
-                        return a.isGlobal() && a.awarded && !a.hidden;
-                    }).get(event.detail.index).id;
-                    this.open(this.achievementRepository.find(id));
-                });
-            }
+            for (const [name, isListed] of Object.entries(listedAchievements)) {
+                this.mdcLists[name]?.destroy();
 
-            if (this.partyList) {
-                this.partyList.destroy();
-            }
-            if (this.$refs['party-list']) {
-                this.partyList = MDCList.attachTo(this.$refs['party-list']);
-                this.partyList.listen('MDCList:action', (event) => {
-                    const id = this.achievements.filter((a) => {
-                        return a.isParty() && a.awarded;
-                    }).get(event.detail.index).id;
-                    this.open(this.achievementRepository.find(id));
-                });
-            }
-            
-            if (this.campaignList) {
-                this.campaignList.destroy();
-            }
-            if (this.$refs['campaign-list']) {
-                this.campaignList = MDCList.attachTo(this.$refs['campaign-list']);
-                this.campaignList.listen('MDCList:action', (event) => {
-                    const id = this.achievements.filter((a) => {
-                        return a.isCampaign() && a.awarded && !a.hidden;
-                    }).get(event.detail.index).id;
-                    this.open(this.achievementRepository.find(id));
-                });
+                if (this.$refs[name + '-list']) {
+                    this.mdcLists[name] = MDCList.attachTo(this.$refs[name + '-list']);
+                    this.mdcLists[name].listen('MDCList:action', (event) => {
+                        const id = this.achievements.filter(isListed).get(event.detail.index).id;
+                        this.open(this.achievementRepository.find(id));
+                    });
+                }
             }
         },
         filterAchievementsToAdd() {

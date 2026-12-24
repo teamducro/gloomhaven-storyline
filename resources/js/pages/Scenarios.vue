@@ -139,17 +139,13 @@
 import ScenarioRepository from "../repositories/ScenarioRepository";
 import SheetRepository from "../repositories/SheetRepository";
 import {ScenarioState} from "../models/ScenarioState";
-import When from "../services/When";
-import CharacterIcon from "../components/elements/CharacterIcon";
 import GameData from "../services/GameData";
 import Helpers from "../services/Helpers";
 
 export default {
     inject: ['appData'],
-    components: {CharacterIcon},
     data() {
         return {
-            list: null,
             scenarios: null,
             regionFilter: [],
             monsterFilter: [],
@@ -163,12 +159,12 @@ export default {
             regions: [],
             columns: [],
             sortFunctions: {
-                image: 'id',
-                title: 'id',
+                image: this.sortNumber,
+                name: this.sortNumber,
                 regions: this.sortRegion,
                 chapter_name: this.sortChapter
             },
-            sortable: ['image', 'state', 'title', 'regions', 'chapter_name', 'lootedAllTreasures', 'is_side'],
+            sortable: ['image', 'state', 'name', 'regions', 'chapter_name', 'lootedAllTreasures', 'is_side'],
             translatable: ['chapter_name'],
             states: [ScenarioState.incomplete],
             hasImages: true,
@@ -211,15 +207,15 @@ export default {
             this.enabledCrossovers = this.gameData.enabledCrossovers();
             this.sheet = sheet;
 
-            this.columns = (new When).filter([
-                new When(this.hasImages, {id: 'image', name: 'Sticker'}),
+            this.columns = [
+                this.hasImages && {id: 'image', name: 'Sticker'},
                 {id: 'state', name: 'State'},
                 {id: 'name', name: 'Name'},
-                new When(this.regions.length, {id: 'regions', name: 'Region', classes: 'hidden sm:table-cell'}),
+                this.regions.length > 0 && {id: 'regions', name: 'Region', classes: 'hidden sm:table-cell'},
                 {id: 'chapter_name', name: 'Chapter', classes: 'hidden md:table-cell'},
                 {id: 'lootedAllTreasures', name: 'Looted', classes: 'hidden xs:table-cell'},
                 {id: 'is_side', name: 'Side', classes: 'hidden sm:table-cell'}
-            ]);
+            ].filter(Boolean);
         },
         open(scenario) {
             if (scenario.isVisible() || scenario.is_side) {
@@ -252,25 +248,9 @@ export default {
                 return false;
             }
 
-            // Filter is not applied
-            if (!this.regionFilter.length
-                && !this.monsterFilter.length
-                && !Object.values(this.otherFilters).filter(s => s).length
-                && !this.stateFilter) {
-                return true;
-            }
-
             // Apply region
-            if (this.regionFilter.length) {
-                let inRegion = false;
-                this.regionFilter.forEach((region) => {
-                    if (scenario.inRegion(region)) {
-                        inRegion = true;
-                    }
-                });
-                if (!inRegion) {
-                    return false;
-                }
+            if (this.regionFilter.length && !this.regionFilter.some(region => scenario.inRegion(region))) {
+                return false;
             }
 
             // Apply monsters, only on visible scenarios so the filter doesn't reveal locked content
@@ -289,6 +269,10 @@ export default {
             }
 
             return true;
+        },
+        // On position, the data is in order: bonus scenarios have ids that aren't numbers (SoX1)
+        sortNumber(a, b) {
+            return this.scenarios.items.indexOf(a) - this.scenarios.items.indexOf(b);
         },
         sortRegion(a, b) {
             let regionA = a.regions ? a.regions.pluck('name').first() : null;
@@ -327,20 +311,16 @@ export default {
             return (monster) => Helpers.sanitize(this.$t('monsters.' + monster)).includes(query);
         },
         setOtherFilter(filter) {
-            if (!this.otherFilters[filter]) {
-                this.resetFilter();
-                this.otherFilters[filter] = true;
-            } else {
-                this.resetFilter();
-            }
+            const wasActive = this.otherFilters[filter];
+
+            this.resetFilter();
+            this.otherFilters[filter] = !wasActive;
         },
         setStateFilter(state) {
-            if (this.stateFilter !== state) {
-                this.resetFilter();
-                this.stateFilter = state;
-            } else {
-                this.resetFilter();
-            }
+            const wasActive = this.stateFilter === state;
+
+            this.resetFilter();
+            this.stateFilter = wasActive ? null : state;
         },
         resetFilter(clearRegions = false) {
             Object.keys(this.otherFilters).forEach(filter => this.otherFilters[filter] = false);

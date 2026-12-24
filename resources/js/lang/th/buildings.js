@@ -3,10 +3,8 @@ export default {
         "name": "ค่ายขุดแร่",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "ซื้อ {METAL} รวมได้ถึง 1 ในราคา 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -14,7 +12,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 2,
                 "operations": "ซื้อ {METAL} รวมได้ถึง 2 ในราคาอันละ 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -22,7 +19,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 49.2"
             },
             {
-                "level": 3,
                 "operations": "ซื้อ {METAL} รวมได้ถึง 3 ในราคาอันละ 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -30,7 +26,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 4,
                 "operations": "ซื้อ {METAL} รวมได้ถึง 4 ในราคาอันละ 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -43,10 +38,8 @@ export default {
         "name": "กระท่อมล่าสัตว์",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "ซื้อ {HIDE} รวมได้ถึง 1 ในราคา 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -54,7 +47,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 172.3"
             },
             {
-                "level": 2,
                 "operations": "ซื้อ {HIDE} รวมได้ถึง 2 ในราคาอันละ 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -62,7 +54,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 3,
                 "operations": "ซื้อ {HIDE} รวมได้ถึง 3 ในราคาอันละ 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -70,7 +61,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 4,
                 "operations": "ซื้อ {HIDE} รวมได้ถึง 4 ในราคาอันละ 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -83,10 +73,8 @@ export default {
         "name": "ค่ายตัดไม้",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "ซื้อ {LUMBER} รวมได้ถึง 1 ในราคา 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -94,7 +82,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 2,
                 "operations": "ซื้อ {LUMBER} รวมได้ถึง 2 ในราคาอันละ 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -102,7 +89,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 3,
                 "operations": "ซื้อ {LUMBER} รวมได้ถึง 3 ในราคาอันละ 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -110,7 +96,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 4,
                 "operations": "ซื้อ {LUMBER} รวมได้ถึง 4 ในราคาอันละ 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -123,10 +108,8 @@ export default {
         "name": "โรงแรม",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "ซื้อทรัพยากรวัตถุดิบรวมได้ 1 ชนิดในราคา 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -134,7 +117,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 151.2"
             },
             {
-                "level": 2,
                 "operations": "ซื้อทรัพยากรวัตถุดิบต่างชนิดรวมได้ถึง 2 ในราคาอันละ 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -142,7 +124,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 3,
                 "operations": "ซื้อทรัพยากรวัตถุดิบต่างชนิดรวมได้ถึง 3 ในราคาอันละ 2 ทองคำ",
                 "downtime": "",
                 "wrecked": "",
@@ -155,10 +136,8 @@ export default {
         "name": "สวน",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "ปลูกสมุนไพร หรือ ได้รับสมุนไพร 1 จากแต่ละแปลงที่ปลูก",
                 "downtime": "",
                 "wrecked": "",
@@ -166,7 +145,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 78.4"
             },
             {
-                "level": 2,
                 "operations": "ปลูกสมุนไพร หรือ ได้รับสมุนไพร 1 จากแต่ละแปลงที่ปลูก",
                 "downtime": "",
                 "wrecked": "",
@@ -174,7 +152,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, แปลง +1"
             },
             {
-                "level": 3,
                 "operations": "ได้รับสมุนไพรรวม 1 จากแต่ละแปลงที่ปลูก แล้วปลูกสมุนไพร",
                 "downtime": "",
                 "wrecked": "",
@@ -182,7 +159,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 4,
                 "operations": "ได้รับสมุนไพรรวม 1 จากแต่ละแปลงที่ปลูก แล้วปลูกสมุนไพร",
                 "downtime": "",
                 "wrecked": "",
@@ -195,10 +171,8 @@ export default {
         "name": "ช่างฝีมือ",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "สร้างไอเท็ม",
                 "wrecked": "เสีย {HIDE} รวม 1",
@@ -206,7 +180,6 @@ export default {
                 "rewards": "เพิ่มไอเท็ม 001 ถึง 010 ในคลังไอเท็ม"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "สร้างไอเท็ม",
                 "wrecked": "เสีย {HIDE} รวม 1",
@@ -214,7 +187,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, เพิ่มไอเท็ม 011 ถึง 015 ในคลังไอเท็ม"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "สร้างไอเท็ม",
                 "wrecked": "เสีย {HIDE} รวม 1",
@@ -222,7 +194,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, เพิ่มไอเท็ม 016 ถึง 020 ในคลังไอเท็ม"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "สร้างไอเท็ม",
                 "wrecked": "เสีย {HIDE} รวม 2",
@@ -230,7 +201,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, เพิ่มไอเท็ม 021 ถึง 025 ในคลังไอเท็ม"
             },
             {
-                "level": 5,
                 "operations": "",
                 "downtime": "สร้างไอเท็ม",
                 "wrecked": "เสีย {HIDE} รวม 2",
@@ -238,7 +208,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, เพิ่มไอเท็ม 026 ถึง 030 ในคลังไอเท็ม"
             },
             {
-                "level": 6,
                 "operations": "",
                 "downtime": "สร้างไอเท็ม",
                 "wrecked": "เสีย {HIDE} รวม 2",
@@ -246,7 +215,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, เพิ่มไอเท็ม 031 ถึง 035 ในคลังไอเท็ม"
             },
             {
-                "level": 7,
                 "operations": "",
                 "downtime": "สร้างไอเท็ม",
                 "wrecked": "เสีย {HIDE} รวม 3",
@@ -254,7 +222,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, เพิ่มไอเท็ม 036 ถึง 040 ในคลังไอเท็ม"
             },
             {
-                "level": 8,
                 "operations": "",
                 "downtime": "สร้างไอเท็ม",
                 "wrecked": "เสีย {HIDE} รวม 3",
@@ -262,7 +229,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, เพิ่มไอเท็ม 041 ถึง 045 ในคลังไอเท็ม"
             },
             {
-                "level": 9,
                 "operations": "",
                 "downtime": "สร้างไอเท็ม",
                 "wrecked": "เสีย {HIDE} รวม 3",
@@ -275,10 +241,8 @@ export default {
         "name": "นักเล่นแร่แปรธาตุ",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "ต้มยาสมุนไพร 2 ชนิด",
                 "wrecked": "ตัวละครไม่สามารถใช้ยาถ้วยได้",
@@ -286,7 +250,6 @@ export default {
                 "rewards": ""
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "ต้มและกลั่นยาสมุนไพร 2 ชนิด",
                 "wrecked": "ตัวละครไม่สามารถใช้ยาถ้วยได้",
@@ -294,7 +257,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "ต้มและกลั่นยาสมุนไพร 2 และ 3 ชนิด",
                 "wrecked": "ตัวละครไม่สามารถใช้ยาถ้วยได้",
@@ -307,10 +269,8 @@ export default {
         "name": "ด่านค้าขาย",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "ซื้อไอเท็มได้ถึงหนึ่งชิ้น",
                 "wrecked": "สูญเสียทองคำรวม 5",
@@ -318,7 +278,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 25.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "ซื้อไอเท็มได้ถึงสองชิ้น",
                 "wrecked": "สูญเสียทองคำรวม 10",
@@ -326,7 +285,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 12.4"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "ซื้อไอเท็มได้ถึงสามชิ้น",
                 "wrecked": "สูญเสียทองคำรวม 15",
@@ -334,7 +292,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 38.3"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "ซื้อไอเท็มได้ถึงสี่ชิ้น",
                 "wrecked": "สูญเสียทองคำรวม 20",
@@ -347,10 +304,8 @@ export default {
         "name": "ช่างอัญมณี",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "ทำความเสียหายต่ออาคารใดๆ หนึ่งหลัง",
@@ -358,7 +313,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 31.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "ทำความเสียหายต่ออาคารใดๆ หนึ่งหลัง",
@@ -366,7 +320,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, เพิ่มไอเท็ม 160 ถึง 163 ในคลังไอเท็ม"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "ทำความเสียหายต่ออาคารใดๆ หนึ่งหลัง",
@@ -379,10 +332,8 @@ export default {
         "name": "วิหารแห่งโอ๊กใหญ่",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "ตัวละครแต่ละตัวอาจเสีย 5 ทองคำเพื่อเริ่มสถานการณ์ถัดไปด้วย {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "ตัวละครแต่ละตัวเริ่มสถานการณ์ถัดไปด้วย {CURSE.fh}",
@@ -390,7 +341,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 192.5"
             },
             {
-                "level": 2,
                 "operations": "ตัวละครแต่ละตัวอาจเสีย 5 ทองคำเพื่อเริ่มสถานการณ์ถัดไปด้วย {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "ตัวละครแต่ละตัวเริ่มสถานการณ์ถัดไปด้วย {CURSE.fh}",
@@ -398,7 +348,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +3"
             },
             {
-                "level": 3,
                 "operations": "ตัวละครแต่ละตัวอาจเสีย 5 ทองคำเพื่อเริ่มสถานการณ์ถัดไปด้วย {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "ตัวละครแต่ละตัวเริ่มสถานการณ์ถัดไปด้วย {CURSE.fh}",
@@ -411,10 +360,8 @@ export default {
         "name": "ผู้เสริมกำลัง",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "ซื้อการเสริมกำลัง",
                 "wrecked": "ตัวละครแต่ละตัวเริ่มสถานการณ์ถัดไปด้วย {DISARM.fh}",
@@ -422,7 +369,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 193.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "ซื้อการเสริมกำลัง",
                 "wrecked": "ตัวละครแต่ละตัวเริ่มสถานการณ์ถัดไปด้วย {DISARM.fh}",
@@ -430,7 +376,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 157.2"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "ซื้อการเสริมกำลัง",
                 "wrecked": "ตัวละครแต่ละตัวเริ่มสถานการณ์ถัดไปด้วย {DISARM.fh}",
@@ -438,7 +383,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "ซื้อการเสริมกำลัง",
                 "wrecked": "ตัวละครแต่ละตัวเริ่มสถานการณ์ถัดไปด้วย {DISARM.fh}",
@@ -451,18 +395,15 @@ export default {
         "name": "คลังโลหะ",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "ขาย {METAL} รวมได้ถึง 1 ในราคา 5 ทองคำ",
-                "downtime": "เสีย {METAL} รวม 2",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "เสีย {METAL} รวม 2",
                 "passive": "",
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 2,
                 "operations": "ขาย {METAL} รวมได้ถึง 2 ในราคาอันละ 5 ทองคำ",
                 "downtime": "",
                 "wrecked": "เสีย {METAL} รวม 2",
@@ -475,10 +416,8 @@ export default {
         "name": "คลังไม้",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "ขาย {LUMBER} รวมได้ถึง 1 ในราคา 5 ทองคำ",
                 "downtime": "",
                 "wrecked": "เสีย {LUMBER} รวม 2",
@@ -486,7 +425,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 144.3"
             },
             {
-                "level": 2,
                 "operations": "ขาย {LUMBER} รวมได้ถึง 2 ในราคาอันละ 5 ทองคำ",
                 "downtime": "",
                 "wrecked": "เสีย {LUMBER} รวม 2",
@@ -499,10 +437,8 @@ export default {
         "name": "คลังหนัง",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "ขาย {HIDE} รวมได้ถึง 1 ในราคา 5 ทองคำ",
                 "downtime": "",
                 "wrecked": "เสีย {HIDE} รวม 2",
@@ -510,7 +446,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 173.1"
             },
             {
-                "level": 2,
                 "operations": "ขาย {HIDE} รวมได้ถึง 2 ในราคาอันละ 5 ทองคำ",
                 "downtime": "",
                 "wrecked": "เสีย {HIDE} รวม 2",
@@ -523,10 +458,8 @@ export default {
         "name": "โรงเหล้า",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "สูญเสียขวัญกำลังใจ 1",
@@ -534,7 +467,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 160.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "สูญเสียขวัญกำลังใจ 1",
@@ -542,7 +474,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 35.3"
             },
             {
-                "level": 3,
                 "requires": "ต้องใช้เหรียญโบราณ 3 เหรียญ (ไอเท็ม 245)",
                 "operations": "",
                 "downtime": "",
@@ -556,10 +487,8 @@ export default {
         "name": "โถงแห่งความสนุกสนาน",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "สูญเสียขวัญกำลังใจ 1",
@@ -567,7 +496,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 178.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "สูญเสียขวัญกำลังใจ 1",
@@ -580,10 +508,8 @@ export default {
         "name": "ห้องสมุด",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "สูญเสียแรงบันดาลใจ 1",
@@ -591,7 +517,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 190.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "สูญเสียแรงบันดาลใจ 1",
@@ -599,7 +524,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 116.3"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "สูญเสียแรงบันดาลใจ 1",
@@ -612,10 +536,8 @@ export default {
         "name": "โรงงาน",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "เสีย {LUMBER} รวม 1",
@@ -628,10 +550,8 @@ export default {
         "name": "ช่างไม้",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "สูญเสียทรัพยากรรวมใดๆ 1",
@@ -639,7 +559,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 7.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "สูญเสียทรัพยากรรวมใดๆ 1",
@@ -652,10 +571,8 @@ export default {
         "name": "คอกม้า",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "ตัวละครไม่สามารถใช้สัตว์เลี้ยงได้",
@@ -663,7 +580,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 3.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "ตัวละครไม่สามารถใช้สัตว์เลี้ยงได้",
@@ -671,7 +587,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "ตัวละครไม่สามารถใช้สัตว์เลี้ยงได้",
@@ -679,7 +594,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "ตัวละครไม่สามารถใช้สัตว์เลี้ยงได้",
@@ -692,10 +606,8 @@ export default {
         "name": "ศาลากลาง",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "ไม่สามารถทำความท้าทายให้เสร็จได้",
@@ -703,7 +615,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, อ่านส่วน 189.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "ไม่สามารถทำความท้าทายให้เสร็จได้",
@@ -711,7 +622,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "ไม่สามารถทำความท้าทายให้เสร็จได้",
@@ -724,10 +634,8 @@ export default {
         "name": "ค่ายทหาร",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "ฝึกทหารรวมได้ถึง 1 คนในราคา 3 ทองคำและทรัพยากรวัตถุดิบ 1",
                 "downtime": "",
                 "wrecked": "เสียเปรียบในการแก้ไขเหตุการณ์โจมตีทั้งหมด ไม่สามารถใช้ทหารได้",
@@ -735,7 +643,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1"
             },
             {
-                "level": 2,
                 "operations": "ฝึกทหารรวมได้ถึง 1 คนในราคา 3 ทองคำและทรัพยากรวัตถุดิบ 1",
                 "downtime": "",
                 "wrecked": "เสียเปรียบในการแก้ไขเหตุการณ์โจมตีทั้งหมด ไม่สามารถใช้ทหารได้",
@@ -743,7 +650,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, ทหาร +2"
             },
             {
-                "level": 3,
                 "operations": "ฝึกทหารรวมได้ถึง 2 คนในราคาคนละ 3 ทองคำและทรัพยากรวัตถุดิบ 1",
                 "downtime": "",
                 "wrecked": "เสียเปรียบในการแก้ไขเหตุการณ์โจมตีทั้งหมด ไม่สามารถใช้ทหารได้",
@@ -751,7 +657,6 @@ export default {
                 "rewards": "ความมั่งคั่ง +1, ทหาร +2"
             },
             {
-                "level": 4,
                 "operations": "ฝึกทหารรวมได้ถึง 2 คนในราคาคนละ 3 ทองคำและทรัพยากรวัตถุดิบ 1",
                 "downtime": "",
                 "wrecked": "เสียเปรียบในการแก้ไขเหตุการณ์โจมตีทั้งหมด ไม่สามารถใช้ทหารได้",

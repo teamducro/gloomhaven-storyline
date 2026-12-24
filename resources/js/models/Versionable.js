@@ -1,4 +1,5 @@
 import md5 from "js-md5";
+import Storable from "./Storable";
 
 // Versionable models, can be applied on storable models.
 export default {
@@ -23,6 +24,6 @@ export default {
         // Hack to make sure the version is updated on other instances of the same model
         this.version = app.campaignData[this.key()]?.version;
         this.hash = app.campaignData[this.key()]?.hash;
-        this.parentStore();
+        Storable.store.call(this);
     }
 }

@@ -17,7 +17,6 @@
 </template>
 
 <script>
-import panzoom from "panzoom"
 import PreloadImage from "../../services/PreloadImage";
 
 export default {
@@ -29,14 +28,10 @@ export default {
     },
     data() {
         return {
-            zoom: null,
             preloadImage: new PreloadImage()
         }
     },
     computed: {
-        hasMultiplePages() {
-            return this.pages.length > 1;
-        },
         title() {
             return this.$t('Page', this.pages.length) + ' #' + this.pages.map(p => this.pageId(p)).join(', ');
         }

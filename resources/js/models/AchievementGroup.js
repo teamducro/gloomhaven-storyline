@@ -45,10 +45,6 @@ class AchievementGroup {
         return this._achievements;
     }
 
-    hasGained(id) {
-        return this.achievements.indexOf(id) >= 0;
-    }
-
     key() {
         return 'achievementgroup-' + this.id;
     }

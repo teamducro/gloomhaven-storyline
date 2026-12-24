@@ -54,7 +54,6 @@ import StoryRepository from "../../../repositories/StoryRepository";
 
 export default {
     inject: ['appData'],
-    props: {},
     data() {
         return {
             stories: collect(),

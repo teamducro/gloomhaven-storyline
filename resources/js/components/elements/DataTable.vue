@@ -168,7 +168,7 @@ export default {
         filteredAndSortedData() {
             const rows = this.filteredData
             if (this.sort) {
-                let col = this.sort
+                const col = this.sort
 
                 // Custom sort function
                 if (typeof this.sortFunctions[col] === 'function') {
@@ -176,11 +176,6 @@ export default {
                         return this.ascending ? this.sortFunctions[col](a, b) : this.sortFunctions[col](b, a);
                     });
                 } else {
-                    // Sort on other value then column
-                    if (typeof this.sortFunctions[col] === 'string') {
-                        col = this.sortFunctions[col];
-                    }
-
                     // default sort strings
                     if (rows.length && typeof rows[0][col] === 'string') {
                         rows.sort((a, b) => {

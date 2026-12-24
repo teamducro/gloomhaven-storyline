@@ -75,8 +75,7 @@ const cycles = {
     'models/Character': ['repositories/PersonalQuestRepository'],
     'models/Scenario': ['repositories/ScenarioRepository'],
     'models/Sheet': ['models/Character', 'repositories/AchievementRepository', 'repositories/CharacterRepository'],
-    'repositories/AchievementRepository': ['repositories/ScenarioRepository', 'repositories/SheetRepository',
-        'services/ScenarioCompletedService'],
+    'repositories/AchievementRepository': ['repositories/ScenarioRepository', 'repositories/SheetRepository'],
     'repositories/BuildingRepository': ['models/Building'],
     'repositories/CharacterRepository': ['models/Character', 'repositories/SheetRepository', 'validators/PersonalQuestValidator'],
     'repositories/OverlayRepository': ['validators/ScenarioValidator'],
@@ -88,12 +87,12 @@ const cycles = {
     'services/QuestValidator': ['repositories/ScenarioRepository'],
     'services/ScenarioCompletedService': ['repositories/AchievementRepository', 'repositories/ScenarioRepository'],
     'services/StorySyncer': ['models/Building', 'models/CampaignSheet', 'models/Character', 'models/Scenario', 'models/Sheet'],
-    'validators/AchievementValidator': ['repositories/AchievementRepository', 'repositories/ScenarioRepository'],
+    'validators/AchievementValidator': ['repositories/AchievementRepository'],
     'validators/PersonalQuestValidator': ['repositories/BuildingRepository', 'repositories/CharacterRepository',
         'repositories/ScenarioRepository', 'validators/ScenarioValidator'],
-    'validators/ScenarioValidator': ['repositories/AchievementRepository', 'repositories/BuildingRepository',
-        'repositories/OverlayRepository', 'repositories/ScenarioRepository', 'repositories/SheetRepository',
-        'services/ChoiceService', 'services/QuestValidator', 'services/StorySyncer', 'validators/AchievementValidator'],
+    'validators/ScenarioValidator': ['repositories/AchievementRepository', 'repositories/OverlayRepository',
+        'repositories/ScenarioRepository', 'repositories/SheetRepository', 'services/ChoiceService',
+        'services/QuestValidator', 'services/StorySyncer', 'validators/AchievementValidator'],
 };
 
 test('every game file has the same top-level keys', () => {
@@ -208,6 +207,39 @@ test('every image the game data points to exists', () => {
         .filter(image => !fs.existsSync(img + image));
 
     assert.deepEqual(missing, [], 'a missing .webp: `cwebp -q 75 <image> -o <image>.webp`');
+});
+
+test('the logos, manifests and html point to images that exist', () => {
+    const resources = path.join(__dirname, '../resources');
+    const missing = file => !fs.existsSync(path.join(resources, file));
+    const pages = ['gh', 'fh'].flatMap(site => ['index.html', 'tracker/index.html', 'manifest.json']
+        .map(file => [`public-${site}/${file}`, fs.readFileSync(path.join(resources, `public-${site}`, file), 'utf8')]));
+
+    const broken = pages.flatMap(([file, source]) => [...source.matchAll(/"(\/img\/[^"]+)"/g)]
+        .filter(match => missing(match[1])).map(match => `${file}: ${match[1]}`));
+    // The webp component asks for the .webp first
+    const logos = fs.readdirSync(path.join(resources, 'img/logos')).map(file => `img/logos/${path.parse(file).name}.webp`).filter(missing);
+
+    assert.deepEqual([...broken, ...new Set(logos)], [], 'fix the path, or add the .webp with cwebp');
+});
+
+test('every personal quest has the images of its card', () => {
+    const cards = Object.entries(games).flatMap(([game, data]) => (data.personalQuests || []).map(({id}) => `${game}/quest/${id}`));
+    const missing = cards.flatMap(card => [`${card}.webp`, `${card}.jpg`])
+        .filter(file => !fs.existsSync(path.join(__dirname, '../resources/img/cards', file)));
+
+    assert.ok(cards.length > 100);
+    assert.deepEqual(missing, [], 'add the front of the card');
+});
+
+test('every class has a colour and its colour utilities', () => {
+    const sass = file => fs.readFileSync(path.join(__dirname, '../resources/sass', file), 'utf8');
+    const themed = [...sass('tailwind.css').matchAll(/--color-character-(\w+):/g)].map(match => match[1]);
+    const utilities = [...sass('_constants.scss').match(/\$characters: \(([\s\S]*?)\);/)[1].matchAll(/"(\w+)"/g)].map(match => match[1]);
+
+    assert.deepEqual(utilities, themed, 'list the class in $characters in _constants.scss, so border-character-* and the like exist for it');
+    const classes = Object.values(games).flatMap(data => Object.keys(data.characters || {})).map(id => id.toLowerCase());
+    assert.deepEqual(classes.filter(id => !themed.includes(id)), [], 'give the class a --color-character-* in tailwind.css');
 });
 
 test('the persisted campaign format is unchanged', () => {
@@ -575,6 +607,35 @@ test('every locale has the keys, tokens and plural forms of English', () => {
     assert.deepEqual(broken, []);
 });
 
+test('every ability has a name', () => {
+    // Mirrors Ability.code for the names in use; import slugify if a new name differs.
+    const code = name => name.replace(/['.]/g, '').trim().replace(/\s+/g, '-').toLowerCase();
+    const names = messages('en').abilities;
+    const missing = Object.values(games).flatMap(data => data.abilities)
+        .map(ability => [ability.game, code(ability.name)])
+        .filter(([game, key]) => !names[game]?.[key])
+        .map(([game, key]) => `${game}.${key}`);
+
+    assert.deepEqual([...new Set(missing)], [], 'add the name to lang/en/abilities.js and every other locale, without apostrophes in the key');
+});
+
+test('every building that has a wrecked effect has it at every built level', () => {
+    const missing = fs.readdirSync(lang).flatMap(locale => Object.entries(messages(locale).buildings)
+        .filter(([, {levels}]) => levels?.some(level => level.wrecked))
+        .flatMap(([id, {levels}]) => levels.map((level, index) => index > 0 && !level.wrecked && `${locale} ${id} level ${index}`).filter(Boolean)));
+
+    assert.deepEqual(missing, [], 'the text is missing, or stored under another key such as downtime');
+});
+
+test('the pressure and trophy icons have their own alt texts', () => {
+    const textIcons = new Function(read('services/TextIcons.js').replace('export default', 'return'))();
+    const icons = textIcons(key => key);
+    const alt = name => icons[name].match(/alt="([^"]*)"/)[1];
+
+    assert.deepEqual(['PRESSURE_LOW_ICON', 'PRESSURE_UP_ICON', 'PRESSURE_DOWN_ICON', 'TROPHY_ICON', 'TIDE_ICON'].map(alt),
+        ['Low pressure', 'Pressure up', 'Pressure down', 'Trophy', 'Tide']);
+});
+
 test('every translation key used in the source exists in English', () => {
     const {general, storyline, ...namespaces} = messages('en');
     const english = {...general, ...storyline, ...namespaces};
@@ -621,9 +682,40 @@ test('every treasure names the same items in every locale', () => {
     const broken = fs.readdirSync(lang).filter(locale => locale !== 'en').flatMap(locale => {
         const treasures = messages(locale).treasures;
         return Object.keys(english)
-            .filter(key => items(english[key].name) !== items(treasures[key]?.name))
-            .map(key => `${locale} ${key}: ${items(treasures[key]?.name) || '-'} instead of ${items(english[key].name) || '-'}`);
+            .filter(key => items(english[key]) !== items(treasures[key]))
+            .map(key => `${locale} ${key}: ${items(treasures[key]) || '-'} instead of ${items(english[key]) || '-'}`);
     });
 
     assert.deepEqual(broken, [], 'write the item as “Name” (Item N) in every locale, or in none');
+});
+
+// The models build these keys from the game data, so a missing one shows as a raw key.
+test('every name built from the game data exists in English', () => {
+    const english = messages('en');
+    const names = Object.values(games).flatMap(({scenarios, achievements, overlays}) => [
+        ...scenarios.flatMap(({game, treasures}) => (treasures || []).map(id => ['treasures', `${game}-${id}`])),
+        ...achievements.map(({game, id}) => ['achievements', `${game}-${id}`]),
+        ...overlays.filter(({name}) => name).map(({game, id}) => ['overlays', `${game}-${id}`]),
+    ]);
+
+    assert.deepEqual(names.filter(([group, key]) => typeof english[group][key] !== 'string').map(name => name.join('.')), [],
+        'add the name as a string to lang/en and every other locale');
+});
+
+test('every conclusion decision has a title, a text and exactly the options it offers', () => {
+    const promptOptions = new Function(`return ${read('services/ChoiceService.js').match(/const promptOptions = (\{[\s\S]*?\n\});/)[1]}`)();
+    const prompts = messages('en').prompts;
+    const broken = Object.values(games).flatMap(({scenarios}) => scenarios)
+        .filter(({prompt}) => prompt)
+        .filter(({prompt, prompt_unlocks: unlocks}) => {
+            // Mirrors ChoiceService.getPromptConfig
+            const options = unlocks?.length ?? promptOptions[prompt] ?? 2;
+            const count = Array.isArray(options) ? options.length : options;
+            const expected = [...Array.from({length: count}, (_, index) => String(index + 1)), 'title', 'text'].sort();
+            return Object.keys(prompts[prompt] || {}).sort().join() !== expected.join()
+                || Object.values(prompts[prompt]).some(text => typeof text !== 'string');
+        })
+        .map(({game, id, prompt}) => `${game}-${id} ${prompt}`);
+
+    assert.deepEqual(broken, [], 'match promptOptions in ChoiceService (or prompt_unlocks) with lang/en/prompts.js');
 });

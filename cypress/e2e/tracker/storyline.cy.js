@@ -257,7 +257,7 @@ describe('Storyline', () => {
     it('It shows the FH summary stage for a scenario unlocked after its puzzle', () => {
         cy.visit('/tracker');
         utilities.switchGame('fh');
-        cy.visit('/tracker/?states=61_c-62_r');
+        utilities.setScenarios('61_c');
 
         utilities.openScenario(62);
         cy.get('#scenario-content').contains('Preceding events').click();
@@ -387,7 +387,7 @@ describe('Storyline', () => {
             expect(describe('sheet-fh')).to.equal('the Party Sheet');
             expect(describe('campaign-gh')).to.equal('the Campaign Sheet');
             expect(describe('scenario-gh-13')).to.equal('Scenario #13');
-            expect(describe('achievement-PFS')).to.equal(window.app.achievements.firstWhere('id', 'PFS').name);
+            expect(describe('achievement-PFS')).to.equal('First Steps');
             expect(describe('achievement-UNKNOWN')).to.equal('Achievement UNKNOWN');
             expect(describe('building-fh-A')).to.equal('Building #A');
             expect(describe('overlay-fh-A')).to.equal('Overlay #A');
@@ -731,6 +731,49 @@ describe('Storyline', () => {
         gpoa().should('eq', 1);
     });
 
+    describe('Conclusion decisions that unlock scenarios', () => {
+        const complete = (game, ids) => Object.fromEntries(ids.map(id => [`scenario-${game}-${id}`, {state: 'complete'}]));
+
+        // Per decision the completed scenarios (its own last), and per option the scenarios it reveals
+        [
+            {game: 'fh', completed: [0, 1, 2, 4], options: {1: [6, 7, 8], 2: [5, 7, 8]}},
+            {game: 'fh', completed: [0, 1, 2, 4, 8, 16, 26, 36, 44], options: {1: [59], 2: [58]}},
+            {game: 'fh', completed: [71, 72, 73, 74, 76], options: {1: [], 2: [77]}},
+            {game: 'fc', completed: [96, 97, 98], options: {1: [102, 103], 2: [102], 3: [103]}},
+            {game: 'fc', completed: [96, 97, 99], options: {1: [104], 2: [104, 105]}},
+        ].forEach(({game, completed, options}) => {
+            const id = completed.at(-1);
+
+            it(`It reveals the scenarios of each option of ${game} ${id}, and hides them on a reset`, () => {
+                // Given
+                utilities.enableGame(game);
+                utilities.switchGame(game);
+                addCampaignData({
+                    ...complete(game, completed),
+                    ...(id === 44 && {'scenario-fh-4': {state: 'complete', choice: '6,7,8', promptChoice: 1}}),
+                });
+                cy.window().its('app.scenarios').should('exist');
+
+                cy.window().then((win) => {
+                    const {scenarioRepository, scenarioValidator} = win.app;
+                    const choose = option => scenarioValidator.choiceService
+                        .getPromptConfig(scenarioRepository.find(id)).callback(option);
+                    const targets = [...new Set(Object.values(options).flat())];
+                    const revealed = () => targets.filter(target => scenarioRepository.find(target).state !== 'hidden');
+
+                    Object.entries(options).forEach(([option, expected]) => {
+                        // When / Then
+                        choose(Number(option));
+                        expect(revealed(), `option ${option}`).to.have.members(expected);
+
+                        choose(null);
+                        expect(revealed(), 'reset').to.deep.equal([]);
+                    });
+                });
+            });
+        });
+    });
+
     it('It offers the three sides of Forgotten Circles scenario 108', () => {
         // Given Forgotten Circles scenario 108 is unlocked
         utilities.enableGame('fc');
@@ -775,5 +818,74 @@ describe('Storyline', () => {
             expect(achievements.firstWhere('id', 'PO').awarded).eq(true);
             expect(achievements.firstWhere('id', 'PAS').awarded).eq(true);
         });
+    });
+
+    it('It starts every conclusion decision without a selected option', () => {
+        // Given Forgotten Circles scenario 100, completed with its second option
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        addCampaignData({
+            'scenario-fc-96': {state: 'complete'},
+            'scenario-fc-97': {state: 'complete'},
+            'scenario-fc-100': {state: 'incomplete'},
+            'achievement-GKIP': {awarded: true, count: 2, lost: false},
+            'achievement-GKIP2': {awarded: true, count: 1, lost: false},
+        });
+        cy.visit('/tracker/#/story');
+        utilities.openScenario(100);
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label[for=shiftingGears2]').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').click();
+        utilities.closeModel();
+
+        // When scenario 106 is completed
+        utilities.openScenario(106);
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label[for=searchPiecesOfAnArtifact2]').should('be.visible');
+
+        // Then nothing is selected yet
+        cy.get('#searchPiecesOfAnArtifact2').should('not.be.checked');
+        cy.get('.mdc-dialog--open button').contains('Choose').closest('button').should('be.disabled');
+
+        // And a cancelled selection is gone when it is opened again
+        cy.get('label[for=searchPiecesOfAnArtifact2]').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').closest('button').should('be.enabled');
+        cy.get('.mdc-dialog--open button').contains('Cancel').click();
+        cy.get('label[for=searchPiecesOfAnArtifact2]').should('not.be.visible');
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label[for=searchPiecesOfAnArtifact2]').should('be.visible');
+        cy.get('#searchPiecesOfAnArtifact2').should('not.be.checked');
+        cy.get('.mdc-dialog--open button').contains('Choose').closest('button').should('be.disabled');
+    });
+
+    it('It starts the choice of a scenario to unlock without a selection', () => {
+        // Given scenario 13, with a selection that was cancelled
+        cy.visit('/tracker/#/story');
+        cy.window().its('app.scenarios').should('exist');
+        addCampaignData({
+            ...Object.fromEntries([1, 2, 3, 8].map(id => [`scenario-gh-${id}`, {state: 'complete'}])),
+            'scenario-gh-13': {state: 'incomplete'},
+            'achievement-PFS': {awarded: true, count: 1, lost: false},
+            'achievement-PJP': {awarded: true, count: 1, lost: false},
+        });
+        utilities.openScenario(13);
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label[for=choose-scenario15]').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').closest('button').should('be.enabled');
+        cy.get('.mdc-dialog--open button').contains('Cancel').click();
+        cy.get('label[for=choose-scenario15]').should('not.be.visible');
+
+        // When it is completed again
+        cy.get('#scenario-content label').contains('Complete').click();
+        cy.get('label[for=choose-scenario15]').should('be.visible');
+
+        // Then nothing is selected
+        cy.get('#choose-scenario15').should('not.be.checked');
+        cy.get('.mdc-dialog--open button').contains('Choose').closest('button').should('be.disabled');
+
+        // And another scenario can be chosen
+        cy.get('label[for=choose-scenario17]').click();
+        cy.get('.mdc-dialog--open button').contains('Choose').click();
+        cy.window().its('app.campaignData').should(campaign => expect(campaign['scenario-gh-13'].choice).to.equal(17));
     });
 });

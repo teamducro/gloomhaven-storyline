@@ -7,10 +7,16 @@ import AchievementValidator from "./AchievementValidator";
 import StorySyncer from "../services/StorySyncer";
 import SheetRepository from "../repositories/SheetRepository";
 import {Requirement} from "../models/Requirement";
-import BuildingRepository from "../repositories/BuildingRepository";
 import OverlayRepository from "../repositories/OverlayRepository";
 
 export default class ScenarioValidator {
+    scenarioRepository = new ScenarioRepository();
+    achievementRepository = new AchievementRepository();
+    overlayRepository = new OverlayRepository();
+    achievementValidator = new AchievementValidator();
+    questValidator = new QuestValidator();
+    choiceService = new ChoiceService();
+    storySyncer = new StorySyncer();
 
     validate(shouldSync = true) {
         this.needsValidating = true;
@@ -72,34 +78,17 @@ export default class ScenarioValidator {
     }
 
     checkChoice(scenario, linkedScenarios, states) {
-        let unlocked = this.scenarioRepository.isScenarioUnlockedByTreasure(scenario);
+        const chosen = linkedScenarios.contains(s => String(s.choice).split(',').includes(String(scenario.id)));
+        const available = this.scenarioRepository.isScenarioUnlockedByTreasure(scenario)
+            || linkedScenarios.contains(s => !s.hasChoices && s.isComplete())
+            || (chosen && states.has(ScenarioState.complete));
 
-        // Skip when no linked scenarios are completed
-        if (states.has(ScenarioState.complete) === false && !unlocked) {
-            if (scenario.isVisible()) {
-                this.scenarioRepository.setHidden(scenario);
-                this.needsValidating = true;
-            }
-            return;
-        }
-
-        if (linkedScenarios.where('hasChoices', true).count()) {
-            let chosen = linkedScenarios.filter((s) => {
-                return String(s.choice).split(',').includes(String(scenario.id));
-            }).count() > 0;
-            let withoutChoicesStates = linkedScenarios.where('hasChoices', false).pluck('state', 'state');
-
-            if (scenario.isHidden()) {
-                if (chosen || withoutChoicesStates.has(ScenarioState.complete) || unlocked) {
-                    this.scenarioRepository.setIncomplete(scenario);
-                    this.needsValidating = true;
-                }
-            } else {
-                if (!chosen && withoutChoicesStates.has(ScenarioState.complete) === false && !unlocked) {
-                    this.scenarioRepository.setHidden(scenario);
-                    this.needsValidating = true;
-                }
-            }
+        if (scenario.isHidden() && available) {
+            this.scenarioRepository.setIncomplete(scenario);
+            this.needsValidating = true;
+        } else if (!scenario.isHidden() && !available) {
+            this.scenarioRepository.setHidden(scenario);
+            this.needsValidating = true;
         }
     }
 
@@ -227,37 +216,5 @@ export default class ScenarioValidator {
         this.partyCharacterIds ??= collect(this.sheet.characters).pluck('id').toArray();
 
         return this.sheet.characterUnlocks[scenario.solo] || this.partyCharacterIds.includes(scenario.solo)
-    }
-
-    get scenarioRepository() {
-        return this._scenarioRepository || (this._scenarioRepository = new ScenarioRepository);
-    }
-
-    get achievementRepository() {
-        return this._achievementRepository || (this._achievementRepository = new AchievementRepository);
-    }
-
-    get buildingRepository() {
-        return this._buildingRepository || (this._buildingRepository = new BuildingRepository);
-    }
-
-    get overlayRepository() {
-        return this._overlayRepository || (this._overlayRepository = new OverlayRepository);
-    }
-
-    get achievementValidator() {
-        return this._achievementValidator || (this._achievementValidator = new AchievementValidator);
-    }
-
-    get questValidator() {
-        return this._questValidator || (this._questValidator = new QuestValidator);
-    }
-
-    get choiceService() {
-        return this._choiceService || (this._choiceService = new ChoiceService);
-    }
-
-    get storySyncer() {
-        return this._storySyncer || (this._storySyncer = new StorySyncer);
     }
 }

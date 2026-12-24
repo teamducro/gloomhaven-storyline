@@ -1,44 +1,16 @@
 export default {
-    "fh-A": {
-        "name": "Łódź"
-    },
-    "fh-B": {
-        "name": "Sanie"
-    },
-    "fh-C": {
-        "name": "Sprzęt Wspinaczkowy"
-    },
-    "fh-D": {
-        "name": "Lodowy Kolec"
-    },
-    "fh-E": {
-        "name": "Kratownica"
-    },
-    "fh-F": {
-        "name": "Posąg"
-    },
-    "fh-G_red": {
-        "name": "Czerwona studnia"
-    },
-    "fh-G_blue": {
-        "name": "Niebieska studnia"
-    },
-    "fh-H": {
-        "name": "Scena"
-    },
-    "fh-J": {
-        "name": "Mur"
-    },
-    "fh-K": {
-        "name": "Mur"
-    },
-    "fh-L": {
-        "name": "Mur"
-    },
-    "fh-M": {
-        "name": "Mur"
-    },
-    "fh-N": {
-        "name": "Mur"
-    }
+    "fh-A": "Łódź",
+    "fh-B": "Sanie",
+    "fh-C": "Sprzęt Wspinaczkowy",
+    "fh-D": "Lodowy Kolec",
+    "fh-E": "Kratownica",
+    "fh-F": "Posąg",
+    "fh-G_red": "Czerwona studnia",
+    "fh-G_blue": "Niebieska studnia",
+    "fh-H": "Scena",
+    "fh-J": "Mur",
+    "fh-K": "Mur",
+    "fh-L": "Mur",
+    "fh-M": "Mur",
+    "fh-N": "Mur"
 }

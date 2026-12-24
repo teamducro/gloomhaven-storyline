@@ -12,11 +12,12 @@
 </template>
 
 <script>
+import AutoDisable from "../../mixins/AutoDisable";
 import {MDCTextField} from "@material/textfield/component";
 
 export default {
     emits: ['change', 'update:value'],
-    inject: ['appData'],
+    mixins: [AutoDisable],
     props: {
         id: {
             type: String
@@ -33,17 +34,9 @@ export default {
             type: Number,
             default: null
         },
-        disabled: {
-            type: Boolean,
-            default: false
-        },
         readonly: {
             type: Boolean,
             default: false
-        },
-        autoDisable: {
-            type: Boolean,
-            default: true
         },
     },
     data() {
@@ -55,11 +48,6 @@ export default {
     mounted() {
         this.text = this.value;
         this.field = new MDCTextField(this.$refs['field']);
-    },
-    computed: {
-        isDisabled() {
-            return this.disabled || (this.autoDisable && this.appData.read_only);
-        }
     },
     watch: {
         value: function (value) {
@@ -85,9 +73,6 @@ export default {
                 this.$emit('update:value', this.text);
             }
         },
-        focus() {
-            this.field.focus();
-        },
         refresh() {
             if (this.field) {
                 this.field.destroy();
@@ -97,6 +82,3 @@ export default {
     }
 }
 </script>
-
-<style scoped lang="scss">
-</style>

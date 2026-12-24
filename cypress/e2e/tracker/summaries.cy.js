@@ -360,4 +360,29 @@ describe('Story summaries', () => {
             expect(win.app.campaignData['diary-later'].changes.map(change => change.t + ' ' + change.s)).to.deep.equal(['prosperity ']);
         });
     });
+
+    it('It tells the found chest in the Forgotten Circles 107 summary once treasure 90 is looted', () => {
+        // Given Forgotten Circles scenario 107 completed without treasure 90
+        cy.visit('/tracker');
+        utilities.enableGame('fc');
+        utilities.switchGame('fc');
+        cy.window().then(win => win.localStorage.setItem('local', JSON.stringify({
+            ...JSON.parse(win.localStorage.getItem('local') || '{}'),
+            'scenario-fc-96': {state: 'complete'},
+            'scenario-fc-97': {state: 'complete'},
+            'scenario-fc-100': {state: 'complete', promptChoice: 2, choice: '106,107'},
+            'scenario-fc-107': {state: 'complete'},
+        })));
+        cy.visit('/tracker/#/summaries');
+        cy.reload();
+        const arc = () => cy.contains('#summaries .arc', 'another Bastian');
+        arc().should('contain.text', 'You slain more vermlings').and('not.contain.text', 'You found a well-hidden chest');
+
+        // When the treasure is looted
+        cy.window().then(win => win.app.scenarioRepository.unlockTreasure(win.app.scenarios.firstWhere('id', 107), 90));
+        cy.reload();
+
+        // Then the summary tells of the chest instead
+        arc().should('contain.text', 'You found a well-hidden chest').and('not.contain.text', 'You slain more vermlings');
+    });
 });

@@ -1,24 +1,6 @@
 import store from "store/dist/store.modern";
 import deviceSettings from "../DeviceSettings";
-import {loadLanguageAsync} from "../I18n-setup";
-
-export const languages = {
-    'en': 'English',
-    'fr': 'Français',
-    'it': 'Italiano',
-    'de': 'Deutsch',
-    'es': 'Español',
-    'pl': 'Polski',
-    'ru': 'Pусский',
-    'hu': 'Magyar',
-    'pt': 'Português',
-    'br': 'Português (Brasil)',
-    'cs': 'Čeština',
-    'ko': '한국어',
-    'th': 'ไทย',
-    'zh': '简体中文',
-    'tw': '繁體中文',
-};
+import {languages, loadLanguageAsync} from "../I18n-setup";
 
 export function getInitialLanguage() {
     let lang = deviceSettings.language.get();
@@ -34,7 +16,7 @@ export function getInitialLanguage() {
 
     if (!lang) {
         const locale = browserLanguage(navigator.language);
-        if (languages.hasOwnProperty(locale)) {
+        if (Object.hasOwn(languages, locale)) {
             lang = locale;
             deviceSettings.language.set(lang);
         }

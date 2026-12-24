@@ -2,11 +2,7 @@
     <div v-if="sheet" class="pt-12 pb-4 px-2 sm:px-4 md:px-8">
         <div id="party" class="relative bg-dark-gray2-75 p-4 rounded-lg m-auto mt-4 max-w-party">
 
-            <tabs :tabs="[$t('Party sheet'), $t('Characters'), $t('Items')]"
-                  :icons="['assignment', 'person', 'style']"
-                  :urls="['party', 'characters', 'items']"
-                  :active="$t('Party sheet')"
-            />
+            <sheet-tabs :game="sheet.game" active="party"/>
             <h1 class="mt-4 text-xl">{{ campaignName }}</h1>
 
             <reputation-section
@@ -48,43 +44,27 @@
             </router-link>
 
             <div class="lg:flex">
-                <selectable-list
+                <event-deck
                     id="city-events"
                     :title="$t('City Event Decks')"
                     :label="$t('Add city events')"
                     v-model:items="sheet.city"
                     @change="store"
                     @view="(item) => openCard(item, 'C')"
+                    @draw="(items) => draw(items, 'C')"
                     ref="city-events"
-                >
-                    <template #after-field="{checkedItems}">
-                        <button @click="draw(checkedItems, 'C')" :disabled="appData.read_only || !checkedItems.length"
-                                class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">casino</i>
-                            <span class="mdc-button__label">{{ $t('Draw') }}</span>
-                        </button>
-                    </template>
-                </selectable-list>
-                <selectable-list
+                />
+                <event-deck
                     id="road-events"
                     :title="$t('Road Event Decks')"
                     :label="$t('Add road events')"
                     v-model:items="sheet.road"
                     @change="store"
                     @view="(item) => openCard(item, 'R')"
+                    @draw="(items) => draw(items, 'R')"
                     ref="road-events"
-                >
-                    <template #after-field="{checkedItems}">
-                        <button @click="draw(checkedItems, 'R')" :disabled="appData.read_only || !checkedItems.length"
-                                class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">casino</i>
-                            <span class="mdc-button__label">{{ $t('Draw') }}</span>
-                        </button>
-                    </template>
-                </selectable-list>
-                <selectable-list
+                />
+                <event-deck
                     v-if="sheet.game === 'fc'"
                     id="rift-events"
                     :title="$t('Rift Event Decks')"
@@ -92,34 +72,12 @@
                     v-model:items="sheet.rift"
                     @change="store"
                     @view="(item) => openCard(item, 'RIFT')"
+                    @draw="(items) => draw(items, 'RIFT')"
                     ref="rift-events"
-                >
-                    <template #after-field="{checkedItems}">
-                        <button @click="draw(checkedItems, 'RIFT')" :disabled="appData.read_only || !checkedItems.length"
-                                class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">casino</i>
-                            <span class="mdc-button__label">{{ $t('Draw') }}</span>
-                        </button>
-                    </template>
-                </selectable-list>
+                />
             </div>
 
-            <event-history :sheet="sheet" @change="store"/>
-
-            <div class="w-full mt-8">
-                <h2 class="mb-2">{{ $t('Scenario level') }}</h2>
-                <scenario-level v-model:value="sheet.scenarioLevel" id="scenario-level"
-                                @change="store" :characters="sheet.characters"
-                ></scenario-level>
-            </div>
-
-            <div class="w-full mt-8">
-                <h2 class="mb-2">{{ $t('Additional notes') }}</h2>
-                <notes v-model:value="sheet.notes" id="notes" :label="$t('Notes')"
-                       @change="store" :is-local-campaign="isLocalCampaign"
-                ></notes>
-            </div>
+            <sheet-log :sheet="sheet" :is-local-campaign="isLocalCampaign" @change="store"/>
 
             <div class="w-full mt-8">
                 <h2 class="mb-2">{{ $t('Unlocks') }}</h2>
@@ -180,20 +138,16 @@
 </template>
 
 <script>
-import StorySyncer from "../services/StorySyncer";
-import GetCampaignName from "../services/GetCampaignName";
+import CampaignPage from "../mixins/CampaignPage";
 import SheetCalculations from "../services/SheetCalculations";
 import DrawsEventCards from "../mixins/DrawsEventCards";
-import SheetRepository from "../repositories/SheetRepository";
 import ScenarioRepository from "../repositories/ScenarioRepository";
 import GameData from "../services/GameData";
 
 export default {
-    mixins: [GetCampaignName, SheetCalculations, DrawsEventCards],
-    inject: ['appData'],
+    mixins: [CampaignPage, SheetCalculations, DrawsEventCards],
     data() {
         return {
-            sheet: null,
             prosperity: 1,
             unlocks: [
                 {
@@ -229,19 +183,12 @@ export default {
                     reward: this.$t('Open the Town Records Book')
                 }
             ],
-            campaignName: null,
-            loading: true,
             isLocalCampaign: true,
             renderX: 0,
-            storySyncer: new StorySyncer,
-            sheetRepository: new SheetRepository,
             scenarioRepository: new ScenarioRepository
         }
     },
     mounted() {
-        this.render();
-
-        this.$listen('campaigns-changed', this.render);
         this.$listen('remove-card', this.removeCard);
     },
     computed: {
@@ -270,14 +217,6 @@ export default {
             Object.values(this.$refs).forEach(ref => ref?.reset?.());
 
             this.loading = false;
-        },
-        store() {
-            if (this.loading) {
-                return;
-            }
-
-            this.sheet.store();
-            this.storySyncer.store();
         },
         openCard(id, type) {
             const card = type + '-' + id;

@@ -115,7 +115,7 @@
                                             <purchase :preselect="game">
                                                 <a href="#"
                                                    class="block w-full text-center rounded-lg border border-transparent bg-blue-600 px-6 py-4 text-xl leading-6 font-medium text-white hover:bg-blue-500 focus:outline-hidden focus:border-blue-700 focus:ring-3 focus:ring-blue-700 transition ease-in-out duration-150"
-                                                   :aria-describedby="'tier-'+$t(game)">
+                                                   :aria-describedby="'tier-'+(game === 'fh' ? 'frosthaven' : 'gloomhaven')">
                                                     Buy shared campaign
                                                 </a>
                                             </purchase>
@@ -246,9 +246,6 @@ export default {
                 }
             }
         }
-    },
-    mounted() {
-    },
-    methods: {}
+    }
 }
 </script>

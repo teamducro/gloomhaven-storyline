@@ -5,6 +5,8 @@ import SheetCalculations from "../services/SheetCalculations";
 import {Game} from "../models/Game";
 
 export default class PersonalQuestRepository {
+    gameData = new GameData();
+    buildingRepository = new BuildingRepository();
 
     // campaignGame: the game of the sheet the quest is held in; a ConQuests card (game "cq") differs per campaign
     fetch(game, campaignGame = game) {
@@ -44,12 +46,5 @@ export default class PersonalQuestRepository {
         quest.unlockedBuilding = questData.unlockedBuilding;
 
         return quest;
-    }
-
-    get gameData() {
-        return this._gameData || (this._gameData = new GameData());
-    }
-    get buildingRepository() {
-        return this._buildingRepository || (this._buildingRepository = new BuildingRepository());
     }
 }

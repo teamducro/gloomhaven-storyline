@@ -74,31 +74,75 @@ describe('Storage', () => {
         });
     });
 
+    const visitWithLocal = (campaignData) => {
+        // Seed from the website page, a still running tracker would overwrite the data
+        cy.visit('/');
+        cy.window().then((win) => win.localStorage.setItem('local', JSON.stringify(campaignData)));
+        cy.visit('/tracker');
+        cy.window().its('app.scenarios').should('exist');
+    };
+
+    describe('Sheets saved by an older version', () => {
+        it('It keeps their sync hash and their archived characters of an unknown class', () => {
+            // Given sheets without the newer fields, with unticked values and an archived character of a class this version doesn't know
+            const archivedCharacters = {u1: 'XX2'};
+            visitWithLocal({
+                'migrated-donations-sheet': true,
+                'migrated-class-events-sheet': true,
+                sheet: {
+                    reputation: 3, donations: 10, prosperityIndex: 2, notes: 'Note', city: {1: true, 2: false}, road: {},
+                    unlocks: {0: true, 1: false}, itemDesigns: {71: true, 72: false}, characterUnlocks: {DS: true, SK: false},
+                    archivedCharacters,
+                },
+                'campaign-fh': {
+                    morale: 3, resources: {lumber: 2}, perks: {0: [true, false]}, unlocks: {0: false}, summerRoad: {3: true},
+                    archivedCharacters,
+                },
+                'character-u1': {uuid: 'u1', id: 'XX2', name: 'Newer'},
+            });
+
+            // When the data to sync is collected
+            cy.window().then((win) => {
+                const data = win.app.storySyncer.getStoryData();
+
+                // Then the hashes are those of version 4.1.2: another hash marks every existing campaign as changed
+                expect(data.sheet.archivedCharacters).to.deep.equal(archivedCharacters);
+                expect(data['campaign-fh'].archivedCharacters).to.deep.equal(archivedCharacters);
+                expect(data.sheet.hash).to.equal('f378db60387980b26dd0b32a0d0d9107');
+                expect(data['campaign-fh'].hash).to.equal('2db9f0d0bdd108fb8f5d487c0291d683');
+            });
+        });
+
+        it('It gives a Frosthaven sheet without resources an empty list of them', () => {
+            // Given
+            visitWithLocal({'campaign-fh': {morale: 3}});
+
+            // When / Then
+            cy.window().then((win) => {
+                expect(win.app.storySyncer.getStoryData()['campaign-fh'].resources).to.deep.equal({});
+            });
+        });
+    });
+
     describe('Donation prosperity migration', () => {
-        const visitWith = (campaignData) => {
-            // Seed from the website page, a still running tracker would overwrite the data
-            cy.visit('/');
-            cy.window().then((win) => win.localStorage.setItem('local', JSON.stringify(campaignData)));
-            cy.visit('/tracker');
-        };
         const sheet = () => cy.window().its('localStorage').then((storage) => JSON.parse(storage.getItem('local')));
 
         it('It moves hand-ticked donation checks out of prosperity once', () => {
             // 150 gold donated = 2 donation checks, ticked by hand before they were automatic.
-            visitWith({sheet: {donations: 150, prosperityIndex: 6}});
+            visitWithLocal({sheet: {donations: 150, prosperityIndex: 6}});
             sheet().should((data) => {
                 expect(data.sheet.prosperityIndex).eq(4);
                 expect(data['migrated-donations-sheet']).eq(true);
             });
 
             // An older client rewrites the sheet with only the fields it knows, but keeps the marker key.
-            sheet().then((data) => visitWith({...data, sheet: {donations: 150, prosperityIndex: 4}}));
+            sheet().then((data) => visitWithLocal({...data, sheet: {donations: 150, prosperityIndex: 4}}));
             sheet().its('sheet.prosperityIndex').should('eq', 4);
         });
 
         it('It migrates and marks the sheets of games that are not opened on load', () => {
             // Migrated on load, so a sync never sends a migrated sheet without its marker.
-            visitWith({'sheet-cs': {donations: 150, prosperityIndex: 6}});
+            visitWithLocal({'sheet-cs': {donations: 150, prosperityIndex: 6}});
             sheet().should((data) => {
                 expect(data['sheet-cs'].prosperityIndex).eq(4);
                 expect(data['migrated-donations-sheet-cs']).eq(true);
@@ -106,7 +150,7 @@ describe('Storage', () => {
         });
 
         it('It does not migrate a sheet marked by the previous in-sheet flag', () => {
-            visitWith({sheet: {donations: 150, prosperityIndex: 4, autoDonationProsperity: true}});
+            visitWithLocal({sheet: {donations: 150, prosperityIndex: 4, autoDonationProsperity: true}});
             sheet().should((data) => {
                 expect(data['migrated-donations-sheet']).eq(true);
                 expect(data.sheet.prosperityIndex).eq(4);

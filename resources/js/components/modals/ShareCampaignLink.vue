@@ -19,16 +19,10 @@
                     <div v-if="!shownLink.token" class="share-link-existing">
                         <p class="mb-3">{{ $t('share-campaign-link.existing') }}</p>
                         <div class="flex flex-wrap justify-center sm:justify-start gap-2">
-                            <button type="button" class="share-link-replace mdc-button mdc-button--raised" :disabled="busy"
-                                    @click="resetLink(shownLink, true)">
-                                <span class="mdc-button__ripple"></span>
-                                <span class="mdc-button__label">{{ $t('share-campaign-link.new-link') }}</span>
-                            </button>
-                            <button type="button" class="share-link-reset mdc-button" :disabled="busy"
-                                    @click="confirmReset(shownLink)">
-                                <span class="mdc-button__ripple"></span>
-                                <span class="mdc-button__label">{{ $t('share-campaign-link.reset') }}</span>
-                            </button>
+                            <mdc-button type="button" class="share-link-replace mdc-button--raised" :disabled="busy"
+                                        @click="resetLink(shownLink, true)">{{ $t('share-campaign-link.new-link') }}</mdc-button>
+                            <mdc-button type="button" class="share-link-reset" :disabled="busy"
+                                        @click="confirmReset(shownLink)">{{ $t('share-campaign-link.reset') }}</mdc-button>
                         </div>
                     </div>
                     <div v-else class="flex items-center flex-col sm:flex-row">
@@ -37,16 +31,10 @@
                         <div class="w-full sm:w-auto sm:flex-1 min-w-0 mt-3 sm:mt-0 sm:ml-4">
                             <p class="share-link-url truncate mb-2">{{ shownLink.url() }}</p>
                             <div class="flex flex-wrap justify-center sm:justify-start gap-2">
-                                <button type="button" v-clipboard:copy="shownLink.url()"
-                                        class="share-link-copy mdc-button mdc-button--raised" :disabled="busy">
-                                    <span class="mdc-button__ripple"></span>
-                                    <span class="mdc-button__label">{{ $t('share-campaign-link.copy') }}</span>
-                                </button>
-                                <button type="button" class="share-link-reset mdc-button" :disabled="busy"
-                                        @click="confirmReset(shownLink)">
-                                    <span class="mdc-button__ripple"></span>
-                                    <span class="mdc-button__label">{{ $t('share-campaign-link.reset') }}</span>
-                                </button>
+                                <mdc-button type="button" v-clipboard:copy="shownLink.url()"
+                                            class="share-link-copy mdc-button--raised" :disabled="busy">{{ $t('share-campaign-link.copy') }}</mdc-button>
+                                <mdc-button type="button" class="share-link-reset" :disabled="busy"
+                                            @click="confirmReset(shownLink)">{{ $t('share-campaign-link.reset') }}</mdc-button>
                             </div>
                             <share-icons class="mt-3 justify-center sm:justify-start"
                                          :url="shownLink.url()"
@@ -73,9 +61,10 @@
 import QRCode from 'qrcode';
 import StoryLinkRepository from "../../apiRepositories/StoryLinkRepository";
 import Confirm from "../../mixins/Confirm";
+import CopyTooltip from "../../mixins/CopyTooltip";
 
 export default {
-    mixins: [Confirm],
+    mixins: [Confirm, CopyTooltip],
     data() {
         return {
             story: null,
@@ -209,15 +198,7 @@ export default {
         },
         addCopyTippies() {
             this.destroyCopyTippies();
-            this.copyTippies = this.$tippy('.share-link-copy', {
-                trigger: 'click',
-                content: this.$t('Copied'),
-                onShown(tippy) {
-                    setTimeout(() => {
-                        tippy.hide();
-                    }, 1500);
-                }
-            }).concat(this.$tippy('.share-link-info', {content: this.$t('share-campaign-link.2')}));
+            this.copyTippies = this.copyTooltip('.share-link-copy').concat(this.$tippy('.share-link-info', {content: this.$t('share-campaign-link.2')}));
         },
         destroyCopyTippies() {
             this.copyTippies.forEach(instance => instance.destroy());

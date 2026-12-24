@@ -85,7 +85,7 @@ export default {
 
             if (this.highres) {
                 await this.$nextTick();
-                this.source = await this.preloadImage.handle(this.highres);
+                this.source = await this.preloadImage.handle(this.highres) ?? this.source;
             }
         },
         webp(url) {

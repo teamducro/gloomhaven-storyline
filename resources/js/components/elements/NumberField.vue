@@ -26,12 +26,13 @@
 </template>
 
 <script>
+import AutoDisable from "../../mixins/AutoDisable";
 import {MDCTextField} from "@material/textfield/component";
 import Helpers from "../../services/Helpers";
 
 export default {
     emits: ['change', 'update:value'],
-    inject: ['appData'],
+    mixins: [AutoDisable],
     props: {
         id: {
             type: String,
@@ -57,14 +58,6 @@ export default {
             type: Number,
             default: null
         },
-        disabled: {
-            type: Boolean,
-            default: false
-        },
-        autoDisable: {
-            type: Boolean,
-            default: true
-        }
     },
     data() {
         return {
@@ -77,9 +70,6 @@ export default {
         this.field = new MDCTextField(this.$refs['field']);
     },
     computed: {
-        isDisabled() {
-            return this.disabled || (this.autoDisable && this.appData.read_only);
-        },
         isFloat() {
             return Helpers.isFloat(this.step);
         }

@@ -7,11 +7,11 @@
 </template>
 
 <script>
-import {loadLanguageAsync} from "../../services/I18n-setup";
+import {languages, loadLanguageAsync} from "../../services/I18n-setup";
 import deviceSettings from "../../services/DeviceSettings";
 import Helpers from "../../services/Helpers";
 import UserRepository from "../../apiRepositories/UserRepository";
-import {getInitialLanguage, languages} from "../../services/app/setInitialLanguage";
+import {getInitialLanguage} from "../../services/app/setInitialLanguage";
 
 export default {
     data() {
@@ -53,9 +53,6 @@ export default {
         },
     },
     methods: {
-        open() {
-            document.querySelector('.language-switch .mdc-select__anchor').click();
-        },
         changeLanguage(lang) {
             this.current = lang;
             loadLanguageAsync(this.current);

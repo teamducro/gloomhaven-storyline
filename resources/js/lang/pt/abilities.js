@@ -1,7063 +1,2265 @@
 export default {
     "gh": {
-        "blood-pact": {
-            "name": "Pacto de Sangue"
-        },
-        "bone-breaker": {
-            "name": "Quebrador de Ossos"
-        },
-        "bounce-back": {
-            "name": "Recuperação"
-        },
-        "break-the-chains": {
-            "name": "Quebrar as Correntes"
-        },
-        "burning-hatred": {
-            "name": "Ódio Ardente"
-        },
-        "careless-charge": {
-            "name": "Investida Descuidada"
-        },
-        "cauterize": {
-            "name": "Cauterizar"
-        },
-        "dazing-wound": {
-            "name": "Ferimento Atordoante"
-        },
-        "defiance-of-death": {
-            "name": "Desafio à Morte"
-        },
-        "devil-horns": {
-            "name": "Chifres do Diabo"
-        },
-        "fatal-fury": {
-            "name": "Fúria Fatal"
-        },
-        "final-fight": {
-            "name": "Luta Final"
-        },
-        "flurry-of-axes": {
-            "name": "Chuva de Machados"
-        },
-        "from-the-brink": {
-            "name": "À Beira do Abismo"
-        },
-        "furious-aid": {
-            "name": "Ajuda Furiosa"
-        },
-        "glass-hammer": {
-            "name": "Martelo de Vidro"
-        },
-        "growing-rage": {
-            "name": "Ira Crescente"
-        },
-        "immortality": {
-            "name": "Imortalidade"
-        },
-        "numb-the-pain": {
-            "name": "Adormecer a Dor"
-        },
-        "reckless-offensive": {
-            "name": "Ofensiva Imprudente"
-        },
-        "resolute-stand": {
-            "name": "Posição Resoluta"
-        },
-        "seeing-red": {
-            "name": "Vendo Vermelho"
-        },
-        "shiny-distraction": {
-            "name": "Distração Brilhante"
-        },
-        "spiked-armor": {
-            "name": "Armadura com Espinhos"
-        },
-        "strength-in-agony": {
-            "name": "strength in agony"
-        },
-        "the-maw-of-madness": {
-            "name": "As Mandíbulas da Loucura"
-        },
-        "unbridled-power": {
-            "name": "Poder Desenfreado"
-        },
-        "unstoppable-destruction": {
-            "name": "Destruição Imparável"
-        },
-        "vengeful-barrage": {
-            "name": "Barragem Vingativa"
-        },
-        "balanced-measure": {
-            "name": "Medida Equilibrada"
-        },
-        "brute-force": {
-            "name": "Força Bruta"
-        },
-        "crippling-offensive": {
-            "name": "Ofensiva Incapacitante"
-        },
-        "defensive-tactics": {
-            "name": "Táticas Defensivas"
-        },
-        "devastating-hack": {
-            "name": "Golpe Devastador"
-        },
-        "eye-for-an-eye": {
-            "name": "Olho por Olho"
-        },
-        "face-your-end": {
-            "name": "Enfrenta o Teu Fim"
-        },
-        "fatal-advance": {
-            "name": "Avanço Fatal"
-        },
-        "frenzied-onslaught": {
-            "name": "Ataque Frenético"
-        },
-        "grab-and-go": {
-            "name": "Pegar e Correr"
-        },
-        "hook-and-chain": {
-            "name": "Gancho e Corrente"
-        },
-        "immovable-phalanx": {
-            "name": "Falange Inamovível"
-        },
-        "juggernaut": {
-            "name": "Juggernaut"
-        },
-        "king-of-the-hill": {
-            "name": "Rei da Colina"
-        },
-        "leaping-cleave": {
-            "name": "Corte Saltante"
-        },
-        "overwhelming-assault": {
-            "name": "Ataque Esmagador"
-        },
-        "provoking-roar": {
-            "name": "Rugido Provocador"
-        },
-        "quietus": {
-            "name": "Quietus"
-        },
-        "selfish-retribution": {
-            "name": "Retribuição Egoísta"
-        },
-        "shield-bash": {
-            "name": "Golpe com Escudo"
-        },
-        "skewer": {
-            "name": "Espetar"
-        },
-        "skirmishing-maneuver": {
-            "name": "Manobra de Escaramuça"
-        },
-        "spare-dagger": {
-            "name": "Adaga de Reserva"
-        },
-        "sweeping-blow": {
-            "name": "Golpe Amplo"
-        },
-        "trample": {
-            "name": "Atropelar"
-        },
-        "unstoppable-charge": {
-            "name": "Investida Imparável"
-        },
-        "wall-of-doom": {
-            "name": "Muralha do Destino"
-        },
-        "warding-strength": {
-            "name": "Força Protetora"
-        },
-        "whirlwind": {
-            "name": "Torvelinho"
-        },
-        "armed-and-dangerous": {
-            "name": "armed and dangerous"
-        },
-        "bioluminescence": {
-            "name": "bioluminescence"
-        },
-        "lightning-moths": {
-            "name": "lightning moths"
-        },
-        "blood-drain": {
-            "name": "blood drain"
-        },
-        "bone-daggers": {
-            "name": "bone daggers"
-        },
-        "call-of-the-grave": {
-            "name": "call of the grave"
-        },
-        "corrupting-parasites": {
-            "name": "corrupting parasites"
-        },
-        "soul-leeches": {
-            "name": "soul leeches"
-        },
-        "cyclone-of-blades": {
-            "name": "cyclone of blades"
-        },
-        "death-march": {
-            "name": "death march"
-        },
-        "creeping-beetles": {
-            "name": "creeping beetles"
-        },
-        "deflecting-blades": {
-            "name": "deflecting blades"
-        },
-        "endless-biting": {
-            "name": "endless biting"
-        },
-        "engulfing-stingers": {
-            "name": "engulfing stingers"
-        },
-        "angry-wasps": {
-            "name": "angry wasps"
-        },
-        "focused-scourge": {
-            "name": "focused scourge"
-        },
-        "fury-of-the-horde": {
-            "name": "fury of the horde"
-        },
-        "rage-hornets": {
-            "name": "rage hornets"
-        },
-        "grasping-advance": {
-            "name": "grasping advance"
-        },
-        "hive-mind": {
-            "name": "hive mind"
-        },
-        "incubation": {
-            "name": "incubation"
-        },
-        "infest": {
-            "name": "infest"
-        },
-        "oasis": {
-            "name": "oasis"
-        },
-        "omniscient-assault": {
-            "name": "omniscient assault"
-        },
-        "overwhelming-offensive": {
-            "name": "overwhelming offensive"
-        },
-        "putrid-grubs": {
-            "name": "putrid grubs"
-        },
-        "bloat-maggots": {
-            "name": "bloat maggots"
-        },
-        "repulsive-host": {
-            "name": "repulsive host"
-        },
-        "scattered-defense": {
-            "name": "scattered defense"
-        },
-        "sunstroke": {
-            "name": "sunstroke"
-        },
-        "swarming-minions": {
-            "name": "swarming minions"
-        },
-        "the-storms-edge": {
-            "name": "the storm's edge"
-        },
-        "tomb-of-the-immortal": {
-            "name": "tomb of the immortal"
-        },
-        "unstoppable-army": {
-            "name": "unstoppable army"
-        },
-        "steel-scarabs": {
-            "name": "steel scarabs"
-        },
-        "vampiric-tempest": {
-            "name": "vampiric tempest"
-        },
-        "wasteland": {
-            "name": "wasteland"
-        },
-        "rust-vermin": {
-            "name": "rust vermin"
-        },
-        "ancient-ward": {
-            "name": "Proteção Ancestral"
-        },
-        "Bear-reference": {
-            "name": "Bear reference"
-        },
-        "blood-hunger": {
-            "name": "Fome de Sangue"
-        },
-        "borrowed-essence": {
-            "name": "Essência Emprestada"
-        },
-        "concentrated-rage": {
-            "name": "Ira Concentrada"
-        },
-        "disappearing-wounds": {
-            "name": "Ferimentos Desaparecendo"
-        },
-        "disorienting-roar": {
-            "name": "Rugido Desorientador"
-        },
-        "earthen-spikes": {
-            "name": "Espinhos de Terra"
-        },
-        "energizing-strike": {
-            "name": "Golpe Energizante"
-        },
-        "focused-aggression": {
-            "name": "Agressão Focada"
-        },
-        "forceful-swipe": {
-            "name": "Golpe Vigoroso"
-        },
-        "howling-bolts": {
-            "name": "Raios Uivantes"
-        },
-        "jaws-of-death": {
-            "name": "Mandíbulas da Morte"
-        },
-        "lash-out": {
-            "name": "Golpear com Força"
-        },
-        "maul": {
-            "name": "Esmagar"
-        },
-        "natural-remedy": {
-            "name": "Remédio Natural"
-        },
-        "patch-fur": {
-            "name": "Remendar Pelagem"
-        },
-        "primal-blessing": {
-            "name": "Bênção Primal"
-        },
-        "punch-through": {
-            "name": "Perfurar"
-        },
-        "rampage": {
-            "name": "Fúria"
-        },
-        "relentless-ally": {
-            "name": "Aliado Implacável"
-        },
-        "soaring-ally": {
-            "name": "Aliado Voador"
-        },
-        "spirit-swap": {
-            "name": "Troca de Espírito"
-        },
-        "stone-sigil": {
-            "name": "Selo de Pedra"
-        },
-        "storm-sigil": {
-            "name": "Selo da Tempestade"
-        },
-        "tribal-sigil": {
-            "name": "Selo Tribal"
-        },
-        "tyrannical-force": {
-            "name": "Força Tirânica"
-        },
-        "unstoppable-beast": {
-            "name": "Besta Imparável"
-        },
-        "venomous-ally": {
-            "name": "Aliado Venenoso"
-        },
-        "vicious-ally": {
-            "name": "vicious ally"
-        },
-        "avalanche": {
-            "name": "Avalanche"
-        },
-        "backup-ammunition": {
-            "name": "Munição de Reserva"
-        },
-        "blind-destruction": {
-            "name": "Destruição Cega"
-        },
-        "blunt-force": {
-            "name": "Força Bruta"
-        },
-        "brutal-momentum": {
-            "name": "Impulso Brutal"
-        },
-        "cataclysm": {
-            "name": "Cataclisma"
-        },
-        "clear-the-way": {
-            "name": "Abrir Caminho"
-        },
-        "crater": {
-            "name": "Cratera"
-        },
-        "crushing-grasp": {
-            "name": "Agarrão Esmagador"
-        },
-        "dig-pit": {
-            "name": "Cavar Buraco"
-        },
-        "dirt-tornado": {
-            "name": "Tornado de Poeira"
-        },
-        "earthen-clod": {
-            "name": "Terrão de Terra"
-        },
-        "explosive-punch": {
-            "name": "Soco Explosivo"
-        },
-        "forceful-storm": {
-            "name": "Tempestade Vigorosa"
-        },
-        "heaving-swing": {
-            "name": "Golpe Pesado"
-        },
-        "kinetic-assault": {
-            "name": "Ataque Cinético"
-        },
-        "lumbering-bash": {
-            "name": "Pancada Pesada"
-        },
-        "massive-boulder": {
-            "name": "Pedra Maciça"
-        },
-        "meteor": {
-            "name": "Meteoro"
-        },
-        "natures-lift": {
-            "name": "Elevação da Natureza"
-        },
-        "opposing-strike": {
-            "name": "Golpe Oposto"
-        },
-        "petrify": {
-            "name": "Petrificar"
-        },
-        "pulverize": {
-            "name": "Pulverizar"
-        },
-        "rock-slide": {
-            "name": "Deslizamento de Rochas"
-        },
-        "rock-tunnel": {
-            "name": "Túnel de Rochas"
-        },
-        "rocky-end": {
-            "name": "Fim Rochoso"
-        },
-        "rumbling-advance": {
-            "name": "Avanço Estrondoso"
-        },
-        "sentient-growth": {
-            "name": "Crescimento Consciente"
-        },
-        "stone-pummel": {
-            "name": "Golpe de Pedra"
-        },
-        "unstable-upheaval": {
-            "name": "Convulsão Instável"
-        },
-        "a-moments-peace": {
-            "name": "Um Momento de Paz"
-        },
-        "camouflage": {
-            "name": "Camuflagem"
-        },
-        "crashing-wave": {
-            "name": "crashing wave"
-        },
-        "crippling-noose": {
-            "name": "Laço Incapacitante"
-        },
-        "darkened-skies": {
-            "name": "Céus Escurecidos"
-        },
-        "detonation": {
-            "name": "Detonação"
-        },
-        "expose": {
-            "name": "Expor"
-        },
-        "felling-swoop": {
-            "name": "felling swoop"
-        },
-        "feral-instincts": {
-            "name": "Instintos Ferais"
-        },
-        "flight-of-flame": {
-            "name": "Voo de Chama"
-        },
-        "foot-snare": {
-            "name": "Armadilha de Pé"
-        },
-        "fresh-kill": {
-            "name": "Abate Recente"
-        },
-        "frightening-curse": {
-            "name": "Maldição Assustadora"
-        },
-        "impending-end": {
-            "name": "Fim Iminente"
-        },
-        "inescapable-fate": {
-            "name": "Destino Inescapável"
-        },
-        "lead-to-slaughter": {
-            "name": "Lavar ao Abate"
-        },
-        "multi-pronged-assault": {
-            "name": "Ataque de Múltiplos Pontos"
-        },
-        "natures-hunger": {
-            "name": "Fome da Natureza"
-        },
-        "predator-and-prey": {
-            "name": "Predador e Presa"
-        },
-        "press-the-attack": {
-            "name": "Pressionar o Ataque"
-        },
-        "race-to-the-grave": {
-            "name": "race to the grave"
-        },
-        "rain-of-arrows": {
-            "name": "Chuva de Flechas"
-        },
-        "relentless-offensive": {
-            "name": "Ofensiva Implacável"
-        },
-        "rising-momentum": {
-            "name": "Impulso Crescente"
-        },
-        "sap-life": {
-            "name": "Drenar Vida"
-        },
-        "singular-focus": {
-            "name": "Foco Singular"
-        },
-        "solid-bow": {
-            "name": "solid bow"
-        },
-        "swift-trickery": {
-            "name": "Astúcia Rápida"
-        },
-        "the-hunt-begins": {
-            "name": "A Caça Começa"
-        },
-        "vital-charge": {
-            "name": "Carga Vital"
-        },
-        "wild-command": {
-            "name": "Comando Selvagem"
-        },
-        "boiling-arc": {
-            "name": "Arco Embulhado"
-        },
-        "brilliant-flash": {
-            "name": "Flash Brilhante"
-        },
-        "burial": {
-            "name": "Enterro"
-        },
-        "chain-lightning": {
-            "name": "Relâmpago em Cadeia"
-        },
-        "crystallizing-blast": {
-            "name": "Explosão Cristalizante"
-        },
-        "elemental-aegis": {
-            "name": "Égide Elemental"
-        },
-        "encompassing-shadow": {
-            "name": "Sombra Envolvente"
-        },
-        "eternal-equilibrium": {
-            "name": "Equilíbrio Eterno"
-        },
-        "ethereal-manifestation": {
-            "name": "Manifestação Etérea"
-        },
-        "eye-of-the-hurricane": {
-            "name": "Olho do Furacão"
-        },
-        "formless-power": {
-            "name": "Poder Sem Forma"
-        },
-        "frigid-torrent": {
-            "name": "Torrente Gélida"
-        },
-        "gravel-vortex": {
-            "name": "Vórtice de Cascalho"
-        },
-        "ice-spikes": {
-            "name": "Espinhos de Gelo"
-        },
-        "infernal-vortex": {
-            "name": "Vórtice Infernal"
-        },
-        "lava-eruption": {
-            "name": "Erupção de Lava"
-        },
-        "malleable-evocation": {
-            "name": "Evocação Maleável"
-        },
-        "obsidian-shards": {
-            "name": "Fragmentos de Obsidiana"
-        },
-        "pragmatic-reinforcement": {
-            "name": "Reforço Pragmático"
-        },
-        "primal-duality": {
-            "name": "Dualidade Primal"
-        },
-        "pure-augmentation": {
-            "name": "Aumento Puro"
-        },
-        "raw-enhancement": {
-            "name": "Aprimoramento Bruto"
-        },
-        "shaping-the-ether": {
-            "name": "Moldando o Éter"
-        },
-        "simulacrum": {
-            "name": "Simulacro"
-        },
-        "stoking-hail": {
-            "name": "Granizo Estimulante"
-        },
-        "tremulant-cyclone": {
-            "name": "Ciclone Trémulo"
-        },
-        "vengeance": {
-            "name": "Vingança"
-        },
-        "volatile-consumption": {
-            "name": "Consumo Volátil"
-        },
-        "winters-edge": {
-            "name": "Gume do Inverno"
-        },
-        "brain-leech": {
-            "name": "Sanguessuga do Cérebro"
-        },
-        "corrupting-embrace": {
-            "name": "Abraço Corruptor"
-        },
-        "cranium-overload": {
-            "name": "Sobrecarga Craniana"
-        },
-        "dark-frenzy": {
-            "name": "Frenesi Sombrio"
-        },
-        "domination": {
-            "name": "Dominação"
-        },
-        "empathetic-assault": {
-            "name": "Ataque Empático"
-        },
-        "fearsome-blade": {
-            "name": "Lâmina Temível"
-        },
-        "feedback-loop": {
-            "name": "Loop de Retroalimentação"
-        },
-        "frigid-apparition": {
-            "name": "Aparição Gélida"
-        },
-        "frozen-mind": {
-            "name": "Mente Congelada"
-        },
-        "gnawing-horde": {
-            "name": "Horda Roedora"
-        },
-        "hostile-takeover": {
-            "name": "Dominação Hostil"
-        },
-        "into-the-night": {
-            "name": "Pela Noite"
-        },
-        "many-as-one": {
-            "name": "Muitos como Um"
-        },
-        "mass-hysteria": {
-            "name": "Histeria em Massa"
-        },
-        "parasitic-influence": {
-            "name": "Influência Parasitária"
-        },
-        "perverse-edge": {
-            "name": "Lâmina Perversa"
-        },
-        "phantasmal-killer": {
-            "name": "Assassino Fantasmagórico"
-        },
-        "pilfer": {
-            "name": "Maneio"
-        },
-        "possession": {
-            "name": "Posse"
-        },
-        "psychic-projection": {
-            "name": "Projeção Psíquica"
-        },
-        "scurry": {
-            "name": "Escapar"
-        },
-        "shared-nightmare": {
-            "name": "Pesadelo Compartilhado"
-        },
-        "silent-scream": {
-            "name": "Grito Silencioso"
-        },
-        "submissive-affliction": {
-            "name": "Aflição Submissa"
-        },
-        "the-minds-weakness": {
-            "name": "A Fraqueza da Mente"
-        },
-        "vicious-blood": {
-            "name": "Sangue Vicioso"
-        },
-        "withering-claw": {
-            "name": "Garra Definhante"
-        },
-        "wretched-creature": {
-            "name": "Criatura Miserável"
-        },
-        "angel-of-death": {
-            "name": "Anjo da Morte"
-        },
-        "armor-of-the-night": {
-            "name": "Armadura da Noite"
-        },
-        "black-arrow": {
-            "name": "Flecha Negra"
-        },
-        "black-knives": {
-            "name": "Adagas Negras"
-        },
-        "claws-of-the-night": {
-            "name": "Garras da Noite"
-        },
-        "cloak-of-shade": {
-            "name": "Manto da Sombra"
-        },
-        "concealed-dominance": {
-            "name": "Dominância Oculta"
-        },
-        "dancing-shadows": {
-            "name": "Sombras Dançantes"
-        },
-        "dark-cloud": {
-            "name": "Nuvem Negra"
-        },
-        "doomed-breeze": {
-            "name": "Brisa Condenada"
-        },
-        "empowering-void": {
-            "name": "Vazio Capacitador"
-        },
-        "enervating-wound": {
-            "name": "Ferimento Enervante"
-        },
-        "eyes-of-the-night": {
-            "name": "Olhos da Noite"
-        },
-        "gloom-darts": {
-            "name": "Dardos Sombrios"
-        },
-        "grim-sustenance": {
-            "name": "Sustento Sombrio"
-        },
-        "lurking-ruin": {
-            "name": "Ruína Espreitadora"
-        },
-        "nightfall": {
-            "name": "Cair da Noite"
-        },
-        "prepare-for-the-kill": {
-            "name": "Preparar para o Abate"
-        },
-        "quiet-frenzy": {
-            "name": "Frenesi Silencioso"
-        },
-        "silent-force": {
-            "name": "Força Silenciosa"
-        },
-        "smoke-step": {
-            "name": "smoke step"
-        },
-        "soulfire": {
-            "name": "Fogo da Alma"
-        },
-        "spirit-of-the-night": {
-            "name": "Espírito da Noite"
-        },
-        "swallowed-by-fear": {
-            "name": "Engolido pelo Medo"
-        },
-        "terror-blade": {
-            "name": "Lâmina do Terror"
-        },
-        "unseen-dread": {
-            "name": "unseen dread"
-        },
-        "voice-of-the-night": {
-            "name": "Voz da Noite"
-        },
-        "wings-of-the-night": {
-            "name": "Asas da Noite"
-        },
-        "accelerated-end": {
-            "name": "Fim Acelerado"
-        },
-        "airborne-toxin": {
-            "name": "Toxina do Ar"
-        },
-        "baneful-hex": {
-            "name": "Praga Maléfica"
-        },
-        "biting-gnats": {
-            "name": "Moscas Mordedoras"
-        },
-        "black-tides": {
-            "name": "Marés Negras"
-        },
-        "blistering-vortex": {
-            "name": "Vórtice Escaldante"
-        },
-        "convert-the-flock": {
-            "name": "Converter o Rebanho"
-        },
-        "creeping-curse": {
-            "name": "Maldição Rastejante"
-        },
-        "epidemic": {
-            "name": "Epidemia"
-        },
-        "fetid-flurry": {
-            "name": "Raios Fétidos"
-        },
-        "foul-wind": {
-            "name": "Vento Fétido"
-        },
-        "gathering-doom": {
-            "name": "Destino Reunido"
-        },
-        "grasping-vermin": {
-            "name": "Praga Agarradora"
-        },
-        "grim-bargain": {
-            "name": "Barganha Sombria"
-        },
-        "mass-extinction": {
-            "name": "Extinção em Massa"
-        },
-        "nightmarish-affliction": {
-            "name": "Aflição Pesadelo"
-        },
-        "paralyzing-bite": {
-            "name": "Mordida Paralisante"
-        },
-        "rot-maggots": {
-            "name": "Larvas da Podridão"
-        },
-        "scattered-terror": {
-            "name": "Terror Disperso"
-        },
-        "spreading-scourge": {
-            "name": "Flagelo Disseminado"
-        },
-        "spread-the-plague": {
-            "name": "Espalhar a Praga"
-        },
-        "stinging-cloud": {
-            "name": "Nuvem Picante"
-        },
-        "storm-of-wings": {
-            "name": "Tempestade de Asas"
-        },
-        "succumb-to-the-gift": {
-            "name": "Sucumbir ao Dom"
-        },
-        "under-the-skin": {
-            "name": "Sob a Pele"
-        },
-        "vile-pestilence": {
-            "name": "Pestilência Vil"
-        },
-        "virulent-strain": {
-            "name": "Linhagem Virulenta"
-        },
-        "willing-sacrifice": {
-            "name": "Sacrifício Voluntário"
-        },
-        "winged-congregation": {
-            "name": "Congregação Alada"
-        },
-        "wretched-swarm": {
-            "name": "Enxame Miserável"
-        },
-        "bag-of-holding": {
-            "name": "Bolsa Dimensional"
-        },
-        "bladed-boomerang": {
-            "name": "Bumerangue Lâmina"
-        },
-        "catastrophic-bomb": {
-            "name": "Bomba Catastrófica"
-        },
-        "cleaving-axe": {
-            "name": "Machado Clivador"
-        },
-        "continual-supply": {
-            "name": "Suprimento Contínuo"
-        },
-        "crippling-bow": {
-            "name": "Arco Incapacitante"
-        },
-        "crushing-hammer": {
-            "name": "Martelo Esmagador"
-        },
-        "fortified-position": {
-            "name": "Posição Fortificada"
-        },
-        "giant-club": {
-            "name": "Clava Gigante"
-        },
-        "hastened-step": {
-            "name": "Passo Apressado"
-        },
-        "impaling-spear": {
-            "name": "Lança Empaladora"
-        },
-        "iron-bulwark": {
-            "name": "Bastião de Ferro"
-        },
-        "oversized-pack": {
-            "name": "Mochila Sobredimensionada"
-        },
-        "portable-ballista": {
-            "name": "Balista Portátil"
-        },
-        "proficiency": {
-            "name": "Proficiência"
-        },
-        "quiver-of-arrows": {
-            "name": "Aljava de Flechas"
-        },
-        "refreshment": {
-            "name": "Refresco"
-        },
-        "reforge": {
-            "name": "Reforjar"
-        },
-        "reinforced-steel": {
-            "name": "Aço Reforçado"
-        },
-        "reserved-energy": {
-            "name": "Energia Reservada"
-        },
-        "restock": {
-            "name": "Reabastecer"
-        },
-        "scroll-of-annihilation": {
-            "name": "Pergaminho da Aniquilação"
-        },
-        "scroll-of-blizzards": {
-            "name": "Pergaminho das Nevascas"
-        },
-        "scroll-of-judgment": {
-            "name": "Pergaminho do Julgamento"
-        },
-        "scroll-of-lightning": {
-            "name": "Pergaminho dos Relâmpagos"
-        },
-        "scroll-of-recall": {
-            "name": "Pergaminho de Invocação"
-        },
-        "sharpening-kit": {
-            "name": "Kit de Afiação"
-        },
-        "side-pouch": {
-            "name": "Bolsa Lateral"
-        },
-        "amputate": {
-            "name": "Amputar"
-        },
-        "battlefield-medicine": {
-            "name": "Medicina de Campo de Batalha"
-        },
-        "bedside-manner": {
-            "name": "Postura Médica"
-        },
-        "blood-transfusion": {
-            "name": "Transfusão de Sangue"
-        },
-        "bloody-saw": {
-            "name": "Serra Sangrenta"
-        },
-        "booster-shot": {
-            "name": "Injeção de Reforço"
-        },
-        "curative-mixture": {
-            "name": "Mistura Curativa"
-        },
-        "do-no-harm": {
-            "name": "Não Cause Mal"
-        },
-        "euthanize": {
-            "name": "Eutanasiar"
-        },
-        "first-aid": {
-            "name": "Primeiros Socorros"
-        },
-        "gentlemans-anger": {
-            "name": "gentleman's anger"
-        },
-        "grisly-trauma": {
-            "name": "grisly trauma"
-        },
-        "hamstring": {
-            "name": "Corta-Tendão"
-        },
-        "hand-of-the-surgeon": {
-            "name": "Mão do Cirurgião"
-        },
-        "hold-back-the-pain": {
-            "name": "Segurar a Dor"
-        },
-        "large-medical-pack": {
-            "name": "Pacote Médico Grande"
-        },
-        "master-physician": {
-            "name": "Mestre Médico"
-        },
-        "medical-pack": {
-            "name": "Pacote Médico"
-        },
-        "mobile-response": {
-            "name": "Resposta Móvel"
-        },
-        "precaution": {
-            "name": "Precaução"
-        },
-        "prep-for-surgery": {
-            "name": "Preparar para Cirurgia"
-        },
-        "prescription": {
-            "name": "Prescrição"
-        },
-        "prevention-is-key": {
-            "name": "Prevenção é Chave"
-        },
-        "regenerative-tissue": {
-            "name": "Tecido Regenerativo"
-        },
-        "research-the-cure": {
-            "name": "Pesquisar a Cura"
-        },
-        "surgeons-satchel": {
-            "name": "Mochila do Cirurgião"
-        },
-        "syringe": {
-            "name": "Seringa"
-        },
-        "teamwork": {
-            "name": "Trabalho em Equipa"
-        },
-        "triage": {
-            "name": "Triagem"
-        },
-        "vaccine": {
-            "name": "Vacina"
-        },
-        "vital-strike": {
-            "name": "Golpe Vital"
-        },
-        "backstab": {
-            "name": "Apunhalada pelas Costas"
-        },
-        "burning-oil": {
-            "name": "Óleo Ardente"
-        },
-        "crippling-poison": {
-            "name": "Veneno Incapacitante"
-        },
-        "cull-the-weak": {
-            "name": "Abater os Fracos"
-        },
-        "duelists-advance": {
-            "name": "Avanço do Duelista"
-        },
-        "flanking-strike": {
-            "name": "Golpe Flanqueado"
-        },
-        "flintlock": {
-            "name": "Mosquete"
-        },
-        "flurry-of-blades": {
-            "name": "Chuva de Lâminas"
-        },
-        "gruesome-advantage": {
-            "name": "Vantagem Macabra"
-        },
-        "hidden-daggers": {
-            "name": "Adagas Ocultas"
-        },
-        "long-con": {
-            "name": "Golpe Longo"
-        },
-        "open-wound": {
-            "name": "Ferida Aberta"
-        },
-        "pains-end": {
-            "name": "Fim da Dor"
-        },
-        "quick-hands": {
-            "name": "Mãos Rápidas"
-        },
-        "single-out": {
-            "name": "Isolar"
-        },
-        "sinister-opportunity": {
-            "name": "Oportunidade Sinistra"
-        },
-        "smoke-bomb": {
-            "name": "Bomba de Fumaça"
-        },
-        "special-mixture": {
-            "name": "Mistura Especial"
-        },
-        "spring-the-trap": {
-            "name": "Acionar a Armadilha"
-        },
-        "stick-to-the-shadows": {
-            "name": "Manter-se nas Sombras"
-        },
-        "stiletto-storm": {
-            "name": "Tempestade de Estiletes"
-        },
-        "swift-bow": {
-            "name": "Arco Rápido"
-        },
-        "thiefs-knack": {
-            "name": "Aptidão do Ladrão"
-        },
-        "throwing-knives": {
-            "name": "Facas de Arremesso"
-        },
-        "tricksters-reversal": {
-            "name": "Inversão do Trapaceiro"
-        },
-        "venom-shiv": {
-            "name": "Adaga Venenosa"
-        },
-        "visage-of-the-inevitable": {
-            "name": "Semblante do Inevitável"
-        },
-        "watch-it-burn": {
-            "name": "Ver Queimar"
-        },
-        "angelic-ascension": {
-            "name": "Ascensão Angelical"
-        },
-        "beacon-of-light": {
-            "name": "Faro de Luz"
-        },
-        "bright-aegis": {
-            "name": "Égide Brilhante"
-        },
-        "brilliant-prayer": {
-            "name": "Oração Brilhante"
-        },
-        "burning-flash": {
-            "name": "Flash Ardente"
-        },
-        "cautious-advance": {
-            "name": "Avanço Cauteloso"
-        },
-        "cleansing-force": {
-            "name": "Força Purificadora"
-        },
-        "daybreak": {
-            "name": "Alvorecer"
-        },
-        "dazzling-charge": {
-            "name": "Investida Ofuscante"
-        },
-        "defensive-stance": {
-            "name": "Postura Defensiva"
-        },
-        "divine-intervention": {
-            "name": "Intervenção Divina"
-        },
-        "empowering-command": {
-            "name": "Comando Capacitador"
-        },
-        "engulfing-radiance": {
-            "name": "Resplendor Envolvente"
-        },
-        "glorious-bolt": {
-            "name": "Raio Glorioso"
-        },
-        "hammer-blow": {
-            "name": "Golpe de Martelo"
-        },
-        "holy-strike": {
-            "name": "Golpe Sagrado"
-        },
-        "illuminate-the-target": {
-            "name": "Iluminar o Alvo"
-        },
-        "inspiring-sanctity": {
-            "name": "Santidade Inspiradora"
-        },
-        "lay-on-hands": {
-            "name": "Imposição de Mãos"
-        },
-        "mobilizing-axiom": {
-            "name": "Axioma Mobilizador"
-        },
-        "path-of-glory": {
-            "name": "Caminho da Glória"
-        },
-        "practical-plans": {
-            "name": "Planos Práticos"
-        },
-        "protective-blessing": {
-            "name": "Bênção Protetora"
-        },
-        "purifying-aura": {
-            "name": "Aura Purificadora"
-        },
-        "righteous-strength": {
-            "name": "Força Justa"
-        },
-        "scales-of-justice": {
-            "name": "Balança da Justiça"
-        },
-        "supportive-chant": {
-            "name": "Cântico de Apoio"
-        },
-        "tactical-order": {
-            "name": "Ordem Tática"
-        },
-        "unwavering-mandate": {
-            "name": "Mandato Inabalável"
-        },
-        "weapon-of-purity": {
-            "name": "Arma da Pureza"
-        },
-        "booming-proclamation": {
-            "name": "Proclamação Estrondosa"
-        },
-        "call-to-action": {
-            "name": "Chamado à Ação"
-        },
-        "captivating-performance": {
-            "name": "Apresentação Cativante"
-        },
-        "change-tempo": {
-            "name": "Mudar o Ritmo"
-        },
-        "commanding-presence": {
-            "name": "Presença Imponente"
-        },
-        "crippling-chorus": {
-            "name": "Coro Incapacitante"
-        },
-        "defensive-ditty": {
-            "name": "Canção Defensiva"
-        },
-        "disorienting-dirge": {
-            "name": "Cântico Desorientador"
-        },
-        "echoing-aria": {
-            "name": "Ária Ecoante"
-        },
-        "inspiring-anthem": {
-            "name": "Hino Inspirador"
-        },
-        "marching-beat": {
-            "name": "Ritmo de Marcha"
-        },
-        "melody-and-harmony": {
-            "name": "Melodia e Harmonia"
-        },
-        "mobilizing-measure": {
-            "name": "Medida Mobilizadora"
-        },
-        "nightmare-serenade": {
-            "name": "Serenata do Pesadelo"
-        },
-        "nimble-knife": {
-            "name": "Faca Ágil"
-        },
-        "power-ballad": {
-            "name": "Balada do Poder"
-        },
-        "provoke-terror": {
-            "name": "Provocar Terror"
-        },
-        "pull-the-strings": {
-            "name": "Puxar as Cordas"
-        },
-        "shadow-puppets": {
-            "name": "Títeres de Sombra"
-        },
-        "singing-arrow": {
-            "name": "Flecha Cantante"
-        },
-        "song-of-speed": {
-            "name": "Canção da Velocidade"
-        },
-        "soothing-lullaby": {
-            "name": "Nana Suave"
-        },
-        "throw-voice": {
-            "name": "Projetar a Voz"
-        },
-        "tranquil-trill": {
-            "name": "Trinado Tranquilo"
-        },
-        "tuning-the-outcome": {
-            "name": "Ajustando o Resultado"
-        },
-        "unending-chant": {
-            "name": "Cântico Sem Fim"
-        },
-        "warding-dagger": {
-            "name": "Adaga Protetora"
-        },
-        "wistful-wounding": {
-            "name": "Ferimento Melancólico"
-        },
-        "biting-wind": {
-            "name": "Vento Cortante"
-        },
-        "black-fire": {
-            "name": "Fogo Negro"
-        },
-        "bonded-might": {
-            "name": "Poder Vinculado"
-        },
-        "conjured-aid": {
-            "name": "conjured aid"
-        },
-        "divided-mind": {
-            "name": "Mente Dividida"
-        },
-        "earthen-steed": {
-            "name": "Corcel de Terra"
-        },
-        "endless-spikes": {
-            "name": "Espinhos Infinitos"
-        },
-        "ethereal-vines": {
-            "name": "Vinhas Etéreas"
-        },
-        "forged-ferocity": {
-            "name": "Ferocidade Forjada"
-        },
-        "grasping-the-void": {
-            "name": "Agarrando o Vazio"
-        },
-        "horned-majesty": {
-            "name": "Majestade Chifrada"
-        },
-        "inexorable-momentum": {
-            "name": "Impulso Inexorável"
-        },
-        "interplanar-mastery": {
-            "name": "Domínio Interplanar"
-        },
-        "intervening-apparitions": {
-            "name": "Aparições Intervenientes"
-        },
-        "leathery-wings": {
-            "name": "leathery wings"
-        },
-        "living-mountain": {
-            "name": "Montanha Viva"
-        },
-        "living-night": {
-            "name": "Noite Viva"
-        },
-        "mighty-bond": {
-            "name": "Vínculo Poderoso"
-        },
-        "negative-energy": {
-            "name": "Energia Negativa"
-        },
-        "oozing-manifestation": {
-            "name": "Manifestação Viscosa"
-        },
-        "otherworldly-rage": {
-            "name": "Ira de Outro Mundo"
-        },
-        "staff-of-visions": {
-            "name": "Cajado das Visões"
-        },
-        "strength-in-numbers": {
-            "name": "Força nos Números"
-        },
-        "tear-the-fabric": {
-            "name": "Rasgar o Tecido"
-        },
-        "unending-dominance": {
-            "name": "Dominância Sem Fim"
-        },
-        "unwavering-hand": {
-            "name": "Mão Inabalável"
-        },
-        "volatile-flame": {
-            "name": "Chama Volátil"
-        },
-        "wild-animation": {
-            "name": "Animação Selvagem"
-        },
-        "aid-from-the-ether": {
-            "name": "Ajuda do Éter"
-        },
-        "black-hole": {
-            "name": "Buraco Negro"
-        },
-        "chromatic-explosion": {
-            "name": "Explosão Cromática"
-        },
-        "cold-fire": {
-            "name": "Fogo Frio"
-        },
-        "cold-front": {
-            "name": "Frente Fria"
-        },
-        "crackling-air": {
-            "name": "Ar Estalando"
-        },
-        "elemental-aid": {
-            "name": "Ajuda Elemental"
-        },
-        "engulfed-in-flames": {
-            "name": "Envolto em Chamas"
-        },
-        "fire-orbs": {
-            "name": "Orbes de Fogo"
-        },
-        "flame-strike": {
-            "name": "Golpe de Chama"
-        },
-        "flashing-burst": {
-            "name": "Explosão Ofuscante"
-        },
-        "forked-beam": {
-            "name": "Feixe Bifurcado"
-        },
-        "freezing-nova": {
-            "name": "Nova Congelante"
-        },
-        "frost-armor": {
-            "name": "Armadura de Gelo"
-        },
-        "frozen-night": {
-            "name": "Noite Congelada"
-        },
-        "hardened-spikes": {
-            "name": "Espinhos Endurecidos"
-        },
-        "icy-blast": {
-            "name": "Explosão Gelada"
-        },
-        "impaling-eruption": {
-            "name": "Explosão Empaladora"
-        },
-        "inferno": {
-            "name": "Inferno"
-        },
-        "living-torch": {
-            "name": "Tocha Viva"
-        },
-        "mana-bolt": {
-            "name": "Raio de Mana"
-        },
-        "reviving-ether": {
-            "name": "Éter Revivificante"
-        },
-        "ride-the-wind": {
-            "name": "Cabalgar o Vento"
-        },
-        "spirit-of-doom": {
-            "name": "Espírito da Perdição"
-        },
-        "stone-fists": {
-            "name": "Punhos de Pedra"
-        },
-        "twin-restoration": {
-            "name": "Restauração Dupla"
-        },
-        "zephyr-wings": {
-            "name": "Asas do Zéfiro"
-        },
-        "auto-turret": {
-            "name": "Torre Automática"
-        },
-        "chimeric-formula": {
-            "name": "Fórmula Quimérica"
-        },
-        "crank-bow": {
-            "name": "Arbaleste de Manivela"
-        },
-        "curative-aerosol": {
-            "name": "Aerossol Curativo"
-        },
-        "dangerous-contraption": {
-            "name": "Engenhoca Perigosa"
-        },
-        "disintegration-beam": {
-            "name": "Feixe de Desintegração"
-        },
-        "disorienting-flash": {
-            "name": "Flash Desorientador"
-        },
-        "energizing-tonic": {
-            "name": "Tónico Energizante"
-        },
-        "enhancement-field": {
-            "name": "Campo de Aprimoramento"
-        },
-        "flamethrower": {
-            "name": "Lança-Chamas"
-        },
-        "gas-canister": {
-            "name": "Recipiente de Gás"
-        },
-        "harmless-contraption": {
-            "name": "Engenhoca Inofensiva"
-        },
-        "harsh-stimulants": {
-            "name": "Estimulantes Fortes"
-        },
-        "hook-gun": {
-            "name": "Gancho de Disparo"
-        },
-        "ink-bomb": {
-            "name": "Bomba de Tinta"
-        },
-        "jet-propulsion": {
-            "name": "Propulsão a Jato"
-        },
-        "lethal-injection": {
-            "name": "Injeção Letal"
-        },
-        "micro-bots": {
-            "name": "Micro Robôs"
-        },
-        "murderous-contraption": {
-            "name": "Engenhoca Assassina"
-        },
-        "net-shooter": {
-            "name": "Lançador de Redes"
-        },
-        "noxious-vials": {
-            "name": "Frascos Nocivos"
-        },
-        "potent-potables": {
-            "name": "Bebidas Potentes"
-        },
-        "proximity-mine": {
-            "name": "Mina de Proximidade"
-        },
-        "reinvigorating-elixir": {
-            "name": "Elixir Reinvigorante"
-        },
-        "restorative-mist": {
-            "name": "Névoa Restauradora"
-        },
-        "reviving-shock": {
-            "name": "Choque Revivificante"
-        },
-        "stamina-booster": {
-            "name": "Reforço de Vigor"
-        },
-        "stun-shot": {
-            "name": "Tiro Atordoante"
-        },
-        "tinkerers-tools": {
-            "name": "Ferramentas do Engenhoqueiro"
-        },
-        "toxic-bolt": {
-            "name": "Raio Tóxico"
-        },
-        "volatile-concoction": {
-            "name": "Mistura Volátil"
-        }
+        "blood-pact": "Pacto de Sangue",
+        "bone-breaker": "Quebrador de Ossos",
+        "bounce-back": "Recuperação",
+        "break-the-chains": "Quebrar as Correntes",
+        "burning-hatred": "Ódio Ardente",
+        "careless-charge": "Investida Descuidada",
+        "cauterize": "Cauterizar",
+        "dazing-wound": "Ferimento Atordoante",
+        "defiance-of-death": "Desafio à Morte",
+        "devil-horns": "Chifres do Diabo",
+        "fatal-fury": "Fúria Fatal",
+        "final-fight": "Luta Final",
+        "flurry-of-axes": "Chuva de Machados",
+        "from-the-brink": "À Beira do Abismo",
+        "furious-aid": "Ajuda Furiosa",
+        "glass-hammer": "Martelo de Vidro",
+        "growing-rage": "Ira Crescente",
+        "immortality": "Imortalidade",
+        "numb-the-pain": "Adormecer a Dor",
+        "reckless-offensive": "Ofensiva Imprudente",
+        "resolute-stand": "Posição Resoluta",
+        "seeing-red": "Vendo Vermelho",
+        "shiny-distraction": "Distração Brilhante",
+        "spiked-armor": "Armadura com Espinhos",
+        "strength-in-agony": "strength in agony",
+        "the-maw-of-madness": "As Mandíbulas da Loucura",
+        "unbridled-power": "Poder Desenfreado",
+        "unstoppable-destruction": "Destruição Imparável",
+        "vengeful-barrage": "Barragem Vingativa",
+        "balanced-measure": "Medida Equilibrada",
+        "brute-force": "Força Bruta",
+        "crippling-offensive": "Ofensiva Incapacitante",
+        "defensive-tactics": "Táticas Defensivas",
+        "devastating-hack": "Golpe Devastador",
+        "eye-for-an-eye": "Olho por Olho",
+        "face-your-end": "Enfrenta o Teu Fim",
+        "fatal-advance": "Avanço Fatal",
+        "frenzied-onslaught": "Ataque Frenético",
+        "grab-and-go": "Pegar e Correr",
+        "hook-and-chain": "Gancho e Corrente",
+        "immovable-phalanx": "Falange Inamovível",
+        "juggernaut": "Juggernaut",
+        "king-of-the-hill": "Rei da Colina",
+        "leaping-cleave": "Corte Saltante",
+        "overwhelming-assault": "Ataque Esmagador",
+        "provoking-roar": "Rugido Provocador",
+        "quietus": "Quietus",
+        "selfish-retribution": "Retribuição Egoísta",
+        "shield-bash": "Golpe com Escudo",
+        "skewer": "Espetar",
+        "skirmishing-maneuver": "Manobra de Escaramuça",
+        "spare-dagger": "Adaga de Reserva",
+        "sweeping-blow": "Golpe Amplo",
+        "trample": "Atropelar",
+        "unstoppable-charge": "Investida Imparável",
+        "wall-of-doom": "Muralha do Destino",
+        "warding-strength": "Força Protetora",
+        "whirlwind": "Torvelinho",
+        "armed-and-dangerous": "armed and dangerous",
+        "bioluminescence": "bioluminescence",
+        "blood-drain": "blood drain",
+        "bone-daggers": "bone daggers",
+        "call-of-the-grave": "call of the grave",
+        "corrupting-parasites": "corrupting parasites",
+        "cyclone-of-blades": "cyclone of blades",
+        "death-march": "death march",
+        "deflecting-blades": "deflecting blades",
+        "endless-biting": "endless biting",
+        "engulfing-stingers": "engulfing stingers",
+        "focused-scourge": "focused scourge",
+        "fury-of-the-horde": "fury of the horde",
+        "grasping-advance": "grasping advance",
+        "hive-mind": "hive mind",
+        "incubation": "incubation",
+        "infest": "infest",
+        "oasis": "oasis",
+        "omniscient-assault": "omniscient assault",
+        "overwhelming-offensive": "overwhelming offensive",
+        "putrid-grubs": "putrid grubs",
+        "repulsive-host": "repulsive host",
+        "scattered-defense": "scattered defense",
+        "sunstroke": "sunstroke",
+        "swarming-minions": "swarming minions",
+        "the-storms-edge": "the storm's edge",
+        "tomb-of-the-immortal": "tomb of the immortal",
+        "unstoppable-army": "unstoppable army",
+        "vampiric-tempest": "vampiric tempest",
+        "wasteland": "wasteland",
+        "ancient-ward": "Proteção Ancestral",
+        "bear-reference": "Bear reference",
+        "blood-hunger": "Fome de Sangue",
+        "borrowed-essence": "Essência Emprestada",
+        "concentrated-rage": "Ira Concentrada",
+        "disappearing-wounds": "Ferimentos Desaparecendo",
+        "disorienting-roar": "Rugido Desorientador",
+        "earthen-spikes": "Espinhos de Terra",
+        "energizing-strike": "Golpe Energizante",
+        "focused-aggression": "Agressão Focada",
+        "forceful-swipe": "Golpe Vigoroso",
+        "howling-bolts": "Raios Uivantes",
+        "jaws-of-death": "Mandíbulas da Morte",
+        "lash-out": "Golpear com Força",
+        "maul": "Esmagar",
+        "natural-remedy": "Remédio Natural",
+        "patch-fur": "Remendar Pelagem",
+        "primal-blessing": "Bênção Primal",
+        "punch-through": "Perfurar",
+        "rampage": "Fúria",
+        "relentless-ally": "Aliado Implacável",
+        "soaring-ally": "Aliado Voador",
+        "spirit-swap": "Troca de Espírito",
+        "stone-sigil": "Selo de Pedra",
+        "storm-sigil": "Selo da Tempestade",
+        "tribal-sigil": "Selo Tribal",
+        "tyrannical-force": "Força Tirânica",
+        "unstoppable-beast": "Besta Imparável",
+        "venomous-ally": "Aliado Venenoso",
+        "vicious-ally": "vicious ally",
+        "avalanche": "Avalanche",
+        "backup-ammunition": "Munição de Reserva",
+        "blind-destruction": "Destruição Cega",
+        "blunt-force": "Força Bruta",
+        "brutal-momentum": "Impulso Brutal",
+        "cataclysm": "Cataclisma",
+        "clear-the-way": "Abrir Caminho",
+        "crater": "Cratera",
+        "crushing-grasp": "Agarrão Esmagador",
+        "dig-pit": "Cavar Buraco",
+        "dirt-tornado": "Tornado de Poeira",
+        "earthen-clod": "Terrão de Terra",
+        "explosive-punch": "Soco Explosivo",
+        "forceful-storm": "Tempestade Vigorosa",
+        "heaving-swing": "Golpe Pesado",
+        "kinetic-assault": "Ataque Cinético",
+        "lumbering-bash": "Pancada Pesada",
+        "massive-boulder": "Pedra Maciça",
+        "meteor": "Meteoro",
+        "natures-lift": "Elevação da Natureza",
+        "opposing-strike": "Golpe Oposto",
+        "petrify": "Petrificar",
+        "pulverize": "Pulverizar",
+        "rock-slide": "Deslizamento de Rochas",
+        "rock-tunnel": "Túnel de Rochas",
+        "rocky-end": "Fim Rochoso",
+        "rumbling-advance": "Avanço Estrondoso",
+        "sentient-growth": "Crescimento Consciente",
+        "stone-pummel": "Golpe de Pedra",
+        "unstable-upheaval": "Convulsão Instável",
+        "a-moments-peace": "Um Momento de Paz",
+        "camouflage": "Camuflagem",
+        "crashing-wave": "crashing wave",
+        "crippling-noose": "Laço Incapacitante",
+        "darkened-skies": "Céus Escurecidos",
+        "detonation": "Detonação",
+        "expose": "Expor",
+        "felling-swoop": "felling swoop",
+        "feral-instincts": "Instintos Ferais",
+        "flight-of-flame": "Voo de Chama",
+        "foot-snare": "Armadilha de Pé",
+        "fresh-kill": "Abate Recente",
+        "frightening-curse": "Maldição Assustadora",
+        "impending-end": "Fim Iminente",
+        "inescapable-fate": "Destino Inescapável",
+        "lead-to-slaughter": "Lavar ao Abate",
+        "multi-pronged-assault": "Ataque de Múltiplos Pontos",
+        "natures-hunger": "Fome da Natureza",
+        "predator-and-prey": "Predador e Presa",
+        "press-the-attack": "Pressionar o Ataque",
+        "race-to-the-grave": "race to the grave",
+        "rain-of-arrows": "Chuva de Flechas",
+        "relentless-offensive": "Ofensiva Implacável",
+        "rising-momentum": "Impulso Crescente",
+        "sap-life": "Drenar Vida",
+        "singular-focus": "Foco Singular",
+        "solid-bow": "solid bow",
+        "swift-trickery": "Astúcia Rápida",
+        "the-hunt-begins": "A Caça Começa",
+        "vital-charge": "Carga Vital",
+        "wild-command": "Comando Selvagem",
+        "boiling-arc": "Arco Embulhado",
+        "brilliant-flash": "Flash Brilhante",
+        "burial": "Enterro",
+        "chain-lightning": "Relâmpago em Cadeia",
+        "crystallizing-blast": "Explosão Cristalizante",
+        "elemental-aegis": "Égide Elemental",
+        "encompassing-shadow": "Sombra Envolvente",
+        "eternal-equilibrium": "Equilíbrio Eterno",
+        "ethereal-manifestation": "Manifestação Etérea",
+        "eye-of-the-hurricane": "Olho do Furacão",
+        "formless-power": "Poder Sem Forma",
+        "frigid-torrent": "Torrente Gélida",
+        "gravel-vortex": "Vórtice de Cascalho",
+        "ice-spikes": "Espinhos de Gelo",
+        "infernal-vortex": "Vórtice Infernal",
+        "lava-eruption": "Erupção de Lava",
+        "malleable-evocation": "Evocação Maleável",
+        "obsidian-shards": "Fragmentos de Obsidiana",
+        "pragmatic-reinforcement": "Reforço Pragmático",
+        "primal-duality": "Dualidade Primal",
+        "pure-augmentation": "Aumento Puro",
+        "raw-enhancement": "Aprimoramento Bruto",
+        "shaping-the-ether": "Moldando o Éter",
+        "simulacrum": "Simulacro",
+        "stoking-hail": "Granizo Estimulante",
+        "tremulant-cyclone": "Ciclone Trémulo",
+        "vengeance": "Vingança",
+        "volatile-consumption": "Consumo Volátil",
+        "winters-edge": "Gume do Inverno",
+        "brain-leech": "Sanguessuga do Cérebro",
+        "corrupting-embrace": "Abraço Corruptor",
+        "cranium-overload": "Sobrecarga Craniana",
+        "dark-frenzy": "Frenesi Sombrio",
+        "domination": "Dominação",
+        "empathetic-assault": "Ataque Empático",
+        "fearsome-blade": "Lâmina Temível",
+        "feedback-loop": "Loop de Retroalimentação",
+        "frigid-apparition": "Aparição Gélida",
+        "frozen-mind": "Mente Congelada",
+        "gnawing-horde": "Horda Roedora",
+        "hostile-takeover": "Dominação Hostil",
+        "into-the-night": "Pela Noite",
+        "many-as-one": "Muitos como Um",
+        "mass-hysteria": "Histeria em Massa",
+        "parasitic-influence": "Influência Parasitária",
+        "perverse-edge": "Lâmina Perversa",
+        "phantasmal-killer": "Assassino Fantasmagórico",
+        "pilfer": "Maneio",
+        "possession": "Posse",
+        "psychic-projection": "Projeção Psíquica",
+        "scurry": "Escapar",
+        "shared-nightmare": "Pesadelo Compartilhado",
+        "silent-scream": "Grito Silencioso",
+        "submissive-affliction": "Aflição Submissa",
+        "the-minds-weakness": "A Fraqueza da Mente",
+        "vicious-blood": "Sangue Vicioso",
+        "withering-claw": "Garra Definhante",
+        "wretched-creature": "Criatura Miserável",
+        "angel-of-death": "Anjo da Morte",
+        "armor-of-the-night": "Armadura da Noite",
+        "black-arrow": "Flecha Negra",
+        "black-knives": "Adagas Negras",
+        "claws-of-the-night": "Garras da Noite",
+        "cloak-of-shade": "Manto da Sombra",
+        "concealed-dominance": "Dominância Oculta",
+        "dancing-shadows": "Sombras Dançantes",
+        "dark-cloud": "Nuvem Negra",
+        "doomed-breeze": "Brisa Condenada",
+        "empowering-void": "Vazio Capacitador",
+        "enervating-wound": "Ferimento Enervante",
+        "eyes-of-the-night": "Olhos da Noite",
+        "gloom-darts": "Dardos Sombrios",
+        "grim-sustenance": "Sustento Sombrio",
+        "lurking-ruin": "Ruína Espreitadora",
+        "nightfall": "Cair da Noite",
+        "prepare-for-the-kill": "Preparar para o Abate",
+        "quiet-frenzy": "Frenesi Silencioso",
+        "silent-force": "Força Silenciosa",
+        "smoke-step": "smoke step",
+        "soulfire": "Fogo da Alma",
+        "spirit-of-the-night": "Espírito da Noite",
+        "swallowed-by-fear": "Engolido pelo Medo",
+        "terror-blade": "Lâmina do Terror",
+        "unseen-dread": "unseen dread",
+        "voice-of-the-night": "Voz da Noite",
+        "wings-of-the-night": "Asas da Noite",
+        "accelerated-end": "Fim Acelerado",
+        "airborne-toxin": "Toxina do Ar",
+        "baneful-hex": "Praga Maléfica",
+        "biting-gnats": "Moscas Mordedoras",
+        "black-tides": "Marés Negras",
+        "blistering-vortex": "Vórtice Escaldante",
+        "convert-the-flock": "Converter o Rebanho",
+        "creeping-curse": "Maldição Rastejante",
+        "epidemic": "Epidemia",
+        "fetid-flurry": "Raios Fétidos",
+        "foul-wind": "Vento Fétido",
+        "gathering-doom": "Destino Reunido",
+        "grasping-vermin": "Praga Agarradora",
+        "grim-bargain": "Barganha Sombria",
+        "mass-extinction": "Extinção em Massa",
+        "nightmarish-affliction": "Aflição Pesadelo",
+        "paralyzing-bite": "Mordida Paralisante",
+        "rot-maggots": "Larvas da Podridão",
+        "scattered-terror": "Terror Disperso",
+        "spreading-scourge": "Flagelo Disseminado",
+        "spread-the-plague": "Espalhar a Praga",
+        "stinging-cloud": "Nuvem Picante",
+        "storm-of-wings": "Tempestade de Asas",
+        "succumb-to-the-gift": "Sucumbir ao Dom",
+        "under-the-skin": "Sob a Pele",
+        "vile-pestilence": "Pestilência Vil",
+        "virulent-strain": "Linhagem Virulenta",
+        "willing-sacrifice": "Sacrifício Voluntário",
+        "winged-congregation": "Congregação Alada",
+        "wretched-swarm": "Enxame Miserável",
+        "bag-of-holding": "Bolsa Dimensional",
+        "bladed-boomerang": "Bumerangue Lâmina",
+        "catastrophic-bomb": "Bomba Catastrófica",
+        "cleaving-axe": "Machado Clivador",
+        "continual-supply": "Suprimento Contínuo",
+        "crippling-bow": "Arco Incapacitante",
+        "crushing-hammer": "Martelo Esmagador",
+        "fortified-position": "Posição Fortificada",
+        "giant-club": "Clava Gigante",
+        "hastened-step": "Passo Apressado",
+        "impaling-spear": "Lança Empaladora",
+        "iron-bulwark": "Bastião de Ferro",
+        "oversized-pack": "Mochila Sobredimensionada",
+        "portable-ballista": "Balista Portátil",
+        "proficiency": "Proficiência",
+        "quiver-of-arrows": "Aljava de Flechas",
+        "refreshment": "Refresco",
+        "reforge": "Reforjar",
+        "reinforced-steel": "Aço Reforçado",
+        "reserved-energy": "Energia Reservada",
+        "restock": "Reabastecer",
+        "scroll-of-annihilation": "Pergaminho da Aniquilação",
+        "scroll-of-blizzards": "Pergaminho das Nevascas",
+        "scroll-of-judgment": "Pergaminho do Julgamento",
+        "scroll-of-lightning": "Pergaminho dos Relâmpagos",
+        "scroll-of-recall": "Pergaminho de Invocação",
+        "sharpening-kit": "Kit de Afiação",
+        "side-pouch": "Bolsa Lateral",
+        "amputate": "Amputar",
+        "battlefield-medicine": "Medicina de Campo de Batalha",
+        "bedside-manner": "Postura Médica",
+        "blood-transfusion": "Transfusão de Sangue",
+        "bloody-saw": "Serra Sangrenta",
+        "booster-shot": "Injeção de Reforço",
+        "curative-mixture": "Mistura Curativa",
+        "do-no-harm": "Não Cause Mal",
+        "euthanize": "Eutanasiar",
+        "first-aid": "Primeiros Socorros",
+        "gentlemans-anger": "gentleman's anger",
+        "grisly-trauma": "grisly trauma",
+        "hamstring": "Corta-Tendão",
+        "hand-of-the-surgeon": "Mão do Cirurgião",
+        "hold-back-the-pain": "Segurar a Dor",
+        "large-medical-pack": "Pacote Médico Grande",
+        "master-physician": "Mestre Médico",
+        "medical-pack": "Pacote Médico",
+        "mobile-response": "Resposta Móvel",
+        "precaution": "Precaução",
+        "prep-for-surgery": "Preparar para Cirurgia",
+        "prescription": "Prescrição",
+        "prevention-is-key": "Prevenção é Chave",
+        "regenerative-tissue": "Tecido Regenerativo",
+        "research-the-cure": "Pesquisar a Cura",
+        "surgeons-satchel": "Mochila do Cirurgião",
+        "syringe": "Seringa",
+        "teamwork": "Trabalho em Equipa",
+        "triage": "Triagem",
+        "vaccine": "Vacina",
+        "vital-strike": "Golpe Vital",
+        "backstab": "Apunhalada pelas Costas",
+        "burning-oil": "Óleo Ardente",
+        "crippling-poison": "Veneno Incapacitante",
+        "cull-the-weak": "Abater os Fracos",
+        "duelists-advance": "Avanço do Duelista",
+        "flanking-strike": "Golpe Flanqueado",
+        "flintlock": "Mosquete",
+        "flurry-of-blades": "Chuva de Lâminas",
+        "gruesome-advantage": "Vantagem Macabra",
+        "hidden-daggers": "Adagas Ocultas",
+        "long-con": "Golpe Longo",
+        "open-wound": "Ferida Aberta",
+        "pains-end": "Fim da Dor",
+        "quick-hands": "Mãos Rápidas",
+        "single-out": "Isolar",
+        "sinister-opportunity": "Oportunidade Sinistra",
+        "smoke-bomb": "Bomba de Fumaça",
+        "special-mixture": "Mistura Especial",
+        "spring-the-trap": "Acionar a Armadilha",
+        "stick-to-the-shadows": "Manter-se nas Sombras",
+        "stiletto-storm": "Tempestade de Estiletes",
+        "swift-bow": "Arco Rápido",
+        "thiefs-knack": "Aptidão do Ladrão",
+        "throwing-knives": "Facas de Arremesso",
+        "tricksters-reversal": "Inversão do Trapaceiro",
+        "venom-shiv": "Adaga Venenosa",
+        "visage-of-the-inevitable": "Semblante do Inevitável",
+        "watch-it-burn": "Ver Queimar",
+        "angelic-ascension": "Ascensão Angelical",
+        "beacon-of-light": "Faro de Luz",
+        "bright-aegis": "Égide Brilhante",
+        "brilliant-prayer": "Oração Brilhante",
+        "burning-flash": "Flash Ardente",
+        "cautious-advance": "Avanço Cauteloso",
+        "cleansing-force": "Força Purificadora",
+        "daybreak": "Alvorecer",
+        "dazzling-charge": "Investida Ofuscante",
+        "defensive-stance": "Postura Defensiva",
+        "divine-intervention": "Intervenção Divina",
+        "empowering-command": "Comando Capacitador",
+        "engulfing-radiance": "Resplendor Envolvente",
+        "glorious-bolt": "Raio Glorioso",
+        "hammer-blow": "Golpe de Martelo",
+        "holy-strike": "Golpe Sagrado",
+        "illuminate-the-target": "Iluminar o Alvo",
+        "inspiring-sanctity": "Santidade Inspiradora",
+        "lay-on-hands": "Imposição de Mãos",
+        "mobilizing-axiom": "Axioma Mobilizador",
+        "path-of-glory": "Caminho da Glória",
+        "practical-plans": "Planos Práticos",
+        "protective-blessing": "Bênção Protetora",
+        "purifying-aura": "Aura Purificadora",
+        "righteous-strength": "Força Justa",
+        "scales-of-justice": "Balança da Justiça",
+        "supportive-chant": "Cântico de Apoio",
+        "tactical-order": "Ordem Tática",
+        "unwavering-mandate": "Mandato Inabalável",
+        "weapon-of-purity": "Arma da Pureza",
+        "booming-proclamation": "Proclamação Estrondosa",
+        "call-to-action": "Chamado à Ação",
+        "captivating-performance": "Apresentação Cativante",
+        "change-tempo": "Mudar o Ritmo",
+        "commanding-presence": "Presença Imponente",
+        "crippling-chorus": "Coro Incapacitante",
+        "defensive-ditty": "Canção Defensiva",
+        "disorienting-dirge": "Cântico Desorientador",
+        "echoing-aria": "Ária Ecoante",
+        "inspiring-anthem": "Hino Inspirador",
+        "marching-beat": "Ritmo de Marcha",
+        "melody-and-harmony": "Melodia e Harmonia",
+        "mobilizing-measure": "Medida Mobilizadora",
+        "nightmare-serenade": "Serenata do Pesadelo",
+        "nimble-knife": "Faca Ágil",
+        "power-ballad": "Balada do Poder",
+        "provoke-terror": "Provocar Terror",
+        "pull-the-strings": "Puxar as Cordas",
+        "shadow-puppets": "Títeres de Sombra",
+        "singing-arrow": "Flecha Cantante",
+        "song-of-speed": "Canção da Velocidade",
+        "soothing-lullaby": "Nana Suave",
+        "throw-voice": "Projetar a Voz",
+        "tranquil-trill": "Trinado Tranquilo",
+        "tuning-the-outcome": "Ajustando o Resultado",
+        "unending-chant": "Cântico Sem Fim",
+        "warding-dagger": "Adaga Protetora",
+        "wistful-wounding": "Ferimento Melancólico",
+        "biting-wind": "Vento Cortante",
+        "black-fire": "Fogo Negro",
+        "bonded-might": "Poder Vinculado",
+        "conjured-aid": "conjured aid",
+        "divided-mind": "Mente Dividida",
+        "earthen-steed": "Corcel de Terra",
+        "endless-spikes": "Espinhos Infinitos",
+        "ethereal-vines": "Vinhas Etéreas",
+        "forged-ferocity": "Ferocidade Forjada",
+        "grasping-the-void": "Agarrando o Vazio",
+        "horned-majesty": "Majestade Chifrada",
+        "inexorable-momentum": "Impulso Inexorável",
+        "interplanar-mastery": "Domínio Interplanar",
+        "intervening-apparitions": "Aparições Intervenientes",
+        "leathery-wings": "leathery wings",
+        "living-mountain": "Montanha Viva",
+        "living-night": "Noite Viva",
+        "mighty-bond": "Vínculo Poderoso",
+        "negative-energy": "Energia Negativa",
+        "oozing-manifestation": "Manifestação Viscosa",
+        "otherworldly-rage": "Ira de Outro Mundo",
+        "staff-of-visions": "Cajado das Visões",
+        "strength-in-numbers": "Força nos Números",
+        "tear-the-fabric": "Rasgar o Tecido",
+        "unending-dominance": "Dominância Sem Fim",
+        "unwavering-hand": "Mão Inabalável",
+        "volatile-flame": "Chama Volátil",
+        "wild-animation": "Animação Selvagem",
+        "aid-from-the-ether": "Ajuda do Éter",
+        "black-hole": "Buraco Negro",
+        "chromatic-explosion": "Explosão Cromática",
+        "cold-fire": "Fogo Frio",
+        "cold-front": "Frente Fria",
+        "crackling-air": "Ar Estalando",
+        "elemental-aid": "Ajuda Elemental",
+        "engulfed-in-flames": "Envolto em Chamas",
+        "fire-orbs": "Orbes de Fogo",
+        "flame-strike": "Golpe de Chama",
+        "flashing-burst": "Explosão Ofuscante",
+        "forked-beam": "Feixe Bifurcado",
+        "freezing-nova": "Nova Congelante",
+        "frost-armor": "Armadura de Gelo",
+        "frozen-night": "Noite Congelada",
+        "hardened-spikes": "Espinhos Endurecidos",
+        "icy-blast": "Explosão Gelada",
+        "impaling-eruption": "Explosão Empaladora",
+        "inferno": "Inferno",
+        "living-torch": "Tocha Viva",
+        "mana-bolt": "Raio de Mana",
+        "reviving-ether": "Éter Revivificante",
+        "ride-the-wind": "Cabalgar o Vento",
+        "spirit-of-doom": "Espírito da Perdição",
+        "stone-fists": "Punhos de Pedra",
+        "twin-restoration": "Restauração Dupla",
+        "zephyr-wings": "Asas do Zéfiro",
+        "auto-turret": "Torre Automática",
+        "chimeric-formula": "Fórmula Quimérica",
+        "crank-bow": "Arbaleste de Manivela",
+        "curative-aerosol": "Aerossol Curativo",
+        "dangerous-contraption": "Engenhoca Perigosa",
+        "disintegration-beam": "Feixe de Desintegração",
+        "disorienting-flash": "Flash Desorientador",
+        "energizing-tonic": "Tónico Energizante",
+        "enhancement-field": "Campo de Aprimoramento",
+        "flamethrower": "Lança-Chamas",
+        "gas-canister": "Recipiente de Gás",
+        "harmless-contraption": "Engenhoca Inofensiva",
+        "harsh-stimulants": "Estimulantes Fortes",
+        "hook-gun": "Gancho de Disparo",
+        "ink-bomb": "Bomba de Tinta",
+        "jet-propulsion": "Propulsão a Jato",
+        "lethal-injection": "Injeção Letal",
+        "micro-bots": "Micro Robôs",
+        "murderous-contraption": "Engenhoca Assassina",
+        "net-shooter": "Lançador de Redes",
+        "noxious-vials": "Frascos Nocivos",
+        "potent-potables": "Bebidas Potentes",
+        "proximity-mine": "Mina de Proximidade",
+        "reinvigorating-elixir": "Elixir Reinvigorante",
+        "restorative-mist": "Névoa Restauradora",
+        "reviving-shock": "Choque Revivificante",
+        "stamina-booster": "Reforço de Vigor",
+        "stun-shot": "Tiro Atordoante",
+        "tinkerers-tools": "Ferramentas do Engenhoqueiro",
+        "toxic-bolt": "Raio Tóxico",
+        "volatile-concoction": "Mistura Volátil"
     },
     "fc": {
-        "anguish-and-salvation": {
-            "name": "anguish and salvation"
-        },
-        "anticipate-intricacies": {
-            "name": "anticipate intricacies"
-        },
-        "bad-omen": {
-            "name": "bad omen"
-        },
-        "call-of-the-nether": {
-            "name": "call of the nether"
-        },
-        "careful-attunement": {
-            "name": "careful attunement"
-        },
-        "clairvoyance": {
-            "name": "clairvoyance"
-        },
-        "cleansing-rite": {
-            "name": "cleansing rite"
-        },
-        "curative-flux": {
-            "name": "curative flux"
-        },
-        "cursed-ground": {
-            "name": "cursed ground"
-        },
-        "deep-contemplation": {
-            "name": "deep contemplation"
-        },
-        "dimensional-divide": {
-            "name": "dimensional divide"
-        },
-        "dimensional-transfer": {
-            "name": "dimensional transfer"
-        },
-        "duality-shards": {
-            "name": "duality shards"
-        },
-        "enfeebling-hex": {
-            "name": "enfeebling hex"
-        },
-        "envision-the-course": {
-            "name": "envision the course"
-        },
-        "ethereal-vortex": {
-            "name": "ethereal vortex"
-        },
-        "gift-of-the-void": {
-            "name": "gift of the void"
-        },
-        "hand-of-destiny": {
-            "name": "hand of destiny"
-        },
-        "inspiration-from-beyond": {
-            "name": "inspiration from beyond"
-        },
-        "otherworldly-journey": {
-            "name": "otherworldly journey"
-        },
-        "peer-into-battle": {
-            "name": "peer into battle"
-        },
-        "planar-fissure": {
-            "name": "planar fissure"
-        },
-        "preordain-the-path": {
-            "name": "preordain the path"
-        },
-        "protective-aura": {
-            "name": "protective aura"
-        },
-        "ray-of-light": {
-            "name": "ray of light"
-        },
-        "revitalizing-fount": {
-            "name": "revitalizing fount"
-        },
-        "seal-their-fate": {
-            "name": "seal their fate"
-        },
-        "void-snare": {
-            "name": "void snare"
-        }
+        "anguish-and-salvation": "anguish and salvation",
+        "anticipate-intricacies": "anticipate intricacies",
+        "bad-omen": "bad omen",
+        "call-of-the-nether": "call of the nether",
+        "careful-attunement": "careful attunement",
+        "clairvoyance": "clairvoyance",
+        "cleansing-rite": "cleansing rite",
+        "curative-flux": "curative flux",
+        "cursed-ground": "cursed ground",
+        "deep-contemplation": "deep contemplation",
+        "dimensional-divide": "dimensional divide",
+        "dimensional-transfer": "dimensional transfer",
+        "duality-shards": "duality shards",
+        "enfeebling-hex": "enfeebling hex",
+        "envision-the-course": "envision the course",
+        "ethereal-vortex": "ethereal vortex",
+        "gift-of-the-void": "gift of the void",
+        "hand-of-destiny": "hand of destiny",
+        "inspiration-from-beyond": "inspiration from beyond",
+        "otherworldly-journey": "otherworldly journey",
+        "peer-into-battle": "peer into battle",
+        "planar-fissure": "planar fissure",
+        "preordain-the-path": "preordain the path",
+        "protective-aura": "protective aura",
+        "ray-of-light": "ray of light",
+        "revitalizing-fount": "revitalizing fount",
+        "seal-their-fate": "seal their fate",
+        "void-snare": "void snare"
     },
     "jotl": {
-        "collateral-damage": {
-            "name": "collateral damage"
-        },
-        "crash-protocol": {
-            "name": "crash protocol"
-        },
-        "crushing-weight": {
-            "name": "crushing weight"
-        },
-        "drill-fist": {
-            "name": "drill fist"
-        },
-        "dust-cloud": {
-            "name": "dust cloud"
-        },
-        "explode": {
-            "name": "explode"
-        },
-        "explosive-blitz": {
-            "name": "explosive blitz"
-        },
-        "extra-fuel": {
-            "name": "extra fuel"
-        },
-        "fire-bombs": {
-            "name": "fire bombs"
-        },
-        "gut-punch": {
-            "name": "gut punch"
-        },
-        "implode": {
-            "name": "implode"
-        },
-        "insult-to-injury": {
-            "name": "insult to injury"
-        },
-        "knock-out-the-support": {
-            "name": "knock out the support"
-        },
-        "level": {
-            "name": "level"
-        },
-        "lobbed-charge": {
-            "name": "lobbed charge"
-        },
-        "mech-suit": {
-            "name": "mech suit"
-        },
-        "micro-missiles": {
-            "name": "micro missiles"
-        },
-        "nowhere-to-run": {
-            "name": "nowhere to run"
-        },
-        "one-two-punch": {
-            "name": "one-two punch"
-        },
-        "piston-punch": {
-            "name": "piston punch"
-        },
-        "remote-detonation": {
-            "name": "remote detonation"
-        },
-        "robotic-enhancement": {
-            "name": "robotic enhancement"
-        },
-        "rubble": {
-            "name": "rubble"
-        },
-        "the-bigger-one": {
-            "name": "the bigger one"
-        },
-        "the-big-one": {
-            "name": "the big one"
-        },
-        "wholesale-destruction": {
-            "name": "wholesale destruction"
-        },
-        "windup": {
-            "name": "windup"
-        },
-        "bombardment": {
-            "name": "bombardment"
-        },
-        "brutalize": {
-            "name": "brutalize"
-        },
-        "camaraderie": {
-            "name": "camaraderie"
-        },
-        "care-package": {
-            "name": "care package"
-        },
-        "center-mass": {
-            "name": "center mass"
-        },
-        "close-cuts": {
-            "name": "close cuts"
-        },
-        "disorienting-barrage": {
-            "name": "disorienting barrage"
-        },
-        "double-throw": {
-            "name": "double throw"
-        },
-        "excessive-force": {
-            "name": "excessive force"
-        },
-        "executiones-axe": {
-            "name": "executioner's axe"
-        },
-        "extra-lift": {
-            "name": "extra lift"
-        },
-        "fancy-hat": {
-            "name": "fancy hat"
-        },
-        "fearsome-efficiency": {
-            "name": "fearsome efficiency"
-        },
-        "follow-through": {
-            "name": "follow through"
-        },
-        "heart-seeker": {
-            "name": "heart seeker"
-        },
-        "overwatch": {
-            "name": "overwatch"
-        },
-        "power-pitch": {
-            "name": "power pitch"
-        },
-        "quick-turnaround": {
-            "name": "quick turnaround"
-        },
-        "repeat-shot": {
-            "name": "repeat shot"
-        },
-        "retrieval": {
-            "name": "Recuperação"
-        },
-        "ricochet": {
-            "name": "ricochet"
-        },
-        "ripped-from-the-flesh": {
-            "name": "ripped from the flesh"
-        },
-        "second-wind": {
-            "name": "second wind"
-        },
-        "sharpened-blades": {
-            "name": "sharpened blades"
-        },
-        "shrapnel": {
-            "name": "shrapnel"
-        },
-        "stopping-power": {
-            "name": "stopping power"
-        },
-        "the-favorite": {
-            "name": "the favorite"
-        },
-        "the-new-favorite": {
-            "name": "the new favorite"
-        },
-        "barbaric-instincts": {
-            "name": "barbaric instincts"
-        },
-        "blade-dance": {
-            "name": "blade dance"
-        },
-        "blinding-sickle": {
-            "name": "blinding sickle"
-        },
-        "burn-away-the-dark": {
-            "name": "burn away the dark"
-        },
-        "desert-night": {
-            "name": "desert night"
-        },
-        "fierce-brilliance": {
-            "name": "fierce brilliance"
-        },
-        "flame-shroud": {
-            "name": "flame shroud"
-        },
-        "flaming-sickle": {
-            "name": "flaming sickle"
-        },
-        "flying-sickle": {
-            "name": "flying sickle"
-        },
-        "harvest-sickle": {
-            "name": "harvest sickle"
-        },
-        "healing-sands": {
-            "name": "healing sands"
-        },
-        "honorable-fury": {
-            "name": "honorable fury"
-        },
-        "horns-of-the-beast": {
-            "name": "horns of the beast"
-        },
-        "no-fear": {
-            "name": "no fear"
-        },
-        "precision-strike": {
-            "name": "precision strike"
-        },
-        "prismatic-sickle": {
-            "name": "prismatic sickle"
-        },
-        "radiant-sickle": {
-            "name": "radiant sickle"
-        },
-        "sand-devil": {
-            "name": "sand devil"
-        },
-        "shield-of-the-desert": {
-            "name": "shield of the desert"
-        },
-        "shield-spikes": {
-            "name": "shield spikes"
-        },
-        "shocking-advance": {
-            "name": "shocking advance"
-        },
-        "soaring-shield": {
-            "name": "soaring shield"
-        },
-        "strangling-chain": {
-            "name": "strangling chain"
-        },
-        "swift-strength": {
-            "name": "swift strength"
-        },
-        "twirling-stabs": {
-            "name": "twirling stabs"
-        },
-        "vicious-ballet": {
-            "name": "vicious ballet"
-        },
-        "warmth-of-the-sun": {
-            "name": "warmth of the sun"
-        },
-        "warrior-of-the-sun": {
-            "name": "warrior of the sun"
-        },
-        "black-boon": {
-            "name": "black boon"
-        },
-        "close-to-the-abyss": {
-            "name": "close to the abyss"
-        },
-        "cold-embrace": {
-            "name": "cold embrace"
-        },
-        "commanding-presence": {
-            "name": "Presença Imponente"
-        },
-        "crushing-cold": {
-            "name": "crushing cold"
-        },
-        "empowered-link": {
-            "name": "empowered link"
-        },
-        "eye-of-the-void": {
-            "name": "eye of the void"
-        },
-        "freeze-the-soul": {
-            "name": "freeze the soul"
-        },
-        "gift-of-the-void": {
-            "name": "gift of the void"
-        },
-        "give-and-take": {
-            "name": "give and take"
-        },
-        "grasp-of-doom": {
-            "name": "grasp of doom"
-        },
-        "hateful-blast": {
-            "name": "hateful blast"
-        },
-        "lull-into-oblivion": {
-            "name": "lull into oblivion"
-        },
-        "lure-of-the-void": {
-            "name": "lure of the void"
-        },
-        "master-influence": {
-            "name": "master influence"
-        },
-        "possessed-by-fate": {
-            "name": "possessed by fate"
-        },
-        "resigned-frenzy": {
-            "name": "resigned frenzy"
-        },
-        "sap-warmth": {
-            "name": "sap warmth"
-        },
-        "savage-instinct": {
-            "name": "savage instinct"
-        },
-        "signs-of-the-void": {
-            "name": "signs of the void"
-        },
-        "spirit-hunger": {
-            "name": "spirit hunger"
-        },
-        "stand-fast": {
-            "name": "stand fast"
-        },
-        "suggestion": {
-            "name": "suggestion"
-        },
-        "surge-of-power": {
-            "name": "surge of power"
-        },
-        "taunting-fate": {
-            "name": "taunting fate"
-        },
-        "the-last-journey": {
-            "name": "the last journey"
-        },
-        "turn-out-the-lights": {
-            "name": "turn out the lights"
-        },
-        "wicked-scratch": {
-            "name": "wicked scratch"
-        },
-        "withering-conviction": {
-            "name": "withering conviction"
-        }
+        "collateral-damage": "collateral damage",
+        "crash-protocol": "crash protocol",
+        "crushing-weight": "crushing weight",
+        "drill-fist": "drill fist",
+        "dust-cloud": "dust cloud",
+        "explode": "explode",
+        "explosive-blitz": "explosive blitz",
+        "extra-fuel": "extra fuel",
+        "fire-bombs": "fire bombs",
+        "gut-punch": "gut punch",
+        "implode": "implode",
+        "insult-to-injury": "insult to injury",
+        "knock-out-the-support": "knock out the support",
+        "level": "level",
+        "lobbed-charge": "lobbed charge",
+        "mech-suit": "mech suit",
+        "micro-missiles": "micro missiles",
+        "nowhere-to-run": "nowhere to run",
+        "one-two-punch": "one-two punch",
+        "piston-punch": "piston punch",
+        "remote-detonation": "remote detonation",
+        "robotic-enhancement": "robotic enhancement",
+        "rubble": "rubble",
+        "the-bigger-one": "the bigger one",
+        "the-big-one": "the big one",
+        "wholesale-destruction": "wholesale destruction",
+        "windup": "windup",
+        "bombardment": "bombardment",
+        "brutalize": "brutalize",
+        "camaraderie": "camaraderie",
+        "care-package": "care package",
+        "center-mass": "center mass",
+        "close-cuts": "close cuts",
+        "disorienting-barrage": "disorienting barrage",
+        "double-throw": "double throw",
+        "excessive-force": "excessive force",
+        "executioners-axe": "executioner's axe",
+        "extra-lift": "extra lift",
+        "fancy-hat": "fancy hat",
+        "fearsome-efficiency": "fearsome efficiency",
+        "follow-through": "follow through",
+        "heart-seeker": "heart seeker",
+        "overwatch": "overwatch",
+        "power-pitch": "power pitch",
+        "quick-turnaround": "quick turnaround",
+        "repeat-shot": "repeat shot",
+        "retrieval": "Recuperação",
+        "ricochet": "ricochet",
+        "ripped-from-the-flesh": "ripped from the flesh",
+        "second-wind": "second wind",
+        "sharpened-blades": "sharpened blades",
+        "shrapnel": "shrapnel",
+        "stopping-power": "stopping power",
+        "the-favorite": "the favorite",
+        "the-new-favorite": "the new favorite",
+        "barbaric-instincts": "barbaric instincts",
+        "blade-dance": "blade dance",
+        "blinding-sickle": "blinding sickle",
+        "burn-away-the-dark": "burn away the dark",
+        "desert-night": "desert night",
+        "fierce-brilliance": "fierce brilliance",
+        "flame-shroud": "flame shroud",
+        "flaming-sickle": "flaming sickle",
+        "flying-sickle": "flying sickle",
+        "harvest-sickle": "harvest sickle",
+        "healing-sands": "healing sands",
+        "honorable-fury": "honorable fury",
+        "horns-of-the-beast": "horns of the beast",
+        "no-fear": "no fear",
+        "precision-strike": "precision strike",
+        "prismatic-sickle": "prismatic sickle",
+        "radiant-sickle": "radiant sickle",
+        "sand-devil": "sand devil",
+        "shield-of-the-desert": "shield of the desert",
+        "shield-spikes": "shield spikes",
+        "shocking-advance": "shocking advance",
+        "soaring-shield": "soaring shield",
+        "strangling-chain": "strangling chain",
+        "swift-strength": "swift strength",
+        "twirling-stabs": "twirling stabs",
+        "vicious-ballet": "vicious ballet",
+        "warmth-of-the-sun": "warmth of the sun",
+        "warrior-of-the-sun": "warrior of the sun",
+        "black-boon": "black boon",
+        "close-to-the-abyss": "close to the abyss",
+        "cold-embrace": "cold embrace",
+        "commanding-presence": "Presença Imponente",
+        "crushing-cold": "crushing cold",
+        "empowered-link": "empowered link",
+        "eye-of-the-void": "eye of the void",
+        "freeze-the-soul": "freeze the soul",
+        "gift-of-the-void": "gift of the void",
+        "give-and-take": "give and take",
+        "grasp-of-doom": "grasp of doom",
+        "hateful-blast": "hateful blast",
+        "lull-into-oblivion": "lull into oblivion",
+        "lure-of-the-void": "lure of the void",
+        "master-influence": "master influence",
+        "possessed-by-fate": "possessed by fate",
+        "resigned-frenzy": "resigned frenzy",
+        "sap-warmth": "sap warmth",
+        "savage-instinct": "savage instinct",
+        "signs-of-the-void": "signs of the void",
+        "spirit-hunger": "spirit hunger",
+        "stand-fast": "stand fast",
+        "suggestion": "suggestion",
+        "surge-of-power": "surge of power",
+        "taunting-fate": "taunting fate",
+        "the-last-journey": "the last journey",
+        "turn-out-the-lights": "turn out the lights",
+        "wicked-scratch": "wicked scratch",
+        "withering-conviction": "withering conviction"
     },
     "cs": {
-        "alate-dispersion": {
-            "name": "alate dispersion"
-        },
-        "rockspine-termite": {
-            "name": "rockspine termite"
-        },
-        "anti-venom": {
-            "name": "anti-venom"
-        },
-        "assimilate-adversaries": {
-            "name": "assimilate adversaries"
-        },
-        "birthing-chambers": {
-            "name": "birthing chambers"
-        },
-        "ghostshimmer-bee": {
-            "name": "ghostshimmer bee"
-        },
-        "burning-stingers": {
-            "name": "burning stingers"
-        },
-        "burrow-under": {
-            "name": "burrow under"
-        },
-        "clad-in-spikes": {
-            "name": "clad in spikes"
-        },
-        "coordinated-infestation": {
-            "name": "coordinated infestation"
-        },
-        "corrosive-spittle": {
-            "name": "corrosive spittle"
-        },
-        "divide-and-conquer": {
-            "name": "divide and conquer"
-        },
-        "beta-aegis": {
-            "name": "beta aegis"
-        },
-        "encasing-webs": {
-            "name": "encasing webs"
-        },
-        "erupting-mandibles": {
-            "name": "erupting mandibles"
-        },
-        "ferocious-proliferation": {
-            "name": "ferocious proliferation"
-        },
-        "firespitter-ant": {
-            "name": "firespitter ant"
-        },
-        "frantic-migration": {
-            "name": "frantic migration"
-        },
-        "horned-carapace": {
-            "name": "horned carapace"
-        },
-        "lacerating-horde": {
-            "name": "lacerating horde"
-        },
-        "maddening-chatter": {
-            "name": "maddening chatter"
-        },
-        "march-of-multitudes": {
-            "name": "march of multitudes"
-        },
-        "nurture-the-weak": {
-            "name": "nurture the weak"
-        },
-        "overwhelming-swarm": {
-            "name": "overwhelming swarm"
-        },
-        "primal-pheromones": {
-            "name": "primal pheromones"
-        },
-        "repel-intruders": {
-            "name": "repel intruders"
-        },
-        "retribution-of-the-hive": {
-            "name": "retribution of the hive"
-        },
-        "seek-nourishment": {
-            "name": "seek nourishment"
-        },
-        "sentry-swarm": {
-            "name": "sentry swarm"
-        },
-        "shelter-the-nest": {
-            "name": "shelter the nest"
-        },
-        "stalk-the-prey": {
-            "name": "stalk the prey"
-        },
-        "deathshroud-spider": {
-            "name": "deathshroud spider"
-        },
-        "steelsilk-weaver": {
-            "name": "steelsilk weaver"
-        },
-        "supreme-authority": {
-            "name": "supreme authority"
-        },
-        "violent-outlash": {
-            "name": "violent outlash"
-        },
-        "bk-back": {
-            "name": "bk-back"
-        },
-        "acquire-funding": {
-            "name": "acquire funding"
-        },
-        "advanced-research": {
-            "name": "advanced research"
-        },
-        "antibiotic-boost": {
-            "name": "antibiotic boost"
-        },
-        "astronomical-strike": {
-            "name": "astronomical strike"
-        },
-        "black-hole": {
-            "name": "black hole"
-        },
-        "befuddling-serum": {
-            "name": "befuddling serum"
-        },
-        "blinding-lightwaves": {
-            "name": "blinding lightwaves"
-        },
-        "cell-regeneration": {
-            "name": "cell regeneration"
-        },
-        "contagious-malady": {
-            "name": "contagious malady"
-        },
-        "corrosive-combustion": {
-            "name": "corrosive combustion"
-        },
-        "critical-hypothesis": {
-            "name": "critical hypothesis"
-        },
-        "critical-observation": {
-            "name": "critical observation"
-        },
-        "dynamic-balance": {
-            "name": "dynamic balance"
-        },
-        "electromagnetism": {
-            "name": "electromagnetism"
-        },
-        "metal-detector": {
-            "name": "metal detector"
-        },
-        "elevated-chemicals": {
-            "name": "elevated chemicals"
-        },
-        "elevated-intake": {
-            "name": "elevated intake"
-        },
-        "elixir-of-life": {
-            "name": "elixir of life"
-        },
-        "enviromental-survey": {
-            "name": "enviromental survey"
-        },
-        "exothermic-cocktail": {
-            "name": "exothermic cocktail"
-        },
-        "frozen-explosion": {
-            "name": "frozen explosion"
-        },
-        "leftover-tonic": {
-            "name": "leftover tonic"
-        },
-        "magnetic-field": {
-            "name": "magnetic field"
-        },
-        "molecular-hydroblast": {
-            "name": "molecular hydroblast"
-        },
-        "nourishing-formula": {
-            "name": "nourishing formula"
-        },
-        "nutrient-overdose": {
-            "name": "nutrient overdose"
-        },
-        "preliminary-research": {
-            "name": "preliminary research"
-        },
-        "strength-elixir": {
-            "name": "strength elixir"
-        },
-        "transformation-libation": {
-            "name": "transformation libation"
-        },
-        "ultraviolet-rays": {
-            "name": "ultraviolet rays"
-        },
-        "versatile-concoction": {
-            "name": "versatile concoction"
-        },
-        "weather-forecast": {
-            "name": "weather forecast"
-        },
-        "bm-back": {
-            "name": "bm-back"
-        },
-        "airborne-skyrocket": {
-            "name": "airborne skyrocket"
-        },
-        "ballistic-barrage": {
-            "name": "ballistic barrage"
-        },
-        "barbed-armor": {
-            "name": "barbed armor"
-        },
-        "chain-grapnel": {
-            "name": "chain grapnel"
-        },
-        "consistent-firing": {
-            "name": "consistent firing"
-        },
-        "defense-mechanism": {
-            "name": "defense mechanism"
-        },
-        "distant-retribution": {
-            "name": "distant retribution"
-        },
-        "double-cannons": {
-            "name": "double cannons"
-        },
-        "exploding-cannonball": {
-            "name": "exploding cannonball"
-        },
-        "forceful-bolt": {
-            "name": "forceful bolt"
-        },
-        "grappling-hook": {
-            "name": "grappling hook"
-        },
-        "hurried-repairs": {
-            "name": "hurried repairs"
-        },
-        "ignited-launch": {
-            "name": "ignited launch"
-        },
-        "man-the-cannon": {
-            "name": "man the cannon"
-        },
-        "meteoric-blast": {
-            "name": "meteoric blast"
-        },
-        "pillars-of-smoke": {
-            "name": "pillars of smoke"
-        },
-        "powerful-buckshot": {
-            "name": "powerful buckshot"
-        },
-        "prolific-perforation": {
-            "name": "prolific perforation"
-        },
-        "quadruple-cannons": {
-            "name": "quadruple cannons"
-        },
-        "rapid-fire": {
-            "name": "rapid fire"
-        },
-        "rolling-into-position": {
-            "name": "rolling into position"
-        },
-        "sharpened-focus": {
-            "name": "sharpened focus"
-        },
-        "stationary-enhancements": {
-            "name": "stationary enhancements"
-        },
-        "supercharged-gunpowder": {
-            "name": "supercharged gunpowder"
-        },
-        "superior-upgrade": {
-            "name": "superior upgrade"
-        },
-        "twin-blast": {
-            "name": "twin blast"
-        },
-        "unbreakable-position": {
-            "name": "unbreakable position"
-        },
-        "unexpected-bombshell": {
-            "name": "unexpected bombshell"
-        },
-        "cg-back": {
-            "name": "cg-back"
-        },
-        "agonizing-clamp": {
-            "name": "agonizing clamp"
-        },
-        "champion-of-chains": {
-            "name": "champion of chains"
-        },
-        "chokehold": {
-            "name": "chokehold"
-        },
-        "clamping-snare": {
-            "name": "clamping snare"
-        },
-        "dizzying-release": {
-            "name": "dizzying release"
-        },
-        "double-ko": {
-            "name": "double k.o."
-        },
-        "drag-through-dirt": {
-            "name": "drag through dirt"
-        },
-        "follow-the-chains": {
-            "name": "follow the chains"
-        },
-        "ganging-up": {
-            "name": "ganging up"
-        },
-        "impending-power": {
-            "name": "impending power"
-        },
-        "iron-thrust": {
-            "name": "iron thrust"
-        },
-        "latch-and-tow": {
-            "name": "latch and tow"
-        },
-        "locking-links": {
-            "name": "locking links"
-        },
-        "merciless-beatdown": {
-            "name": "merciless beatdown"
-        },
-        "meteor-hammer": {
-            "name": "meteor hammer"
-        },
-        "pivot-and-smash": {
-            "name": "pivot and smash"
-        },
-        "roundhouse-swing": {
-            "name": "roundhouse swing"
-        },
-        "rusty-spikes": {
-            "name": "rusty spikes"
-        },
-        "slamming-shove": {
-            "name": "slamming shove"
-        },
-        "spiked-knuckles": {
-            "name": "spiked knuckles"
-        },
-        "suffering-steel": {
-            "name": "suffering steel"
-        },
-        "sweeping-collision": {
-            "name": "sweeping collision"
-        },
-        "syndicated-assault": {
-            "name": "syndicated assault"
-        },
-        "tighten-the-chains": {
-            "name": "tighten the chains"
-        },
-        "titanic-chainwhip": {
-            "name": "titanic chainwhip"
-        },
-        "unending-torment": {
-            "name": "unending torment"
-        },
-        "untouchable-keeper": {
-            "name": "untouchable keeper"
-        },
-        "vigorous-sway": {
-            "name": "vigorous sway"
-        },
-        "wrapped-in-metal": {
-            "name": "wrapped in metal"
-        },
-        "ct-back": {
-            "name": "ct-back"
-        },
-        "agile-predator": {
-            "name": "agile predator"
-        },
-        "black-panther": {
-            "name": "black panther"
-        },
-        "catastrophic-cattle": {
-            "name": "catastrophic cattle"
-        },
-        "fighting-bull": {
-            "name": "fighting bull"
-        },
-        "ceremonial-dance": {
-            "name": "ceremonial dance"
-        },
-        "chest-thumper": {
-            "name": "chest thumper"
-        },
-        "lowland-gorilla": {
-            "name": "lowland gorilla"
-        },
-        "hunters-mark": {
-            "name": "hunter's mark"
-        },
-        "impervious-armor": {
-            "name": "impervious armor"
-        },
-        "battle-rhinoceros": {
-            "name": "battle rhinoceros"
-        },
-        "majestic-mass": {
-            "name": "majestic mass"
-        },
-        "war-elephant": {
-            "name": "war elephant"
-        },
-        "master-the-reins": {
-            "name": "master the reins"
-        },
-        "medicine-shield": {
-            "name": "medicine shield"
-        },
-        "mounded-sight": {
-            "name": "mounded sight"
-        },
-        "cavalry-camel": {
-            "name": "cavalry camel"
-        },
-        "one-with-nature": {
-            "name": "one with nature"
-        },
-        "outrun-the-enemy": {
-            "name": "outrun the enemy"
-        },
-        "speedy-ostrich": {
-            "name": "speedy ostrich"
-        },
-        "piercing-darts": {
-            "name": "piercing darts"
-        },
-        "pipe-tomahawk": {
-            "name": "pipe tomahawk"
-        },
-        "positive-reinforcement": {
-            "name": "positive reinforcement"
-        },
-        "prepared-rations": {
-            "name": "prepared rations"
-        },
-        "pack-mule": {
-            "name": "pack mule"
-        },
-        "regal-beast": {
-            "name": "regal beast"
-        },
-        "sabretooth-tiger": {
-            "name": "sabretooth tiger"
-        },
-        "resurrection": {
-            "name": "resurrection"
-        },
-        "skinning-knife": {
-            "name": "skinning knife"
-        },
-        "slow-and-steady": {
-            "name": "slow and steady"
-        },
-        "giant-tortoise": {
-            "name": "giant tortoise"
-        },
-        "sniffing-hound": {
-            "name": "sniffing hound"
-        },
-        "scout-dog": {
-            "name": "scout dog"
-        },
-        "soul-whisperer": {
-            "name": "soul whisperer"
-        },
-        "spiked-muzzle": {
-            "name": "spiked muzzle"
-        },
-        "strapping-bullwhip": {
-            "name": "strapping bullwhip"
-        },
-        "sucker-punch": {
-            "name": "sucker punch"
-        },
-        "take-the-reins": {
-            "name": "take the reins"
-        },
-        "tribal-blessing": {
-            "name": "tribal blessing"
-        },
-        "venomous-mayhem": {
-            "name": "venomous mayhem"
-        },
-        "cottonmouth-snake": {
-            "name": "cottonmouth snake"
-        },
-        "war-paint": {
-            "name": "war paint"
-        },
-        "fk-back": {
-            "name": "fk-back"
-        },
-        "backdraft": {
-            "name": "backdraft"
-        },
-        "cauterize-wound": {
-            "name": "cauterize wound"
-        },
-        "collective-combat": {
-            "name": "collective combat"
-        },
-        "combat-medic": {
-            "name": "combat medic"
-        },
-        "combined-effort": {
-            "name": "combined effort"
-        },
-        "controlled-aggression": {
-            "name": "controlled aggression"
-        },
-        "coordinated-attack": {
-            "name": "coordinated attack"
-        },
-        "crew-integrity": {
-            "name": "crew integrity"
-        },
-        "fiery-charisma": {
-            "name": "fiery charisma"
-        },
-        "fire-whirl": {
-            "name": "fire whirl"
-        },
-        "flaming-axe": {
-            "name": "flaming axe"
-        },
-        "flashover": {
-            "name": "flashover"
-        },
-        "reigniting-drakefiend": {
-            "name": "reigniting drakefiend"
-        },
-        "forcible-entry": {
-            "name": "forcible entry"
-        },
-        "heavy-irons": {
-            "name": "heavy irons"
-        },
-        "hook-and-ladder": {
-            "name": "hook and ladder"
-        },
-        "incident-commander": {
-            "name": "incident commander"
-        },
-        "jack-of-all-trades": {
-            "name": "jack of all trades"
-        },
-        "kindled-tonic": {
-            "name": "kindled tonic"
-        },
-        "ladder-assault": {
-            "name": "ladder assault"
-        },
-        "light-irons": {
-            "name": "light irons"
-        },
-        "loyal-companion": {
-            "name": "loyal companion"
-        },
-        "spotted-hound": {
-            "name": "spotted hound"
-        },
-        "mutual-aid": {
-            "name": "mutual aid"
-        },
-        "playing-with-fire": {
-            "name": "playing with fire"
-        },
-        "practical-tools": {
-            "name": "practical tools"
-        },
-        "rapid-response": {
-            "name": "rapid response"
-        },
-        "rolling-flames": {
-            "name": "rolling flames"
-        },
-        "search-and-rescue": {
-            "name": "search and rescue"
-        },
-        "searing-blaze": {
-            "name": "searing blaze"
-        },
-        "trauma-care": {
-            "name": "trauma care"
-        },
-        "ho-back": {
-            "name": "ho-back"
-        },
-        "borrowed-vitality": {
-            "name": "borrowed vitality"
-        },
-        "channel-the-void": {
-            "name": "channel the void"
-        },
-        "empowered-assault": {
-            "name": "empowered assault"
-        },
-        "enduring-darkness": {
-            "name": "enduring darkness"
-        },
-        "enervating-strike": {
-            "name": "enervating strike"
-        },
-        "entropy-unleashed": {
-            "name": "entropy unleashed"
-        },
-        "find-an-opening": {
-            "name": "find an opening"
-        },
-        "gateway-to-the-abyss": {
-            "name": "gateway to the abyss"
-        },
-        "greed-before-need": {
-            "name": "greed before need"
-        },
-        "hollow-embrace": {
-            "name": "hollow embrace"
-        },
-        "implosion": {
-            "name": "implosion"
-        },
-        "majestic-malevolence": {
-            "name": "majestic malevolence"
-        },
-        "nether-binding": {
-            "name": "nether binding"
-        },
-        "nether-blades": {
-            "name": "nether blades"
-        },
-        "no-escape": {
-            "name": "no escape"
-        },
-        "obliterate": {
-            "name": "obliterate"
-        },
-        "one-with-nothingness": {
-            "name": "one with nothingness"
-        },
-        "prescient-voidmastery": {
-            "name": "prescient voidmastery"
-        },
-        "reaching-darkness": {
-            "name": "reaching darkness"
-        },
-        "ruinous-barrage": {
-            "name": "ruinous barrage"
-        },
-        "sever-reality": {
-            "name": "sever reality"
-        },
-        "shrouded-grasp": {
-            "name": "shrouded grasp"
-        },
-        "stalking-quarry": {
-            "name": "stalking quarry"
-        },
-        "tendrils-of-night": {
-            "name": "tendrils of night"
-        },
-        "touch-of-the-void": {
-            "name": "touch of the void"
-        },
-        "untethered-advance": {
-            "name": "untethered advance"
-        },
-        "void-enhanced-armory": {
-            "name": "void-enhanced armory"
-        },
-        "void-step": {
-            "name": "void step"
-        },
-        "withering-deluge": {
-            "name": "withering deluge"
-        },
-        "hp-back": {
-            "name": "hp-back"
-        },
-        "aspiration": {
-            "name": "aspiration"
-        },
-        "beacon-of-hope": {
-            "name": "beacon of hope"
-        },
-        "bringer-of-miracles": {
-            "name": "bringer of miracles"
-        },
-        "chains-of-light": {
-            "name": "chains of light"
-        },
-        "devotion": {
-            "name": "devotion"
-        },
-        "devout-assistance": {
-            "name": "devout assistance"
-        },
-        "divine-allegiance": {
-            "name": "divine allegiance"
-        },
-        "encouraged-conviction": {
-            "name": "encouraged conviction"
-        },
-        "expansive-permanence": {
-            "name": "expansive permanence"
-        },
-        "faith-calling": {
-            "name": "faith calling"
-        },
-        "grace": {
-            "name": "grace"
-        },
-        "harsh-rebuke": {
-            "name": "harsh rebuke"
-        },
-        "impetuous-inquisition": {
-            "name": "impetuous inquisition"
-        },
-        "inner-reflection": {
-            "name": "inner reflection"
-        },
-        "inspired-remedy": {
-            "name": "inspired remedy"
-        },
-        "lamentation": {
-            "name": "lamentation"
-        },
-        "meditation": {
-            "name": "meditation"
-        },
-        "oaks-embrace": {
-            "name": "oaks embrace"
-        },
-        "ordination": {
-            "name": "ordination"
-        },
-        "penitence": {
-            "name": "penitence"
-        },
-        "prosperous-concord": {
-            "name": "prosperous concord"
-        },
-        "restoring-faith": {
-            "name": "restoring faith"
-        },
-        "revered-protector": {
-            "name": "revered protector"
-        },
-        "righteous-atonement": {
-            "name": "righteous atonement"
-        },
-        "rooted-subjugation": {
-            "name": "rooted subjugation"
-        },
-        "sacred-death": {
-            "name": "sacred death"
-        },
-        "salvation": {
-            "name": "salvation"
-        },
-        "soulful-salvation": {
-            "name": "soulful salvation"
-        },
-        "soul-strike": {
-            "name": "soul strike"
-        },
-        "spiritual-gains": {
-            "name": "spiritual gains"
-        },
-        "standing-ground": {
-            "name": "standing ground"
-        },
-        "symphony-of-oppression": {
-            "name": "symphony of oppression"
-        },
-        "unruly-repentance": {
-            "name": "unruly repentance"
-        },
-        "unstoppable-force": {
-            "name": "unstoppable force"
-        },
-        "vengeful-veneration": {
-            "name": "vengeful veneration"
-        },
-        "vital-bond": {
-            "name": "vital bond"
-        },
-        "vocal-sermon": {
-            "name": "vocal sermon"
-        },
-        "weakened-will": {
-            "name": "weakened will"
-        },
-        "lu-back": {
-            "name": "lu-back"
-        },
-        "blackened-rage": {
-            "name": "blackened rage"
-        },
-        "blazing-pincers": {
-            "name": "blazing pincers"
-        },
-        "burning-sparks": {
-            "name": "burning sparks"
-        },
-        "chilling-wave": {
-            "name": "chilling wave"
-        },
-        "colorful-wavelengths": {
-            "name": "colorful wavelengths"
-        },
-        "darkened-overcast": {
-            "name": "darkened overcast"
-        },
-        "dominating-illumination": {
-            "name": "dominating illumination"
-        },
-        "empowering-rays": {
-            "name": "empowering rays"
-        },
-        "encompassing-aura": {
-            "name": "encompassing aura"
-        },
-        "flickering-lights": {
-            "name": "flickering lights"
-        },
-        "floodlight": {
-            "name": "floodlight"
-        },
-        "frosty-glimmer": {
-            "name": "frosty glimmer"
-        },
-        "gamma-energy": {
-            "name": "gamma energy"
-        },
-        "heat-waves": {
-            "name": "heat waves"
-        },
-        "imposing-brilliance": {
-            "name": "imposing brilliance"
-        },
-        "light-the-way": {
-            "name": "light the way"
-        },
-        "gleaming-squid": {
-            "name": "gleaming squid"
-        },
-        "luminescence": {
-            "name": "luminescence"
-        },
-        "moonbeam": {
-            "name": "moonbeam"
-        },
-        "optical-refraction": {
-            "name": "optical refraction"
-        },
-        "photonic-defense": {
-            "name": "photonic defense"
-        },
-        "radiant-glare": {
-            "name": "radiant glare"
-        },
-        "shadow-claws": {
-            "name": "shadow claws"
-        },
-        "shimmering-scuttle": {
-            "name": "shimmering scuttle"
-        },
-        "shining-diversion": {
-            "name": "shining diversion"
-        },
-        "soft-glow": {
-            "name": "soft glow"
-        },
-        "solid-light": {
-            "name": "solid light"
-        },
-        "sparkling-glow": {
-            "name": "sparkling glow"
-        },
-        "torrid-radiation": {
-            "name": "torrid radiation"
-        },
-        "trickling-sting": {
-            "name": "trickling sting"
-        },
-        "violent-flash": {
-            "name": "violent flash"
-        },
-        "mf-back": {
-            "name": "mf-back"
-        },
-        "airborne-spores": {
-            "name": "airborne spores"
-        },
-        "anticoagulant": {
-            "name": "anticoagulant"
-        },
-        "blood-thinner": {
-            "name": "blood thinner"
-        },
-        "bogstep": {
-            "name": "bogstep"
-        },
-        "complex-toxicology": {
-            "name": "complex toxicology"
-        },
-        "compound-toxin": {
-            "name": "compound toxin"
-        },
-        "copperneck-berries": {
-            "name": "copperneck berries"
-        },
-        "death-sentence": {
-            "name": "death sentence"
-        },
-        "fireroot-sap": {
-            "name": "fireroot sap"
-        },
-        "ground-solvent": {
-            "name": "ground solvent"
-        },
-        "hide-and-seek": {
-            "name": "hide and seek"
-        },
-        "lashing-vines": {
-            "name": "lashing vines"
-        },
-        "flailing-ivies": {
-            "name": "flailing ivies"
-        },
-        "lingering-swamp-moss": {
-            "name": "lingering swamp moss"
-        },
-        "mudslide": {
-            "name": "mudslide"
-        },
-        "neurotoxin": {
-            "name": "neurotoxin"
-        },
-        "paralytic-agent": {
-            "name": "paralytic agent"
-        },
-        "personal-poison": {
-            "name": "personal poison"
-        },
-        "potent-mixture": {
-            "name": "potent mixture"
-        },
-        "radiant-forest-fungi": {
-            "name": "radiant forest fungi"
-        },
-        "serpents-kiss": {
-            "name": "serpent's kiss"
-        },
-        "sinkhole": {
-            "name": "sinkhole"
-        },
-        "sludge-bomb": {
-            "name": "sludge bomb"
-        },
-        "still-river-algae": {
-            "name": "still river algae"
-        },
-        "tainted-waters": {
-            "name": "tainted waters"
-        },
-        "throwing-daggers": {
-            "name": "throwing daggers"
-        },
-        "twist-the-blade": {
-            "name": "twist the blade"
-        },
-        "volatile-tonic": {
-            "name": "volatile tonic"
-        },
-        "whitefire-balm": {
-            "name": "whitefire balm"
-        },
-        "wild-stings": {
-            "name": "wild stings"
-        },
-        "crypt-nettle": {
-            "name": "crypt nettle"
-        },
-        "qa-back": {
-            "name": "qa-back"
-        },
-        "annihilating-contraption": {
-            "name": "annihilating contraption"
-        },
-        "clockwork-ravager": {
-            "name": "clockwork ravager"
-        },
-        "double-barrel-railcaster": {
-            "name": "double-barrel railcaster"
-        },
-        "elemental-condenser": {
-            "name": "elemental condenser"
-        },
-        "energy-transmission": {
-            "name": "energy transmission"
-        },
-        "fragmentation-grenade": {
-            "name": "fragmentation grenade"
-        },
-        "galvanic-coil": {
-            "name": "galvanic coil"
-        },
-        "gravity-inverter-module": {
-            "name": "gravity inverter module"
-        },
-        "improvised-exosuit": {
-            "name": "improvised exosuit"
-        },
-        "hollow-carapace": {
-            "name": "hollow carapace"
-        },
-        "improvised-mortar": {
-            "name": "improvised mortar"
-        },
-        "clockwork-bombard": {
-            "name": "clockwork bombard"
-        },
-        "instant-relocation-matrix": {
-            "name": "instant relocation matrix"
-        },
-        "jury-rigged-machine": {
-            "name": "jury-rigged machine"
-        },
-        "clockwork-soldier": {
-            "name": "clockwork soldier"
-        },
-        "launch-skywards": {
-            "name": "launch skywards"
-        },
-        "clockwork-drone": {
-            "name": "clockwork drone"
-        },
-        "march-of-machines": {
-            "name": "march of machines"
-        },
-        "oscillating-projector": {
-            "name": "oscillating projector"
-        },
-        "particle-ray-beam": {
-            "name": "particle ray beam"
-        },
-        "perfected-exosuit": {
-            "name": "perfected exosuit"
-        },
-        "phase-field-emitter": {
-            "name": "phase field emitter"
-        },
-        "power-modulation": {
-            "name": "power modulation"
-        },
-        "ransack-clutter": {
-            "name": "ransack clutter"
-        },
-        "recycle-parts": {
-            "name": "recycle parts"
-        },
-        "reinforce-armor": {
-            "name": "reinforce armor"
-        },
-        "remote-control": {
-            "name": "remote control"
-        },
-        "repurpose-leftovers": {
-            "name": "repurpose leftovers"
-        },
-        "retrofit-weapons": {
-            "name": "retrofit weapons"
-        },
-        "salvage-grappler": {
-            "name": "salvage grappler"
-        },
-        "seeker-missiles": {
-            "name": "seeker missiles"
-        },
-        "clockwork-rocket": {
-            "name": "clockwork rocket"
-        },
-        "trajectory-diverter": {
-            "name": "trajectory diverter"
-        },
-        "trudging-bulwark": {
-            "name": "trudging bulwark"
-        },
-        "clockwork-guardian": {
-            "name": "clockwork guardian"
-        },
-        "rm-back": {
-            "name": "rm-back"
-        },
-        "belly-of-the-beast": {
-            "name": "belly of the beast"
-        },
-        "berserk-barrage": {
-            "name": "berserk barrage"
-        },
-        "burning-bile": {
-            "name": "burning bile"
-        },
-        "caustic-claws": {
-            "name": "caustic claws"
-        },
-        "cornered-animal": {
-            "name": "cornered animal"
-        },
-        "corrosive-spew": {
-            "name": "corrosive spew"
-        },
-        "devour-whole": {
-            "name": "devour whole"
-        },
-        "easy-prey": {
-            "name": "easy prey"
-        },
-        "fatal-frenzy": {
-            "name": "fatal frenzy"
-        },
-        "feast-of-flesh": {
-            "name": "feast of flesh"
-        },
-        "feral-lunge": {
-            "name": "feral lunge"
-        },
-        "ferocious-fling": {
-            "name": "ferocious fling"
-        },
-        "fight-or-flight": {
-            "name": "fight or flight"
-        },
-        "heartripper": {
-            "name": "heartripper"
-        },
-        "indomitable-craving": {
-            "name": "indomitable craving"
-        },
-        "lie-in-wait": {
-            "name": "lie in wait"
-        },
-        "nourishing-meal": {
-            "name": "nourishing meal"
-        },
-        "pouncing-predator": {
-            "name": "pouncing predator"
-        },
-        "ravenous-roar": {
-            "name": "ravenous roar"
-        },
-        "reckless-attack": {
-            "name": "reckless attack"
-        },
-        "rend-and-mutilate": {
-            "name": "rend and mutilate"
-        },
-        "rip-and-tear": {
-            "name": "rip and tear"
-        },
-        "savage-stalker": {
-            "name": "savage stalker"
-        },
-        "scrape-and-scrounge": {
-            "name": "scrape and scrounge"
-        },
-        "seize": {
-            "name": "seize"
-        },
-        "slake-thirst": {
-            "name": "slake thirst"
-        },
-        "strip-the-flesh": {
-            "name": "strip the flesh"
-        },
-        "survival-instincts": {
-            "name": "survival instincts"
-        },
-        "terrifying-howl": {
-            "name": "terrifying howl"
-        },
-        "voracious-hunter": {
-            "name": "voracious hunter"
-        },
-        "sp-back": {
-            "name": "sp-back"
-        },
-        "burning-pit": {
-            "name": "burning pit"
-        },
-        "blazing-fire": {
-            "name": "blazing fire"
-        },
-        "chilling-slice": {
-            "name": "chilling slice"
-        },
-        "circle-of-lifeless": {
-            "name": "circle of lifeless"
-        },
-        "confidence-ritual": {
-            "name": "confidence ritual"
-        },
-        "death-is-not-defeat": {
-            "name": "death is not defeat"
-        },
-        "decaying-daggers": {
-            "name": "decaying daggers"
-        },
-        "dimmed-defense": {
-            "name": "dimmed defense"
-        },
-        "wall-of-shadows": {
-            "name": "wall of shadows"
-        },
-        "eternal-endurance": {
-            "name": "eternal endurance"
-        },
-        "wandering-soul": {
-            "name": "wandering soul"
-        },
-        "disembodied-goliath": {
-            "name": "disembodied goliath"
-        },
-        "ethereal-canine": {
-            "name": "ethereal canine"
-        },
-        "phantom-hound": {
-            "name": "phantom hound"
-        },
-        "fear-the-reaper": {
-            "name": "fear the reaper"
-        },
-        "deatheater": {
-            "name": "deatheater"
-        },
-        "fierce-loyalty": {
-            "name": "fierce loyalty"
-        },
-        "mimicking-sprite": {
-            "name": "mimicking sprite"
-        },
-        "flurry-of-madness": {
-            "name": "flurry of madness"
-        },
-        "bat-cloud": {
-            "name": "bat cloud"
-        },
-        "forceful-apparition": {
-            "name": "forceful apparition"
-        },
-        "leeching-phantasm": {
-            "name": "leeching phantasm"
-        },
-        "horde-of-bones": {
-            "name": "horde of bones"
-        },
-        "skeletal-archer": {
-            "name": "skeletal archer"
-        },
-        "horrific-nightmare": {
-            "name": "horrific nightmare"
-        },
-        "soul-snatcher": {
-            "name": "soul snatcher"
-        },
-        "incorporeal-transport": {
-            "name": "incorporeal transport"
-        },
-        "ghost-carriage": {
-            "name": "ghost carriage"
-        },
-        "midnight-feast": {
-            "name": "midnight feast"
-        },
-        "rise-from-ashes": {
-            "name": "rise from ashes"
-        },
-        "glowing-egg": {
-            "name": "glowing egg"
-        },
-        "spectral-phoenix": {
-            "name": "spectral phoenix"
-        },
-        "shamanistic-guard": {
-            "name": "shamanistic guard"
-        },
-        "vengeful-phantasm": {
-            "name": "vengeful phantasm"
-        },
-        "shrieking-spirit": {
-            "name": "shrieking spirit"
-        },
-        "wailing-banshee": {
-            "name": "wailing banshee"
-        },
-        "smoky-shroud": {
-            "name": "smoky shroud"
-        },
-        "mantle-of-darkness": {
-            "name": "mantle of darkness"
-        },
-        "soul-harvest": {
-            "name": "soul harvest"
-        },
-        "spirit-barrage": {
-            "name": "spirit barrage"
-        },
-        "spiritual-energy": {
-            "name": "spiritual energy"
-        },
-        "imbued-monolith": {
-            "name": "imbued monolith"
-        },
-        "spread-disease": {
-            "name": "spread disease"
-        },
-        "leprous-wraith": {
-            "name": "leprous wraith"
-        },
-        "toxic-charm": {
-            "name": "toxic charm"
-        },
-        "unholy-sacrifice": {
-            "name": "unholy sacrifice"
-        },
-        "whistling-winds": {
-            "name": "whistling winds"
-        },
-        "white-glow": {
-            "name": "white glow"
-        },
-        "orb-of-light": {
-            "name": "orb of light"
-        },
-        "shifting-discs": {
-            "name": "shifting discs"
-        },
-        "st-back": {
-            "name": "st-back"
-        },
-        "absolute-magnitude": {
-            "name": "absolute magnitude"
-        },
-        "absorbing-light": {
-            "name": "absorbing light"
-        },
-        "aligned-constellations": {
-            "name": "aligned constellations"
-        },
-        "blue-moon": {
-            "name": "blue moon"
-        },
-        "celestial-maneuver": {
-            "name": "celestial maneuver"
-        },
-        "crashing-flare": {
-            "name": "crashing flare"
-        },
-        "defying-gravity": {
-            "name": "defying gravity"
-        },
-        "diamond-rings": {
-            "name": "diamond rings"
-        },
-        "earthshine": {
-            "name": "earthshine"
-        },
-        "eonic-blast": {
-            "name": "eonic blast"
-        },
-        "equinox": {
-            "name": "equinox"
-        },
-        "force-field": {
-            "name": "force field"
-        },
-        "gravitational-flip": {
-            "name": "gravitational flip"
-        },
-        "interplanar-voyager": {
-            "name": "interplanar voyager"
-        },
-        "light-pollution": {
-            "name": "light pollution"
-        },
-        "lost-in-the-stars": {
-            "name": "lost in the stars"
-        },
-        "lucky-stars": {
-            "name": "lucky stars"
-        },
-        "luminous-blitz": {
-            "name": "luminous blitz"
-        },
-        "pierce-the-firmament": {
-            "name": "pierce the firmament"
-        },
-        "plasmatic-power": {
-            "name": "plasmatic power"
-        },
-        "proportional-exchange": {
-            "name": "proportional exchange"
-        },
-        "shifting-chasma": {
-            "name": "shifting chasma"
-        },
-        "shooting-stars": {
-            "name": "shooting stars"
-        },
-        "solar-eclipse": {
-            "name": "solar eclipse"
-        },
-        "starstruck": {
-            "name": "starstruck"
-        },
-        "stone-meteorite": {
-            "name": "stone meteorite"
-        },
-        "sungaze": {
-            "name": "sungaze"
-        },
-        "supernova": {
-            "name": "Supernova"
-        },
-        "wish-upon-a-star": {
-            "name": "wish upon a star"
-        }
+        "razorweb-puppetry": "razorweb puppetry",
+        "creative-sparks": "creative sparks",
+        "pummeling-chain": "pummeling chain",
+        "rope-pit": "rope pit",
+        "call-of-the-wild": "call of the wild",
+        "improvised-methods": "improvised methods",
+        "the-void-consumes": "the void consumes",
+        "uplifting-ascension": "uplifting ascension",
+        "drawn-into-the-light": "drawn into the light",
+        "giant-slayer": "giant slayer",
+        "adaptive-engineering": "adaptive engineering",
+        "blood-rite": "blood rite",
+        "terror-of-the-deep": "terror of the deep",
+        "deflection": "deflection",
+        "alate-dispersion": "alate dispersion",
+        "anti-venom": "anti-venom",
+        "assimilate-adversaries": "assimilate adversaries",
+        "birthing-chambers": "birthing chambers",
+        "burning-stingers": "burning stingers",
+        "burrow-under": "burrow under",
+        "clad-in-spikes": "clad in spikes",
+        "coordinated-infestation": "coordinated infestation",
+        "corrosive-spittle": "corrosive spittle",
+        "divide-and-conquer": "divide and conquer",
+        "encasing-webs": "encasing webs",
+        "erupting-mandibles": "erupting mandibles",
+        "ferocious-proliferation": "ferocious proliferation",
+        "frantic-migration": "frantic migration",
+        "horned-carapace": "horned carapace",
+        "lacerating-horde": "lacerating horde",
+        "maddening-chatter": "maddening chatter",
+        "march-of-multitudes": "march of multitudes",
+        "nurture-the-weak": "nurture the weak",
+        "overwhelming-swarm": "overwhelming swarm",
+        "primal-pheromones": "primal pheromones",
+        "repel-intruders": "repel intruders",
+        "retribution-of-the-hive": "retribution of the hive",
+        "seek-nourishment": "seek nourishment",
+        "sentry-swarm": "sentry swarm",
+        "shelter-the-nest": "shelter the nest",
+        "stalk-the-prey": "stalk the prey",
+        "steelsilk-weaver": "steelsilk weaver",
+        "supreme-authority": "supreme authority",
+        "violent-outlash": "violent outlash",
+        "acquire-funding": "acquire funding",
+        "advanced-research": "advanced research",
+        "antibiotic-boost": "antibiotic boost",
+        "astronomical-strike": "astronomical strike",
+        "befuddling-serum": "befuddling serum",
+        "blinding-lightwaves": "blinding lightwaves",
+        "cell-regeneration": "cell regeneration",
+        "contagious-malady": "contagious malady",
+        "corrosive-combustion": "corrosive combustion",
+        "critical-hypothesis": "critical hypothesis",
+        "critical-observation": "critical observation",
+        "dynamic-balance": "dynamic balance",
+        "electromagnetism": "electromagnetism",
+        "elevated-chemicals": "elevated chemicals",
+        "elevated-intake": "elevated intake",
+        "elixir-of-life": "elixir of life",
+        "enviromental-survey": "enviromental survey",
+        "exothermic-cocktail": "exothermic cocktail",
+        "frozen-explosion": "frozen explosion",
+        "leftover-tonic": "leftover tonic",
+        "magnetic-field": "magnetic field",
+        "molecular-hydroblast": "molecular hydroblast",
+        "nourishing-formula": "nourishing formula",
+        "nutrient-overdose": "nutrient overdose",
+        "preliminary-research": "preliminary research",
+        "strength-elixir": "strength elixir",
+        "transformation-libation": "transformation libation",
+        "ultraviolet-rays": "ultraviolet rays",
+        "versatile-concoction": "versatile concoction",
+        "weather-forecast": "weather forecast",
+        "airborne-skyrocket": "airborne skyrocket",
+        "ballistic-barrage": "ballistic barrage",
+        "barbed-armor": "barbed armor",
+        "chain-grapnel": "chain grapnel",
+        "consistent-firing": "consistent firing",
+        "defense-mechanism": "defense mechanism",
+        "distant-retribution": "distant retribution",
+        "double-cannons": "double cannons",
+        "exploding-cannonball": "exploding cannonball",
+        "forceful-bolt": "forceful bolt",
+        "grappling-hook": "grappling hook",
+        "hurried-repairs": "hurried repairs",
+        "ignited-launch": "ignited launch",
+        "man-the-cannon": "man the cannon",
+        "meteoric-blast": "meteoric blast",
+        "pillars-of-smoke": "pillars of smoke",
+        "powerful-buckshot": "powerful buckshot",
+        "prolific-perforation": "prolific perforation",
+        "quadruple-cannons": "quadruple cannons",
+        "rapid-fire": "rapid fire",
+        "rolling-into-position": "rolling into position",
+        "sharpened-focus": "sharpened focus",
+        "stationary-enhancements": "stationary enhancements",
+        "supercharged-gunpowder": "supercharged gunpowder",
+        "superior-upgrade": "superior upgrade",
+        "twin-blast": "twin blast",
+        "unbreakable-position": "unbreakable position",
+        "unexpected-bombshell": "unexpected bombshell",
+        "agonizing-clamp": "agonizing clamp",
+        "champion-of-chains": "champion of chains",
+        "chokehold": "chokehold",
+        "clamping-snare": "clamping snare",
+        "dizzying-release": "dizzying release",
+        "double-ko": "double k.o.",
+        "drag-through-dirt": "drag through dirt",
+        "follow-the-chains": "follow the chains",
+        "ganging-up": "ganging up",
+        "impending-power": "impending power",
+        "iron-thrust": "iron thrust",
+        "latch-and-tow": "latch and tow",
+        "locking-links": "locking links",
+        "merciless-beatdown": "merciless beatdown",
+        "meteor-hammer": "meteor hammer",
+        "pivot-and-smash": "pivot and smash",
+        "roundhouse-swing": "roundhouse swing",
+        "rusty-spikes": "rusty spikes",
+        "slamming-shove": "slamming shove",
+        "spiked-knuckles": "spiked knuckles",
+        "suffering-steel": "suffering steel",
+        "sweeping-collision": "sweeping collision",
+        "syndicated-assault": "syndicated assault",
+        "tighten-the-chains": "tighten the chains",
+        "titanic-chainwhip": "titanic chainwhip",
+        "unending-torment": "unending torment",
+        "untouchable-keeper": "untouchable keeper",
+        "vigorous-sway": "vigorous sway",
+        "wrapped-in-metal": "wrapped in metal",
+        "agile-predator": "agile predator",
+        "catastrophic-cattle": "catastrophic cattle",
+        "ceremonial-dance": "ceremonial dance",
+        "chest-thumper": "chest thumper",
+        "hunters-mark": "hunter's mark",
+        "impervious-armor": "impervious armor",
+        "majestic-mass": "majestic mass",
+        "master-the-reins": "master the reins",
+        "medicine-shield": "medicine shield",
+        "mounded-sight": "mounded sight",
+        "one-with-nature": "one with nature",
+        "outrun-the-enemy": "outrun the enemy",
+        "piercing-darts": "piercing darts",
+        "pipe-tomahawk": "pipe tomahawk",
+        "positive-reinforcement": "positive reinforcement",
+        "prepared-rations": "prepared rations",
+        "regal-beast": "regal beast",
+        "resurrection": "resurrection",
+        "skinning-knife": "skinning knife",
+        "slow-and-steady": "slow and steady",
+        "sniffing-hound": "sniffing hound",
+        "soul-whisperer": "soul whisperer",
+        "spiked-muzzle": "spiked muzzle",
+        "strapping-bullwhip": "strapping bullwhip",
+        "sucker-punch": "sucker punch",
+        "take-the-reins": "take the reins",
+        "tribal-blessing": "tribal blessing",
+        "venomous-mayhem": "venomous mayhem",
+        "war-paint": "war paint",
+        "backdraft": "backdraft",
+        "cauterize-wound": "cauterize wound",
+        "collective-combat": "collective combat",
+        "combat-medic": "combat medic",
+        "combined-effort": "combined effort",
+        "controlled-aggression": "controlled aggression",
+        "coordinated-attack": "coordinated attack",
+        "crew-integrity": "crew integrity",
+        "fiery-charisma": "fiery charisma",
+        "fire-whirl": "fire whirl",
+        "flaming-axe": "flaming axe",
+        "flashover": "flashover",
+        "forcible-entry": "forcible entry",
+        "heavy-irons": "heavy irons",
+        "hook-and-ladder": "hook and ladder",
+        "incident-commander": "incident commander",
+        "jack-of-all-trades": "jack of all trades",
+        "kindled-tonic": "kindled tonic",
+        "ladder-assault": "ladder assault",
+        "light-irons": "light irons",
+        "loyal-companion": "loyal companion",
+        "mutual-aid": "mutual aid",
+        "playing-with-fire": "playing with fire",
+        "practical-tools": "practical tools",
+        "rapid-response": "rapid response",
+        "rolling-flames": "rolling flames",
+        "search-and-rescue": "search and rescue",
+        "searing-blaze": "searing blaze",
+        "trauma-care": "trauma care",
+        "borrowed-vitality": "borrowed vitality",
+        "channel-the-void": "channel the void",
+        "empowered-assault": "empowered assault",
+        "enduring-darkness": "enduring darkness",
+        "enervating-strike": "enervating strike",
+        "entropy-unleashed": "entropy unleashed",
+        "find-an-opening": "find an opening",
+        "gateway-to-the-abyss": "gateway to the abyss",
+        "greed-before-need": "greed before need",
+        "hollow-embrace": "hollow embrace",
+        "implosion": "implosion",
+        "majestic-malevolence": "majestic malevolence",
+        "nether-binding": "nether binding",
+        "nether-blades": "nether blades",
+        "no-escape": "no escape",
+        "obliterate": "obliterate",
+        "one-with-nothingness": "one with nothingness",
+        "prescient-voidmastery": "prescient voidmastery",
+        "reaching-darkness": "reaching darkness",
+        "ruinous-barrage": "ruinous barrage",
+        "sever-reality": "sever reality",
+        "shrouded-grasp": "shrouded grasp",
+        "stalking-quarry": "stalking quarry",
+        "tendrils-of-night": "tendrils of night",
+        "touch-of-the-void": "touch of the void",
+        "untethered-advance": "untethered advance",
+        "void-enhanced-armory": "void-enhanced armory",
+        "void-step": "void step",
+        "withering-deluge": "withering deluge",
+        "aspiration": "aspiration",
+        "beacon-of-hope": "beacon of hope",
+        "bringer-of-miracles": "bringer of miracles",
+        "chains-of-light": "chains of light",
+        "devotion": "devotion",
+        "devout-assistance": "devout assistance",
+        "divine-allegiance": "divine allegiance",
+        "encouraged-conviction": "encouraged conviction",
+        "expansive-permanence": "expansive permanence",
+        "faith-calling": "faith calling",
+        "grace": "grace",
+        "harsh-rebuke": "harsh rebuke",
+        "impetuous-inquisition": "impetuous inquisition",
+        "inner-reflection": "inner reflection",
+        "inspired-remedy": "inspired remedy",
+        "lamentation": "lamentation",
+        "meditation": "meditation",
+        "oaks-embrace": "oaks embrace",
+        "ordination": "ordination",
+        "penitence": "penitence",
+        "prosperous-concord": "prosperous concord",
+        "restoring-faith": "restoring faith",
+        "revered-protector": "revered protector",
+        "righteous-atonement": "righteous atonement",
+        "rooted-subjugation": "rooted subjugation",
+        "sacred-death": "sacred death",
+        "salvation": "salvation",
+        "soulful-salvation": "soulful salvation",
+        "soul-strike": "soul strike",
+        "spiritual-gains": "spiritual gains",
+        "standing-ground": "standing ground",
+        "symphony-of-oppression": "symphony of oppression",
+        "unruly-repentance": "unruly repentance",
+        "unstoppable-force": "unstoppable force",
+        "vengeful-veneration": "vengeful veneration",
+        "vital-bond": "vital bond",
+        "vocal-sermon": "vocal sermon",
+        "weakened-will": "weakened will",
+        "blackened-rage": "blackened rage",
+        "blazing-pincers": "blazing pincers",
+        "burning-sparks": "burning sparks",
+        "chilling-wave": "chilling wave",
+        "colorful-wavelengths": "colorful wavelengths",
+        "darkened-overcast": "darkened overcast",
+        "dominating-illumination": "dominating illumination",
+        "empowering-rays": "empowering rays",
+        "encompassing-aura": "encompassing aura",
+        "flickering-lights": "flickering lights",
+        "floodlight": "floodlight",
+        "frosty-glimmer": "frosty glimmer",
+        "gamma-energy": "gamma energy",
+        "heat-waves": "heat waves",
+        "imposing-brilliance": "imposing brilliance",
+        "light-the-way": "light the way",
+        "luminescence": "luminescence",
+        "moonbeam": "moonbeam",
+        "optical-refraction": "optical refraction",
+        "photonic-defense": "photonic defense",
+        "radiant-glare": "radiant glare",
+        "shadow-claws": "shadow claws",
+        "shimmering-scuttle": "shimmering scuttle",
+        "shining-diversion": "shining diversion",
+        "soft-glow": "soft glow",
+        "solid-light": "solid light",
+        "sparkling-glow": "sparkling glow",
+        "torrid-radiation": "torrid radiation",
+        "trickling-sting": "trickling sting",
+        "violent-flash": "violent flash",
+        "airborne-spores": "airborne spores",
+        "anticoagulant": "anticoagulant",
+        "blood-thinner": "blood thinner",
+        "bogstep": "bogstep",
+        "complex-toxicology": "complex toxicology",
+        "compound-toxin": "compound toxin",
+        "copperneck-berries": "copperneck berries",
+        "death-sentence": "death sentence",
+        "fireroot-sap": "fireroot sap",
+        "ground-solvent": "ground solvent",
+        "hide-and-seek": "hide and seek",
+        "lashing-vines": "lashing vines",
+        "lingering-swamp-moss": "lingering swamp moss",
+        "mudslide": "mudslide",
+        "neurotoxin": "neurotoxin",
+        "paralytic-agent": "paralytic agent",
+        "personal-poison": "personal poison",
+        "potent-mixture": "potent mixture",
+        "radiant-forest-fungi": "radiant forest fungi",
+        "serpents-kiss": "serpent's kiss",
+        "sinkhole": "sinkhole",
+        "sludge-bomb": "sludge bomb",
+        "still-river-algae": "still river algae",
+        "tainted-waters": "tainted waters",
+        "throwing-daggers": "throwing daggers",
+        "twist-the-blade": "twist the blade",
+        "volatile-tonic": "volatile tonic",
+        "whitefire-balm": "whitefire balm",
+        "wild-stings": "wild stings",
+        "annihilating-contraption": "annihilating contraption",
+        "double-barrel-railcaster": "double-barrel railcaster",
+        "elemental-condenser": "elemental condenser",
+        "energy-transmission": "energy transmission",
+        "fragmentation-grenade": "fragmentation grenade",
+        "galvanic-coil": "galvanic coil",
+        "gravity-inverter-module": "gravity inverter module",
+        "improvised-exosuit": "improvised exosuit",
+        "improvised-mortar": "improvised mortar",
+        "instant-relocation-matrix": "instant relocation matrix",
+        "jury-rigged-machine": "jury-rigged machine",
+        "launch-skywards": "launch skywards",
+        "march-of-machines": "march of machines",
+        "oscillating-projector": "oscillating projector",
+        "particle-ray-beam": "particle ray beam",
+        "perfected-exosuit": "perfected exosuit",
+        "phase-field-emitter": "phase field emitter",
+        "power-modulation": "power modulation",
+        "ransack-clutter": "ransack clutter",
+        "recycle-parts": "recycle parts",
+        "reinforce-armor": "reinforce armor",
+        "remote-control": "remote control",
+        "repurpose-leftovers": "repurpose leftovers",
+        "retrofit-weapons": "retrofit weapons",
+        "salvage-grappler": "salvage grappler",
+        "seeker-missiles": "seeker missiles",
+        "trajectory-diverter": "trajectory diverter",
+        "trudging-bulwark": "trudging bulwark",
+        "belly-of-the-beast": "belly of the beast",
+        "berserk-barrage": "berserk barrage",
+        "burning-bile": "burning bile",
+        "caustic-claws": "caustic claws",
+        "cornered-animal": "cornered animal",
+        "corrosive-spew": "corrosive spew",
+        "devour-whole": "devour whole",
+        "easy-prey": "easy prey",
+        "fatal-frenzy": "fatal frenzy",
+        "feast-of-flesh": "feast of flesh",
+        "feral-lunge": "feral lunge",
+        "ferocious-fling": "ferocious fling",
+        "fight-or-flight": "fight or flight",
+        "heartripper": "heartripper",
+        "indomitable-craving": "indomitable craving",
+        "lie-in-wait": "lie in wait",
+        "nourishing-meal": "nourishing meal",
+        "pouncing-predator": "pouncing predator",
+        "ravenous-roar": "ravenous roar",
+        "reckless-attack": "reckless attack",
+        "rend-and-mutilate": "rend and mutilate",
+        "rip-and-tear": "rip and tear",
+        "savage-stalker": "savage stalker",
+        "scrape-and-scrounge": "scrape and scrounge",
+        "seize": "seize",
+        "slake-thirst": "slake thirst",
+        "strip-the-flesh": "strip the flesh",
+        "survival-instincts": "survival instincts",
+        "terrifying-howl": "terrifying howl",
+        "voracious-hunter": "voracious hunter",
+        "burning-pit": "burning pit",
+        "chilling-slice": "chilling slice",
+        "circle-of-lifeless": "circle of lifeless",
+        "confidence-ritual": "confidence ritual",
+        "death-is-not-defeat": "death is not defeat",
+        "decaying-daggers": "decaying daggers",
+        "dimmed-defense": "dimmed defense",
+        "eternal-endurance": "eternal endurance",
+        "ethereal-canine": "ethereal canine",
+        "fear-the-reaper": "fear the reaper",
+        "fierce-loyalty": "fierce loyalty",
+        "flurry-of-madness": "flurry of madness",
+        "forceful-apparition": "forceful apparition",
+        "horde-of-bones": "horde of bones",
+        "horrific-nightmare": "horrific nightmare",
+        "incorporeal-transport": "incorporeal transport",
+        "midnight-feast": "midnight feast",
+        "rise-from-ashes": "rise from ashes",
+        "shamanistic-guard": "shamanistic guard",
+        "shrieking-spirit": "shrieking spirit",
+        "smoky-shroud": "smoky shroud",
+        "soul-harvest": "soul harvest",
+        "spirit-barrage": "spirit barrage",
+        "spiritual-energy": "spiritual energy",
+        "spread-disease": "spread disease",
+        "toxic-charm": "toxic charm",
+        "unholy-sacrifice": "unholy sacrifice",
+        "whistling-winds": "whistling winds",
+        "white-glow": "white glow",
+        "absolute-magnitude": "absolute magnitude",
+        "absorbing-light": "absorbing light",
+        "aligned-constellations": "aligned constellations",
+        "blue-moon": "blue moon",
+        "celestial-maneuver": "celestial maneuver",
+        "crashing-flare": "crashing flare",
+        "defying-gravity": "defying gravity",
+        "diamond-rings": "diamond rings",
+        "earthshine": "earthshine",
+        "eonic-blast": "eonic blast",
+        "equinox": "equinox",
+        "force-field": "force field",
+        "gravitational-flip": "gravitational flip",
+        "interplanar-voyager": "interplanar voyager",
+        "light-pollution": "light pollution",
+        "lost-in-the-stars": "lost in the stars",
+        "lucky-stars": "lucky stars",
+        "luminous-blitz": "luminous blitz",
+        "pierce-the-firmament": "pierce the firmament",
+        "plasmatic-power": "plasmatic power",
+        "proportional-exchange": "proportional exchange",
+        "shifting-chasma": "shifting chasma",
+        "shooting-stars": "shooting stars",
+        "solar-eclipse": "solar eclipse",
+        "starstruck": "starstruck",
+        "stone-meteorite": "stone meteorite",
+        "sungaze": "sungaze",
+        "supernova": "Supernova",
+        "wish-upon-a-star": "wish upon a star"
     },
     "fh": {
-        "blurry-jab": {
-            "name": "blurry jab"
-        },
-        "borrowed-time": {
-            "name": "borrowed time"
-        },
-        "breakneck-speed": {
-            "name": "breakneck speed"
-        },
-        "cascading-reaction": {
-            "name": "cascading reaction"
-        },
-        "double-time": {
-            "name": "double time"
-        },
-        "drive-recharge": {
-            "name": "drive recharge"
-        },
-        "experimental-adjustment": {
-            "name": "experimental adjustment"
-        },
-        "fastest-alive": {
-            "name": "fastest alive"
-        },
-        "flashing-flurry": {
-            "name": "flashing flurry"
-        },
-        "fractured-timeline": {
-            "name": "fractured timeline"
-        },
-        "hit-and-run": {
-            "name": "hit and run"
-        },
-        "kinetic-transfer": {
-            "name": "kinetic transfer"
-        },
-        "make-it-count": {
-            "name": "make it count"
-        },
-        "overdrive": {
-            "name": "Sobrecarga"
-        },
-        "phasing-blades": {
-            "name": "phasing blades"
-        },
-        "potential-energy": {
-            "name": "potential energy"
-        },
-        "power-leak": {
-            "name": "power leak"
-        },
-        "precision-timing": {
-            "name": "precision timing"
-        },
-        "quantum-uncertainty": {
-            "name": "quantum uncertainty"
-        },
-        "reckless-augmentation": {
-            "name": "reckless augmentation"
-        },
-        "reverse-the-flow": {
-            "name": "reverse the flow"
-        },
-        "rushed-to-the-end": {
-            "name": "rushed to the end"
-        },
-        "sand-in-the-hourglass": {
-            "name": "sand in the hourglass"
-        },
-        "sap-speed": {
-            "name": "sap speed"
-        },
-        "stab-them-all": {
-            "name": "stab them all"
-        },
-        "systems-reboot": {
-            "name": "systems reboot"
-        },
-        "temporal-displacement": {
-            "name": "temporal displacement"
-        },
-        "the-knife's-edge": {
-            "name": "the knife's edge"
-        },
-        "twin-strike": {
-            "name": "twin strike"
-        },
-        "air-support": {
-            "name": "air support"
-        },
-        "trained-falcon": {
-            "name": "trained falcon"
-        },
-        "at-all-costs": {
-            "name": "at all costs"
-        },
-        "reinforcement": {
-            "name": "Reforço"
-        },
-        "barricade": {
-            "name": "barricade"
-        },
-        "banner-of-valor": {
-            "name": "banner of valor"
-        },
-        "boldening-blow": {
-            "name": "boldening blow"
-        },
-        "bolstering-shout": {
-            "name": "bolstering shout"
-        },
-        "combined-effort": {
-            "name": "combined effort"
-        },
-        "deflecting-maneuver": {
-            "name": "deflecting maneuver"
-        },
-        "driving-inspiration": {
-            "name": "driving inspiration"
-        },
-        "banner-of-hope": {
-            "name": "banner of hope"
-        },
-        "explosive-epicenter": {
-            "name": "explosive epicenter"
-        },
-        "hail-of-spears": {
-            "name": "hail of spears"
-        },
-        "head-of-the-hammer": {
-            "name": "head of the hammer"
-        },
-        "hold-the-line": {
-            "name": "hold the line"
-        },
-        "incendiary-throw": {
-            "name": "incendiary throw"
-        },
-        "torch-bearer": {
-            "name": "torch bearer"
-        },
-        "javelin": {
-            "name": "Dardo"
-        },
-        "lead-from-afar": {
-            "name": "lead from afar"
-        },
-        "longbowman": {
-            "name": "longbowman"
-        },
-        "let-them-come": {
-            "name": "let them come"
-        },
-        "banner-of-courage": {
-            "name": "banner of courage"
-        },
-        "meat-grinder": {
-            "name": "meat grinder"
-        },
-        "pincer-movement": {
-            "name": "pincer movement"
-        },
-        "pinning-charge": {
-            "name": "pinning charge"
-        },
-        "rallying-cry": {
-            "name": "rallying cry"
-        },
-        "banner-of-strength": {
-            "name": "banner of strength"
-        },
-        "regroup": {
-            "name": "regroup"
-        },
-        "resolved-courage": {
-            "name": "resolved courage"
-        },
-        "set-for-the-charge": {
-            "name": "set for the charge"
-        },
-        "sweeping-aid": {
-            "name": "sweeping aid"
-        },
-        "take-no-prisoners": {
-            "name": "take no prisoners"
-        },
-        "banner-of-doom": {
-            "name": "banner of doom"
-        },
-        "taunting-howl": {
-            "name": "taunting howl"
-        },
-        "tip-of-the-spear": {
-            "name": "tip of the spear"
-        },
-        "tri-thrust": {
-            "name": "tri-thrust"
-        },
-        "unbreakable-wall": {
-            "name": "unbreakable wall"
-        },
-        "angry-spirits": {
-            "name": "angry spirits"
-        },
-        "wraith": {
-            "name": "wraith"
-        },
-        "approach-oblivion": {
-            "name": "approach oblivion"
-        },
-        "behold-the-shrouded-sun": {
-            "name": "behold the shrouded sun"
-        },
-        "bone-dagger": {
-            "name": "bone dagger"
-        },
-        "command-the-wretched": {
-            "name": "command the wretched"
-        },
-        "critical-failure": {
-            "name": "critical failure"
-        },
-        "damned-horde": {
-            "name": "damned horde"
-        },
-        "shambling-skeleton": {
-            "name": "shambling skeleton"
-        },
-        "dark-tidings": {
-            "name": "dark tidings"
-        },
-        "decaying-will": {
-            "name": "decaying will"
-        },
-        "endless-numbers": {
-            "name": "endless numbers"
-        },
-        "bone-horde": {
-            "name": "bone horde"
-        },
-        "eternal-torment": {
-            "name": "eternal torment"
-        },
-        "exploding-corpse": {
-            "name": "exploding corpse"
-        },
-        "fell-remedy": {
-            "name": "fell remedy"
-        },
-        "flesh-shield": {
-            "name": "flesh shield"
-        },
-        "flow-of-the-black-river": {
-            "name": "flow of the black river"
-        },
-        "grave-digging": {
-            "name": "grave digging"
-        },
-        "life-in-death": {
-            "name": "life in death"
-        },
-        "malicious-conversion": {
-            "name": "malicious conversion"
-        },
-        "putrid-cloud": {
-            "name": "putrid cloud"
-        },
-        "recycled-limbs": {
-            "name": "recycled limbs"
-        },
-        "returned-servant": {
-            "name": "returned servant"
-        },
-        "rotting-multitude": {
-            "name": "rotting multitude"
-        },
-        "two-shambling-skeletons": {
-            "name": "two shambling skeletons"
-        },
-        "solid-bones": {
-            "name": "solid bones"
-        },
-        "soul-claim": {
-            "name": "soul claim"
-        },
-        "transfer-of-essence": {
-            "name": "transfer of essence"
-        },
-        "twisted-decree": {
-            "name": "twisted decree"
-        },
-        "unearthed-horror": {
-            "name": "unearthed horror"
-        },
-        "raging-corpse": {
-            "name": "raging corpse"
-        },
-        "unforgivable-methods": {
-            "name": "unforgivable methods"
-        },
-        "stitched-atrocity": {
-            "name": "stitched atrocity"
-        },
-        "unholy-prowess": {
-            "name": "unholy prowess"
-        },
-        "skeleton-sorcerer": {
-            "name": "skeleton sorcerer"
-        },
-        "wailing-from-beyond": {
-            "name": "wailing from beyond"
-        },
-        "wrath-of-the-turned-earth": {
-            "name": "wrath of the turned earth"
-        },
-        "blood-in-the-water": {
-            "name": "blood in the water"
-        },
-        "chaotic-refraction": {
-            "name": "chaotic refraction"
-        },
-        "cleansing-swell": {
-            "name": "cleansing swell"
-        },
-        "clean-sweep": {
-            "name": "clean sweep"
-        },
-        "crashing-surge": {
-            "name": "crashing surge"
-        },
-        "cresting-force": {
-            "name": "cresting force"
-        },
-        "crush-armor": {
-            "name": "crush armor"
-        },
-        "death-on-all-sides": {
-            "name": "death on all sides"
-        },
-        "down-to-the-depths": {
-            "name": "down to the depths"
-        },
-        "drown-beneath-the-waves": {
-            "name": "drown beneath the waves"
-        },
-        "dug-in": {
-            "name": "dug in"
-        },
-        "ebb-and-flow": {
-            "name": "ebb and flow"
-        },
-        "endless-cycle": {
-            "name": "endless cycle"
-        },
-        "high-tide": {
-            "name": "high tide"
-        },
-        "low-tide": {
-            "name": "low tide"
-        },
-        "mighty-claws": {
-            "name": "mighty claws"
-        },
-        "overwhelming-wave": {
-            "name": "overwhelming wave"
-        },
-        "pool-of-power": {
-            "name": "pool of power"
-        },
-        "powerful-pincer": {
-            "name": "powerful pincer"
-        },
-        "rancid-brine": {
-            "name": "rancid brine"
-        },
-        "rising-flood": {
-            "name": "rising flood"
-        },
-        "sharp-chitin": {
-            "name": "sharp chitin"
-        },
-        "shuck": {
-            "name": "shuck"
-        },
-        "skitter": {
-            "name": "skitter"
-        },
-        "smashing-torrent": {
-            "name": "smashing torrent"
-        },
-        "sodden-soil": {
-            "name": "sodden soil"
-        },
-        "soft-flesh": {
-            "name": "soft flesh"
-        },
-        "submerge": {
-            "name": "submerge"
-        },
-        "tidal-blast": {
-            "name": "tidal blast"
-        },
-        "twilight-grasp": {
-            "name": "twilight grasp"
-        },
-        "undertow": {
-            "name": "undertow"
-        },
-        "accurate-strikes": {
-            "name": "accurate strikes"
-        },
-        "against-all-odds": {
-            "name": "against all odds"
-        },
-        "bloodletting": {
-            "name": "bloodletting"
-        },
-        "break-through": {
-            "name": "Abrir Caminho"
-        },
-        "chunk-of-flesh": {
-            "name": "chunk of flesh"
-        },
-        "consume-stamina": {
-            "name": "consume stamina"
-        },
-        "continuous-health": {
-            "name": "continuous health"
-        },
-        "crushing-weight": {
-            "name": "crushing weight"
-        },
-        "deadly-shot": {
-            "name": "deadly shot"
-        },
-        "destructive-fury": {
-            "name": "destructive fury"
-        },
-        "draining-arrows": {
-            "name": "draining arrows"
-        },
-        "dual-bow": {
-            "name": "dual bow"
-        },
-        "ever-forward": {
-            "name": "ever forward"
-        },
-        "everlasting": {
-            "name": "everlasting"
-        },
-        "fierce-barrage": {
-            "name": "fierce barrage"
-        },
-        "fortitude": {
-            "name": "Fortitude"
-        },
-        "gift-of-the-prey": {
-            "name": "gift of the prey"
-        },
-        "inevitable-conclusion": {
-            "name": "inevitable conclusion"
-        },
-        "like-the-wind": {
-            "name": "like the wind"
-        },
-        "no-remorse": {
-            "name": "no remorse"
-        },
-        "precision-aim": {
-            "name": "precision aim"
-        },
-        "prudent-preparation": {
-            "name": "prudent preparation"
-        },
-        "relentless": {
-            "name": "Implacável"
-        },
-        "shockwave": {
-            "name": "shockwave"
-        },
-        "survivalist": {
-            "name": "survivalist"
-        },
-        "sustained-momentum": {
-            "name": "sustained momentum"
-        },
-        "unbreakable": {
-            "name": "unbreakable"
-        },
-        "unending-fight": {
-            "name": "unending fight"
-        },
-        "use-every-part": {
-            "name": "use every part"
-        },
-        "vile-assault": {
-            "name": "vile assault"
-        },
-        "violent-inheritance": {
-            "name": "violent inheritance"
-        },
-        "black-night-of-the-deep": {
-            "name": "black night of the deep"
-        },
-        "black-scythe": {
-            "name": "black scythe"
-        },
-        "claw-of-doom": {
-            "name": "claw of doom"
-        },
-        "consume-the-helpless": {
-            "name": "consume the helpless"
-        },
-        "crippling-terror": {
-            "name": "crippling terror"
-        },
-        "crushing-darkness": {
-            "name": "crushing darkness"
-        },
-        "death-spiral": {
-            "name": "death spiral"
-        },
-        "dire-frenzy": {
-            "name": "dire frenzy"
-        },
-        "extra-decoration": {
-            "name": "extra decoration"
-        },
-        "grim-trophies": {
-            "name": "grim trophies"
-        },
-        "hasten-the-end": {
-            "name": "hasten the end"
-        },
-        "haunting-brutality": {
-            "name": "haunting brutality"
-        },
-        "hollow-aura": {
-            "name": "hollow aura"
-        },
-        "ink-cloud": {
-            "name": "ink cloud"
-        },
-        "lacerating-stabs": {
-            "name": "lacerating stabs"
-        },
-        "lie-in-wait": {
-            "name": "lie in wait"
-        },
-        "mantle-of-dread": {
-            "name": "mantle of dread"
-        },
-        "morbid-camouflage": {
-            "name": "morbid camouflage"
-        },
-        "pinning-spines": {
-            "name": "pinning spines"
-        },
-        "rip-from-the-bone": {
-            "name": "rip from the bone"
-        },
-        "skewer-the-flesh": {
-            "name": "skewer the flesh"
-        },
-        "skull-collection": {
-            "name": "skull collection"
-        },
-        "slipping-into-death": {
-            "name": "slipping into death"
-        },
-        "soul-hunger": {
-            "name": "soul hunger"
-        },
-        "staring-into-the-abyss": {
-            "name": "staring into the abyss"
-        },
-        "succumb-to-fear": {
-            "name": "succumb to fear"
-        },
-        "the-remorseless-deep": {
-            "name": "the remorseless deep"
-        },
-        "tumultuous-panic": {
-            "name": "tumultuous panic"
-        },
-        "unseen-horror": {
-            "name": "unseen horror"
-        },
-        "anger-of-the-dead": {
-            "name": "anger of the dead"
-        },
-        "black-barrage": {
-            "name": "black barrage"
-        },
-        "black-lance": {
-            "name": "black lance"
-        },
-        "call-of-doom": {
-            "name": "call of doom"
-        },
-        "call-to-the-abyss": {
-            "name": "call to the abyss"
-        },
-        "dark-fog": {
-            "name": "dark fog"
-        },
-        "dead-bolt": {
-            "name": "dead bolt"
-        },
-        "deepening-despair": {
-            "name": "deepening despair"
-        },
-        "dominate": {
-            "name": "dominate"
-        },
-        "eclipse": {
-            "name": "Eclipse"
-        },
-        "fleeting-dusk": {
-            "name": "fleeting dusk"
-        },
-        "fluid-night": {
-            "name": "fluid night"
-        },
-        "forceful-spirits": {
-            "name": "forceful spirits"
-        },
-        "frozen-in-fear": {
-            "name": "frozen in fear"
-        },
-        "hungry-grasps": {
-            "name": "hungry grasps"
-        },
-        "lashing-tendrils": {
-            "name": "lashing tendrils"
-        },
-        "lingering-rot": {
-            "name": "lingering rot"
-        },
-        "medium": {
-            "name": "medium"
-        },
-        "proliferation-of-the-abyss": {
-            "name": "proliferation of the abyss"
-        },
-        "pulled-across": {
-            "name": "pulled across"
-        },
-        "rest-in-the-shade": {
-            "name": "rest in the shade"
-        },
-        "restless-spirits": {
-            "name": "restless spirits"
-        },
-        "ritual-sacrifice": {
-            "name": "ritual sacrifice"
-        },
-        "shadow-step": {
-            "name": "shadow step"
-        },
-        "strength-of-the-abyss": {
-            "name": "strength of the abyss"
-        },
-        "sunless-apparition": {
-            "name": "sunless apparition"
-        },
-        "shadow-beast": {
-            "name": "shadow beast"
-        },
-        "the-night-takes-shape": {
-            "name": "the night takes shape"
-        },
-        "shadow-horror": {
-            "name": "shadow horror"
-        },
-        "vengeful-storm": {
-            "name": "vengeful storm"
-        },
-        "wave-of-anguish": {
-            "name": "wave of anguish"
-        },
-        "when-your-time-comes": {
-            "name": "when your time comes"
-        },
-        "bring-down-the-mountain": {
-            "name": "bring down the mountain"
-        },
-        "cold-boulder": {
-            "name": "cold boulder"
-        },
-        "crushing-crystals": {
-            "name": "crushing crystals"
-        },
-        "draw-of-the-bedrock": {
-            "name": "draw of the bedrock"
-        },
-        "draw-strength": {
-            "name": "draw strength"
-        },
-        "encased-punch": {
-            "name": "encased punch"
-        },
-        "freezing-shell": {
-            "name": "freezing shell"
-        },
-        "frost-eruption": {
-            "name": "frost eruption"
-        },
-        "frozen-over": {
-            "name": "frozen over"
-        },
-        "frozen-spike": {
-            "name": "frozen spike"
-        },
-        "fury-of-the-mountain": {
-            "name": "fury of the mountain"
-        },
-        "gift-of-the-mountain": {
-            "name": "gift of the mountain"
-        },
-        "glacier-slam": {
-            "name": "glacier slam"
-        },
-        "ice-blast": {
-            "name": "ice blast"
-        },
-        "ice-uppercut": {
-            "name": "ice uppercut"
-        },
-        "lacerating-eruption": {
-            "name": "lacerating eruption"
-        },
-        "one-with-the-mountain": {
-            "name": "one with the mountain"
-        },
-        "packed-solid": {
-            "name": "packed solid"
-        },
-        "piercing-pummel": {
-            "name": "piercing pummel"
-        },
-        "preserved-fury": {
-            "name": "preserved fury"
-        },
-        "primal-bellow": {
-            "name": "primal bellow"
-        },
-        "seeing-stars": {
-            "name": "seeing stars"
-        },
-        "shard-launch": {
-            "name": "shard launch"
-        },
-        "shattering-blow": {
-            "name": "shattering blow"
-        },
-        "the-mountain's-fist": {
-            "name": "the mountain's fist"
-        },
-        "thick-frost": {
-            "name": "thick frost"
-        },
-        "voice-from-below": {
-            "name": "voice from below"
-        },
-        "accelerated-metabolism": {
-            "name": "accelerated metabolism"
-        },
-        "alluring-pheromones": {
-            "name": "alluring pheromones"
-        },
-        "changeling's-boon": {
-            "name": "changeling's boon"
-        },
-        "chitinous-horde": {
-            "name": "chitinous horde"
-        },
-        "corrosive-acids": {
-            "name": "corrosive acids"
-        },
-        "drag-down": {
-            "name": "drag down"
-        },
-        "dragonfly-surge": {
-            "name": "dragonfly surge"
-        },
-        "draining-pincers": {
-            "name": "draining pincers"
-        },
-        "feeding-frenzy": {
-            "name": "feeding frenzy"
-        },
-        "firefly-swarm": {
-            "name": "firefly swarm"
-        },
-        "flailing-tendrils": {
-            "name": "flailing tendrils"
-        },
-        "formless-grace": {
-            "name": "formless grace"
-        },
-        "hail-of-thorns": {
-            "name": "hail of thorns"
-        },
-        "harbinger-of-ruin": {
-            "name": "harbinger of ruin"
-        },
-        "harvest-the-essence": {
-            "name": "harvest the essence"
-        },
-        "hirudotherapy": {
-            "name": "hirudotherapy"
-        },
-        "hornbeetle-carapace": {
-            "name": "hornbeetle carapace"
-        },
-        "hornet-stingers": {
-            "name": "hornet stingers"
-        },
-        "icebound-quills": {
-            "name": "icebound quills"
-        },
-        "into-my-embrace": {
-            "name": "into my embrace"
-        },
-        "locust-host": {
-            "name": "locust host"
-        },
-        "luminous-descent": {
-            "name": "luminous descent"
-        },
-        "mandible-storm": {
-            "name": "mandible storm"
-        },
-        "mind-spike": {
-            "name": "mind spike"
-        },
-        "oscillating-entity": {
-            "name": "oscillating entity"
-        },
-        "reckless-jab": {
-            "name": "reckless jab"
-        },
-        "reshape-the-guise": {
-            "name": "reshape the guise"
-        },
-        "scarab-flight": {
-            "name": "scarab flight"
-        },
-        "selfless-offering": {
-            "name": "selfless offering"
-        },
-        "smoldering-hatred": {
-            "name": "smoldering hatred"
-        },
-        "thresh-and-flail": {
-            "name": "thresh and flail"
-        },
-        "two-pronged-entrapment": {
-            "name": "two-pronged entrapment"
-        },
-        "venomous-barbs": {
-            "name": "venomous barbs"
-        },
-        "voice-of-salvation": {
-            "name": "voice of salvation"
-        },
-        "aimed-assault": {
-            "name": "aimed assault"
-        },
-        "sniper-turret": {
-            "name": "sniper turret"
-        },
-        "burning-slash": {
-            "name": "burning slash"
-        },
-        "code-geminate": {
-            "name": "code geminate"
-        },
-        "coiled-limbs": {
-            "name": "coiled limbs"
-        },
-        "leaper": {
-            "name": "leaper"
-        },
-        "disassemble": {
-            "name": "disassemble"
-        },
-        "divergent-destruction": {
-            "name": "divergent destruction"
-        },
-        "faceless-entity": {
-            "name": "faceless entity"
-        },
-        "force-field": {
-            "name": "force field"
-        },
-        "dampening-unit": {
-            "name": "dampening unit"
-        },
-        "heavy-metal": {
-            "name": "heavy metal"
-        },
-        "sledge-driver": {
-            "name": "sledge driver"
-        },
-        "high-impact-projectiles": {
-            "name": "high impact projectiles"
-        },
-        "hijack": {
-            "name": "hijack"
-        },
-        "hunter-killer": {
-            "name": "hunter-killer"
-        },
-        "jackal-mech": {
-            "name": "jackal mech"
-        },
-        "interference": {
-            "name": "interference"
-        },
-        "launch-pod": {
-            "name": "launch pod"
-        },
-        "long-range-missile": {
-            "name": "long-range missile"
-        },
-        "mortar-shells": {
-            "name": "mortar shells"
-        },
-        "bombardier": {
-            "name": "bombardier"
-        },
-        "net-dispersal": {
-            "name": "net dispersal"
-        },
-        "trapping-unit": {
-            "name": "trapping unit"
-        },
-        "plague-protocol": {
-            "name": "plague protocol"
-        },
-        "toxin-distributor": {
-            "name": "toxin distributor"
-        },
-        "plated-defense": {
-            "name": "plated defense"
-        },
-        "armored-tank": {
-            "name": "armored tank"
-        },
-        "prepare-for-deployment": {
-            "name": "prepare for deployment"
-        },
-        "rapid-fire": {
-            "name": "rapid fire"
-        },
-        "machine-bolter": {
-            "name": "machine bolter"
-        },
-        "reaper-function": {
-            "name": "reaper function"
-        },
-        "reassemble": {
-            "name": "reassemble"
-        },
-        "recall": {
-            "name": "recall"
-        },
-        "reconstructive-aid": {
-            "name": "reconstructive aid"
-        },
-        "repair-drone": {
-            "name": "repair drone"
-        },
-        "remote-control": {
-            "name": "remote control"
-        },
-        "shocking-pulse": {
-            "name": "shocking pulse"
-        },
-        "arcing-generator": {
-            "name": "arcing generator"
-        },
-        "spinning-blades": {
-            "name": "spinning blades"
-        },
-        "sword-propeller": {
-            "name": "sword propeller"
-        },
-        "swarming-bulwark": {
-            "name": "swarming bulwark"
-        },
-        "shield-spider": {
-            "name": "shield spider"
-        },
-        "triage-program": {
-            "name": "triage program"
-        },
-        "ancient-rites-of-power": {
-            "name": "ancient rites of power"
-        },
-        "battle-prowess": {
-            "name": "battle prowess"
-        },
-        "boon-of-the-tempest": {
-            "name": "boon of the tempest"
-        },
-        "bounty-of-the-earth": {
-            "name": "bounty of the earth"
-        },
-        "caress-of-the-night": {
-            "name": "caress of the night"
-        },
-        "coalescing-darkness": {
-            "name": "coalescing darkness"
-        },
-        "crystalline-aegis": {
-            "name": "crystalline aegis"
-        },
-        "desperate-throw": {
-            "name": "desperate throw"
-        },
-        "diamondization": {
-            "name": "diamondization"
-        },
-        "emerald-edge": {
-            "name": "emerald edge"
-        },
-        "formless-bladestorm": {
-            "name": "formless bladestorm"
-        },
-        "gale-barrage": {
-            "name": "gale barrage"
-        },
-        "gemstone-resonance": {
-            "name": "gemstone resonance"
-        },
-        "guide-the-flow": {
-            "name": "guide the flow"
-        },
-        "imbue-with-life": {
-            "name": "imbue with life"
-        },
-        "animated-claymore": {
-            "name": "animated claymore"
-        },
-        "malachite-shockwave": {
-            "name": "malachite shockwave"
-        },
-        "obsidian-spear": {
-            "name": "obsidian spear"
-        },
-        "onyx-shards": {
-            "name": "onyx shards"
-        },
-        "propulsive-tailwind": {
-            "name": "propulsive tailwind"
-        },
-        "reinforced-riposte": {
-            "name": "reinforced riposte"
-        },
-        "remote-impact": {
-            "name": "remote impact"
-        },
-        "rising-momentum": {
-            "name": "Impulso Crescente"
-        },
-        "sky-splitting-strike": {
-            "name": "sky-splitting strike"
-        },
-        "slashing-cyclone": {
-            "name": "slashing cyclone"
-        },
-        "stoic-vigilance": {
-            "name": "stoic vigilance"
-        },
-        "swift-pivot": {
-            "name": "swift pivot"
-        },
-        "torrential-cleave": {
-            "name": "torrential cleave"
-        },
-        "unstoppable-impulse": {
-            "name": "unstoppable impulse"
-        },
-        "untether-the-shackles": {
-            "name": "untether the shackles"
-        },
-        "spiritbound-falchion": {
-            "name": "spiritbound falchion"
-        },
-        "veil-of-protection": {
-            "name": "veil of protection"
-        },
-        "ancient-drill": {
-            "name": "ancient drill"
-        },
-        "beam-axe": {
-            "name": "beam axe"
-        },
-        "bronze-plating": {
-            "name": "bronze plating"
-        },
-        "cryogenic-hibernation": {
-            "name": "cryogenic hibernation"
-        },
-        "curious-gear": {
-            "name": "curious gear"
-        },
-        "curious-machinery": {
-            "name": "curious machinery"
-        },
-        "electrical-discharge": {
-            "name": "electrical discharge"
-        },
-        "energy-conversion": {
-            "name": "energy conversion"
-        },
-        "heat-conduction": {
-            "name": "heat conduction"
-        },
-        "heated-drill": {
-            "name": "heated drill"
-        },
-        "magnetic-field": {
-            "name": "magnetic field"
-        },
-        "memory-drive": {
-            "name": "memory drive"
-        },
-        "piston-barrage": {
-            "name": "piston barrage"
-        },
-        "polarity-shift": {
-            "name": "polarity shift"
-        },
-        "power-core": {
-            "name": "power core"
-        },
-        "pressure-build-up": {
-            "name": "pressure build-up"
-        },
-        "processing": {
-            "name": "processing"
-        },
-        "radiation": {
-            "name": "radiation"
-        },
-        "recursion": {
-            "name": "recursion"
-        },
-        "release-valve": {
-            "name": "release valve"
-        },
-        "rocket-boots": {
-            "name": "rocket boots"
-        },
-        "scalding-blast": {
-            "name": "scalding blast"
-        },
-        "steam-armor": {
-            "name": "steam armor"
-        },
-        "steam-core": {
-            "name": "steam core"
-        },
-        "steel-piston": {
-            "name": "steel piston"
-        },
-        "stress-vents": {
-            "name": "stress vents"
-        },
-        "super-heat-transfer": {
-            "name": "super heat transfer"
-        },
-        "unstable-core": {
-            "name": "unstable core"
-        },
-        "blood-ritual": {
-            "name": "blood ritual"
-        },
-        "burned-at-both-ends": {
-            "name": "burned at both ends"
-        },
-        "chained-by-despair": {
-            "name": "chained by despair"
-        },
-        "chained-by-spite": {
-            "name": "chained by spite"
-        },
-        "cleansing-fire": {
-            "name": "cleansing fire"
-        },
-        "delayed-malady": {
-            "name": "delayed malady"
-        },
-        "down-to-the-dirt": {
-            "name": "down to the dirt"
-        },
-        "explosive-wounds": {
-            "name": "explosive wounds"
-        },
-        "hopelessness": {
-            "name": "hopelessness"
-        },
-        "infection-purge": {
-            "name": "infection purge"
-        },
-        "line-of-transference": {
-            "name": "line of transference"
-        },
-        "mirrored-misery": {
-            "name": "mirrored misery"
-        },
-        "penance": {
-            "name": "penance"
-        },
-        "phantom-limb": {
-            "name": "phantom limb"
-        },
-        "pleasure-in-pain": {
-            "name": "pleasure in pain"
-        },
-        "redemption": {
-            "name": "redemption"
-        },
-        "reject-the-gift": {
-            "name": "reject the gift"
-        },
-        "reprisal": {
-            "name": "reprisal"
-        },
-        "reversal-of-fate": {
-            "name": "reversal of fate"
-        },
-        "scarred-effigy": {
-            "name": "scarred effigy"
-        },
-        "flesh-fiend": {
-            "name": "flesh fiend"
-        },
-        "shared-affliction": {
-            "name": "shared affliction"
-        },
-        "swift-vengeance": {
-            "name": "swift vengeance"
-        },
-        "the-agony-of-others": {
-            "name": "the agony of others"
-        },
-        "the-end-of-everything": {
-            "name": "the end of everything"
-        },
-        "transferred-injury": {
-            "name": "transferred injury"
-        },
-        "unending-torment": {
-            "name": "unending torment"
-        },
-        "unstable-effigy": {
-            "name": "unstable effigy"
-        },
-        "flesh-bomb": {
-            "name": "flesh bomb"
-        },
-        "wracked-with-pain": {
-            "name": "wracked with pain"
-        },
-        "calamity": {
-            "name": "calamity"
-        },
-        "cinder-lance": {
-            "name": "cinder lance"
-        },
-        "cloud-of-ash": {
-            "name": "cloud of ash"
-        },
-        "cooling": {
-            "name": "cooling"
-        },
-        "deep-fury": {
-            "name": "deep fury"
-        },
-        "erupting-rage": {
-            "name": "erupting rage"
-        },
-        "eruption": {
-            "name": "Erupção"
-        },
-        "feed-the-beast": {
-            "name": "feed the beast"
-        },
-        "flowing-fire": {
-            "name": "flowing fire"
-        },
-        "force-of-the-earth": {
-            "name": "force of the earth"
-        },
-        "hand-of-flame": {
-            "name": "hand of flame"
-        },
-        "hardened-spike": {
-            "name": "hardened spike"
-        },
-        "heat-wave": {
-            "name": "heat wave"
-        },
-        "igneous-path": {
-            "name": "igneous path"
-        },
-        "lava-bomb": {
-            "name": "lava bomb"
-        },
-        "liquid-stone": {
-            "name": "liquid stone"
-        },
-        "living-magma": {
-            "name": "living magma"
-        },
-        "magma-orbs": {
-            "name": "magma orbs"
-        },
-        "melted-armor": {
-            "name": "melted armor"
-        },
-        "metamorphic-rock": {
-            "name": "metamorphic rock"
-        },
-        "obsidian-shield": {
-            "name": "obsidian shield"
-        },
-        "quenched-rage": {
-            "name": "quenched rage"
-        },
-        "rain-of-fire": {
-            "name": "rain of fire"
-        },
-        "return-to-the-source": {
-            "name": "return to the source"
-        },
-        "searing-smoke": {
-            "name": "searing smoke"
-        },
-        "stone-armor": {
-            "name": "stone armor"
-        },
-        "swelter": {
-            "name": "swelter"
-        },
-        "under-pressure": {
-            "name": "under pressure"
-        },
-        "wildfire": {
-            "name": "wildfire"
-        },
-        "birds-in-a-tempest": {
-            "name": "birds in a tempest"
-        },
-        "2-white-owls": {
-            "name": "2 white owls"
-        },
-        "biting-frost": {
-            "name": "biting frost"
-        },
-        "blinding-vortex": {
-            "name": "blinding vortex"
-        },
-        "blizzard": {
-            "name": "Nevasca"
-        },
-        "chilling-impact": {
-            "name": "chilling impact"
-        },
-        "cold-snap": {
-            "name": "cold snap"
-        },
-        "cold-therapy": {
-            "name": "cold therapy"
-        },
-        "cross-winds": {
-            "name": "cross winds"
-        },
-        "enticing-breeze": {
-            "name": "enticing breeze"
-        },
-        "freezing-storm": {
-            "name": "freezing storm"
-        },
-        "frigid-growth": {
-            "name": "frigid growth"
-        },
-        "frozen-brand": {
-            "name": "frozen brand"
-        },
-        "gathering-force": {
-            "name": "gathering force"
-        },
-        "lifting-gust": {
-            "name": "lifting gust"
-        },
-        "nature's-breath": {
-            "name": "nature's breath"
-        },
-        "snow-fox": {
-            "name": "snow fox"
-        },
-        "polar-vortex": {
-            "name": "polar vortex"
-        },
-        "refreshing-flurry": {
-            "name": "refreshing flurry"
-        },
-        "polar-cat": {
-            "name": "polar cat"
-        },
-        "shifting-snow": {
-            "name": "shifting snow"
-        },
-        "snowball": {
-            "name": "snowball"
-        },
-        "snowblind": {
-            "name": "snowblind"
-        },
-        "storm-wall": {
-            "name": "storm wall"
-        },
-        "surging-blow": {
-            "name": "surging blow"
-        },
-        "the-endless-white": {
-            "name": "the endless white"
-        },
-        "the-spirit's-call": {
-            "name": "the spirit's call"
-        },
-        "tornado": {
-            "name": "Tornado"
-        },
-        "whipping-gale": {
-            "name": "whipping gale"
-        },
-        "whiteout": {
-            "name": "whiteout"
-        },
-        "white-winds": {
-            "name": "white winds"
-        },
-        "winds-of-change": {
-            "name": "winds of change"
-        },
-        "zephyr-barrier": {
-            "name": "zephyr barrier"
-        },
-        "barbaric-yawp": {
-            "name": "barbaric yawp"
-        },
-        "befuddling-bellow": {
-            "name": "befuddling bellow"
-        },
-        "calamitous-yawp": {
-            "name": "calamitous yawp"
-        },
-        "cloaking-refraction": {
-            "name": "cloaking refraction"
-        },
-        "concentrated-blast": {
-            "name": "concentrated blast"
-        },
-        "devastating-shout": {
-            "name": "devastating shout"
-        },
-        "din-of-battle": {
-            "name": "din of battle"
-        },
-        "elemental-pulse": {
-            "name": "elemental pulse"
-        },
-        "empowering-note": {
-            "name": "empowering note"
-        },
-        "empowering-pulse": {
-            "name": "empowering pulse"
-        },
-        "feedback": {
-            "name": "Retroalimentação"
-        },
-        "forceful-vibrations": {
-            "name": "forceful vibrations"
-        },
-        "foreboding-tremors": {
-            "name": "foreboding tremors"
-        },
-        "future-sense": {
-            "name": "future sense"
-        },
-        "heartening-harmony": {
-            "name": "heartening harmony"
-        },
-        "illuminative-tone": {
-            "name": "illuminative tone"
-        },
-        "lifting-voice": {
-            "name": "lifting voice"
-        },
-        "precious-gems": {
-            "name": "precious gems"
-        },
-        "resonant-frequency": {
-            "name": "resonant frequency"
-        },
-        "shape-the-path": {
-            "name": "shape the path"
-        },
-        "shrieking-chakram": {
-            "name": "shrieking chakram"
-        },
-        "soft-spots": {
-            "name": "soft spots"
-        },
-        "sonic-shock": {
-            "name": "sonic shock"
-        },
-        "sound-therapy": {
-            "name": "sound therapy"
-        },
-        "stealth-vibrations": {
-            "name": "stealth vibrations"
-        },
-        "transparency": {
-            "name": "transparency"
-        },
-        "unrelenting-wail": {
-            "name": "unrelenting wail"
-        },
-        "unsustainable-wave": {
-            "name": "unsustainable wave"
-        },
-        "violent-vibrations": {
-            "name": "violent vibrations"
-        },
-        "boar-catcher": {
-            "name": "boar catcher"
-        },
-        "cage-of-thorns": {
-            "name": "cage of thorns"
-        },
-        "caltrops": {
-            "name": "caltrops"
-        },
-        "dangerous-cargo": {
-            "name": "dangerous cargo"
-        },
-        "dangerous-ground": {
-            "name": "dangerous ground"
-        },
-        "dismantle": {
-            "name": "dismantle"
-        },
-        "electrified-net": {
-            "name": "electrified net"
-        },
-        "enticing-bait": {
-            "name": "enticing bait"
-        },
-        "exploding-decoy": {
-            "name": "exploding decoy"
-        },
-        "extra-teeth": {
-            "name": "extra teeth"
-        },
-        "flurry-of-nails": {
-            "name": "flurry of nails"
-        },
-        "foxhole": {
-            "name": "foxhole"
-        },
-        "defense-grid": {
-            "name": "defense grid"
-        },
-        "furry-facade": {
-            "name": "furry facade"
-        },
-        "shaggy-lure": {
-            "name": "shaggy lure"
-        },
-        "grasping-hazards": {
-            "name": "grasping hazards"
-        },
-        "honeypot": {
-            "name": "honeypot"
-        },
-        "improvised-improvement": {
-            "name": "improvised improvement"
-        },
-        "lure-of-the-snare": {
-            "name": "lure of the snare"
-        },
-        "magnetic-shards": {
-            "name": "magnetic shards"
-        },
-        "mother-of-all-traps": {
-            "name": "mother of all traps"
-        },
-        "path-of-pain": {
-            "name": "path of pain"
-        },
-        "persistent-pitfalls": {
-            "name": "persistent pitfalls"
-        },
-        "proficient-hunter": {
-            "name": "proficient hunter"
-        },
-        "pyrotechnics": {
-            "name": "pyrotechnics"
-        },
-        "spike-pit": {
-            "name": "spike pit"
-        },
-        "spike-strip": {
-            "name": "spike strip"
-        },
-        "spring-loaded": {
-            "name": "spring-loaded"
-        },
-        "stalker's-spoils": {
-            "name": "stalker's spoils"
-        },
-        "unavoidable-outcome": {
-            "name": "unavoidable outcome"
-        }
+        "blurry-jab": "blurry jab",
+        "borrowed-time": "borrowed time",
+        "breakneck-speed": "breakneck speed",
+        "cascading-reaction": "cascading reaction",
+        "double-time": "double time",
+        "drive-recharge": "drive recharge",
+        "experimental-adjustment": "experimental adjustment",
+        "fastest-alive": "fastest alive",
+        "flashing-flurry": "flashing flurry",
+        "fractured-timeline": "fractured timeline",
+        "hit-and-run": "hit and run",
+        "kinetic-transfer": "kinetic transfer",
+        "make-it-count": "make it count",
+        "overdrive": "Sobrecarga",
+        "phasing-blades": "phasing blades",
+        "potential-energy": "potential energy",
+        "power-leak": "power leak",
+        "precision-timing": "precision timing",
+        "quantum-uncertainty": "quantum uncertainty",
+        "reckless-augmentation": "reckless augmentation",
+        "reverse-the-flow": "reverse the flow",
+        "rushed-to-the-end": "rushed to the end",
+        "sand-in-the-hourglass": "sand in the hourglass",
+        "sap-speed": "sap speed",
+        "stab-them-all": "stab them all",
+        "systems-reboot": "systems reboot",
+        "temporal-displacement": "temporal displacement",
+        "the-knifes-edge": "the knife's edge",
+        "twin-strike": "twin strike",
+        "air-support": "air support",
+        "at-all-costs": "at all costs",
+        "barricade": "barricade",
+        "boldening-blow": "boldening blow",
+        "bolstering-shout": "bolstering shout",
+        "combined-effort": "combined effort",
+        "deflecting-maneuver": "deflecting maneuver",
+        "driving-inspiration": "driving inspiration",
+        "explosive-epicenter": "explosive epicenter",
+        "hail-of-spears": "hail of spears",
+        "head-of-the-hammer": "head of the hammer",
+        "hold-the-line": "hold the line",
+        "incendiary-throw": "incendiary throw",
+        "javelin": "Dardo",
+        "lead-from-afar": "lead from afar",
+        "let-them-come": "let them come",
+        "meat-grinder": "meat grinder",
+        "pincer-movement": "pincer movement",
+        "pinning-charge": "pinning charge",
+        "rallying-cry": "rallying cry",
+        "regroup": "regroup",
+        "resolved-courage": "resolved courage",
+        "set-for-the-charge": "set for the charge",
+        "sweeping-aid": "sweeping aid",
+        "take-no-prisoners": "take no prisoners",
+        "taunting-howl": "taunting howl",
+        "tip-of-the-spear": "tip of the spear",
+        "tri-thrust": "tri-thrust",
+        "unbreakable-wall": "unbreakable wall",
+        "angry-spirits": "angry spirits",
+        "approach-oblivion": "approach oblivion",
+        "behold-the-shrouded-sun": "behold the shrouded sun",
+        "bone-dagger": "bone dagger",
+        "command-the-wretched": "command the wretched",
+        "critical-failure": "critical failure",
+        "damned-horde": "damned horde",
+        "dark-tidings": "dark tidings",
+        "decaying-will": "decaying will",
+        "endless-numbers": "endless numbers",
+        "eternal-torment": "eternal torment",
+        "exploding-corpse": "exploding corpse",
+        "fell-remedy": "fell remedy",
+        "flesh-shield": "flesh shield",
+        "flow-of-the-black-river": "flow of the black river",
+        "grave-digging": "grave digging",
+        "life-in-death": "life in death",
+        "malicious-conversion": "malicious conversion",
+        "putrid-cloud": "putrid cloud",
+        "recycled-limbs": "recycled limbs",
+        "returned-servant": "returned servant",
+        "rotting-multitude": "rotting multitude",
+        "solid-bones": "solid bones",
+        "soul-claim": "soul claim",
+        "transfer-of-essence": "transfer of essence",
+        "twisted-decree": "twisted decree",
+        "unearthed-horror": "unearthed horror",
+        "unforgivable-methods": "unforgivable methods",
+        "unholy-prowess": "unholy prowess",
+        "wailing-from-beyond": "wailing from beyond",
+        "wrath-of-the-turned-earth": "wrath of the turned earth",
+        "blood-in-the-water": "blood in the water",
+        "chaotic-refraction": "chaotic refraction",
+        "cleansing-swell": "cleansing swell",
+        "clean-sweep": "clean sweep",
+        "crashing-surge": "crashing surge",
+        "cresting-force": "cresting force",
+        "crush-armor": "crush armor",
+        "death-on-all-sides": "death on all sides",
+        "down-to-the-depths": "down to the depths",
+        "drown-beneath-the-waves": "drown beneath the waves",
+        "dug-in": "dug in",
+        "ebb-and-flow": "ebb and flow",
+        "endless-cycle": "endless cycle",
+        "high-tide": "high tide",
+        "low-tide": "low tide",
+        "mighty-claws": "mighty claws",
+        "overwhelming-wave": "overwhelming wave",
+        "pool-of-power": "pool of power",
+        "powerful-pincer": "powerful pincer",
+        "rancid-brine": "rancid brine",
+        "rising-flood": "rising flood",
+        "sharp-chitin": "sharp chitin",
+        "shuck": "shuck",
+        "skitter": "skitter",
+        "smashing-torrent": "smashing torrent",
+        "sodden-soil": "sodden soil",
+        "soft-flesh": "soft flesh",
+        "submerge": "submerge",
+        "tidal-blast": "tidal blast",
+        "twilight-grasp": "twilight grasp",
+        "undertow": "undertow",
+        "accurate-strikes": "accurate strikes",
+        "against-all-odds": "against all odds",
+        "bloodletting": "bloodletting",
+        "break-through": "Abrir Caminho",
+        "chunk-of-flesh": "chunk of flesh",
+        "consume-stamina": "consume stamina",
+        "continuous-health": "continuous health",
+        "crushing-weight": "crushing weight",
+        "deadly-shot": "deadly shot",
+        "destructive-fury": "destructive fury",
+        "draining-arrows": "draining arrows",
+        "dual-bow": "dual bow",
+        "ever-forward": "ever forward",
+        "everlasting": "everlasting",
+        "fierce-barrage": "fierce barrage",
+        "fortitude": "Fortitude",
+        "gift-of-the-prey": "gift of the prey",
+        "inevitable-conclusion": "inevitable conclusion",
+        "like-the-wind": "like the wind",
+        "no-remorse": "no remorse",
+        "precision-aim": "precision aim",
+        "prudent-preparation": "prudent preparation",
+        "relentless": "Implacável",
+        "shockwave": "shockwave",
+        "survivalist": "survivalist",
+        "sustained-momentum": "sustained momentum",
+        "unbreakable": "unbreakable",
+        "unending-fight": "unending fight",
+        "use-every-part": "use every part",
+        "vile-assault": "vile assault",
+        "violent-inheritance": "violent inheritance",
+        "black-night-of-the-deep": "black night of the deep",
+        "black-scythe": "black scythe",
+        "claw-of-doom": "claw of doom",
+        "consume-the-helpless": "consume the helpless",
+        "crippling-terror": "crippling terror",
+        "crushing-darkness": "crushing darkness",
+        "death-spiral": "death spiral",
+        "dire-frenzy": "dire frenzy",
+        "extra-decoration": "extra decoration",
+        "grim-trophies": "grim trophies",
+        "hasten-the-end": "hasten the end",
+        "haunting-brutality": "haunting brutality",
+        "hollow-aura": "hollow aura",
+        "ink-cloud": "ink cloud",
+        "lacerating-stabs": "lacerating stabs",
+        "lie-in-wait": "lie in wait",
+        "mantle-of-dread": "mantle of dread",
+        "morbid-camouflage": "morbid camouflage",
+        "pinning-spines": "pinning spines",
+        "rip-from-the-bone": "rip from the bone",
+        "skewer-the-flesh": "skewer the flesh",
+        "skull-collection": "skull collection",
+        "slipping-into-death": "slipping into death",
+        "soul-hunger": "soul hunger",
+        "staring-into-the-abyss": "staring into the abyss",
+        "succumb-to-fear": "succumb to fear",
+        "the-remorseless-deep": "the remorseless deep",
+        "tumultuous-panic": "tumultuous panic",
+        "unseen-horror": "unseen horror",
+        "anger-of-the-dead": "anger of the dead",
+        "black-barrage": "black barrage",
+        "black-lance": "black lance",
+        "call-of-doom": "call of doom",
+        "call-to-the-abyss": "call to the abyss",
+        "dark-fog": "dark fog",
+        "dead-bolt": "dead bolt",
+        "deepening-despair": "deepening despair",
+        "dominate": "dominate",
+        "eclipse": "Eclipse",
+        "fleeting-dusk": "fleeting dusk",
+        "fluid-night": "fluid night",
+        "forceful-spirits": "forceful spirits",
+        "frozen-in-fear": "frozen in fear",
+        "hungry-grasps": "hungry grasps",
+        "lashing-tendrils": "lashing tendrils",
+        "lingering-rot": "lingering rot",
+        "medium": "medium",
+        "proliferation-of-the-abyss": "proliferation of the abyss",
+        "pulled-across": "pulled across",
+        "rest-in-the-shade": "rest in the shade",
+        "restless-spirits": "restless spirits",
+        "ritual-sacrifice": "ritual sacrifice",
+        "shadow-step": "shadow step",
+        "strength-of-the-abyss": "strength of the abyss",
+        "sunless-apparition": "sunless apparition",
+        "the-night-takes-shape": "the night takes shape",
+        "vengeful-storm": "vengeful storm",
+        "wave-of-anguish": "wave of anguish",
+        "when-your-time-comes": "when your time comes",
+        "bring-down-the-mountain": "bring down the mountain",
+        "cold-boulder": "cold boulder",
+        "crushing-crystals": "crushing crystals",
+        "draw-of-the-bedrock": "draw of the bedrock",
+        "draw-strength": "draw strength",
+        "encased-punch": "encased punch",
+        "freezing-shell": "freezing shell",
+        "frost-eruption": "frost eruption",
+        "frozen-over": "frozen over",
+        "frozen-spike": "frozen spike",
+        "fury-of-the-mountain": "fury of the mountain",
+        "gift-of-the-mountain": "gift of the mountain",
+        "glacier-slam": "glacier slam",
+        "ice-blast": "ice blast",
+        "ice-uppercut": "ice uppercut",
+        "lacerating-eruption": "lacerating eruption",
+        "one-with-the-mountain": "one with the mountain",
+        "packed-solid": "packed solid",
+        "piercing-pummel": "piercing pummel",
+        "preserved-fury": "preserved fury",
+        "primal-bellow": "primal bellow",
+        "seeing-stars": "seeing stars",
+        "shard-launch": "shard launch",
+        "shattering-blow": "shattering blow",
+        "the-mountains-fist": "the mountain's fist",
+        "thick-frost": "thick frost",
+        "voice-from-below": "voice from below",
+        "accelerated-metabolism": "accelerated metabolism",
+        "alluring-pheromones": "alluring pheromones",
+        "changelings-boon": "changeling's boon",
+        "chitinous-horde": "chitinous horde",
+        "corrosive-acids": "corrosive acids",
+        "drag-down": "drag down",
+        "dragonfly-surge": "dragonfly surge",
+        "draining-pincers": "draining pincers",
+        "feeding-frenzy": "feeding frenzy",
+        "firefly-swarm": "firefly swarm",
+        "flailing-tendrils": "flailing tendrils",
+        "formless-grace": "formless grace",
+        "hail-of-thorns": "hail of thorns",
+        "harbinger-of-ruin": "harbinger of ruin",
+        "harvest-the-essence": "harvest the essence",
+        "hirudotherapy": "hirudotherapy",
+        "hornbeetle-carapace": "hornbeetle carapace",
+        "hornet-stingers": "hornet stingers",
+        "icebound-quills": "icebound quills",
+        "into-my-embrace": "into my embrace",
+        "locust-host": "locust host",
+        "luminous-descent": "luminous descent",
+        "mandible-storm": "mandible storm",
+        "mind-spike": "mind spike",
+        "oscillating-entity": "oscillating entity",
+        "reckless-jab": "reckless jab",
+        "reshape-the-guise": "reshape the guise",
+        "scarab-flight": "scarab flight",
+        "selfless-offering": "selfless offering",
+        "smoldering-hatred": "smoldering hatred",
+        "thresh-and-flail": "thresh and flail",
+        "two-pronged-entrapment": "two-pronged entrapment",
+        "venomous-barbs": "venomous barbs",
+        "voice-of-salvation": "voice of salvation",
+        "aimed-assault": "aimed assault",
+        "burning-slash": "burning slash",
+        "code-geminate": "code geminate",
+        "coiled-limbs": "coiled limbs",
+        "disassemble": "disassemble",
+        "divergent-destruction": "divergent destruction",
+        "faceless-entity": "faceless entity",
+        "force-field": "force field",
+        "heavy-metal": "heavy metal",
+        "high-impact-projectiles": "high impact projectiles",
+        "hijack": "hijack",
+        "hunter-killer": "hunter-killer",
+        "interference": "interference",
+        "launch-pod": "launch pod",
+        "long-range-missile": "long-range missile",
+        "mortar-shells": "mortar shells",
+        "net-dispersal": "net dispersal",
+        "plague-protocol": "plague protocol",
+        "plated-defense": "plated defense",
+        "prepare-for-deployment": "prepare for deployment",
+        "rapid-fire": "rapid fire",
+        "reaper-function": "reaper function",
+        "reassemble": "reassemble",
+        "recall": "recall",
+        "reconstructive-aid": "reconstructive aid",
+        "remote-control": "remote control",
+        "shocking-pulse": "shocking pulse",
+        "spinning-blades": "spinning blades",
+        "swarming-bulwark": "swarming bulwark",
+        "triage-program": "triage program",
+        "ancient-rites-of-power": "ancient rites of power",
+        "battle-prowess": "battle prowess",
+        "boon-of-the-tempest": "boon of the tempest",
+        "bounty-of-the-earth": "bounty of the earth",
+        "caress-of-the-night": "caress of the night",
+        "coalescing-darkness": "coalescing darkness",
+        "crystalline-aegis": "crystalline aegis",
+        "desperate-throw": "desperate throw",
+        "diamondization": "diamondization",
+        "emerald-edge": "emerald edge",
+        "formless-bladestorm": "formless bladestorm",
+        "gale-barrage": "gale barrage",
+        "gemstone-resonance": "gemstone resonance",
+        "guide-the-flow": "guide the flow",
+        "imbue-with-life": "imbue with life",
+        "malachite-shockwave": "malachite shockwave",
+        "obsidian-spear": "obsidian spear",
+        "onyx-shards": "onyx shards",
+        "propulsive-tailwind": "propulsive tailwind",
+        "reinforced-riposte": "reinforced riposte",
+        "remote-impact": "remote impact",
+        "rising-momentum": "Impulso Crescente",
+        "sky-splitting-strike": "sky-splitting strike",
+        "slashing-cyclone": "slashing cyclone",
+        "stoic-vigilance": "stoic vigilance",
+        "swift-pivot": "swift pivot",
+        "torrential-cleave": "torrential cleave",
+        "unstoppable-impulse": "unstoppable impulse",
+        "untether-the-shackles": "untether the shackles",
+        "veil-of-protection": "veil of protection",
+        "ancient-drill": "ancient drill",
+        "beam-axe": "beam axe",
+        "bronze-plating": "bronze plating",
+        "cryogenic-hibernation": "cryogenic hibernation",
+        "curious-gear": "curious gear",
+        "curious-machinery": "curious machinery",
+        "electrical-discharge": "electrical discharge",
+        "energy-conversion": "energy conversion",
+        "heat-conduction": "heat conduction",
+        "heated-drill": "heated drill",
+        "magnetic-field": "magnetic field",
+        "memory-drive": "memory drive",
+        "piston-barrage": "piston barrage",
+        "polarity-shift": "polarity shift",
+        "power-core": "power core",
+        "pressure-build-up": "pressure build-up",
+        "processing": "processing",
+        "radiation": "radiation",
+        "recursion": "recursion",
+        "release-valve": "release valve",
+        "rocket-boots": "rocket boots",
+        "scalding-blast": "scalding blast",
+        "steam-armor": "steam armor",
+        "steam-core": "steam core",
+        "steel-piston": "steel piston",
+        "stress-vents": "stress vents",
+        "super-heat-transfer": "super heat transfer",
+        "unstable-core": "unstable core",
+        "blood-ritual": "blood ritual",
+        "burned-at-both-ends": "burned at both ends",
+        "chained-by-despair": "chained by despair",
+        "chained-by-spite": "chained by spite",
+        "cleansing-fire": "cleansing fire",
+        "delayed-malady": "delayed malady",
+        "down-to-the-dirt": "down to the dirt",
+        "explosive-wounds": "explosive wounds",
+        "hopelessness": "hopelessness",
+        "infection-purge": "infection purge",
+        "line-of-transference": "line of transference",
+        "mirrored-misery": "mirrored misery",
+        "penance": "penance",
+        "phantom-limb": "phantom limb",
+        "pleasure-in-pain": "pleasure in pain",
+        "redemption": "redemption",
+        "reject-the-gift": "reject the gift",
+        "reprisal": "reprisal",
+        "reversal-of-fate": "reversal of fate",
+        "scarred-effigy": "scarred effigy",
+        "shared-affliction": "shared affliction",
+        "swift-vengeance": "swift vengeance",
+        "the-agony-of-others": "the agony of others",
+        "the-end-of-everything": "the end of everything",
+        "transferred-injury": "transferred injury",
+        "unending-torment": "unending torment",
+        "unstable-effigy": "unstable effigy",
+        "wracked-with-pain": "wracked with pain",
+        "calamity": "calamity",
+        "cinder-lance": "cinder lance",
+        "cloud-of-ash": "cloud of ash",
+        "cooling": "cooling",
+        "deep-fury": "deep fury",
+        "erupting-rage": "erupting rage",
+        "eruption": "Erupção",
+        "feed-the-beast": "feed the beast",
+        "flowing-fire": "flowing fire",
+        "force-of-the-earth": "force of the earth",
+        "hand-of-flame": "hand of flame",
+        "hardened-spike": "hardened spike",
+        "heat-wave": "heat wave",
+        "igneous-path": "igneous path",
+        "lava-bomb": "lava bomb",
+        "liquid-stone": "liquid stone",
+        "living-magma": "living magma",
+        "magma-orbs": "magma orbs",
+        "melted-armor": "melted armor",
+        "metamorphic-rock": "metamorphic rock",
+        "obsidian-shield": "obsidian shield",
+        "quenched-rage": "quenched rage",
+        "rain-of-fire": "rain of fire",
+        "return-to-the-source": "return to the source",
+        "searing-smoke": "searing smoke",
+        "stone-armor": "stone armor",
+        "swelter": "swelter",
+        "under-pressure": "under pressure",
+        "wildfire": "wildfire",
+        "birds-in-a-tempest": "birds in a tempest",
+        "biting-frost": "biting frost",
+        "blinding-vortex": "blinding vortex",
+        "blizzard": "Nevasca",
+        "chilling-impact": "chilling impact",
+        "cold-snap": "cold snap",
+        "cold-therapy": "cold therapy",
+        "cross-winds": "cross winds",
+        "enticing-breeze": "enticing breeze",
+        "freezing-storm": "freezing storm",
+        "frigid-growth": "frigid growth",
+        "frozen-brand": "frozen brand",
+        "gathering-force": "gathering force",
+        "lifting-gust": "lifting gust",
+        "natures-breath": "nature's breath",
+        "polar-vortex": "polar vortex",
+        "refreshing-flurry": "refreshing flurry",
+        "shifting-snow": "shifting snow",
+        "snowball": "snowball",
+        "snowblind": "snowblind",
+        "storm-wall": "storm wall",
+        "surging-blow": "surging blow",
+        "the-endless-white": "the endless white",
+        "the-spirits-call": "the spirit's call",
+        "tornado": "Tornado",
+        "whipping-gale": "whipping gale",
+        "whiteout": "whiteout",
+        "white-winds": "white winds",
+        "winds-of-change": "winds of change",
+        "zephyr-barrier": "zephyr barrier",
+        "barbaric-yawp": "barbaric yawp",
+        "befuddling-bellow": "befuddling bellow",
+        "calamitous-yawp": "calamitous yawp",
+        "cloaking-refraction": "cloaking refraction",
+        "concentrated-blast": "concentrated blast",
+        "devastating-shout": "devastating shout",
+        "din-of-battle": "din of battle",
+        "elemental-pulse": "elemental pulse",
+        "empowering-note": "empowering note",
+        "empowering-pulse": "empowering pulse",
+        "feedback": "Retroalimentação",
+        "forceful-vibrations": "forceful vibrations",
+        "foreboding-tremors": "foreboding tremors",
+        "future-sense": "future sense",
+        "heartening-harmony": "heartening harmony",
+        "illuminative-tone": "illuminative tone",
+        "lifting-voice": "lifting voice",
+        "precious-gems": "precious gems",
+        "resonant-frequency": "resonant frequency",
+        "shape-the-path": "shape the path",
+        "shrieking-chakram": "shrieking chakram",
+        "soft-spots": "soft spots",
+        "sonic-shock": "sonic shock",
+        "sound-therapy": "sound therapy",
+        "stealth-vibrations": "stealth vibrations",
+        "transparency": "transparency",
+        "unrelenting-wail": "unrelenting wail",
+        "unsustainable-wave": "unsustainable wave",
+        "violent-vibrations": "violent vibrations",
+        "boar-catcher": "boar catcher",
+        "cage-of-thorns": "cage of thorns",
+        "caltrops": "caltrops",
+        "dangerous-cargo": "dangerous cargo",
+        "dangerous-ground": "dangerous ground",
+        "dismantle": "dismantle",
+        "electrified-net": "electrified net",
+        "enticing-bait": "enticing bait",
+        "exploding-decoy": "exploding decoy",
+        "extra-teeth": "extra teeth",
+        "flurry-of-nails": "flurry of nails",
+        "foxhole": "foxhole",
+        "furry-facade": "furry facade",
+        "grasping-hazards": "grasping hazards",
+        "honeypot": "honeypot",
+        "improvised-improvement": "improvised improvement",
+        "lure-of-the-snare": "lure of the snare",
+        "magnetic-shards": "magnetic shards",
+        "mother-of-all-traps": "mother of all traps",
+        "path-of-pain": "path of pain",
+        "persistent-pitfalls": "persistent pitfalls",
+        "proficient-hunter": "proficient hunter",
+        "pyrotechnics": "pyrotechnics",
+        "spike-pit": "spike pit",
+        "spike-strip": "spike strip",
+        "spring-loaded": "spring-loaded",
+        "stalkers-spoils": "stalker's spoils",
+        "unavoidable-outcome": "unavoidable outcome"
     },
     "mp": {
-        "bug-bodys-bidding": {
-            "name": "bug-bodys bidding"
-        },
-        "phantasmal-flurry": {
-            "name": "phantasmal flurry"
-        },
-        "sharp-teeth": {
-            "name": "sharp teeth"
-        },
-        "nocturnal-feeding": {
-            "name": "nocturnal feeding"
-        },
-        "vermincall": {
-            "name": "vermincall"
-        },
-        "sickening-betrayal": {
-            "name": "sickening betrayal"
-        },
-        "touch-of-atrophy": {
-            "name": "touch of atrophy"
-        },
-        "surrounding-shadows": {
-            "name": "surrounding shadows"
-        },
-        "howling-apparition": {
-            "name": "howling apparition"
-        },
-        "endless-biting": {
-            "name": "endless biting"
-        },
-        "black-claws": {
-            "name": "black claws"
-        },
-        "anguish": {
-            "name": "anguish"
-        },
-        "consume-with-regret": {
-            "name": "consume with regret"
-        },
-        "rat-surprise": {
-            "name": "rat surprise"
-        },
-        "tibers-tenacity": {
-            "name": "tibers tenacity"
-        },
-        "hidden-assault": {
-            "name": "hidden assault"
-        },
-        "musophobia": {
-            "name": "musophobia"
-        },
-        "seeking-strikes": {
-            "name": "seeking strikes"
-        },
-        "doks-ferocity": {
-            "name": "doks ferocity"
-        },
-        "compulsive-hoarding": {
-            "name": "compulsive hoarding"
-        },
-        "my-loyal-friend": {
-            "name": "my loyal friend"
-        },
-        "nibbled-to-death": {
-            "name": "nibbled to death"
-        },
-        "diamartias-dominance": {
-            "name": "diamartia's dominance"
-        },
-        "revel-in-misery": {
-            "name": "revel in misery"
-        },
-        "twin-frenzy": {
-            "name": "twin frenzy"
-        },
-        "rat-tide": {
-            "name": "rat tide"
-        },
-        "powders-ingenuity": {
-            "name": "powders ingenuity"
-        },
-        "pay-the-piper": {
-            "name": "pay the piper"
-        },
-        "her-highness": {
-            "name": "her highness"
-        },
-        "treacherous-tactics": {
-            "name": "treacherous tactics"
-        },
-        "anticipate-intricacies": {
-            "name": "anticipate intricacies"
-        },
-        "peer-into-battle": {
-            "name": "peer into battle"
-        },
-        "cursed-ground": {
-            "name": "cursed ground"
-        },
-        "void-snare": {
-            "name": "void snare"
-        },
-        "approach-of-the-void": {
-            "name": "approach of the void"
-        },
-        "duality-shards": {
-            "name": "duality shards"
-        },
-        "envision-the-course": {
-            "name": "envision the course"
-        },
-        "otherworldly-journey": {
-            "name": "otherworldly journey"
-        },
-        "ray-of-light": {
-            "name": "ray of light"
-        },
-        "dimensional-transfer": {
-            "name": "dimensional transfer"
-        },
-        "inspiration-from-beyond": {
-            "name": "inspiration from beyond"
-        },
-        "call-of-the-nether": {
-            "name": "call of the nether"
-        },
-        "recurrence": {
-            "name": "recurrence"
-        },
-        "dimensional-divide": {
-            "name": "dimensional divide"
-        },
-        "cleansing-rite": {
-            "name": "cleansing rite"
-        },
-        "past-and-future": {
-            "name": "past and future"
-        },
-        "ethereal-vortex": {
-            "name": "ethereal vortex"
-        },
-        "protective-aura": {
-            "name": "protective aura"
-        },
-        "enfeebling-hex": {
-            "name": "enfeebling hex"
-        },
-        "seal-their-fate": {
-            "name": "seal their fate"
-        },
-        "constant-flux": {
-            "name": "constant flux"
-        },
-        "careful-attunement": {
-            "name": "careful attunement"
-        },
-        "tether-the-planes": {
-            "name": "tether the planes"
-        },
-        "tear-reality": {
-            "name": "tear reality"
-        },
-        "time-and-again": {
-            "name": "time and again"
-        },
-        "deep-contemplation": {
-            "name": "deep contemplation"
-        },
-        "planar-chaos": {
-            "name": "planar chaos"
-        },
-        "convergence": {
-            "name": "convergence"
-        },
-        "hand-of-destiny": {
-            "name": "hand of destiny"
-        },
-        "cant-be-bothered": {
-            "name": "cant be bothered"
-        },
-        "interesting-speciments": {
-            "name": "interesting speciments"
-        },
-        "gather-reagents": {
-            "name": "gather reagents"
-        },
-        "somewhere-to-be": {
-            "name": "somewhere to be"
-        },
-        "not-amused": {
-            "name": "not amused"
-        },
-        "perpetual-annoyance": {
-            "name": "perpetual annoyance"
-        },
-        "minor-inconvenience": {
-            "name": "minor inconvenience"
-        },
-        "fleeting-interest": {
-            "name": "fleeting interest"
-        },
-        "bizarre-antics": {
-            "name": "bizarre antics"
-        },
-        "leave-me-alone": {
-            "name": "leave me alone"
-        },
-        "abundant-nuisance": {
-            "name": "abundant nuisance"
-        },
-        "trial-and-success": {
-            "name": "trial and success"
-        },
-        "experimental-insights": {
-            "name": "experimental insights"
-        },
-        "outsource": {
-            "name": "outsource"
-        },
-        "beneath-me": {
-            "name": "beneath me"
-        },
-        "fading-presence": {
-            "name": "fading presence"
-        },
-        "fools-errand": {
-            "name": "fools errand"
-        },
-        "miniaturize": {
-            "name": "miniaturize"
-        },
-        "dont-be-a-baby": {
-            "name": "dont be a baby"
-        },
-        "trying-to-remember": {
-            "name": "trying to remember"
-        },
-        "withering-stare": {
-            "name": "withering stare"
-        },
-        "dismissive-comment": {
-            "name": "dismissive comment"
-        },
-        "tear-a-new-one": {
-            "name": "tear a new one"
-        },
-        "collect-essence": {
-            "name": "collect essence"
-        },
-        "kill-that-one-first": {
-            "name": "kill that one first"
-        },
-        "closed-for-business": {
-            "name": "closed for business"
-        },
-        "fired-up": {
-            "name": "fired up"
-        },
-        "the-power-of-enhancement": {
-            "name": "the power of enhancement"
-        },
-        "shared-glory": {
-            "name": "shared glory"
-        },
-        "bring-them-down": {
-            "name": "bring them down"
-        },
-        "blade-of-the-north": {
-            "name": "blade of the north"
-        },
-        "victory-rush": {
-            "name": "victory rush"
-        },
-        "dazing-sweep": {
-            "name": "dazing sweep"
-        },
-        "lead-the-charge": {
-            "name": "lead the charge"
-        },
-        "spur-their-spirits": {
-            "name": "spur their spirits"
-        },
-        "implacable-advance": {
-            "name": "implacable advance"
-        },
-        "combined-might": {
-            "name": "combined might"
-        },
-        "get-behind-me": {
-            "name": "get behind me"
-        },
-        "take-command": {
-            "name": "take command"
-        },
-        "wolf-pack-tactics": {
-            "name": "wolf pack tactics"
-        },
-        "emboldening-call": {
-            "name": "emboldening call"
-        },
-        "outmaneuver": {
-            "name": "outmaneuver"
-        },
-        "stand-firm": {
-            "name": "stand firm"
-        },
-        "a-little-help-here": {
-            "name": "a little help here"
-        },
-        "raze": {
-            "name": "raze"
-        },
-        "strike-now": {
-            "name": "strike now"
-        },
-        "northern-valor": {
-            "name": "northern valor"
-        },
-        "unleash-the-archers": {
-            "name": "unleash the archers"
-        },
-        "armory": {
-            "name": "armory"
-        },
-        "crashing-steel": {
-            "name": "crashing steel"
-        },
-        "defiance": {
-            "name": "defiance"
-        },
-        "send-them-reeling": {
-            "name": "send them reeling"
-        },
-        "for-frosthaven": {
-            "name": "for frosthaven"
-        },
-        "lead-from-the-front": {
-            "name": "lead from the front"
-        },
-        "bonded-through-battle": {
-            "name": "bonded through battle"
-        },
-        "fight-as-one": {
-            "name": "fight as one"
-        },
-        "stand-against-many": {
-            "name": "stand against many"
-        }
+        "bug-bodys-bidding": "bug-bodys bidding",
+        "phantasmal-flurry": "phantasmal flurry",
+        "sharp-teeth": "sharp teeth",
+        "nocturnal-feeding": "nocturnal feeding",
+        "vermincall": "vermincall",
+        "sickening-betrayal": "sickening betrayal",
+        "touch-of-atrophy": "touch of atrophy",
+        "surrounding-shadows": "surrounding shadows",
+        "howling-apparition": "howling apparition",
+        "endless-biting": "endless biting",
+        "black-claws": "black claws",
+        "anguish": "anguish",
+        "consume-with-regret": "consume with regret",
+        "rat-surprise": "rat surprise",
+        "tibers-tenacity": "tibers tenacity",
+        "hidden-assault": "hidden assault",
+        "musophobia": "musophobia",
+        "seeking-strikes": "seeking strikes",
+        "doks-ferocity": "doks ferocity",
+        "compulsive-hoarding": "compulsive hoarding",
+        "my-loyal-friend": "my loyal friend",
+        "nibbled-to-death": "nibbled to death",
+        "diamartias-dominance": "diamartia's dominance",
+        "revel-in-misery": "revel in misery",
+        "twin-frenzy": "twin frenzy",
+        "rat-tide": "rat tide",
+        "powders-ingenuity": "powders ingenuity",
+        "pay-the-piper": "pay the piper",
+        "her-highness": "her highness",
+        "treacherous-tactics": "treacherous tactics",
+        "anticipate-intricacies": "anticipate intricacies",
+        "peer-into-battle": "peer into battle",
+        "cursed-ground": "cursed ground",
+        "void-snare": "void snare",
+        "approach-of-the-void": "approach of the void",
+        "duality-shards": "duality shards",
+        "envision-the-course": "envision the course",
+        "otherworldly-journey": "otherworldly journey",
+        "ray-of-light": "ray of light",
+        "dimensional-transfer": "dimensional transfer",
+        "inspiration-from-beyond": "inspiration from beyond",
+        "call-of-the-nether": "call of the nether",
+        "recurrence": "recurrence",
+        "dimensional-divide": "dimensional divide",
+        "cleansing-rite": "cleansing rite",
+        "past-and-future": "past and future",
+        "ethereal-vortex": "ethereal vortex",
+        "protective-aura": "protective aura",
+        "enfeebling-hex": "enfeebling hex",
+        "seal-their-fate": "seal their fate",
+        "constant-flux": "constant flux",
+        "careful-attunement": "careful attunement",
+        "tether-the-planes": "tether the planes",
+        "tear-reality": "tear reality",
+        "time-and-again": "time and again",
+        "deep-contemplation": "deep contemplation",
+        "planar-chaos": "planar chaos",
+        "convergence": "convergence",
+        "hand-of-destiny": "hand of destiny",
+        "cant-be-bothered": "cant be bothered",
+        "interesting-speciments": "interesting speciments",
+        "gather-reagents": "gather reagents",
+        "somewhere-to-be": "somewhere to be",
+        "not-amused": "not amused",
+        "perpetual-annoyance": "perpetual annoyance",
+        "minor-inconvenience": "minor inconvenience",
+        "fleeting-interest": "fleeting interest",
+        "bizarre-antics": "bizarre antics",
+        "leave-me-alone": "leave me alone",
+        "abundant-nuisance": "abundant nuisance",
+        "trial-and-success": "trial and success",
+        "experimental-insights": "experimental insights",
+        "outsource": "outsource",
+        "beneath-me": "beneath me",
+        "fading-presence": "fading presence",
+        "fools-errand": "fools errand",
+        "miniaturize": "miniaturize",
+        "dont-be-a-baby": "dont be a baby",
+        "trying-to-remember": "trying to remember",
+        "withering-stare": "withering stare",
+        "dismissive-comment": "dismissive comment",
+        "tear-a-new-one": "tear a new one",
+        "collect-essence": "collect essence",
+        "kill-that-one-first": "kill that one first",
+        "closed-for-business": "closed for business",
+        "fired-up": "fired up",
+        "the-power-of-enhancement": "the power of enhancement",
+        "shared-glory": "shared glory",
+        "bring-them-down": "bring them down",
+        "blade-of-the-north": "blade of the north",
+        "victory-rush": "victory rush",
+        "dazing-sweep": "dazing sweep",
+        "lead-the-charge": "lead the charge",
+        "spur-their-spirits": "spur their spirits",
+        "implacable-advance": "implacable advance",
+        "combined-might": "combined might",
+        "get-behind-me": "get behind me",
+        "take-command": "take command",
+        "wolf-pack-tactics": "wolf pack tactics",
+        "emboldening-call": "emboldening call",
+        "outmaneuver": "outmaneuver",
+        "stand-firm": "stand firm",
+        "a-little-help-here": "a little help here",
+        "raze": "raze",
+        "strike-now": "strike now",
+        "northern-valor": "northern valor",
+        "unleash-the-archers": "unleash the archers",
+        "armory": "armory",
+        "crashing-steel": "crashing steel",
+        "defiance": "defiance",
+        "send-them-reeling": "send them reeling",
+        "for-frosthaven": "for frosthaven",
+        "lead-from-the-front": "lead from the front",
+        "bonded-through-battle": "bonded through battle",
+        "fight-as-one": "fight as one",
+        "stand-against-many": "stand against many"
     },
     "gh2": {
-        "trample": {
-            "name": "Atropelar"
-        },
-        "eye-for-an-eye": {
-            "name": "Olho por Olho"
-        },
-        "skewer": {
-            "name": "Espetar"
-        },
-        "overwhelming-assault": {
-            "name": "Ataque Esmagador"
-        },
-        "balanced-measure": {
-            "name": "Medida Equilibrada"
-        },
-        "grab-and-go": {
-            "name": "Pegar e Correr"
-        },
-        "warding-strength": {
-            "name": "Força Protetora"
-        },
-        "shield-bash": {
-            "name": "Golpe com Escudo"
-        },
-        "leaping-cleave": {
-            "name": "Corte Saltante"
-        },
-        "spare-dagger": {
-            "name": "Adaga de Reserva"
-        },
-        "sweeping-blow": {
-            "name": "Golpe Amplo"
-        },
-        "fearsome-taunt": {
-            "name": "fearsome taunt"
-        },
-        "provoking-roar": {
-            "name": "Rugido Provocador"
-        },
-        "intimidating-growl": {
-            "name": "intimidating growl"
-        },
-        "juggernaut": {
-            "name": "Juggernaut"
-        },
-        "hook-and-chain": {
-            "name": "Gancho e Corrente"
-        },
-        "unstoppable-charge": {
-            "name": "Investida Imparável"
-        },
-        "whirlwind": {
-            "name": "Torvelinho"
-        },
-        "push-through": {
-            "name": "push through"
-        },
-        "skirmishing-maneuver": {
-            "name": "Manobra de Escaramuça"
-        },
-        "defensive-tactics": {
-            "name": "Táticas Defensivas"
-        },
-        "run-through": {
-            "name": "run through"
-        },
-        "immovable-phalanx": {
-            "name": "Falange Inamovível"
-        },
-        "leg-fly": {
-            "name": "leg fly"
-        },
-        "selfish-retribution": {
-            "name": "Retribuição Egoísta"
-        },
-        "frenzied-onslaught": {
-            "name": "Ataque Frenético"
-        },
-        "crippling-offensive": {
-            "name": "Ofensiva Incapacitante"
-        },
-        "brute-force": {
-            "name": "Força Bruta"
-        },
-        "face-your-end": {
-            "name": "Enfrenta o Teu Fim"
-        },
-        "opposing-strike": {
-            "name": "Golpe Oposto"
-        },
-        "crushing-grasp": {
-            "name": "Agarrão Esmagador"
-        },
-        "avalanche": {
-            "name": "Avalanche"
-        },
-        "rumbling-advance": {
-            "name": "Avanço Estrondoso"
-        },
-        "massive-boulder": {
-            "name": "Pedra Maciça"
-        },
-        "backup-ammunition": {
-            "name": "Munição de Reserva"
-        },
-        "earthen-bulwark": {
-            "name": "earthen bulwark"
-        },
-        "unstable-upheaval": {
-            "name": "Convulsão Instável"
-        },
-        "crater": {
-            "name": "Cratera"
-        },
-        "dirt-tornado": {
-            "name": "Tornado de Poeira"
-        },
-        "earthen-clod": {
-            "name": "Terrão de Terra"
-        },
-        "heaving-swing": {
-            "name": "Golpe Pesado"
-        },
-        "petrify": {
-            "name": "Petrificar"
-        },
-        "burrow": {
-            "name": "burrow"
-        },
-        "mud-eruption": {
-            "name": "mud eruption"
-        },
-        "sentient-growth": {
-            "name": "Crescimento Consciente"
-        },
-        "clear-the-way": {
-            "name": "Abrir Caminho"
-        },
-        "blunt-force": {
-            "name": "Força Bruta"
-        },
-        "rock-slide": {
-            "name": "Deslizamento de Rochas"
-        },
-        "kinetic-assault": {
-            "name": "Ataque Cinético"
-        },
-        "solidify": {
-            "name": "solidify"
-        },
-        "stone-pummel": {
-            "name": "Golpe de Pedra"
-        },
-        "dig-pit": {
-            "name": "Cavar Buraco"
-        },
-        "cataclysm": {
-            "name": "Cataclisma"
-        },
-        "meteor": {
-            "name": "Meteoro"
-        },
-        "brutal-momentum": {
-            "name": "Impulso Brutal"
-        },
-        "rocky-end": {
-            "name": "Fim Rochoso"
-        },
-        "entomb": {
-            "name": "entomb"
-        },
-        "wave-of-destruction": {
-            "name": "wave of destruction"
-        },
-        "earths-embrace": {
-            "name": "earth's embrace"
-        },
-        "submissive-affliction": {
-            "name": "Aflição Submissa"
-        },
-        "hidden-in-the-shadows": {
-            "name": "hidden in the shadows"
-        },
-        "scurry": {
-            "name": "Escapar"
-        },
-        "withering-claw": {
-            "name": "Garra Definhante"
-        },
-        "frigid-apparition": {
-            "name": "Aparição Gélida"
-        },
-        "the-minds-weakness": {
-            "name": "A Fraqueza da Mente"
-        },
-        "pilfer": {
-            "name": "Maneio"
-        },
-        "perverse-edge": {
-            "name": "Lâmina Perversa"
-        },
-        "empathetic-assault": {
-            "name": "Ataque Empático"
-        },
-        "psychic-blade": {
-            "name": "psychic blade"
-        },
-        "feedback-loop": {
-            "name": "Loop de Retroalimentação"
-        },
-        "possession": {
-            "name": "Posse"
-        },
-        "gnawing-horde": {
-            "name": "Horda Roedora"
-        },
-        "fearsome-blade": {
-            "name": "Lâmina Temível"
-        },
-        "hostile-takeover": {
-            "name": "Dominação Hostil"
-        },
-        "brain-leech": {
-            "name": "Sanguessuga do Cérebro"
-        },
-        "cranium-overload": {
-            "name": "Sobrecarga Craniana"
-        },
-        "frozen-shiv": {
-            "name": "frozen shiv"
-        },
-        "silent-scream": {
-            "name": "Grito Silencioso"
-        },
-        "mass-hysteria": {
-            "name": "Histeria em Massa"
-        },
-        "gangling-abomination": {
-            "name": "gangling abomination"
-        },
-        "telepathic-command": {
-            "name": "telepathic command"
-        },
-        "dark-frenzy": {
-            "name": "Frenesi Sombrio"
-        },
-        "domination": {
-            "name": "Dominação"
-        },
-        "psychic-projection": {
-            "name": "Projeção Psíquica"
-        },
-        "shared-nightmare": {
-            "name": "Pesadelo Compartilhado"
-        },
-        "corrupting-embrace": {
-            "name": "Abraço Corruptor"
-        },
-        "many-as-one": {
-            "name": "Muitos como Um"
-        },
-        "phantasmal-killer": {
-            "name": "Assassino Fantasmagórico"
-        },
-        "single-out": {
-            "name": "Isolar"
-        },
-        "flanking-strike": {
-            "name": "Golpe Flanqueado"
-        },
-        "swift-bow": {
-            "name": "Arco Rápido"
-        },
-        "quick-hands": {
-            "name": "Mãos Rápidas"
-        },
-        "sinister-opportunity": {
-            "name": "Oportunidade Sinistra"
-        },
-        "venom-shiv": {
-            "name": "Adaga Venenosa"
-        },
-        "throwing-knives": {
-            "name": "Facas de Arremesso"
-        },
-        "practiced-reflexes": {
-            "name": "practiced reflexes"
-        },
-        "special-mixture": {
-            "name": "Mistura Especial"
-        },
-        "backstab": {
-            "name": "Apunhalada pelas Costas"
-        },
-        "smoke-bomb": {
-            "name": "Bomba de Fumaça"
-        },
-        "tricksters-reversal": {
-            "name": "Inversão do Trapaceiro"
-        },
-        "open-wound": {
-            "name": "Ferida Aberta"
-        },
-        "stick-to-the-shadows": {
-            "name": "Manter-se nas Sombras"
-        },
-        "hidden-daggers": {
-            "name": "Adagas Ocultas"
-        },
-        "flintlock": {
-            "name": "Mosquete"
-        },
-        "flurry-of-blades": {
-            "name": "Chuva de Lâminas"
-        },
-        "gruesome-advantage": {
-            "name": "Vantagem Macabra"
-        },
-        "duelists-advantage": {
-            "name": "duelist's advantage"
-        },
-        "serrated-arrow": {
-            "name": "serrated arrow"
-        },
-        "dance-of-daggers": {
-            "name": "dance of daggers"
-        },
-        "cull-the-weak": {
-            "name": "Abater os Fracos"
-        },
-        "stiletto-storm": {
-            "name": "Tempestade de Estiletes"
-        },
-        "spring-the-trap": {
-            "name": "Acionar a Armadilha"
-        },
-        "visage-of-the-inevitable": {
-            "name": "Semblante do Inevitável"
-        },
-        "crippling-poison": {
-            "name": "Veneno Incapacitante"
-        },
-        "hired-help": {
-            "name": "hired help"
-        },
-        "watch-it-burn": {
-            "name": "Ver Queimar"
-        },
-        "reviving-ether": {
-            "name": "Éter Revivificante"
-        },
-        "fire-orbs": {
-            "name": "Orbes de Fogo"
-        },
-        "arcane-bolt": {
-            "name": "arcane bolt"
-        },
-        "flame-strike": {
-            "name": "Golpe de Chama"
-        },
-        "icy-blast": {
-            "name": "Explosão Gelada"
-        },
-        "aid-from-the-ether": {
-            "name": "Ajuda do Éter"
-        },
-        "frost-strike": {
-            "name": "frost strike"
-        },
-        "emberfrost": {
-            "name": "emberfrost"
-        },
-        "flameswell": {
-            "name": "flameswell"
-        },
-        "ice-armor": {
-            "name": "Armadura de Gelo"
-        },
-        "impaling-eruption": {
-            "name": "Explosão Empaladora"
-        },
-        "freezing-nova": {
-            "name": "Nova Congelante"
-        },
-        "etheric-echo": {
-            "name": "etheric echo"
-        },
-        "heatwave": {
-            "name": "heatwave"
-        },
-        "arctic-shards": {
-            "name": "arctic shards"
-        },
-        "dancing-gales": {
-            "name": "dancing gales"
-        },
-        "cold-fire": {
-            "name": "Fogo Frio"
-        },
-        "warm-up": {
-            "name": "warm up"
-        },
-        "cool-down": {
-            "name": "cool down"
-        },
-        "elemental-rays": {
-            "name": "elemental rays"
-        },
-        "searing-glacier": {
-            "name": "searing glacier"
-        },
-        "spell-mastery": {
-            "name": "spell mastery"
-        },
-        "chromatic-explosion": {
-            "name": "Explosão Cromática"
-        },
-        "frostflare-orbs": {
-            "name": "frostflare orbs"
-        },
-        "twin-beams": {
-            "name": "twin beams"
-        },
-        "freezing-vortex": {
-            "name": "freezing vortex"
-        },
-        "inferno": {
-            "name": "Inferno"
-        },
-        "potent-potables": {
-            "name": "Bebidas Potentes"
-        },
-        "harmless-contraption": {
-            "name": "Engenhoca Inofensiva"
-        },
-        "flamethrower": {
-            "name": "Lança-Chamas"
-        },
-        "disorienting-flash": {
-            "name": "Flash Desorientador"
-        },
-        "ink-bomb": {
-            "name": "Bomba de Tinta"
-        },
-        "net-shooter": {
-            "name": "Lançador de Redes"
-        },
-        "stun-shot": {
-            "name": "Tiro Atordoante"
-        },
-        "reinvigorating-elixir": {
-            "name": "Elixir Reinvigorante"
-        },
-        "restorative-mist": {
-            "name": "Névoa Restauradora"
-        },
-        "jet-propulsion": {
-            "name": "Propulsão a Jato"
-        },
-        "enhancement-field": {
-            "name": "Campo de Aprimoramento"
-        },
-        "toxic-bolt": {
-            "name": "Raio Tóxico"
-        },
-        "gas-canister": {
-            "name": "Recipiente de Gás"
-        },
-        "volatile-concoction": {
-            "name": "Mistura Volátil"
-        },
-        "hook-gun": {
-            "name": "Gancho de Disparo"
-        },
-        "repulsor-gun": {
-            "name": "repulsor gun"
-        },
-        "crank-bow": {
-            "name": "Arbaleste de Manivela"
-        },
-        "teleportation-pad": {
-            "name": "teleportation pad"
-        },
-        "stamina-booster": {
-            "name": "Reforço de Vigor"
-        },
-        "dangerous-contraption": {
-            "name": "Engenhoca Perigosa"
-        },
-        "proximity-mine": {
-            "name": "Mina de Proximidade"
-        },
-        "noxious-vials": {
-            "name": "Frascos Nocivos"
-        },
-        "disintegration-beam": {
-            "name": "Feixe de Desintegração"
-        },
-        "invigorating-aerosol": {
-            "name": "invigorating aerosol"
-        },
-        "auto-turret": {
-            "name": "Torre Automática"
-        },
-        "murderous-contraption": {
-            "name": "Engenhoca Assassina"
-        },
-        "pernicious-fogger": {
-            "name": "pernicious fogger"
-        },
-        "cryonic-snare": {
-            "name": "cryonic snare"
-        },
-        "harsh-stimulants": {
-            "name": "Estimulantes Fortes"
-        },
-        "gravity-bomb": {
-            "name": "gravity bomb"
-        },
-        "chimeric-formula": {
-            "name": "Fórmula Quimérica"
-        },
-        "numb-the-pain": {
-            "name": "Adormecer a Dor"
-        },
-        "shiny-distraction": {
-            "name": "Distração Brilhante"
-        },
-        "strength-in-agony": {
-            "name": "strength in agony"
-        },
-        "defiance-of-death": {
-            "name": "Desafio à Morte"
-        },
-        "resolute-stand": {
-            "name": "Posição Resoluta"
-        },
-        "blood-pact": {
-            "name": "Pacto de Sangue"
-        },
-        "cauterize": {
-            "name": "Cauterizar"
-        },
-        "dazing-wound": {
-            "name": "Ferimento Atordoante"
-        },
-        "unbridled-power": {
-            "name": "Poder Desenfreado"
-        },
-        "from-the-brink": {
-            "name": "À Beira do Abismo"
-        },
-        "glass-hammer": {
-            "name": "Martelo de Vidro"
-        },
-        "growing-rage": {
-            "name": "Ira Crescente"
-        },
-        "reckless-offensive": {
-            "name": "Ofensiva Imprudente"
-        },
-        "into-the-fight": {
-            "name": "into the fight"
-        },
-        "final-fight": {
-            "name": "Luta Final"
-        },
-        "tireless-retribution": {
-            "name": "tireless retribution"
-        },
-        "unstoppable-destruction": {
-            "name": "Destruição Imparável"
-        },
-        "inner-fire": {
-            "name": "inner fire"
-        },
-        "seeing-red": {
-            "name": "Vendo Vermelho"
-        },
-        "vengeful-barrage": {
-            "name": "Barragem Vingativa"
-        },
-        "flurry-of-axes": {
-            "name": "Chuva de Machados"
-        },
-        "devil-horns": {
-            "name": "Chifres do Diabo"
-        },
-        "careless-charge": {
-            "name": "Investida Descuidada"
-        },
-        "fueled-by-pain": {
-            "name": "fueled by pain"
-        },
-        "bone-breaker": {
-            "name": "Quebrador de Ossos"
-        },
-        "spiked-armor": {
-            "name": "Armadura com Espinhos"
-        },
-        "burning-hatred": {
-            "name": "Ódio Ardente"
-        },
-        "bathe-in-blood": {
-            "name": "bathe in blood"
-        },
-        "focused-scourge": {
-            "name": "focused scourge"
-        },
-        "deflecting-blades": {
-            "name": "deflecting blades"
-        },
-        "omniscient-assault": {
-            "name": "omniscient assault"
-        },
-        "hive-mind": {
-            "name": "hive mind"
-        },
-        "corrupting-parasites": {
-            "name": "corrupting parasites"
-        },
-        "death-march": {
-            "name": "death march"
-        },
-        "engulfing-stingers": {
-            "name": "engulfing stingers"
-        },
-        "swarming-minions": {
-            "name": "swarming minions"
-        },
-        "scattered-defense": {
-            "name": "scattered defense"
-        },
-        "call-of-the-grave": {
-            "name": "call of the grave"
-        },
-        "the-storms-edge": {
-            "name": "the storms edge"
-        },
-        "unstoppable-army": {
-            "name": "unstoppable army"
-        },
-        "grasping-advance": {
-            "name": "grasping advance"
-        },
-        "tomb-of-the-immortal": {
-            "name": "tomb of the immortal"
-        },
-        "pressing-pursuit": {
-            "name": "pressing pursuit"
-        },
-        "infest": {
-            "name": "infest"
-        },
-        "putrid-grubs": {
-            "name": "putrid grubs"
-        },
-        "overwhelming-offensive": {
-            "name": "overwhelming offensive"
-        },
-        "vampiric-tempest": {
-            "name": "vampiric tempest"
-        },
-        "incubation": {
-            "name": "incubation"
-        },
-        "bioluminescence": {
-            "name": "bioluminescence"
-        },
-        "cyclone-of-blades": {
-            "name": "cyclone of blades"
-        },
-        "sunstroke": {
-            "name": "sunstroke"
-        },
-        "blood-drain": {
-            "name": "blood drain"
-        },
-        "fury-of-the-horde": {
-            "name": "fury of the horde"
-        },
-        "repulsive-host": {
-            "name": "repulsive host"
-        },
-        "bone-daggers": {
-            "name": "bone daggers"
-        },
-        "endless-biting": {
-            "name": "endless biting"
-        },
-        "wasteland": {
-            "name": "wasteland"
-        },
-        "oasis": {
-            "name": "oasis"
-        },
-        "rain-of-arrows": {
-            "name": "Chuva de Flechas"
-        },
-        "race-to-the-grave": {
-            "name": "race to the grave"
-        },
-        "gut-shot": {
-            "name": "gut shot"
-        },
-        "detonation": {
-            "name": "Detonação"
-        },
-        "murderous-stalker": {
-            "name": "murderous stalker"
-        },
-        "a-moments-peace": {
-            "name": "Um Momento de Paz"
-        },
-        "the-hunt-begins": {
-            "name": "A Caça Começa"
-        },
-        "solid-bow": {
-            "name": "solid bow"
-        },
-        "foot-snare": {
-            "name": "Armadilha de Pé"
-        },
-        "forward-momentum": {
-            "name": "forward momentum"
-        },
-        "hidden-danger": {
-            "name": "hidden danger"
-        },
-        "give-chase": {
-            "name": "give chase"
-        },
-        "feral-aid": {
-            "name": "feral aid"
-        },
-        "fierce-fighter": {
-            "name": "fierce fighter"
-        },
-        "relentless-offensive": {
-            "name": "Ofensiva Implacável"
-        },
-        "dual-shot": {
-            "name": "dual shot"
-        },
-        "walking-bastion": {
-            "name": "walking bastion"
-        },
-        "swift-trickery": {
-            "name": "Astúcia Rápida"
-        },
-        "camouflage": {
-            "name": "Camuflagem"
-        },
-        "coated-arrows": {
-            "name": "coated arrows"
-        },
-        "felling-swoop": {
-            "name": "felling swoop"
-        },
-        "expose": {
-            "name": "Expor"
-        },
-        "wild-command": {
-            "name": "Comando Selvagem"
-        },
-        "impending-end": {
-            "name": "Fim Iminente"
-        },
-        "charging-beast": {
-            "name": "charging beast"
-        },
-        "darkened-skies": {
-            "name": "Céus Escurecidos"
-        },
-        "feral-instincts": {
-            "name": "Instintos Ferais"
-        },
-        "press-the-attack": {
-            "name": "Pressionar o Ataque"
-        },
-        "predator-and-prey": {
-            "name": "Predador e Presa"
-        },
-        "heart-of-doom": {
-            "name": "heart of doom"
-        },
-        "ice-spikes": {
-            "name": "Espinhos de Gelo"
-        },
-        "malleable-evocation": {
-            "name": "Evocação Maleável"
-        },
-        "formless-power": {
-            "name": "Poder Sem Forma"
-        },
-        "shaping-the-ether": {
-            "name": "Moldando o Éter"
-        },
-        "stoking-hail": {
-            "name": "Granizo Estimulante"
-        },
-        "magma-scales": {
-            "name": "magma scales"
-        },
-        "infernal-vortex": {
-            "name": "Vórtice Infernal"
-        },
-        "frigid-torrent": {
-            "name": "Torrente Gélida"
-        },
-        "pulsing-cores": {
-            "name": "pulsing cores"
-        },
-        "dual-nature": {
-            "name": "dual nature"
-        },
-        "lingering-essence": {
-            "name": "lingering essence"
-        },
-        "flash-of-brilliance": {
-            "name": "flash of brilliance"
-        },
-        "encompassing-shadow": {
-            "name": "Sombra Envolvente"
-        },
-        "gravel-guard": {
-            "name": "gravel guard"
-        },
-        "wave-of-frost": {
-            "name": "wave of frost"
-        },
-        "arresting-gale": {
-            "name": "arresting gale"
-        },
-        "empowering-flame": {
-            "name": "empowering flame"
-        },
-        "burial": {
-            "name": "Enterro"
-        },
-        "chain-lightning": {
-            "name": "Relâmpago em Cadeia"
-        },
-        "obsidian-shards": {
-            "name": "Fragmentos de Obsidiana"
-        },
-        "winters-edge": {
-            "name": "Gume do Inverno"
-        },
-        "pragmatic-reinforcement": {
-            "name": "Reforço Pragmático"
-        },
-        "duskstorm": {
-            "name": "duskstorm"
-        },
-        "elemental-juggernaut": {
-            "name": "elemental juggernaut"
-        },
-        "confluence-of-elements": {
-            "name": "confluence of elements"
-        },
-        "prismatic-barrage": {
-            "name": "prismatic barrage"
-        },
-        "eye-of-the-hurricane": {
-            "name": "Olho do Furacão"
-        },
-        "ethereal-manifestation": {
-            "name": "Manifestação Etérea"
-        },
-        "primal-duality": {
-            "name": "Dualidade Primal"
-        },
-        "spirit-of-the-night": {
-            "name": "Espírito da Noite"
-        },
-        "slice-through": {
-            "name": "slice through"
-        },
-        "eyes-of-the-night": {
-            "name": "Olhos da Noite"
-        },
-        "armor-of-the-night": {
-            "name": "Armadura da Noite"
-        },
-        "swallowed-by-fear": {
-            "name": "Engolido pelo Medo"
-        },
-        "dancing-shadows": {
-            "name": "Sombras Dançantes"
-        },
-        "silent-force": {
-            "name": "Força Silenciosa"
-        },
-        "black-knives": {
-            "name": "Adagas Negras"
-        },
-        "enervating-wound": {
-            "name": "Ferimento Enervante"
-        },
-        "nightfall": {
-            "name": "Cair da Noite"
-        },
-        "empowering-void": {
-            "name": "Vazio Capacitador"
-        },
-        "marked-for-death": {
-            "name": "marked for death"
-        },
-        "unseen-dread": {
-            "name": "unseen dread"
-        },
-        "shroud-in-shade": {
-            "name": "shroud in shade"
-        },
-        "terror-blade": {
-            "name": "Lâmina do Terror"
-        },
-        "prepare-for-the-kill": {
-            "name": "Preparar para o Abate"
-        },
-        "lurking-ruin": {
-            "name": "Ruína Espreitadora"
-        },
-        "cursed-blades": {
-            "name": "cursed blades"
-        },
-        "into-the-night": {
-            "name": "Pela Noite"
-        },
-        "seeping-tendrils": {
-            "name": "seeping tendrils"
-        },
-        "claws-of-the-night": {
-            "name": "Garras da Noite"
-        },
-        "dark-cloud": {
-            "name": "Nuvem Negra"
-        },
-        "messenger-of-death": {
-            "name": "messenger of death"
-        },
-        "concealed-dominance": {
-            "name": "Dominância Oculta"
-        },
-        "prey-on-the-weak": {
-            "name": "prey on the weak"
-        },
-        "shadowstrike": {
-            "name": "shadowstrike"
-        },
-        "swallowed-by-night": {
-            "name": "swallowed by night"
-        },
-        "voice-of-the-night": {
-            "name": "Voz da Noite"
-        },
-        "comorbid-sting": {
-            "name": "comorbid sting"
-        },
-        "biting-gnats": {
-            "name": "Moscas Mordedoras"
-        },
-        "virulent-strain": {
-            "name": "Linhagem Virulenta"
-        },
-        "contagious-corpse": {
-            "name": "contagious corpse"
-        },
-        "path-of-the-pox": {
-            "name": "path of the pox"
-        },
-        "vile-pestilence": {
-            "name": "Pestilência Vil"
-        },
-        "blistering-buboes": {
-            "name": "blistering buboes"
-        },
-        "festering-sores": {
-            "name": "festering sores"
-        },
-        "wretched-yield": {
-            "name": "wretched yield"
-        },
-        "accelerated-end": {
-            "name": "Fim Acelerado"
-        },
-        "deliriums-danse": {
-            "name": "delirium's danse"
-        },
-        "gift-of-rot": {
-            "name": "gift of rot"
-        },
-        "spread-the-plague": {
-            "name": "Espalhar a Praga"
-        },
-        "sickening-strength": {
-            "name": "sickening strength"
-        },
-        "rot-maggots": {
-            "name": "Larvas da Podridão"
-        },
-        "nightmarish-affliction": {
-            "name": "Aflição Pesadelo"
-        },
-        "cloying-miasma": {
-            "name": "cloying miasma"
-        },
-        "rabid-bite": {
-            "name": "rabid bite"
-        },
-        "unwilling-sacrifice": {
-            "name": "unwilling sacrifice"
-        },
-        "wilt-and-wither": {
-            "name": "wilt and wither"
-        },
-        "compounding-infection": {
-            "name": "compounding infection"
-        },
-        "crippling-malady": {
-            "name": "crippling malady"
-        },
-        "succumb-to-the-gift": {
-            "name": "Sucumbir ao Dom"
-        },
-        "mass-extinction": {
-            "name": "Extinção em Massa"
-        },
-        "tainted-offering": {
-            "name": "tainted offering"
-        },
-        "creeping-lethargy": {
-            "name": "creeping lethargy"
-        },
-        "convert-the-flock": {
-            "name": "Converter o Rebanho"
-        },
-        "disease-vector": {
-            "name": "disease vector"
-        },
-        "xorns-embrace": {
-            "name": "xorns embrace"
-        },
-        "booster-pack": {
-            "name": "booster pack"
-        },
-        "readied-blade": {
-            "name": "readied blade"
-        },
-        "crushing-hammer": {
-            "name": "Martelo Esmagador"
-        },
-        "hastened-step": {
-            "name": "Passo Apressado"
-        },
-        "bladed-boomerang": {
-            "name": "Bumerangue Lâmina"
-        },
-        "impaling-spear": {
-            "name": "Lança Empaladora"
-        },
-        "light-javelin": {
-            "name": "light javelin"
-        },
-        "cleave-and-thrust": {
-            "name": "cleave and thrust"
-        },
-        "iron-bulwark": {
-            "name": "Bastião de Ferro"
-        },
-        "proficiency": {
-            "name": "Proficiência"
-        },
-        "provisions": {
-            "name": "provisions"
-        },
-        "caustic-bolt": {
-            "name": "caustic bolt"
-        },
-        "scroll-of-recall": {
-            "name": "Pergaminho de Invocação"
-        },
-        "sharpening-kit": {
-            "name": "Kit de Afiação"
-        },
-        "scroll-case": {
-            "name": "scroll case"
-        },
-        "lethal-arsenal": {
-            "name": "lethal arsenal"
-        },
-        "quiver-of-arrows": {
-            "name": "Aljava de Flechas"
-        },
-        "concussive-snare": {
-            "name": "concussive snare"
-        },
-        "hammer-and-anvil": {
-            "name": "hammer and anvil"
-        },
-        "giant-club": {
-            "name": "Clava Gigante"
-        },
-        "scroll-of-judgement": {
-            "name": "Pergaminho do Julgamento"
-        },
-        "set-up-shop": {
-            "name": "set up shop"
-        },
-        "scroll-of-lightning": {
-            "name": "Pergaminho dos Relâmpagos"
-        },
-        "continual-supply": {
-            "name": "Suprimento Contínuo"
-        },
-        "twin-lances": {
-            "name": "twin lances"
-        },
-        "tools-of-war": {
-            "name": "tools of war"
-        },
-        "scroll-of-blizzards": {
-            "name": "Pergaminho das Nevascas"
-        },
-        "armed-to-the-teeth": {
-            "name": "armed to the teeth"
-        },
-        "reinforced-steel": {
-            "name": "Aço Reforçado"
-        },
-        "bag-of-holding": {
-            "name": "Bolsa Dimensional"
-        },
-        "battlefield-medicine": {
-            "name": "Medicina de Campo de Batalha"
-        },
-        "first-aid": {
-            "name": "Primeiros Socorros"
-        },
-        "curative-mixture": {
-            "name": "Mistura Curativa"
-        },
-        "bloody-saw": {
-            "name": "Serra Sangrenta"
-        },
-        "prevention-is-key": {
-            "name": "Prevenção é Chave"
-        },
-        "hand-of-the-surgeon": {
-            "name": "Mão do Cirurgião"
-        },
-        "booster-shot": {
-            "name": "Injeção de Reforço"
-        },
-        "syringe": {
-            "name": "Seringa"
-        },
-        "needle-gun": {
-            "name": "needle gun"
-        },
-        "vital-strikes": {
-            "name": "vital strikes"
-        },
-        "vaccine": {
-            "name": "Vacina"
-        },
-        "teamwork": {
-            "name": "Trabalho em Equipa"
-        },
-        "prep-for-surgery": {
-            "name": "Preparar para Cirurgia"
-        },
-        "hamstring": {
-            "name": "Corta-Tendão"
-        },
-        "precaution": {
-            "name": "Precaução"
-        },
-        "regenerative-tissue": {
-            "name": "Tecido Regenerativo"
-        },
-        "blood-transfusion": {
-            "name": "Transfusão de Sangue"
-        },
-        "experimental-stimulants": {
-            "name": "experimental stimulants"
-        },
-        "do-no-harm": {
-            "name": "Não Cause Mal"
-        },
-        "hack-to-bits": {
-            "name": "hack to bits"
-        },
-        "fortifying-injection": {
-            "name": "fortifying injection"
-        },
-        "amputate": {
-            "name": "Amputar"
-        },
-        "return-the-favor": {
-            "name": "return the favor"
-        },
-        "surgeons-satchel": {
-            "name": "surgeons satchel"
-        },
-        "exacting-anger": {
-            "name": "exacting anger"
-        },
-        "take-your-medicine": {
-            "name": "take your medicine"
-        },
-        "euthanize": {
-            "name": "Eutanasiar"
-        },
-        "secret-of-the-oak": {
-            "name": "secret of the oak"
-        },
-        "grisly-trauma": {
-            "name": "grisly trauma"
-        },
-        "medical-pack-1": {
-            "name": "medical pack 1"
-        },
-        "medical-pack-2": {
-            "name": "medical pack 2"
-        },
-        "medical-pack-3": {
-            "name": "medical pack 3"
-        },
-        "medical-pack-4": {
-            "name": "medical pack 4"
-        },
-        "medical-pack-5": {
-            "name": "medical pack 5"
-        },
-        "medical-pack-6": {
-            "name": "medical pack 6"
-        },
-        "hammer-blow": {
-            "name": "Golpe de Martelo"
-        },
-        "holy-strike": {
-            "name": "Golpe Sagrado"
-        },
-        "empowering-command": {
-            "name": "Comando Capacitador"
-        },
-        "dazzling-charge": {
-            "name": "Investida Ofuscante"
-        },
-        "lay-on-hands": {
-            "name": "Imposição de Mãos"
-        },
-        "tactical-order": {
-            "name": "Ordem Tática"
-        },
-        "brilliant-prayer": {
-            "name": "Oração Brilhante"
-        },
-        "soothing-light": {
-            "name": "soothing light"
-        },
-        "purifying-aura": {
-            "name": "Aura Purificadora"
-        },
-        "protective-blessing": {
-            "name": "Bênção Protetora"
-        },
-        "defensive-stance": {
-            "name": "Postura Defensiva"
-        },
-        "daybreak": {
-            "name": "Alvorecer"
-        },
-        "sanctify": {
-            "name": "sanctify"
-        },
-        "beacon-of-light": {
-            "name": "Faro de Luz"
-        },
-        "holy-defense": {
-            "name": "holy defense"
-        },
-        "mobilizing-axiom": {
-            "name": "Axioma Mobilizador"
-        },
-        "engulfing-radiance": {
-            "name": "Resplendor Envolvente"
-        },
-        "burning-flash": {
-            "name": "Flash Ardente"
-        },
-        "righteous-strength": {
-            "name": "Força Justa"
-        },
-        "cautious-advance": {
-            "name": "Avanço Cauteloso"
-        },
-        "arresting-march": {
-            "name": "arresting march"
-        },
-        "path-of-glory": {
-            "name": "Caminho da Glória"
-        },
-        "divine-intervention": {
-            "name": "Intervenção Divina"
-        },
-        "scales-of-justice": {
-            "name": "Balança da Justiça"
-        },
-        "bright-aegis": {
-            "name": "Égide Brilhante"
-        },
-        "illuminate-the-target": {
-            "name": "Iluminar o Alvo"
-        },
-        "warding-blow": {
-            "name": "warding blow"
-        },
-        "supportive-chant": {
-            "name": "Cântico de Apoio"
-        },
-        "divine-ascension": {
-            "name": "divine ascension"
-        },
-        "solar-bastion": {
-            "name": "solar bastion"
-        },
-        "mobilizing-measure": {
-            "name": "Medida Mobilizadora"
-        },
-        "bewildering-instrumental": {
-            "name": "bewildering instrumental"
-        },
-        "wearying-chant": {
-            "name": "wearying chant"
-        },
-        "power-ballad": {
-            "name": "Balada do Poder"
-        },
-        "dissonant-rhythm": {
-            "name": "dissonant rhythm"
-        },
-        "increase-cadence": {
-            "name": "increase cadence"
-        },
-        "intensifying-amplitude": {
-            "name": "intensifying amplitude"
-        },
-        "marching-beat": {
-            "name": "Ritmo de Marcha"
-        },
-        "tuning-the-outcome": {
-            "name": "Ajustando o Resultado"
-        },
-        "call-to-action": {
-            "name": "Chamado à Ação"
-        },
-        "singing-arrow": {
-            "name": "Flecha Cantante"
-        },
-        "defensive-ditty": {
-            "name": "Canção Defensiva"
-        },
-        "echoing-aria": {
-            "name": "Ária Ecoante"
-        },
-        "provoke-terror": {
-            "name": "Provocar Terror"
-        },
-        "onward-to-battle": {
-            "name": "onward to battle"
-        },
-        "soothing-lullaby": {
-            "name": "Nana Suave"
-        },
-        "symphonic-medley": {
-            "name": "symphonic medley"
-        },
-        "ode-to-the-gambler": {
-            "name": "ode to the gambler"
-        },
-        "hymn-of-the-oak": {
-            "name": "hymn of the oak"
-        },
-        "alluring-serenade": {
-            "name": "alluring serenade"
-        },
-        "change-tempo": {
-            "name": "Mudar o Ritmo"
-        },
-        "thrilling-solo": {
-            "name": "thrilling solo"
-        },
-        "pull-the-strings": {
-            "name": "Puxar as Cordas"
-        },
-        "disorienting-dirge": {
-            "name": "Cântico Desorientador"
-        },
-        "inspiring-anthem": {
-            "name": "Hino Inspirador"
-        },
-        "wistful-wounding": {
-            "name": "Ferimento Melancólico"
-        },
-        "commanding-presence": {
-            "name": "Presença Imponente"
-        },
-        "toughening-trill": {
-            "name": "toughening trill"
-        },
-        "grand-finale": {
-            "name": "grand finale"
-        },
-        "captivating-performance": {
-            "name": "Apresentação Cativante"
-        },
-        "ethereal-gust": {
-            "name": "ethereal gust"
-        },
-        "forged-ferocity": {
-            "name": "Ferocidade Forjada"
-        },
-        "living-night": {
-            "name": "Noite Viva"
-        },
-        "wild-animation": {
-            "name": "Animação Selvagem"
-        },
-        "planar-protection": {
-            "name": "planar protection"
-        },
-        "mighty-bond": {
-            "name": "Vínculo Poderoso"
-        },
-        "bonded-might": {
-            "name": "Poder Vinculado"
-        },
-        "burning-passion": {
-            "name": "burning passion"
-        },
-        "unending-dominance": {
-            "name": "Dominância Sem Fim"
-        },
-        "shadow-dart": {
-            "name": "shadow dart"
-        },
-        "burning-tether": {
-            "name": "burning tether"
-        },
-        "primal-assault": {
-            "name": "primal assault"
-        },
-        "drifting-stingers": {
-            "name": "drifting stingers"
-        },
-        "biting-wind": {
-            "name": "Vento Cortante"
-        },
-        "unwavering-hand": {
-            "name": "Mão Inabalável"
-        },
-        "intervening-apparitions": {
-            "name": "Aparições Intervenientes"
-        },
-        "void-imbuement": {
-            "name": "void imbuement"
-        },
-        "shaping-the-void": {
-            "name": "shaping the void"
-        },
-        "deadly-mischief": {
-            "name": "deadly mischief"
-        },
-        "strength-in-numbers": {
-            "name": "Força nos Números"
-        },
-        "volatile-flame": {
-            "name": "Chama Volátil"
-        },
-        "living-mountain": {
-            "name": "Montanha Viva"
-        },
-        "primal-infusion": {
-            "name": "primal infusion"
-        },
-        "tear-the-fabric": {
-            "name": "Rasgar o Tecido"
-        },
-        "oozing-manifestation": {
-            "name": "Manifestação Viscosa"
-        },
-        "divided-mind": {
-            "name": "Mente Dividida"
-        },
-        "negative-energy": {
-            "name": "Energia Negativa"
-        },
-        "otherworldly-rage": {
-            "name": "Ira de Outro Mundo"
-        },
-        "interplanar-mastery": {
-            "name": "Domínio Interplanar"
-        },
-        "imposed-will": {
-            "name": "imposed will"
-        },
-        "horned-nightmare": {
-            "name": "horned nightmare"
-        },
-        "concentrated-rage": {
-            "name": "Ira Concentrada"
-        },
-        "maul": {
-            "name": "Esmagar"
-        },
-        "howling-bolts": {
-            "name": "Raios Uivantes"
-        },
-        "natures-gift": {
-            "name": "nature's gift"
-        },
-        "focused-aggression": {
-            "name": "Agressão Focada"
-        },
-        "gnaw": {
-            "name": "gnaw"
-        },
-        "disorienting-roar": {
-            "name": "Rugido Desorientador"
-        },
-        "vitality-siphon": {
-            "name": "vitality siphon"
-        },
-        "spirit-swap": {
-            "name": "Troca de Espírito"
-        },
-        "invocation-of-endurance": {
-            "name": "invocation of endurance"
-        },
-        "invocation-of-spirit": {
-            "name": "invocation of spirit"
-        },
-        "gust-sigil": {
-            "name": "gust sigil"
-        },
-        "forceful-swipe": {
-            "name": "Golpe Vigoroso"
-        },
-        "energizing-strike": {
-            "name": "Golpe Energizante"
-        },
-        "earthen-spikes": {
-            "name": "Espinhos de Terra"
-        },
-        "punch-through": {
-            "name": "Perfurar"
-        },
-        "stone-sigil": {
-            "name": "Selo de Pedra"
-        },
-        "unstoppable-beast": {
-            "name": "Besta Imparável"
-        },
-        "forests-blessing": {
-            "name": "forest's blessing"
-        },
-        "rampage": {
-            "name": "Fúria"
-        },
-        "invocation-of-domination": {
-            "name": "invocation of domination"
-        },
-        "blood-hunger": {
-            "name": "Fome de Sangue"
-        },
-        "ancient-ward": {
-            "name": "Proteção Ancestral"
-        },
-        "invocation-of-absorption": {
-            "name": "invocation of absorption"
-        },
-        "unleashed-fury": {
-            "name": "unleashed fury"
-        },
-        "lash-out": {
-            "name": "Golpear com Força"
-        },
-        "unbreakable-bond": {
-            "name": "unbreakable bond"
-        },
-        "spirit-sigil": {
-            "name": "spirit sigil"
-        },
-        "jaws-of-death": {
-            "name": "Mandíbulas da Morte"
-        }
+        "trample": "Atropelar",
+        "eye-for-an-eye": "Olho por Olho",
+        "skewer": "Espetar",
+        "overwhelming-assault": "Ataque Esmagador",
+        "balanced-measure": "Medida Equilibrada",
+        "grab-and-go": "Pegar e Correr",
+        "warding-strength": "Força Protetora",
+        "shield-bash": "Golpe com Escudo",
+        "leaping-cleave": "Corte Saltante",
+        "spare-dagger": "Adaga de Reserva",
+        "sweeping-blow": "Golpe Amplo",
+        "fearsome-taunt": "fearsome taunt",
+        "provoking-roar": "Rugido Provocador",
+        "intimidating-growl": "intimidating growl",
+        "juggernaut": "Juggernaut",
+        "hook-and-chain": "Gancho e Corrente",
+        "unstoppable-charge": "Investida Imparável",
+        "whirlwind": "Torvelinho",
+        "push-through": "push through",
+        "skirmishing-maneuver": "Manobra de Escaramuça",
+        "defensive-tactics": "Táticas Defensivas",
+        "run-through": "run through",
+        "immovable-phalanx": "Falange Inamovível",
+        "leg-fly": "leg fly",
+        "selfish-retribution": "Retribuição Egoísta",
+        "frenzied-onslaught": "Ataque Frenético",
+        "crippling-offensive": "Ofensiva Incapacitante",
+        "brute-force": "Força Bruta",
+        "face-your-end": "Enfrenta o Teu Fim",
+        "opposing-strike": "Golpe Oposto",
+        "crushing-grasp": "Agarrão Esmagador",
+        "avalanche": "Avalanche",
+        "rumbling-advance": "Avanço Estrondoso",
+        "massive-boulder": "Pedra Maciça",
+        "backup-ammunition": "Munição de Reserva",
+        "earthen-bulwark": "earthen bulwark",
+        "unstable-upheaval": "Convulsão Instável",
+        "crater": "Cratera",
+        "dirt-tornado": "Tornado de Poeira",
+        "earthen-clod": "Terrão de Terra",
+        "heaving-swing": "Golpe Pesado",
+        "petrify": "Petrificar",
+        "burrow": "burrow",
+        "mud-eruption": "mud eruption",
+        "sentient-growth": "Crescimento Consciente",
+        "clear-the-way": "Abrir Caminho",
+        "blunt-force": "Força Bruta",
+        "rock-slide": "Deslizamento de Rochas",
+        "kinetic-assault": "Ataque Cinético",
+        "solidify": "solidify",
+        "stone-pummel": "Golpe de Pedra",
+        "dig-pit": "Cavar Buraco",
+        "cataclysm": "Cataclisma",
+        "meteor": "Meteoro",
+        "brutal-momentum": "Impulso Brutal",
+        "rocky-end": "Fim Rochoso",
+        "entomb": "entomb",
+        "wave-of-destruction": "wave of destruction",
+        "earths-embrace": "earth's embrace",
+        "submissive-affliction": "Aflição Submissa",
+        "hidden-in-the-shadows": "hidden in the shadows",
+        "scurry": "Escapar",
+        "withering-claw": "Garra Definhante",
+        "frigid-apparition": "Aparição Gélida",
+        "the-minds-weakness": "A Fraqueza da Mente",
+        "pilfer": "Maneio",
+        "perverse-edge": "Lâmina Perversa",
+        "empathetic-assault": "Ataque Empático",
+        "psychic-blade": "psychic blade",
+        "feedback-loop": "Loop de Retroalimentação",
+        "possession": "Posse",
+        "gnawing-horde": "Horda Roedora",
+        "fearsome-blade": "Lâmina Temível",
+        "hostile-takeover": "Dominação Hostil",
+        "brain-leech": "Sanguessuga do Cérebro",
+        "cranium-overload": "Sobrecarga Craniana",
+        "frozen-shiv": "frozen shiv",
+        "silent-scream": "Grito Silencioso",
+        "mass-hysteria": "Histeria em Massa",
+        "gangling-abomination": "gangling abomination",
+        "telepathic-command": "telepathic command",
+        "dark-frenzy": "Frenesi Sombrio",
+        "domination": "Dominação",
+        "psychic-projection": "Projeção Psíquica",
+        "shared-nightmare": "Pesadelo Compartilhado",
+        "corrupting-embrace": "Abraço Corruptor",
+        "many-as-one": "Muitos como Um",
+        "phantasmal-killer": "Assassino Fantasmagórico",
+        "single-out": "Isolar",
+        "flanking-strike": "Golpe Flanqueado",
+        "swift-bow": "Arco Rápido",
+        "quick-hands": "Mãos Rápidas",
+        "sinister-opportunity": "Oportunidade Sinistra",
+        "venom-shiv": "Adaga Venenosa",
+        "throwing-knives": "Facas de Arremesso",
+        "practiced-reflexes": "practiced reflexes",
+        "special-mixture": "Mistura Especial",
+        "backstab": "Apunhalada pelas Costas",
+        "smoke-bomb": "Bomba de Fumaça",
+        "tricksters-reversal": "Inversão do Trapaceiro",
+        "open-wound": "Ferida Aberta",
+        "stick-to-the-shadows": "Manter-se nas Sombras",
+        "hidden-daggers": "Adagas Ocultas",
+        "flintlock": "Mosquete",
+        "flurry-of-blades": "Chuva de Lâminas",
+        "gruesome-advantage": "Vantagem Macabra",
+        "duelists-advantage": "duelist's advantage",
+        "serrated-arrow": "serrated arrow",
+        "dance-of-daggers": "dance of daggers",
+        "cull-the-weak": "Abater os Fracos",
+        "stiletto-storm": "Tempestade de Estiletes",
+        "spring-the-trap": "Acionar a Armadilha",
+        "visage-of-the-inevitable": "Semblante do Inevitável",
+        "crippling-poison": "Veneno Incapacitante",
+        "hired-help": "hired help",
+        "watch-it-burn": "Ver Queimar",
+        "reviving-ether": "Éter Revivificante",
+        "fire-orbs": "Orbes de Fogo",
+        "arcane-bolt": "arcane bolt",
+        "flame-strike": "Golpe de Chama",
+        "icy-blast": "Explosão Gelada",
+        "aid-from-the-ether": "Ajuda do Éter",
+        "frost-strike": "frost strike",
+        "emberfrost": "emberfrost",
+        "flameswell": "flameswell",
+        "ice-armor": "Armadura de Gelo",
+        "impaling-eruption": "Explosão Empaladora",
+        "freezing-nova": "Nova Congelante",
+        "etheric-echo": "etheric echo",
+        "heatwave": "heatwave",
+        "arctic-shards": "arctic shards",
+        "dancing-gales": "dancing gales",
+        "cold-fire": "Fogo Frio",
+        "warm-up": "warm up",
+        "cool-down": "cool down",
+        "elemental-rays": "elemental rays",
+        "searing-glacier": "searing glacier",
+        "spell-mastery": "spell mastery",
+        "chromatic-explosion": "Explosão Cromática",
+        "frostflare-orbs": "frostflare orbs",
+        "twin-beams": "twin beams",
+        "freezing-vortex": "freezing vortex",
+        "inferno": "Inferno",
+        "potent-potables": "Bebidas Potentes",
+        "harmless-contraption": "Engenhoca Inofensiva",
+        "flamethrower": "Lança-Chamas",
+        "disorienting-flash": "Flash Desorientador",
+        "ink-bomb": "Bomba de Tinta",
+        "net-shooter": "Lançador de Redes",
+        "stun-shot": "Tiro Atordoante",
+        "reinvigorating-elixir": "Elixir Reinvigorante",
+        "restorative-mist": "Névoa Restauradora",
+        "jet-propulsion": "Propulsão a Jato",
+        "enhancement-field": "Campo de Aprimoramento",
+        "toxic-bolt": "Raio Tóxico",
+        "gas-canister": "Recipiente de Gás",
+        "volatile-concoction": "Mistura Volátil",
+        "hook-gun": "Gancho de Disparo",
+        "repulsor-gun": "repulsor gun",
+        "crank-bow": "Arbaleste de Manivela",
+        "teleportation-pad": "teleportation pad",
+        "stamina-booster": "Reforço de Vigor",
+        "dangerous-contraption": "Engenhoca Perigosa",
+        "proximity-mine": "Mina de Proximidade",
+        "noxious-vials": "Frascos Nocivos",
+        "disintegration-beam": "Feixe de Desintegração",
+        "invigorating-aerosol": "invigorating aerosol",
+        "auto-turret": "Torre Automática",
+        "murderous-contraption": "Engenhoca Assassina",
+        "pernicious-fogger": "pernicious fogger",
+        "cryonic-snare": "cryonic snare",
+        "harsh-stimulants": "Estimulantes Fortes",
+        "gravity-bomb": "gravity bomb",
+        "chimeric-formula": "Fórmula Quimérica",
+        "numb-the-pain": "Adormecer a Dor",
+        "shiny-distraction": "Distração Brilhante",
+        "strength-in-agony": "strength in agony",
+        "defiance-of-death": "Desafio à Morte",
+        "resolute-stand": "Posição Resoluta",
+        "blood-pact": "Pacto de Sangue",
+        "cauterize": "Cauterizar",
+        "dazing-wound": "Ferimento Atordoante",
+        "unbridled-power": "Poder Desenfreado",
+        "from-the-brink": "À Beira do Abismo",
+        "glass-hammer": "Martelo de Vidro",
+        "growing-rage": "Ira Crescente",
+        "reckless-offensive": "Ofensiva Imprudente",
+        "into-the-fight": "into the fight",
+        "final-fight": "Luta Final",
+        "tireless-retribution": "tireless retribution",
+        "unstoppable-destruction": "Destruição Imparável",
+        "inner-fire": "inner fire",
+        "seeing-red": "Vendo Vermelho",
+        "vengeful-barrage": "Barragem Vingativa",
+        "flurry-of-axes": "Chuva de Machados",
+        "devil-horns": "Chifres do Diabo",
+        "careless-charge": "Investida Descuidada",
+        "fueled-by-pain": "fueled by pain",
+        "bone-breaker": "Quebrador de Ossos",
+        "spiked-armor": "Armadura com Espinhos",
+        "burning-hatred": "Ódio Ardente",
+        "bathe-in-blood": "bathe in blood",
+        "focused-scourge": "focused scourge",
+        "deflecting-blades": "deflecting blades",
+        "omniscient-assault": "omniscient assault",
+        "hive-mind": "hive mind",
+        "corrupting-parasites": "corrupting parasites",
+        "death-march": "death march",
+        "engulfing-stingers": "engulfing stingers",
+        "swarming-minions": "swarming minions",
+        "scattered-defense": "scattered defense",
+        "call-of-the-grave": "call of the grave",
+        "the-storms-edge": "the storms edge",
+        "unstoppable-army": "unstoppable army",
+        "grasping-advance": "grasping advance",
+        "tomb-of-the-immortal": "tomb of the immortal",
+        "pressing-pursuit": "pressing pursuit",
+        "infest": "infest",
+        "putrid-grubs": "putrid grubs",
+        "overwhelming-offensive": "overwhelming offensive",
+        "vampiric-tempest": "vampiric tempest",
+        "incubation": "incubation",
+        "bioluminescence": "bioluminescence",
+        "cyclone-of-blades": "cyclone of blades",
+        "sunstroke": "sunstroke",
+        "blood-drain": "blood drain",
+        "fury-of-the-horde": "fury of the horde",
+        "repulsive-host": "repulsive host",
+        "bone-daggers": "bone daggers",
+        "endless-biting": "endless biting",
+        "wasteland": "wasteland",
+        "oasis": "oasis",
+        "rain-of-arrows": "Chuva de Flechas",
+        "race-to-the-grave": "race to the grave",
+        "gut-shot": "gut shot",
+        "detonation": "Detonação",
+        "murderous-stalker": "murderous stalker",
+        "a-moments-peace": "Um Momento de Paz",
+        "the-hunt-begins": "A Caça Começa",
+        "solid-bow": "solid bow",
+        "foot-snare": "Armadilha de Pé",
+        "forward-momentum": "forward momentum",
+        "hidden-danger": "hidden danger",
+        "give-chase": "give chase",
+        "feral-aid": "feral aid",
+        "fierce-fighter": "fierce fighter",
+        "relentless-offensive": "Ofensiva Implacável",
+        "dual-shot": "dual shot",
+        "walking-bastion": "walking bastion",
+        "swift-trickery": "Astúcia Rápida",
+        "camouflage": "Camuflagem",
+        "coated-arrows": "coated arrows",
+        "felling-swoop": "felling swoop",
+        "expose": "Expor",
+        "wild-command": "Comando Selvagem",
+        "impending-end": "Fim Iminente",
+        "charging-beast": "charging beast",
+        "darkened-skies": "Céus Escurecidos",
+        "feral-instincts": "Instintos Ferais",
+        "press-the-attack": "Pressionar o Ataque",
+        "predator-and-prey": "Predador e Presa",
+        "heart-of-doom": "heart of doom",
+        "ice-spikes": "Espinhos de Gelo",
+        "malleable-evocation": "Evocação Maleável",
+        "formless-power": "Poder Sem Forma",
+        "shaping-the-ether": "Moldando o Éter",
+        "stoking-hail": "Granizo Estimulante",
+        "magma-scales": "magma scales",
+        "infernal-vortex": "Vórtice Infernal",
+        "frigid-torrent": "Torrente Gélida",
+        "pulsing-cores": "pulsing cores",
+        "dual-nature": "dual nature",
+        "lingering-essence": "lingering essence",
+        "flash-of-brilliance": "flash of brilliance",
+        "encompassing-shadow": "Sombra Envolvente",
+        "gravel-guard": "gravel guard",
+        "wave-of-frost": "wave of frost",
+        "arresting-gale": "arresting gale",
+        "empowering-flame": "empowering flame",
+        "burial": "Enterro",
+        "chain-lightning": "Relâmpago em Cadeia",
+        "obsidian-shards": "Fragmentos de Obsidiana",
+        "winters-edge": "Gume do Inverno",
+        "pragmatic-reinforcement": "Reforço Pragmático",
+        "duskstorm": "duskstorm",
+        "elemental-juggernaut": "elemental juggernaut",
+        "confluence-of-elements": "confluence of elements",
+        "prismatic-barrage": "prismatic barrage",
+        "eye-of-the-hurricane": "Olho do Furacão",
+        "ethereal-manifestation": "Manifestação Etérea",
+        "primal-duality": "Dualidade Primal",
+        "spirit-of-the-night": "Espírito da Noite",
+        "slice-through": "slice through",
+        "eyes-of-the-night": "Olhos da Noite",
+        "armor-of-the-night": "Armadura da Noite",
+        "swallowed-by-fear": "Engolido pelo Medo",
+        "dancing-shadows": "Sombras Dançantes",
+        "silent-force": "Força Silenciosa",
+        "black-knives": "Adagas Negras",
+        "enervating-wound": "Ferimento Enervante",
+        "nightfall": "Cair da Noite",
+        "empowering-void": "Vazio Capacitador",
+        "marked-for-death": "marked for death",
+        "unseen-dread": "unseen dread",
+        "shroud-in-shade": "shroud in shade",
+        "terror-blade": "Lâmina do Terror",
+        "prepare-for-the-kill": "Preparar para o Abate",
+        "lurking-ruin": "Ruína Espreitadora",
+        "cursed-blades": "cursed blades",
+        "into-the-night": "Pela Noite",
+        "seeping-tendrils": "seeping tendrils",
+        "claws-of-the-night": "Garras da Noite",
+        "dark-cloud": "Nuvem Negra",
+        "messenger-of-death": "messenger of death",
+        "concealed-dominance": "Dominância Oculta",
+        "prey-on-the-weak": "prey on the weak",
+        "shadowstrike": "shadowstrike",
+        "swallowed-by-night": "swallowed by night",
+        "voice-of-the-night": "Voz da Noite",
+        "comorbid-sting": "comorbid sting",
+        "biting-gnats": "Moscas Mordedoras",
+        "virulent-strain": "Linhagem Virulenta",
+        "contagious-corpse": "contagious corpse",
+        "path-of-the-pox": "path of the pox",
+        "vile-pestilence": "Pestilência Vil",
+        "blistering-buboes": "blistering buboes",
+        "festering-sores": "festering sores",
+        "wretched-yield": "wretched yield",
+        "accelerated-end": "Fim Acelerado",
+        "deliriums-danse": "delirium's danse",
+        "gift-of-rot": "gift of rot",
+        "spread-the-plague": "Espalhar a Praga",
+        "sickening-strength": "sickening strength",
+        "rot-maggots": "Larvas da Podridão",
+        "nightmarish-affliction": "Aflição Pesadelo",
+        "cloying-miasma": "cloying miasma",
+        "rabid-bite": "rabid bite",
+        "unwilling-sacrifice": "unwilling sacrifice",
+        "wilt-and-wither": "wilt and wither",
+        "compounding-infection": "compounding infection",
+        "crippling-malady": "crippling malady",
+        "succumb-to-the-gift": "Sucumbir ao Dom",
+        "mass-extinction": "Extinção em Massa",
+        "tainted-offering": "tainted offering",
+        "creeping-lethargy": "creeping lethargy",
+        "convert-the-flock": "Converter o Rebanho",
+        "disease-vector": "disease vector",
+        "xorns-embrace": "xorns embrace",
+        "booster-pack": "booster pack",
+        "readied-blade": "readied blade",
+        "crushing-hammer": "Martelo Esmagador",
+        "hastened-step": "Passo Apressado",
+        "bladed-boomerang": "Bumerangue Lâmina",
+        "impaling-spear": "Lança Empaladora",
+        "light-javelin": "light javelin",
+        "cleave-and-thrust": "cleave and thrust",
+        "iron-bulwark": "Bastião de Ferro",
+        "proficiency": "Proficiência",
+        "provisions": "provisions",
+        "caustic-bolt": "caustic bolt",
+        "scroll-of-recall": "Pergaminho de Invocação",
+        "sharpening-kit": "Kit de Afiação",
+        "scroll-case": "scroll case",
+        "lethal-arsenal": "lethal arsenal",
+        "quiver-of-arrows": "Aljava de Flechas",
+        "concussive-snare": "concussive snare",
+        "hammer-and-anvil": "hammer and anvil",
+        "giant-club": "Clava Gigante",
+        "scroll-of-judgement": "Pergaminho do Julgamento",
+        "set-up-shop": "set up shop",
+        "scroll-of-lightning": "Pergaminho dos Relâmpagos",
+        "continual-supply": "Suprimento Contínuo",
+        "twin-lances": "twin lances",
+        "tools-of-war": "tools of war",
+        "scroll-of-blizzards": "Pergaminho das Nevascas",
+        "armed-to-the-teeth": "armed to the teeth",
+        "reinforced-steel": "Aço Reforçado",
+        "bag-of-holding": "Bolsa Dimensional",
+        "battlefield-medicine": "Medicina de Campo de Batalha",
+        "first-aid": "Primeiros Socorros",
+        "curative-mixture": "Mistura Curativa",
+        "bloody-saw": "Serra Sangrenta",
+        "prevention-is-key": "Prevenção é Chave",
+        "hand-of-the-surgeon": "Mão do Cirurgião",
+        "booster-shot": "Injeção de Reforço",
+        "syringe": "Seringa",
+        "needle-gun": "needle gun",
+        "vital-strikes": "vital strikes",
+        "vaccine": "Vacina",
+        "teamwork": "Trabalho em Equipa",
+        "prep-for-surgery": "Preparar para Cirurgia",
+        "hamstring": "Corta-Tendão",
+        "precaution": "Precaução",
+        "regenerative-tissue": "Tecido Regenerativo",
+        "blood-transfusion": "Transfusão de Sangue",
+        "experimental-stimulants": "experimental stimulants",
+        "do-no-harm": "Não Cause Mal",
+        "hack-to-bits": "hack to bits",
+        "fortifying-injection": "fortifying injection",
+        "amputate": "Amputar",
+        "return-the-favor": "return the favor",
+        "surgeons-satchel": "surgeons satchel",
+        "exacting-anger": "exacting anger",
+        "take-your-medicine": "take your medicine",
+        "euthanize": "Eutanasiar",
+        "secret-of-the-oak": "secret of the oak",
+        "grisly-trauma": "grisly trauma",
+        "medical-pack-1": "medical pack 1",
+        "medical-pack-2": "medical pack 2",
+        "medical-pack-3": "medical pack 3",
+        "medical-pack-4": "medical pack 4",
+        "medical-pack-5": "medical pack 5",
+        "medical-pack-6": "medical pack 6",
+        "hammer-blow": "Golpe de Martelo",
+        "holy-strike": "Golpe Sagrado",
+        "empowering-command": "Comando Capacitador",
+        "dazzling-charge": "Investida Ofuscante",
+        "lay-on-hands": "Imposição de Mãos",
+        "tactical-order": "Ordem Tática",
+        "brilliant-prayer": "Oração Brilhante",
+        "soothing-light": "soothing light",
+        "purifying-aura": "Aura Purificadora",
+        "protective-blessing": "Bênção Protetora",
+        "defensive-stance": "Postura Defensiva",
+        "daybreak": "Alvorecer",
+        "sanctify": "sanctify",
+        "beacon-of-light": "Faro de Luz",
+        "holy-defense": "holy defense",
+        "mobilizing-axiom": "Axioma Mobilizador",
+        "engulfing-radiance": "Resplendor Envolvente",
+        "burning-flash": "Flash Ardente",
+        "righteous-strength": "Força Justa",
+        "cautious-advance": "Avanço Cauteloso",
+        "arresting-march": "arresting march",
+        "path-of-glory": "Caminho da Glória",
+        "divine-intervention": "Intervenção Divina",
+        "scales-of-justice": "Balança da Justiça",
+        "bright-aegis": "Égide Brilhante",
+        "illuminate-the-target": "Iluminar o Alvo",
+        "warding-blow": "warding blow",
+        "supportive-chant": "Cântico de Apoio",
+        "divine-ascension": "divine ascension",
+        "solar-bastion": "solar bastion",
+        "mobilizing-measure": "Medida Mobilizadora",
+        "bewildering-instrumental": "bewildering instrumental",
+        "wearying-chant": "wearying chant",
+        "power-ballad": "Balada do Poder",
+        "dissonant-rhythm": "dissonant rhythm",
+        "increase-cadence": "increase cadence",
+        "intensifying-amplitude": "intensifying amplitude",
+        "marching-beat": "Ritmo de Marcha",
+        "tuning-the-outcome": "Ajustando o Resultado",
+        "call-to-action": "Chamado à Ação",
+        "singing-arrow": "Flecha Cantante",
+        "defensive-ditty": "Canção Defensiva",
+        "echoing-aria": "Ária Ecoante",
+        "provoke-terror": "Provocar Terror",
+        "onward-to-battle": "onward to battle",
+        "soothing-lullaby": "Nana Suave",
+        "symphonic-medley": "symphonic medley",
+        "ode-to-the-gambler": "ode to the gambler",
+        "hymn-of-the-oak": "hymn of the oak",
+        "alluring-serenade": "alluring serenade",
+        "change-tempo": "Mudar o Ritmo",
+        "thrilling-solo": "thrilling solo",
+        "pull-the-strings": "Puxar as Cordas",
+        "disorienting-dirge": "Cântico Desorientador",
+        "inspiring-anthem": "Hino Inspirador",
+        "wistful-wounding": "Ferimento Melancólico",
+        "commanding-presence": "Presença Imponente",
+        "toughening-trill": "toughening trill",
+        "grand-finale": "grand finale",
+        "captivating-performance": "Apresentação Cativante",
+        "ethereal-gust": "ethereal gust",
+        "forged-ferocity": "Ferocidade Forjada",
+        "living-night": "Noite Viva",
+        "wild-animation": "Animação Selvagem",
+        "planar-protection": "planar protection",
+        "mighty-bond": "Vínculo Poderoso",
+        "bonded-might": "Poder Vinculado",
+        "burning-passion": "burning passion",
+        "unending-dominance": "Dominância Sem Fim",
+        "shadow-dart": "shadow dart",
+        "burning-tether": "burning tether",
+        "primal-assault": "primal assault",
+        "drifting-stingers": "drifting stingers",
+        "biting-wind": "Vento Cortante",
+        "unwavering-hand": "Mão Inabalável",
+        "intervening-apparitions": "Aparições Intervenientes",
+        "void-imbuement": "void imbuement",
+        "shaping-the-void": "shaping the void",
+        "deadly-mischief": "deadly mischief",
+        "strength-in-numbers": "Força nos Números",
+        "volatile-flame": "Chama Volátil",
+        "living-mountain": "Montanha Viva",
+        "primal-infusion": "primal infusion",
+        "tear-the-fabric": "Rasgar o Tecido",
+        "oozing-manifestation": "Manifestação Viscosa",
+        "divided-mind": "Mente Dividida",
+        "negative-energy": "Energia Negativa",
+        "otherworldly-rage": "Ira de Outro Mundo",
+        "interplanar-mastery": "Domínio Interplanar",
+        "imposed-will": "imposed will",
+        "horned-nightmare": "horned nightmare",
+        "concentrated-rage": "Ira Concentrada",
+        "maul": "Esmagar",
+        "howling-bolts": "Raios Uivantes",
+        "natures-gift": "nature's gift",
+        "focused-aggression": "Agressão Focada",
+        "gnaw": "gnaw",
+        "disorienting-roar": "Rugido Desorientador",
+        "vitality-siphon": "vitality siphon",
+        "spirit-swap": "Troca de Espírito",
+        "invocation-of-endurance": "invocation of endurance",
+        "invocation-of-spirit": "invocation of spirit",
+        "gust-sigil": "gust sigil",
+        "forceful-swipe": "Golpe Vigoroso",
+        "energizing-strike": "Golpe Energizante",
+        "earthen-spikes": "Espinhos de Terra",
+        "punch-through": "Perfurar",
+        "stone-sigil": "Selo de Pedra",
+        "unstoppable-beast": "Besta Imparável",
+        "forests-blessing": "forest's blessing",
+        "rampage": "Fúria",
+        "invocation-of-domination": "invocation of domination",
+        "blood-hunger": "Fome de Sangue",
+        "ancient-ward": "Proteção Ancestral",
+        "invocation-of-absorption": "invocation of absorption",
+        "unleashed-fury": "unleashed fury",
+        "lash-out": "Golpear com Força",
+        "unbreakable-bond": "unbreakable bond",
+        "spirit-sigil": "spirit sigil",
+        "jaws-of-death": "Mandíbulas da Morte"
     }
 }

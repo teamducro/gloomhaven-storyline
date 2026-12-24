@@ -36,36 +36,13 @@
                             <div class="flex-1 border-t-2 border-gray-100"></div>
                         </div>
                         <ul class="mt-8 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:gap-y-5">
-                            <li class="flex items-start lg:col-span-1">
+                            <li v-for="(feature, index) in ['Synchronised progress', 'Automatic snapshots', 'Support the project', '1 year license']" :key="feature"
+                                :class="index ? 'mt-5 flex items-start lg:col-span-1 lg:mt-0' : 'flex items-start lg:col-span-1'">
                                 <div class="shrink-0">
                                     <inline-svg src="icons/check"/>
                                 </div>
                                 <p class="ml-3 text-sm leading-5 text-gray-600">
-                                    Synchronised progress
-                                </p>
-                            </li>
-                            <li class="mt-5 flex items-start lg:col-span-1 lg:mt-0">
-                                <div class="shrink-0">
-                                    <inline-svg src="icons/check"/>
-                                </div>
-                                <p class="ml-3 text-sm leading-5 text-gray-600">
-                                    Automatic snapshots
-                                </p>
-                            </li>
-                            <li class="mt-5 flex items-start lg:col-span-1 lg:mt-0">
-                                <div class="shrink-0">
-                                    <inline-svg src="icons/check"/>
-                                </div>
-                                <p class="ml-3 text-sm leading-5 text-gray-600">
-                                    Support the project
-                                </p>
-                            </li>
-                            <li class="mt-5 flex items-start lg:col-span-1 lg:mt-0">
-                                <div class="shrink-0">
-                                    <inline-svg src="icons/check"/>
-                                </div>
-                                <p class="ml-3 text-sm leading-5 text-gray-600">
-                                    1 year license
+                                    {{ feature }}
                                 </p>
                             </li>
                         </ul>
@@ -91,11 +68,6 @@
                             </div>
                         </purchase>
                     </div>
-                    <p class="mt-4 text-sm leading-5 hidden">
-                        <a href="#" class="font-medium text-gray-400 underline">
-                            Learn about our membership policy
-                        </a>
-                    </p>
                 </div>
             </div>
         </template>
@@ -147,36 +119,13 @@
                             <div class="flex-1 border-t-2 border-gray-200"></div>
                         </div>
                         <ul class="mt-8 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:gap-y-5">
-                            <li class="flex items-start lg:col-span-1">
+                            <li v-for="(feature, index) in ['Unlimited shared campaigns', 'Patron shout-out', 'Vote on new features', 'Get notified']" :key="feature"
+                                :class="index ? 'mt-5 flex items-start lg:col-span-1 lg:mt-0' : 'flex items-start lg:col-span-1'">
                                 <div class="shrink-0">
                                     <inline-svg src="icons/check"/>
                                 </div>
                                 <p class="ml-3 text-sm leading-5 text-gray-700">
-                                    Unlimited shared campaigns
-                                </p>
-                            </li>
-                            <li class="mt-5 flex items-start lg:col-span-1 lg:mt-0">
-                                <div class="shrink-0">
-                                    <inline-svg src="icons/check"/>
-                                </div>
-                                <p class="ml-3 text-sm leading-5 text-gray-700">
-                                    Patron shout-out
-                                </p>
-                            </li>
-                            <li class="mt-5 flex items-start lg:col-span-1 lg:mt-0">
-                                <div class="shrink-0">
-                                    <inline-svg src="icons/check"/>
-                                </div>
-                                <p class="ml-3 text-sm leading-5 text-gray-700">
-                                    Vote on new features
-                                </p>
-                            </li>
-                            <li class="mt-5 flex items-start lg:col-span-1 lg:mt-0">
-                                <div class="shrink-0">
-                                    <inline-svg src="icons/check"/>
-                                </div>
-                                <p class="ml-3 text-sm leading-5 text-gray-700">
-                                    Get notified
+                                    {{ feature }}
                                 </p>
                             </li>
                         </ul>

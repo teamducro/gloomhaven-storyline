@@ -129,9 +129,6 @@ export default {
         return {
             game: import.meta.env.MIX_MAIN_GAME,
         }
-    },
-    mounted() {
-    },
-    methods: {}
+    }
 }
 </script>

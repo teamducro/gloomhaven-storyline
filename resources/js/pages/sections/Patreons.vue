@@ -68,7 +68,6 @@ export default {
     },
     async mounted() {
         this.patrons = await this.patronRepository.list();
-    },
-    methods: {}
+    }
 }
 </script>

@@ -8,9 +8,6 @@ class PromptConfig {
         this.options = [];
         this.callback = null;
 
-        // If set to true the prompt is shown after the scenario is played, otherwise it will be displayed before.
-        this.promptAfter = true;
-
         if (scenario && Number.isInteger(config.options)) {
             for (let i = 1; i <= config.options; i++) {
                 this.options.push({

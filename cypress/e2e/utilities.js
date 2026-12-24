@@ -7,31 +7,15 @@ export default {
     },
 
     scenarios() {
-        return cy.wrap(
-            new Promise((fulfilled) => {
-                cy.window().then((window) => {
-                    fulfilled(window.app.scenarios);
-                });
-            })
-        );
+        return cy.window().then((window) => window.app.scenarios);
     },
 
     achievements() {
-        return cy.wrap(
-            new Promise((fulfilled) => {
-                cy.window().then((window) => {
-                    fulfilled(window.app.achievements);
-                });
-            })
-        );
+        return cy.window().then((window) => window.app.achievements);
     },
 
     store() {
-        return cy.wrap(
-            new Promise((fulfilled) => {
-                cy.window().then((window) => fulfilled(window.localStorage));
-            })
-        );
+        return cy.window().then((window) => window.localStorage);
     },
 
     // Shared links import the campaign asynchronously and then redirect; wait for that before continuing.
@@ -40,17 +24,14 @@ export default {
         cy.location('hash').should('not.include', '#/shared/');
     },
 
+    // Waits for the re-render, so assertions that don't retry see the read-only page.
     setReadOnly() {
-        return cy.wrap(
-            new Promise((fulfilled) => {
-                cy.window().then((window) => {
-                    window.app.story = {
-                        read_only: true
-                    }
-                    fulfilled();
-                });
-            })
-        );
+        return cy.window().then((window) => {
+            window.app.story = {
+                read_only: true
+            };
+            return window.app.$nextTick();
+        });
     },
 
     isNodeVisible(id) {
@@ -194,10 +175,31 @@ export default {
             cy.get('.' + game).click();
             if (reload) {
                 cy.reload();
+                // The router ignores URL changes until its first page is open
+                cy.window().its('app.$route.matched').should('not.be.empty');
             } else {
                 cy.window().its('app.game').should('eq', game);
             }
         });
+    },
+
+    // Sets scenarios of the open game, e.g. '1_c-2_i' for 1 complete and 2 incomplete
+    setScenarios(states, options = {}) {
+        // The query makes it load the page: with only another hash the options wouldn't apply
+        cy.visit('/tracker/?set-scenarios#/story', options);
+        // The last step of the boot sets the background
+        cy.get('#bg').should('have.attr', 'style');
+        cy.window().then(({app}) => {
+            states.split('-').map(state => state.split('_')).forEach(([id, state]) =>
+                app.scenarioRepository.changeState(Number(id), {c: 'complete', i: 'incomplete'}[state], false));
+            app.scenarioRepository.scenarioValidator.validate();
+            app.$bus.$emit('scenarios-updated');
+        });
+    },
+
+    // An intercept doesn't see a file that is already in the HTTP cache
+    clearBrowserCache() {
+        cy.then(() => Cypress.automation('remote:debugger:protocol', {command: 'Network.clearBrowserCache'}));
     },
 
     openCharacter(character = 'Cragheart') {

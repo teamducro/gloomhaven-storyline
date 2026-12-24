@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "The Study of Plants",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Raccogli personalmente cinque tipi diversi di risorse vegetali tramite i segnalini bottino."
         ]
     },
     "fh-2": {
         "name": "Searching for the Oak",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Saccheggia personalmente otto carte legname in totale tramite segnalini bottino.",
             "Sblocca {SCENARIO 69} e portalo a conclusione."
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "Merchant Class",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Possiedi 3 oggetti {HEAD}.",
             "Possiedi 3 oggetti {BODY}.",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "Greed is Good",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Possiedi 80+20xL monete d'oro, dove L è il livello di prosperità."
         ]
     },
     "fh-5": {
         "name": "Build, not Destroy",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Assisti alla costruzione di dodici edifici diversi o ai relativi potenziamenti."
         ]
     },
     "fh-6": {
         "name": "Team Building",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Durante otto diverse fasi dell'Avamposto, leggi il nome di una persona in un evento o sezione."
         ]
     },
     "fh-7": {
         "name": "Aesther Outpost",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Sblocca subito {SCENARIO 65}.",
             "Porta {SCENARIO 65} a conclusione."
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "Dangerous Game",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Uccidi due Algox Guardia.",
             "Uccidi due Osservatori Schiacciachela.",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "Life Lessons",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Ottieni 150 esperienza dalle carte capacità."
         ]
     },
     "fh-10": {
         "name": "Explore the Reaches",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Completa cinque scenari diversi che richiedono {BOAT}, {CLIMBING_GEAR} o {SLED}."
         ]
     },
     "fh-11": {
         "name": "Refined Tastes",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Possiedi oggetti i cui costi di fabbricazione comprendono in totale almeno quindici oggetti."
         ]
     },
     "fh-12": {
         "name": "Threat from the Deep",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "Sblocca subito {SCENARIO 71}.",
             "Porta {SCENARIO 71} a conclusione."
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "End the Trickery",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "Uccidi quindici Imp."
         ]
     },
     "fh-14": {
         "name": "Eternal Wanderer",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "Completa uno scenario nel Bosco del Fuoco Bianco.",
             "Completa uno scenario nelle Montagne Coldirame.",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "Continued Prosperity",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "Dona 70 monete d'oro al Temple of the Great Oak."
         ]
     },
     "fh-16": {
         "name": "Prepared for the Worst",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "Acquista cinque potenziamenti."
         ]
     },
     "fh-17": {
         "name": "Battle Legend",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Ottieni 16 {CHECK} dagli obiettivi della battaglia completati."
         ]
     },
     "fh-18": {
         "name": "Let Them Be",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "Completa otto scenari secondari (numerati 65 o superiore)."
         ]
     },
     "fh-19": {
         "name": "Quiet the Dead Places",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Ottieni il modello “Abyss Axe” (Oggetto 039) e usalo per uccidere dieci tra Cadaveri Ghiacciati, Spettri del Ghiaccio e/o Condanne Viventi."
         ]
     },
     "fh-20": {
         "name": "Return to Simplicity",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "Uccidi quindici Macchinari in Rovina."
         ]
     },
     "fh-21": {
         "name": "The Study of Life",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Cattura 8 nemici."
         ]
     },
     "fh-22": {
         "name": "The Greatest Challenge",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "Completa dodici sfide."
         ]

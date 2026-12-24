@@ -54,19 +54,12 @@ export default {
             return this.prependGame(game, filteredItems);
         },
         // CS uses the GH "base" items and adds a few more
-        calculateItemsGh(unlockedItems, prosperityIndex) {
-            const {lastItems} = gameData.prosperity('gh');
-            let prosperityItems = Helpers.makeArrayWithNumbers(lastItems[this.calculateProsperity(prosperityIndex) - 1])
-            prosperityItems = this.prependGame('gh', prosperityItems);
+        calculateItemsGh(unlockedItems, prosperityIndex, game = 'gh') {
+            // GH2: item 116 was unlocked for everyone by the FAQ.
+            const {lastItems, alwaysAvailable = []} = gameData.prosperity(game);
+            const prosperityItems = Helpers.makeArrayWithNumbers(lastItems[this.calculateProsperity(prosperityIndex, game) - 1]).concat(alwaysAvailable);
 
-            return _.uniq(prosperityItems.concat(unlockedItems));
-        },
-        calculateItemsGh2(unlockedItems, prosperityIndex) {
-            // Item 116 was unlocked for everyone by the FAQ.
-            const {lastItems, alwaysAvailable} = gameData.prosperity('gh2');
-            const prosperityItems = Helpers.makeArrayWithNumbers(lastItems[this.calculateProsperity(prosperityIndex, 'gh2') - 1]).concat(alwaysAvailable);
-
-            return _.uniq(this.prependGame('gh2', prosperityItems).concat(unlockedItems));
+            return _.uniq(this.prependGame(game, prosperityItems).concat(unlockedItems));
         },
         calculateItemsFh(unlockedItems, buildingRepository) {
             const shop = gameData.shop('fh');
@@ -118,7 +111,7 @@ export default {
             const sheetItems = {
                 jotl: () => this.calculateItemsJotl(unlockedItems, this.scenarioRepository),
                 fh: () => this.calculateItemsFh(unlockedItems, this.buildingRepository),
-                gh2: () => this.calculateItemsGh2(unlockedItems, prosperityIndex),
+                gh2: () => this.calculateItemsGh(unlockedItems, prosperityIndex, 'gh2'),
             }[game]?.() ?? this.calculateItemsGh(unlockedItems, prosperityIndex);
 
             let items = this.itemRepository.findMany(sheetItems);

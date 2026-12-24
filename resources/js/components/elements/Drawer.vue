@@ -13,77 +13,28 @@
             </div>
             <div class="mdc-drawer__content">
                 <div class="mdc-deprecated-list-group">
-                    <!--
-                    <div v-if="user" class="mx-4 mb-4 flex items-center">
-                        <span class="inline-block h-10 w-10 rounded-full overflow-hidden bg-gray-50">
-                            <img class="h-full w-full"
-                                 :src="gravatar()"/>
-                        </span>
-                        <div class="text-white2-87 flex-1 ml-4 flex flex-col">
-                            <span class="text-lg">{{ user.name }}</span>
-                            <span class="text-sm">{{ user.email }}</span>
-                        </div>
-                    </div>
-                    -->
-
-                    <ul ref="list" class="mdc-deprecated-list">
-                        <li @click="toggle">
-                            <router-link to="/campaigns" class="mdc-deprecated-list-item"
-                                         active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
-                                <i class="material-icons mdc-deprecated-list-item__graphic"
-                                   aria-hidden="true">supervisor_account</i>
-                                <span class="mdc-deprecated-list-item__text">
-                                    {{ $t('Campaigns') }}
-                                    <span v-if="!user" class="ml-2 text-gold font-bold">{{ $t('Pro') }}</span>
-                                </span>
-                            </router-link>
-                        </li>
+                    <ul class="mdc-deprecated-list">
+                        <drawer-item to="/campaigns" icon="supervisor_account" @click="toggle">
+                            {{ $t('Campaigns') }}
+                            <span v-if="!user" class="ml-2 text-gold font-bold">{{ $t('Pro') }}</span>
+                        </drawer-item>
 
                         <li role="separator" class="mdc-deprecated-list-divider my-2!"></li>
 
-                        <li @click="toggle">
-                            <router-link to="/story" class="mdc-deprecated-list-item" active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
+                        <drawer-item to="/story" @click="toggle">
+                            <template #icon>
                                 <inline-svg src="icons/story" class="mdc-deprecated-list-item__graphic" aria-hidden="true"/>
-                                <span class="mdc-deprecated-list-item__text">{{ $t('Storyline') }}</span>
-                            </router-link>
-                        </li>
+                            </template>
+                            {{ $t('Storyline') }}
+                        </drawer-item>
 
-                        <li v-if="hasMap" @click="toggle">
-                            <router-link to="/map" class="mdc-deprecated-list-item" active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
-                                <i class="material-icons mdc-deprecated-list-item__graphic" aria-hidden="true">map</i>
-                                <span class="mdc-deprecated-list-item__text">{{ $t('Map') }}</span>
-                            </router-link>
-                        </li>
+                        <drawer-item v-if="hasMap" to="/map" icon="map" @click="toggle">{{ $t('Map') }}</drawer-item>
 
-                        <li @click="toggle">
-                            <router-link to="/scenarios" class="mdc-deprecated-list-item"
-                                         active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
-                                <i class="material-icons mdc-deprecated-list-item__graphic" aria-hidden="true">list</i>
-                                <span class="mdc-deprecated-list-item__text">{{ $t('Scenario list') }}</span>
-                            </router-link>
-                        </li>
+                        <drawer-item to="/scenarios" icon="list" @click="toggle">{{ $t('Scenario list') }}</drawer-item>
 
-                        <li v-if="hasSummaries" @click="toggle">
-                            <router-link to="/summaries" class="mdc-deprecated-list-item"
-                                         active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
-                                <i class="material-icons mdc-deprecated-list-item__graphic" aria-hidden="true">menu_book</i>
-                                <span class="mdc-deprecated-list-item__text">{{ $t('Story summaries') }}</span>
-                            </router-link>
-                        </li>
+                        <drawer-item v-if="hasSummaries" to="/summaries" icon="menu_book" @click="toggle">{{ $t('Story summaries') }}</drawer-item>
 
-                        <li @click="toggle">
-                            <router-link to="/diary" class="mdc-deprecated-list-item"
-                                         active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
-                                <i class="material-icons mdc-deprecated-list-item__graphic" aria-hidden="true">history_edu</i>
-                                <span class="mdc-deprecated-list-item__text">{{ $t('diary.title') }}</span>
-                            </router-link>
-                        </li>
+                        <drawer-item to="/diary" icon="history_edu" @click="toggle">{{ $t('diary.title') }}</drawer-item>
 
                         <li @click="toggle">
                             <router-link to="/achievements" class="mdc-deprecated-list-item"
@@ -96,42 +47,19 @@
                             </router-link>
                         </li>
 
-                        <li @click="toggle">
-                            <router-link to="/party" class="mdc-deprecated-list-item"
-                                         active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
-                                <i class="material-icons mdc-deprecated-list-item__graphic" aria-hidden="true">assignment</i>
-                                <span class="mdc-deprecated-list-item__text">{{ $t(gameData.sheetLabel(game)) }}</span>
-                            </router-link>
-                        </li>
+                        <drawer-item to="/party" icon="assignment" @click="toggle">{{ $t(gameData.sheetLabel(game)) }}</drawer-item>
 
-                        <li @click="toggle">
-                            <router-link to="/characters" class="mdc-deprecated-list-item"
-                                         active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
-                                <i class="material-icons mdc-deprecated-list-item__graphic"
-                                   aria-hidden="true">person</i>
-                                <span class="mdc-deprecated-list-item__text">{{ $t('Character sheet') }}</span>
-                            </router-link>
-                        </li>
+                        <drawer-item to="/characters" icon="person" @click="toggle">{{ $t('Character sheet') }}</drawer-item>
 
-                        <li @click="toggle">
-                            <router-link to="/items" class="mdc-deprecated-list-item"
-                                         active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
+                        <drawer-item to="/items" @click="toggle">
+                            <template #icon>
                                 <i class="material-icons mdc-deprecated-list-item__graphic transform rotate-180"
                                    aria-hidden="true">style</i>
-                                <span class="mdc-deprecated-list-item__text">{{ $t('Items') }}</span>
-                            </router-link>
-                        </li>
+                            </template>
+                            {{ $t('Items') }}
+                        </drawer-item>
 
-                        <li v-if="hasBuildings" @click="toggle">
-                            <router-link to="/buildings" class="mdc-deprecated-list-item" active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
-                                <i class="material-icons mdc-deprecated-list-item__graphic" aria-hidden="true">home</i>
-                                <span class="mdc-deprecated-list-item__text">{{ $t('Buildings') }}</span>
-                            </router-link>
-                        </li>
+                        <drawer-item v-if="hasBuildings" to="/buildings" icon="home" @click="toggle">{{ $t('Buildings') }}</drawer-item>
 
                         <li role="separator" class="mdc-deprecated-list-divider my-2!"></li>
                     </ul>
@@ -151,29 +79,13 @@
                     </ul>
                 </div>
 
-                <links @click="toggle" class="px-4 -my-2"></links>
-
                 <div class="mdc-deprecated-list-group">
                     <ul>
                         <li role="separator" class="mdc-deprecated-list-divider my-2!"></li>
 
-                        <li @click="toggle">
-                            <router-link to="/info" class="mdc-deprecated-list-item" active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
-                                <i class="material-icons mdc-deprecated-list-item__graphic"
-                                   aria-hidden="true">info</i>
-                                <span class="mdc-deprecated-list-item__text">{{ $t('Info') }}</span>
-                            </router-link>
-                        </li>
+                        <drawer-item to="/info" icon="info" @click="toggle">{{ $t('Info') }}</drawer-item>
 
-                        <li @click="toggle">
-                            <router-link to="/settings" class="mdc-deprecated-list-item"
-                                         active-class="mdc-deprecated-list-item--activated">
-                                <span class="mdc-deprecated-list-item__ripple"></span>
-                                <i class="material-icons mdc-deprecated-list-item__graphic" aria-hidden="true">settings</i>
-                                <span class="mdc-deprecated-list-item__text">{{ $t('Settings') }}</span>
-                            </router-link>
-                        </li>
+                        <drawer-item to="/settings" icon="settings" @click="toggle">{{ $t('Settings') }}</drawer-item>
 
                         <li role="separator" class="mdc-deprecated-list-divider my-2!"></li>
 
@@ -184,7 +96,7 @@
                     <campaign-switch ref="campaign-switch"></campaign-switch>
                 </div>
                 <div class="m-2" style="width: calc(100% - 1em);">
-                    <game-switch ref="game-switch"></game-switch>
+                    <game-switch></game-switch>
                 </div>
 
                 <div class="mdc-deprecated-list-group">
@@ -212,11 +124,8 @@
 <script>
 import {MDCDrawer} from "@material/drawer/component";
 import Helpers from "../../services/Helpers";
-import AuthRepository from "../../apiRepositories/AuthRepository";
 import StoryRepository from "../../repositories/StoryRepository";
 import GameData from "../../services/GameData";
-
-import md5 from 'js-md5';
 
 export default {
     computed: {
@@ -237,13 +146,9 @@ export default {
     data() {
         return {
             drawer: null,
-            list: null,
             user: null,
-            currentRoute: null,
-            stopToggle: false,
             loggedIn: Helpers.loggedIn(),
             showCampaignSwitch: false,
-            auth: new AuthRepository(),
             gameData: new GameData(),
             storyRepository: new StoryRepository
         }
@@ -254,32 +159,11 @@ export default {
     },
     methods: {
         toggle() {
-            if (this.stopToggle) {
-                return;
-            }
-
             this.drawer.open = !this.drawer.open;
-            if (this.drawer.open) {
-                this.currentRoute = this.$route.path;
-                this.stopToggle = false;
-
-                // load campaign options
-                if (this.showCampaignSwitch) {
-                    this.$refs['campaign-switch'].applyData();
-                }
+            // load campaign options
+            if (this.drawer.open && this.showCampaignSwitch) {
+                this.$refs['campaign-switch'].applyData();
             }
-        },
-        preventToggle() {
-            this.stopToggle = true;
-            setTimeout(() => {
-                this.stopToggle = false;
-            }, 10);
-        },
-        async logout() {
-            this.auth.logout();
-            await app.switchCampaign('local');
-
-            location.reload();
         },
         setUser() {
             this.user = app.user;
@@ -293,10 +177,6 @@ export default {
         },
         shouldOpenShare() {
             return location.search.includes('share');
-        },
-        gravatar() {
-            const hash = md5(this.user.email);
-            return `https://www.gravatar.com/avatar/${hash}?d=identicon`;
         },
         shareCurrentStory() {
             if (app.campaignId === 'local') {

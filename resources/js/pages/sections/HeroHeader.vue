@@ -44,9 +44,6 @@ export default {
             appUrl: import.meta.env.MIX_APP_URL,
             game: import.meta.env.MIX_MAIN_GAME,
         }
-    },
-    mounted() {
-    },
-    methods: {}
+    }
 }
 </script>

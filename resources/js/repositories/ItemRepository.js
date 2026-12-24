@@ -3,6 +3,7 @@ import GameData from "../services/GameData";
 import {Game} from "../models/Game";
 
 export default class ItemRepository {
+    gameData = new GameData();
 
     fetch(game) {
         return collect(this.gameData.items(game)).mapWithKeys((item) => {
@@ -47,9 +48,4 @@ export default class ItemRepository {
 
         return id;
     }
-
-    get gameData() {
-        return this._gameData || (this._gameData = new GameData());
-    }
-
 }

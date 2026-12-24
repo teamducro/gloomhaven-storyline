@@ -26,7 +26,6 @@ import isWebpSupported from "./services/app/isWebpSupported";
 import listenToCrtlS from "./services/app/listenToCrtlS";
 import checkHasMouse from "./services/app/checkHasMouse";
 import checkOrientation from "./services/app/checkOrientation";
-import polyfills from "./services/app/polyfills";
 import TreasureValidator from "./validators/TreasureValidator";
 import Diary from "./services/Diary";
 import {createApp, markRaw} from 'vue';
@@ -62,13 +61,14 @@ router.onError((error) => {
     console.error(error);
 });
 
-// Router 4 ignores URL changes until its first navigation is done, then overwrites them; follow one made while booting.
-const bootHash = location.hash;
+// Router 4 ignores URL changes until its first navigation is done, then overwrites them; follow those made while booting.
+let bootHash = location.hash;
 const removeBootGuard = router.beforeResolve(() => {
-    removeBootGuard();
     if (location.hash !== bootHash) {
+        bootHash = location.hash;
         return location.hash.slice(1) || '/';
     }
+    removeBootGuard();
 });
 
 const i18n = createLegacyI18n({en: i18nEn});
@@ -77,32 +77,29 @@ window.i18n = i18n.global;
 const vueApp = createApp({
     mixins: [BaseUrl],
     provide() {
-        const appData = {}
+        const root = this;
 
-        Object.defineProperty(appData, "game", {
-            get: () => this.game,
-        })
-
-        Object.defineProperty(appData, "mainGame", {
-            get: () => this.mainGame,
-        })
-
-        Object.defineProperty(appData, "story", {
-            get: () => this.story,
-        })
-
-        Object.defineProperty(appData, "hasMouse", {
-            get: () => this.hasMouse,
-        })
-
-        // This shorthand is needed to use it in vue templates
-        Object.defineProperty(appData, "read_only", {
-            get: () => this.story?.read_only,
-        })
-
+        // Getters, so injected components read the live value
         return {
-            appData,
-        }
+            appData: {
+                get game() {
+                    return root.game;
+                },
+                get mainGame() {
+                    return root.mainGame;
+                },
+                get story() {
+                    return root.story;
+                },
+                get hasMouse() {
+                    return root.hasMouse;
+                },
+                // This shorthand is needed to use it in vue templates
+                get read_only() {
+                    return root.story?.read_only;
+                },
+            },
+        };
     },
     data() {
         return {
@@ -157,7 +154,7 @@ const vueApp = createApp({
         }
         await this.campaignsChanged();
 
-        (new ShareState).loadOldLink();
+        await (new ShareState).loadOldLink();
 
         document.getElementById('bg').style['background-image'] = `url('${this.baseUrl}/img/background-highres.jpg'), url('${this.baseUrl}/img/background-lowres.jpg')`;
 
@@ -341,7 +338,6 @@ const vueApp = createApp({
             this.$bus.$emit('toast', this.$t('boot-error'), false);
         },
         beforeBoot() {
-            polyfills();
             this.enabledGames = getEnabledGames();
             this.$bus.$on('enabled-games-changed', (enabledGames) => this.enabledGames = enabledGames);
             this.$bus.$on('orientation-changed', (isPortrait) => this.isPortrait = isPortrait);

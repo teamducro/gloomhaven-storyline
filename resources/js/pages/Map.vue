@@ -174,14 +174,14 @@ export default {
             }
             this.mapTouch = markRaw(new Hammer(this.mapElement));
             this.mapTouch.on('tap', (e) => {
-                if (e.target.id.startsWith('s')) {
-                    this.scenarioClicked(e);
-                }
-                else if (e.target.id.startsWith('a')) {
-                    this.achievementClicked(e);
-                }
-                else if (e.target.id.startsWith('b') && e.target.classList.contains('scenario')) {
-                    this.buildingClicked(e);
+                const {id, classList} = e.target;
+
+                if (id.startsWith('s')) {
+                    this.open(parseInt(id.substring(1)));
+                } else if (id.startsWith('a')) {
+                    this.openAchievement(id.substring(1));
+                } else if (id.startsWith('b') && classList.contains('scenario')) {
+                    this.openBuilding(parseInt(id.substring(1)));
                 }
             });
         },
@@ -218,18 +218,6 @@ export default {
         },
         setOverlays() {
             this.overlays = app.overlays.filter(overlay => overlay.present);
-        },
-        scenarioClicked(e) {
-            let id = parseInt(e.target.id.replace('s', ''));
-            this.open(id);
-        },
-        achievementClicked(e) {
-            let id = e.target.id.substring(1);
-            this.openAchievement(id);
-        },
-        buildingClicked(e) {
-            let id = parseInt(e.target.id.replace('b', ''));
-            this.openBuilding(id);
         },
         open(id) {
             this.$bus.$emit('open-scenario', {id});

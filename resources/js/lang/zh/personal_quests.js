@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "植物研究",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "通过拾取标记亲自收集五种不同的草药。"
         ]
     },
     "fh-2": {
         "name": "寻找巨橡",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "通过拾取标记亲自拾取共八张木材拾取卡牌。",
             "解锁{SCENARIO 69}并完成它。"
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "商人阶级",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "拥有3件{HEAD}道具。",
             "拥有3件{BODY}道具。",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "贪财无度",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "持有80+20xL金币，其中L为繁荣等级。"
         ]
     },
     "fh-5": {
         "name": "立而不破",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "经历十二次不同建筑的建造或建筑升级。"
         ]
     },
     "fh-6": {
         "name": "团队建设",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "在八个不同的前哨阶段中，读到事件或段落中出现的人名。"
         ]
     },
     "fh-7": {
         "name": "以太灵前哨",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "立刻解锁{SCENARIO 65}。",
             "完成{SCENARIO 65}。"
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "危险猎物",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "杀死两个冰角守卫。",
             "杀死两个潜伏蟹螯爪粉碎者。",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "人生课堂",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "从能力卡牌中获得150点经验。"
         ]
     },
     "fh-10": {
         "name": "极限探索",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "完成五个需要{BOAT}、{CLIMBING_GEAR}或{SLED}的不同剧本。"
         ]
     },
     "fh-11": {
         "name": "高雅品味",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "拥有制作费用中合计至少包含十五件道具的道具。"
         ]
     },
     "fh-12": {
         "name": "深海威胁",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "立刻解锁{SCENARIO 71}。",
             "完成{SCENARIO 71}。"
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "终结奸计",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "杀死十五个小恶魔。"
         ]
     },
     "fh-14": {
         "name": "永恒游荡",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "在白焰树林完成一个剧本。",
             "在铜颈山脉完成一个剧本。",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "延续繁荣",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "向巨橡神殿捐献70金币。"
         ]
     },
     "fh-16": {
         "name": "万全准备",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "购买五次强化。"
         ]
     },
     "fh-17": {
         "name": "战场传奇",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "从完成的战斗目标中获得16个{CHECK}。"
         ]
     },
     "fh-18": {
         "name": "互不打扰",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "完成八个支线剧本（编号65或更高）。"
         ]
     },
     "fh-19": {
         "name": "肃清死地",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "获得“深渊斧”设计图（道具 039），并用它杀死十个冰封尸体、寒冰缚灵和/或活化末日灵。"
         ]
     },
     "fh-20": {
         "name": "回归质朴",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "杀死十五个毁败机械。"
         ]
     },
     "fh-21": {
         "name": "生命研究",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "捕获8个敌人。"
         ]
     },
     "fh-22": {
         "name": "至高挑战",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "完成十二个挑战。"
         ]

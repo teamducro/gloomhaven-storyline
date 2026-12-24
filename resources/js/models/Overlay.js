@@ -1,6 +1,5 @@
 import Storable from './Storable';
 import UsesTranslations from "./UsesTranslations";
-import {BuildingWreckedCost} from "./BuildingWreckedCost";
 import {BuildingUpgradeCost} from "./BuildingUpgradeCost";
 import Versionable from "./Versionable";
 
@@ -42,7 +41,7 @@ class Overlay {
         if (this.game === 'fh' && this.id === 'A') {
             return this._name;
         }
-        return this._name ? this.$tPrefix('name') : '';
+        return this._name ? this.translationKey : '';
     }
 
     set present(present) {
@@ -81,7 +80,6 @@ class Overlay {
 }
 
 Object.assign(Overlay.prototype, Storable);
-Object.assign(Overlay.prototype, {parentStore: Storable.store});
 Object.assign(Overlay.prototype, UsesTranslations);
 Object.assign(Overlay.prototype, Versionable);
 

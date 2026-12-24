@@ -86,21 +86,6 @@ export default {
     font-size: 0.875rem;
 }
 
-.haKoEY {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0px;
-    left: 0px;
-    z-index: 2000;
-    flex-direction: column;
-    -webkit-box-pack: center;
-    justify-content: center;
-    -webkit-box-align: center;
-    align-items: center;
-    display: none;
-}
-
 .igehoY {
     -webkit-box-align: center;
     align-items: center;

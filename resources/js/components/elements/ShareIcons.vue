@@ -1,6 +1,6 @@
 <template>
     <div class="flex">
-        <a v-if="copy" v-clipboard:copy="url" class="cursor-pointer mr-2 copied">
+        <a v-if="copy" ref="copy" v-clipboard:copy="url" class="cursor-pointer mr-2">
             <img :src="`${baseUrl}/img/icons/copy-link${black ? '-black' : ''}.png`" alt="copy-link"
                  :srcset="`${baseUrl}/img/icons/copy-link${black ? '-black' : ''}@2x.png 2x`"
                  class="opacity-75 hover:opacity-100 transition-opacity duration-200"/>
@@ -25,9 +25,10 @@
 
 <script>
     import BaseUrl from "../../mixins/BaseUrl";
+    import CopyTooltip from "../../mixins/CopyTooltip";
 
     export default {
-        mixins: [BaseUrl],
+        mixins: [BaseUrl, CopyTooltip],
         props: {
             url: {
                 type: String
@@ -100,20 +101,8 @@
                     return;
                 }
 
-                this.copyTippy = this.$tippy('.copied', {
-                    trigger: 'click',
-                    content: this.$t('Copied'),
-                    onShown(tippy) {
-                        setTimeout(() => {
-                            tippy.hide();
-                        }, 1500);
-                    }
-                });
+                this.copyTippy = this.copyTooltip(this.$refs['copy']);
             }
         }
     }
 </script>
-
-<style scoped>
-
-</style>

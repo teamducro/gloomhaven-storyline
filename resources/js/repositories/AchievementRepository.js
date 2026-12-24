@@ -3,13 +3,13 @@ import ScenarioRepository from "./ScenarioRepository";
 import AchievementGroup from "../models/AchievementGroup";
 import {ScenarioState} from "../models/ScenarioState";
 import GameData from "../services/GameData";
-import ScenarioCompletedService from "../services/ScenarioCompletedService";
 import Helpers from "../services/Helpers";
 import SheetRepository from "./SheetRepository";
 import idIndex from "../services/idIndex";
 import {Requirement} from "../models/Requirement";
 
 export default class AchievementRepository {
+    gameData = new GameData();
 
     fetch(game) {
         return collect(this.gameData.achievements(game)).map((achievement) => {
@@ -185,17 +185,7 @@ export default class AchievementRepository {
         return achievements;
     }
 
-    groups() {
-        return app.achievements.filter((a) => a.group).pluck('group').unique()
-            .map((group) => new AchievementGroup(group));
-    }
-
     get scenarioRepository() {
         return this._scenarioRepository || (this._scenarioRepository = new ScenarioRepository());
     }
-
-    get gameData() {
-        return this._gameData || (this._gameData = new GameData());
-    }
-
 }

@@ -1,8 +1,4 @@
 // See tailwind.css for color definitions
-$primary: var(--color-primary);
-$secondary: var(--color-secondary);
-$background: var(--color-background);
-$surface: var(--color-surface);
 $complete: var(--color-complete);
 $incomplete: var(--color-incomplete);
 $required: var(--color-required);
@@ -31,35 +27,19 @@ $screens: (
     }
 }
 
-// See tailwind.css for character color definitions
+// The classes with a --color-character-* in tailwind.css
 $characters: (
-    "be": #C5665E,
-    "br": #5E7EBD,
-    "bs": #D39382,
-    "bt": #A77766,
-    "ch": #8B9552,
-    "dm": #F7AB68,
-    "dr": #C3DBEB,
-    "ds": #77C1ED,
-    "el": #9F9E9E,
-    "ht": #8CD4E4,
-    "mt": #6B7C9B,
-    "ns": #9EA0C9,
-    "ph": #98C6BB,
-    "qm": #CE8D4A,
-    "rg": #F03C3C,
-    "sb": #DFDDD0,
-    "sc": #AFD085,
-    "sk": #EBC468,
-    "ss": #D78E87,
-    "su": #E186A3,
-    "sw": #B081B1,
-    "ti": #C2B698,
-    "vw": #C4C4BC,
+    "be", "br", "bs", "bt", "ch", "dm", "dr", "ds", "el", "ht", "mt", "ns",
+    "ph", "qm", "rg", "sb", "sc", "sk", "ss", "su", "sw", "ti", "vw", "hp",
+    "st", "fk", "ho", "bk", "ct", "sp", "lu", "cg", "bm", "aa", "rm", "qa",
+    "mf", "df", "bb", "bn", "dw", "bo", "ge", "if", "py", "sh", "ta", "pc",
+    "sd", "ff", "hv", "me", "dt", "cr",
+    "an", "ca", "ha", "sa", "br2", "ch2", "mt2", "sc2", "sw2", "ti2", "be2", "bs2",
+    "ds2", "el2", "ns2", "ph2", "qm2", "sb2", "sk2", "ss2", "st2", "wf2",
 );
 
 @mixin characters() {
-    @each $character, $color in $characters {
-        @content($character, $color);
+    @each $character in $characters {
+        @content($character, var(--color-character-#{$character}));
     }
 }

@@ -414,7 +414,6 @@
             "perks": [
                 {
                     "type": "remove",
-                    "desc": "Remove two {-1_WHITE} cards",
                     "count": 2,
                     "cards": [
                         {
@@ -427,7 +426,6 @@
                 },
                 {
                     "type": "remove",
-                    "desc": "Remove one {-2_WHITE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -440,7 +438,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace two {+1_WHITE} cards with one {+3_WHITE} {SHIELD}1, Self card",
                     "count": 2,
                     "cards": [
                         {
@@ -471,7 +468,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+1_WHITE} {SHIELD}1, Affect any ally card",
                     "count": 1,
                     "cards": [
                         {
@@ -502,7 +498,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+2_WHITE} {DARK} card",
                     "count": 1,
                     "cards": [
                         {
@@ -527,7 +522,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+2_WHITE} {LIGHT} card",
                     "count": 1,
                     "cards": [
                         {
@@ -552,7 +546,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+3_WHITE} {MUDDLE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -577,7 +570,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+2_WHITE} {CURSE} card",
                     "count": 1,
                     "cards": [
                         {
@@ -602,7 +594,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {+0_WHITE} card with one {+2_WHITE} {REGENERATE}, Self card",
                     "count": 1,
                     "cards": [
                         {
@@ -633,7 +624,6 @@
                 },
                 {
                     "type": "replace",
-                    "desc": "Replace one {-1_WHITE} card with one {+1_WHITE} {HEAL}2, Affect any ally card",
                     "count": 1,
                     "cards": [
                         {
@@ -664,7 +654,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two {AGAIN} {HEAL}1, Self cards",
                     "count": 1,
                     "cards": [
                         {
@@ -690,7 +679,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Add two {AGAIN} {CURSE} cards",
                     "count": 1,
                     "cards": [
                         {
@@ -710,7 +698,6 @@
                 },
                 {
                     "type": "add",
-                    "desc": "Ignore negative scenario effects and add two {+1_WHITE} cards",
                     "custom": "ignoreNegativeScenario",
                     "count": 1,
                     "cards": [

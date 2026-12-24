@@ -3,10 +3,8 @@ export default {
         "name": "Mining Camp",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Совместно купите до 1 {METAL} за 2 золота",
                 "downtime": "",
                 "wrecked": "",
@@ -14,7 +12,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 2,
                 "operations": "Совместно купите до 2 {METAL} за 2 золота за каждый",
                 "downtime": "",
                 "wrecked": "",
@@ -22,7 +19,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 49.2"
             },
             {
-                "level": 3,
                 "operations": "Совместно купите до 3 {METAL} за 2 золота за каждый",
                 "downtime": "",
                 "wrecked": "",
@@ -30,7 +26,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 4,
                 "operations": "Совместно купите до 4 {METAL} за 2 золота за каждый",
                 "downtime": "",
                 "wrecked": "",
@@ -43,10 +38,8 @@ export default {
         "name": "Hunting Lodge",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Совместно купите до 1 {HIDE} за 2 золота",
                 "downtime": "",
                 "wrecked": "",
@@ -54,7 +47,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 172.3"
             },
             {
-                "level": 2,
                 "operations": "Совместно купите до 2 {HIDE} за 2 золота за каждый",
                 "downtime": "",
                 "wrecked": "",
@@ -62,7 +54,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 3,
                 "operations": "Совместно купите до 3 {HIDE} за 2 золота за каждый",
                 "downtime": "",
                 "wrecked": "",
@@ -70,7 +61,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 4,
                 "operations": "Совместно купите до 4 {HIDE} за 2 золота за каждый",
                 "downtime": "",
                 "wrecked": "",
@@ -83,10 +73,8 @@ export default {
         "name": "Logging Camp",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Совместно купите до 1 {LUMBER} за 2 золота",
                 "downtime": "",
                 "wrecked": "",
@@ -94,7 +82,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 2,
                 "operations": "Совместно купите до 2 {LUMBER} за 2 золота за каждый",
                 "downtime": "",
                 "wrecked": "",
@@ -102,7 +89,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 3,
                 "operations": "Совместно купите до 3 {LUMBER} за 2 золота за каждый",
                 "downtime": "",
                 "wrecked": "",
@@ -110,7 +96,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 4,
                 "operations": "Совместно купите до 4 {LUMBER} за 2 золота за каждый",
                 "downtime": "",
                 "wrecked": "",
@@ -123,10 +108,8 @@ export default {
         "name": "Inn",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Совместно купите 1 материальный ресурс за 2 золота",
                 "downtime": "",
                 "wrecked": "",
@@ -134,7 +117,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 151.2"
             },
             {
-                "level": 2,
                 "operations": "Совместно купите до 2 разных материальных ресурсов по 2 золота за каждый",
                 "downtime": "",
                 "wrecked": "",
@@ -142,7 +124,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 3,
                 "operations": "Совместно купите до 3 разных материальных ресурсов по 2 золота за каждый",
                 "downtime": "",
                 "wrecked": "",
@@ -155,10 +136,8 @@ export default {
         "name": "Сад",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Посадите травы ИЛИ получите по 1 траве с каждой засаженной грядки",
                 "downtime": "",
                 "wrecked": "",
@@ -166,7 +145,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 78.4"
             },
             {
-                "level": 2,
                 "operations": "Посадите травы ИЛИ получите по 1 траве с каждой засаженной грядки",
                 "downtime": "",
                 "wrecked": "",
@@ -174,7 +152,6 @@ export default {
                 "rewards": "+1 к процветанию, +1 грядка"
             },
             {
-                "level": 3,
                 "operations": "Получите в общий запас по 1 траве с каждой засаженной грядки, затем посадите травы",
                 "downtime": "",
                 "wrecked": "",
@@ -182,7 +159,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 4,
                 "operations": "Получите в общий запас по 1 траве с каждой засаженной грядки, затем посадите травы",
                 "downtime": "",
                 "wrecked": "",
@@ -195,10 +171,8 @@ export default {
         "name": "Craftsman",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Изготовление предметов",
                 "wrecked": "Потеряйте 1 {HIDE} из общего запаса",
@@ -206,7 +180,6 @@ export default {
                 "rewards": "Добавьте предметы с 001 по 010 в запас предметов"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Изготовление предметов",
                 "wrecked": "Потеряйте 1 {HIDE} из общего запаса",
@@ -214,7 +187,6 @@ export default {
                 "rewards": "+1 к процветанию, добавьте предметы с 011 по 015 в запас предметов"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Изготовление предметов",
                 "wrecked": "Потеряйте 1 {HIDE} из общего запаса",
@@ -222,7 +194,6 @@ export default {
                 "rewards": "+1 к процветанию, добавьте предметы с 016 по 020 в запас предметов"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Изготовление предметов",
                 "wrecked": "Потеряйте 2 {HIDE} из общего запаса",
@@ -230,7 +201,6 @@ export default {
                 "rewards": "+1 к процветанию, добавьте предметы с 021 по 025 в запас предметов"
             },
             {
-                "level": 5,
                 "operations": "",
                 "downtime": "Изготовление предметов",
                 "wrecked": "Потеряйте 2 {HIDE} из общего запаса",
@@ -238,7 +208,6 @@ export default {
                 "rewards": "+1 к процветанию, добавьте предметы с 026 по 030 в запас предметов"
             },
             {
-                "level": 6,
                 "operations": "",
                 "downtime": "Изготовление предметов",
                 "wrecked": "Потеряйте 2 {HIDE} из общего запаса",
@@ -246,7 +215,6 @@ export default {
                 "rewards": "+1 к процветанию, добавьте предметы с 031 по 035 в запас предметов"
             },
             {
-                "level": 7,
                 "operations": "",
                 "downtime": "Изготовление предметов",
                 "wrecked": "Потеряйте 3 {HIDE} из общего запаса",
@@ -254,7 +222,6 @@ export default {
                 "rewards": "+1 к процветанию, добавьте предметы с 036 по 040 в запас предметов"
             },
             {
-                "level": 8,
                 "operations": "",
                 "downtime": "Изготовление предметов",
                 "wrecked": "Потеряйте 3 {HIDE} из общего запаса",
@@ -262,7 +229,6 @@ export default {
                 "rewards": "+1 к процветанию, добавьте предметы с 041 по 045 в запас предметов"
             },
             {
-                "level": 9,
                 "operations": "",
                 "downtime": "Изготовление предметов",
                 "wrecked": "Потеряйте 3 {HIDE} из общего запаса",
@@ -275,10 +241,8 @@ export default {
         "name": "Алхимик",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Варка зелий из 2 трав",
                 "wrecked": "Персонажи не могут использовать зелья",
@@ -286,7 +250,6 @@ export default {
                 "rewards": ""
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Варка и перегонка зелий из 2 трав",
                 "wrecked": "Персонажи не могут использовать зелья",
@@ -294,7 +257,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Варка и перегонка зелий из 2 и 3 трав",
                 "wrecked": "Персонажи не могут использовать зелья",
@@ -307,10 +269,8 @@ export default {
         "name": "Trading Post",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Купите до 1 предмета",
                 "wrecked": "Потеряйте 5 золотых из общего запаса",
@@ -318,7 +278,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 25.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Купите до 2 предметов",
                 "wrecked": "Потеряйте 10 золотых из общего запаса",
@@ -326,7 +285,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 12.4"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Купите до 3 предметов",
                 "wrecked": "Потеряйте 15 золотых из общего запаса",
@@ -334,7 +292,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 38.3"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Купите до 4 предметов",
                 "wrecked": "Потеряйте 20 золотых из общего запаса",
@@ -347,10 +304,8 @@ export default {
         "name": "Jeweler",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Повредите любое 1 здание",
@@ -358,7 +313,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 31.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Повредите любое 1 здание",
@@ -366,7 +320,6 @@ export default {
                 "rewards": "+1 к процветанию, добавьте предметы с 160 по 163 в запас предметов"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Повредите любое 1 здание",
@@ -379,10 +332,8 @@ export default {
         "name": "Temple of the Great Oak",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Каждый персонаж может потерять 5 золота, чтобы начать следующий сценарий с {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "Каждый персонаж начинает следующий сценарий с {CURSE.fh}",
@@ -390,7 +341,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 192.5"
             },
             {
-                "level": 2,
                 "operations": "Каждый персонаж может потерять 5 золота, чтобы начать следующий сценарий с {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "Каждый персонаж начинает следующий сценарий с {CURSE.fh}",
@@ -398,7 +348,6 @@ export default {
                 "rewards": "+3 к процветанию"
             },
             {
-                "level": 3,
                 "operations": "Каждый персонаж может потерять 5 золота, чтобы начать следующий сценарий с {BLESS.fh}x2",
                 "downtime": "",
                 "wrecked": "Каждый персонаж начинает следующий сценарий с {CURSE.fh}",
@@ -411,10 +360,8 @@ export default {
         "name": "Enhancer",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Покупка улучшений",
                 "wrecked": "Каждый персонаж начинает следующий сценарий с {DISARM.fh}",
@@ -422,7 +369,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 193.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Покупка улучшений",
                 "wrecked": "Каждый персонаж начинает следующий сценарий с {DISARM.fh}",
@@ -430,7 +376,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 157.2"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Покупка улучшений",
                 "wrecked": "Каждый персонаж начинает следующий сценарий с {DISARM.fh}",
@@ -438,7 +383,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Покупка улучшений",
                 "wrecked": "Каждый персонаж начинает следующий сценарий с {DISARM.fh}",
@@ -451,18 +395,15 @@ export default {
         "name": "Metal Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Совместно продайте до 1 {METAL} за 5 золотых",
-                "downtime": "Потеряйте 2 {METAL} из общего запаса",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "Потеряйте 2 {METAL} из общего запаса",
                 "passive": "",
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 2,
                 "operations": "Совместно продайте до 2 {METAL} за 5 золотых за каждый",
                 "downtime": "",
                 "wrecked": "Потеряйте 2 {METAL} из общего запаса",
@@ -475,10 +416,8 @@ export default {
         "name": "Lumber Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Совместно продайте до 1 {LUMBER} за 5 золотых",
                 "downtime": "",
                 "wrecked": "Потеряйте 2 {LUMBER} из общего запаса",
@@ -486,7 +425,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 144.3"
             },
             {
-                "level": 2,
                 "operations": "Совместно продайте до 2 {LUMBER} за 5 золотых за каждый",
                 "downtime": "",
                 "wrecked": "Потеряйте 2 {LUMBER} из общего запаса",
@@ -499,10 +437,8 @@ export default {
         "name": "Hide Depot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Совместно продайте до 1 {HIDE} за 5 золотых",
                 "downtime": "",
                 "wrecked": "Потеряйте 2 {HIDE} из общего запаса",
@@ -510,7 +446,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 173.1"
             },
             {
-                "level": 2,
                 "operations": "Совместно продайте до 2 {HIDE} за 5 золотых за каждый",
                 "downtime": "",
                 "wrecked": "Потеряйте 2 {HIDE} из общего запаса",
@@ -523,10 +458,8 @@ export default {
         "name": "Таверна",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Потеряйте 1 боевой дух",
@@ -534,7 +467,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 160.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Потеряйте 1 боевой дух",
@@ -542,7 +474,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 35.3"
             },
             {
-                "level": 3,
                 "requires": "Требуются 3 Ancient Coin (предмет 245)",
                 "operations": "",
                 "downtime": "",
@@ -556,10 +487,8 @@ export default {
         "name": "Hall of Revelry",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Потеряйте 1 боевой дух",
@@ -567,7 +496,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 178.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Потеряйте 1 боевой дух",
@@ -580,10 +508,8 @@ export default {
         "name": "Библиотека",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Потеряйте 1 вдохновение",
@@ -591,7 +517,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 190.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Потеряйте 1 вдохновение",
@@ -599,7 +524,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 116.3"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Потеряйте 1 вдохновение",
@@ -612,10 +536,8 @@ export default {
         "name": "Мастерская",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Потеряйте 1 {LUMBER} из общего запаса",
@@ -628,10 +550,8 @@ export default {
         "name": "Carpenter",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Потеряйте 1 любой ресурс из общего запаса",
@@ -639,7 +559,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 7.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Потеряйте 1 любой ресурс из общего запаса",
@@ -652,10 +571,8 @@ export default {
         "name": "Stables",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Персонажи не могут использовать питомцев",
@@ -663,7 +580,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 3.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Персонажи не могут использовать питомцев",
@@ -671,7 +587,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Персонажи не могут использовать питомцев",
@@ -679,7 +594,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Персонажи не могут использовать питомцев",
@@ -692,10 +606,8 @@ export default {
         "name": "Town Hall",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Нельзя выполнять вызовы",
@@ -703,7 +615,6 @@ export default {
                 "rewards": "+1 к процветанию, прочитайте раздел 189.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Нельзя выполнять вызовы",
@@ -711,7 +622,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Нельзя выполнять вызовы",
@@ -724,10 +634,8 @@ export default {
         "name": "Barracks",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Совместно обучите до 1 солдата за 3 золота и 1 материальный ресурс",
                 "downtime": "",
                 "wrecked": "Помеха при всех розыгрышах событий-атак. Нельзя использовать солдат.",
@@ -735,7 +643,6 @@ export default {
                 "rewards": "+1 к процветанию"
             },
             {
-                "level": 2,
                 "operations": "Совместно обучите до 1 солдата за 3 золота и 1 материальный ресурс",
                 "downtime": "",
                 "wrecked": "Помеха при всех розыгрышах событий-атак. Нельзя использовать солдат.",
@@ -743,7 +650,6 @@ export default {
                 "rewards": "+1 к процветанию, +2 солдата"
             },
             {
-                "level": 3,
                 "operations": "Совместно обучите до 2 солдат за 3 золота и 1 материальный ресурс за каждого",
                 "downtime": "",
                 "wrecked": "Помеха при всех розыгрышах событий-атак. Нельзя использовать солдат.",
@@ -751,7 +657,6 @@ export default {
                 "rewards": "+1 к процветанию, +2 солдата"
             },
             {
-                "level": 4,
                 "operations": "Совместно обучите до 2 солдат за 3 золота и 1 материальный ресурс за каждого",
                 "downtime": "",
                 "wrecked": "Помеха при всех розыгрышах событий-атак. Нельзя использовать солдат.",

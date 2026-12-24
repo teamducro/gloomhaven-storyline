@@ -1,6 +1,5 @@
 import Storable from './Storable'
 import Card from "./Card";
-import UsesTranslations from "./UsesTranslations";
 import Versionable from "./Versionable";
 
 class Achievement {
@@ -44,7 +43,7 @@ class Achievement {
     }
 
     get name() {
-        return this.$tPrefix('name');
+        return this.translationKey;
     }
 
     isGlobal() {
@@ -129,8 +128,6 @@ class Achievement {
 }
 
 Object.assign(Achievement.prototype, Storable);
-Object.assign(Achievement.prototype, {parentStore: Storable.store});
-Object.assign(Achievement.prototype, UsesTranslations);
 Object.assign(Achievement.prototype, Versionable);
 
 export default Achievement;

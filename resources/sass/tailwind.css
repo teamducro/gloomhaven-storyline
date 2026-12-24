@@ -222,6 +222,29 @@
     --color-character-me: #D3B58F;
     --color-character-dt: #C190C2;
     --color-character-cr: #59C0A2;
+    --color-character-an: #983E70;
+    --color-character-ca: #859AA7;
+    --color-character-ha: #DFA1AB;
+    --color-character-sa: #85A2D2;
+    /* 2nd Edition classes have the colour of their first edition; Soultether was the Summoner, Wildfury the Beast Tyrant */
+    --color-character-br2: var(--color-character-br);
+    --color-character-ch2: var(--color-character-ch);
+    --color-character-mt2: var(--color-character-mt);
+    --color-character-sc2: var(--color-character-sc);
+    --color-character-sw2: var(--color-character-sw);
+    --color-character-ti2: var(--color-character-ti);
+    --color-character-be2: var(--color-character-be);
+    --color-character-bs2: var(--color-character-bs);
+    --color-character-ds2: var(--color-character-ds);
+    --color-character-el2: var(--color-character-el);
+    --color-character-ns2: var(--color-character-ns);
+    --color-character-ph2: var(--color-character-ph);
+    --color-character-qm2: var(--color-character-qm);
+    --color-character-sb2: var(--color-character-sb);
+    --color-character-sk2: var(--color-character-sk);
+    --color-character-ss2: var(--color-character-ss);
+    --color-character-st2: var(--color-character-su);
+    --color-character-wf2: var(--color-character-bt);
 }
 
 @utility outline-gray {

@@ -1,470 +1,158 @@
 export default {
-    "gh-PFS": {
-        "name": "첫 걸음"
-    },
-    "gh-PJP": {
-        "name": "젝세라의 계획"
-    },
-    "gh-PDB": {
-        "name": "어둠의 보상"
-    },
-    "gh-GTMF": {
-        "name": "상인 도주"
-    },
-    "gh-GTDI": {
-        "name": "망자 침입"
-    },
-    "gh-PADE": {
-        "name": "악마의 심부름"
-    },
-    "gh-GCRE": {
-        "name": "도시 통치: 상인"
-    },
-    "gh-GCRM": {
-        "name": "도시 규칙: 군사력 중심"
-    },
-    "gh-GEOI": {
-        "name": "침입의 결말"
-    },
-    "gh-GTPE": {
-        "name": "강화의 위력"
-    },
-    "gh-PSC": {
-        "name": "스톤브레이커의 향로"
-    },
-    "gh-GTRN": {
-        "name": "균열 무력화"
-    },
-    "gh-GAR": {
-        "name": "유물: 회수"
-    },
-    "gh-GAR2": {
-        "name": "The Artifact: Recovered (previously Lost)"
-    },
-    "gh-GAL": {
-        "name": "The Artifact: Lost"
-    },
-    "gh-GAT": {
-        "name": "고대의 기술"
-    },
-    "gh-GAT2": {
-        "name": "고대의 기술 x2"
-    },
-    "gh-GAT3": {
-        "name": "고대의 기술 x3"
-    },
-    "gh-GAT4": {
-        "name": "고대의 기술 x4"
-    },
-    "gh-GAT5": {
-        "name": "고대의 기술 x5"
-    },
-    "gh-PTR": {
-        "name": "폐허 통과"
-    },
-    "gh-PTVC": {
-        "name": "목소리의 지시"
-    },
-    "gh-PTDC": {
-        "name": "용의 부탁"
-    },
-    "gh-PFC": {
-        "name": "단서 추적"
-    },
-    "gh-PAI": {
-        "name": "초대"
-    },
-    "gh-GTED": {
-        "name": "어둠의 가장자리"
-    },
-    "gh-PTSV": {
-        "name": "홀과 목소리"
-    },
-    "gh-GAC": {
-        "name": "유물: 정화"
-    },
-    "gh-PTVT": {
-        "name": "목소리의 보물"
-    },
-    "gh-PTDT": {
-        "name": "용의 보물"
-    },
-    "gh-GTDS": {
-        "name": "드레이크를 죽이다"
-    },
-    "gh-GTDA": {
-        "name": "드레이크를 돕다"
-    },
-    "gh-GCRD": {
-        "name": "도시 통치: 악마"
-    },
-    "gh-PTTT": {
-        "name": "해구 통과"
-    },
-    "gh-PRA": {
-        "name": "레드쏜의 도움"
-    },
-    "gh-PATD": {
-        "name": "협곡 횡단"
-    },
-    "gh-GTVF": {
-        "name": "목소리를 풀어주다"
-    },
-    "gh-GTVS": {
-        "name": "목소리를 잠재우다"
-    },
-    "gh-GWB": {
-        "name": "수중 호흡"
-    },
-    "gh-GEOC": {
-        "name": "오염 종식"
-    },
-    "gh-GEOC2": {
-        "name": "오염 종식 x2"
-    },
-    "gh-GEOC3": {
-        "name": "오염 종식 x3"
-    },
-    "gh-GAOO": {
-        "name": "조직 섬멸"
-    },
-    "gh-GEOG": {
-        "name": "암영의 최후"
-    },
-    "gh-PTTN": {
-        "name": "소굴 통과"
-    },
-    "gh-PAMT": {
-        "name": "보물 지도"
-    },
-    "gh-PBB": {
-        "name": "손해 보는 장사"
-    },
-    "gh-PSOX1": {
-        "name": "Nobles’ Crypt"
-    },
-    "gh-PSOX2": {
-        "name": "Flooded Crypt"
-    },
-    "gh-PSOX3": {
-        "name": "Crypt of the Ancients"
-    },
-    "gh-PTPS": {
-        "name": "독의 근원"
-    },
-    "gh-PSB": {
-        "name": "태양의 축복"
-    },
-    "gh-PSR": {
-        "name": "신-라"
-    },
-    "gh-PDC": {
-        "name": "채무 징수"
-    },
-    "gh-PWS": {
-        "name": "물의 지팡이"
-    },
-    "gh-PFA": {
-        "name": "물고기의 도움"
-    },
-    "gh-PT": {
-        "name": "지진"
-    },
-    "gh-PHSE": {
-        "name": "외양 호위"
-    },
-    "gh-PGJ": {
-        "name": "무덤 도굴"
-    },
-    "gh-PNE": {
-        "name": "Northern Expedition"
-    },
-    "gh-GTTP": {
-        "name": "Through the Portal"
-    },
-    "gh-PO": {
-        "name": "Opportunists"
-    },
-    "gh-PAS": {
-        "name": "금고"
-    },
-    "gh-GKIP": {
-        "name": "Knowledge is Power"
-    },
-    "gh-GKIP2": {
-        "name": "Knowledge is Power x2"
-    },
-    "gh-GKIP3": {
-        "name": "Knowledge is Power x3"
-    },
-    "gh-GKIP4": {
-        "name": "Knowledge is Power x4"
-    },
-    "gh-PAD": {
-        "name": "죽음의 천사"
-    },
-    "gh-PC": {
-        "name": "관리인"
-    },
-    "gh-PHP": {
-        "name": "사냥감"
-    },
-    "gh-GPOA": {
-        "name": "Pieces of an Artifact"
-    },
-    "gh-GPOA2": {
-        "name": "Pieces of an Artifact x2"
-    },
-    "gh-GPOA3": {
-        "name": "Pieces of an Artifact x3"
-    },
-    "gh-PGD": {
-        "name": "Guard Detail"
-    },
-    "gh-PDE": {
-        "name": "Dimensional Equilibrium"
-    },
-    "gh-PHH": {
-        "name": "Hunting the Hunter"
-    },
-    "gh-PXA": {
-        "name": "Xangroth's Aid"
-    },
-    "gh-PDA": {
-        "name": "Diamara's Aid"
-    },
-    "gh-PBF": {
-        "name": "Beauty in Freedom"
-    },
-    "gh-GPA": {
-        "name": "A Peril Averted"
-    },
-    "gh-GPA2": {
-        "name": "A Peril Averted x2"
-    },
-    "gh-GPA3": {
-        "name": "A Peril Averted x3"
-    },
-    "gh-GPA4": {
-        "name": "A Peril Averted x4"
-    },
-    "gh-GMS": {
-        "name": "Mechanical Splendor"
-    },
-    "gh-GST": {
-        "name": "Severed Ties"
-    },
-    "gh-PA": {
-        "name": "공범"
-    },
-    "gh-PS": {
-        "name": "Saboteurs"
-    },
-    "cs-PCSOD": {
-        "name": "Ooze Destroyed"
-    },
-    "cs-PCSFL": {
-        "name": "Fallen Lava"
-    },
-    "cs-PCSFM": {
-        "name": "Follow the Money"
-    },
-    "cs-PCSFW": {
-        "name": "Frozen Warrior"
-    },
-    "cs-PCSOA": {
-        "name": "Oak Alliance"
-    },
-    "cs-PCSIA": {
-        "name": "Inox Alliance"
-    },
-    "cs-PCSGB": {
-        "name": "Guttermaw's Bounty"
-    },
-    "cs-PCSFR": {
-        "name": "Feirgrin's Request"
-    },
-    "cs-PCSPL": {
-        "name": "A Potion Lost"
-    },
-    "cs-PCSTM": {
-        "name": "Take the Money"
-    },
-    "cs-PCSAM": {
-        "name": "Accomplished Mercenaries"
-    },
-    "fh-CFIS": {
-        "name": "얼음속삭이의 친구"
-    },
-    "fh-CFSS": {
-        "name": "눈속삭이의 벗"
-    },
-    "fh-CFFS": {
-        "name": "서리속삭이의 벗"
-    },
-    "fh-CDIS": {
-        "name": "얼음속삭이의 파멸자"
-    },
-    "fh-CDSS": {
-        "name": "눈속삭이의 파멸자"
-    },
-    "fh-CFFK": {
-        "name": "물고기 왕의 벗"
-    },
-    "fh-CCU": {
-        "name": "다시 합쳐진 왕관"
-    },
-    "fh-CUA": {
-        "name": "자율객체 동맹"
-    },
-    "fh-CUD": {
-        "name": "자율객체 비활성화"
-    },
-    "fh-CITF": {
-        "name": "숲속으로"
-    },
-    "fh-CFP": {
-        "name": "화염고추"
-    },
-    "fh-CSS": {
-        "name": "조각 탐색자"
-    },
-    "fh-CEJ": {
-        "name": "빈 병"
-    },
-    "fh-CBJ": {
-        "name": "병 속의 벌레"
-    },
-    "fh-CUC": {
-        "name": "충전되지 않은 코어"
-    },
-    "fh-CCC": {
-        "name": "충전된 코어"
-    },
-    "fh-CHF": {
-        "name": "수확제"
-    },
-    "fh-CBT": {
-        "name": "Brummix Tracks"
-    },
-    "fh-CBT2": {
-        "name": "Brummix Tracks x2"
-    },
-    "fh-CBT3": {
-        "name": "Brummix Tracks x3"
-    },
-    "fh-CBT4": {
-        "name": "Brummix Tracks x4"
-    },
-    "fh-CBT5": {
-        "name": "Brummix Tracks x5"
-    },
-    "fh-CCCS": {
-        "name": "Coral Crown Shard"
-    },
-    "fh-CCCS2": {
-        "name": "Coral Crown Shard x2"
-    },
-    "fh-CCCS3": {
-        "name": "Coral Crown Shard x3"
-    },
-    "fh-CCCS4": {
-        "name": "Coral Crown Shard x4"
-    },
-    "fh-CCCS5": {
-        "name": "Coral Crown Shard x5"
-    },
-    "fh-CCCS6": {
-        "name": "Coral Crown Shard x6"
-    },
-    "fh-PHOI": {
-        "name": "얼음의 심장"
-    },
-    "fh-PHOS": {
-        "name": "Heart of Snow"
-    },
-    "gh2-G2ATD": {
-        "name": "Activating the Device"
-    },
-    "gh2-G2AUP": {
-        "name": "An Uneasy Peace"
-    },
-    "gh2-G2AT": {
-        "name": "고대의 기술"
-    },
-    "gh2-G2CRD": {
-        "name": "도시 통치: 악마"
-    },
-    "gh2-G2CRME": {
-        "name": "도시 통치: 상인"
-    },
-    "gh2-G2CRMI": {
-        "name": "도시 규칙: 군사력 중심"
-    },
-    "gh2-G2EM": {
-        "name": "Elements Mastered"
-    },
-    "gh2-G2EOC": {
-        "name": "오염 종식"
-    },
-    "gh2-G2EOG": {
-        "name": "암영의 최후"
-    },
-    "gh2-G2HW": {
-        "name": "Hallowed Waters"
-    },
-    "gh2-G2ITD": {
-        "name": "Into the Depths"
-    },
-    "gh2-G2PTB": {
-        "name": "Peace Through Bloodshed"
-    },
-    "gh2-G2TCE": {
-        "name": "The Candle Extinguished"
-    },
-    "gh2-G2TCK": {
-        "name": "The Candle Kept"
-    },
-    "gh2-G2TDR": {
-        "name": "The Darkness Retreats"
-    },
-    "gh2-G2TDA": {
-        "name": "드레이크를 돕다"
-    },
-    "gh2-G2TDS": {
-        "name": "드레이크를 죽이다"
-    },
-    "gh2-G2TPE": {
-        "name": "강화의 위력"
-    },
-    "gh2-G2TVF": {
-        "name": "목소리를 풀어주다"
-    },
-    "gh2-G2TVS": {
-        "name": "목소리를 잠재우다"
-    },
-    "gh2-P2R16": {
-        "name": "Faction Reputation 16"
-    },
-    "gh2-P2R20": {
-        "name": "Faction Reputation 20"
-    },
-    "gh2-P2RD6": {
-        "name": "Demon Reputation 6"
-    },
-    "gh2-P2RD12": {
-        "name": "Demon Reputation 12"
-    },
-    "gh2-P2RME6": {
-        "name": "Merchant Reputation 6"
-    },
-    "gh2-P2RME12": {
-        "name": "Merchant Reputation 12"
-    },
-    "gh2-P2RMI6": {
-        "name": "Military Reputation 6"
-    },
-    "gh2-P2RMI12": {
-        "name": "Military Reputation 12"
-    }
+    "gh-PFS": "첫 걸음",
+    "gh-PJP": "젝세라의 계획",
+    "gh-PDB": "어둠의 보상",
+    "gh-GTMF": "상인 도주",
+    "gh-GTDI": "망자 침입",
+    "gh-PADE": "악마의 심부름",
+    "gh-GCRE": "도시 통치: 상인",
+    "gh-GCRM": "도시 규칙: 군사력 중심",
+    "gh-GEOI": "침입의 결말",
+    "gh-GTPE": "강화의 위력",
+    "gh-PSC": "스톤브레이커의 향로",
+    "gh-GTRN": "균열 무력화",
+    "gh-GAR": "유물: 회수",
+    "gh-GAR2": "The Artifact: Recovered (previously Lost)",
+    "gh-GAL": "The Artifact: Lost",
+    "gh-GAT": "고대의 기술",
+    "gh-GAT2": "고대의 기술 x2",
+    "gh-GAT3": "고대의 기술 x3",
+    "gh-GAT4": "고대의 기술 x4",
+    "gh-GAT5": "고대의 기술 x5",
+    "gh-PTR": "폐허 통과",
+    "gh-PTVC": "목소리의 지시",
+    "gh-PTDC": "용의 부탁",
+    "gh-PFC": "단서 추적",
+    "gh-PAI": "초대",
+    "gh-GTED": "어둠의 가장자리",
+    "gh-PTSV": "홀과 목소리",
+    "gh-GAC": "유물: 정화",
+    "gh-PTVT": "목소리의 보물",
+    "gh-PTDT": "용의 보물",
+    "gh-GTDS": "드레이크를 죽이다",
+    "gh-GTDA": "드레이크를 돕다",
+    "gh-GCRD": "도시 통치: 악마",
+    "gh-PTTT": "해구 통과",
+    "gh-PRA": "레드쏜의 도움",
+    "gh-PATD": "협곡 횡단",
+    "gh-GTVF": "목소리를 풀어주다",
+    "gh-GTVS": "목소리를 잠재우다",
+    "gh-GWB": "수중 호흡",
+    "gh-GEOC": "오염 종식",
+    "gh-GEOC2": "오염 종식 x2",
+    "gh-GEOC3": "오염 종식 x3",
+    "gh-GAOO": "조직 섬멸",
+    "gh-GEOG": "암영의 최후",
+    "gh-PTTN": "소굴 통과",
+    "gh-PAMT": "보물 지도",
+    "gh-PBB": "손해 보는 장사",
+    "gh-PSOX1": "Nobles’ Crypt",
+    "gh-PSOX2": "Flooded Crypt",
+    "gh-PSOX3": "Crypt of the Ancients",
+    "gh-PTPS": "독의 근원",
+    "gh-PSB": "태양의 축복",
+    "gh-PSR": "신-라",
+    "gh-PDC": "채무 징수",
+    "gh-PWS": "물의 지팡이",
+    "gh-PFA": "물고기의 도움",
+    "gh-PT": "지진",
+    "gh-PHSE": "외양 호위",
+    "gh-PGJ": "무덤 도굴",
+    "gh-PNE": "Northern Expedition",
+    "gh-GTTP": "Through the Portal",
+    "gh-PO": "Opportunists",
+    "gh-PAS": "금고",
+    "gh-GKIP": "Knowledge is Power",
+    "gh-GKIP2": "Knowledge is Power x2",
+    "gh-GKIP3": "Knowledge is Power x3",
+    "gh-GKIP4": "Knowledge is Power x4",
+    "gh-PAD": "죽음의 천사",
+    "gh-PC": "관리인",
+    "gh-PHP": "사냥감",
+    "gh-GPOA": "Pieces of an Artifact",
+    "gh-GPOA2": "Pieces of an Artifact x2",
+    "gh-GPOA3": "Pieces of an Artifact x3",
+    "gh-PGD": "Guard Detail",
+    "gh-PDE": "Dimensional Equilibrium",
+    "gh-PHH": "Hunting the Hunter",
+    "gh-PXA": "Xangroth's Aid",
+    "gh-PDA": "Diamara's Aid",
+    "gh-PBF": "Beauty in Freedom",
+    "gh-GPA": "A Peril Averted",
+    "gh-GPA2": "A Peril Averted x2",
+    "gh-GPA3": "A Peril Averted x3",
+    "gh-GPA4": "A Peril Averted x4",
+    "gh-GMS": "Mechanical Splendor",
+    "gh-GST": "Severed Ties",
+    "gh-PA": "공범",
+    "gh-PS": "Saboteurs",
+    "cs-PCSOD": "Ooze Destroyed",
+    "cs-PCSFL": "Fallen Lava",
+    "cs-PCSFM": "Follow the Money",
+    "cs-PCSFW": "Frozen Warrior",
+    "cs-PCSOA": "Oak Alliance",
+    "cs-PCSIA": "Inox Alliance",
+    "cs-PCSGB": "Guttermaw's Bounty",
+    "cs-PCSFR": "Feirgrin's Request",
+    "cs-PCSPL": "A Potion Lost",
+    "cs-PCSTM": "Take the Money",
+    "cs-PCSAM": "Accomplished Mercenaries",
+    "fh-CFIS": "얼음속삭이의 친구",
+    "fh-CFSS": "눈속삭이의 벗",
+    "fh-CFFS": "서리속삭이의 벗",
+    "fh-CDIS": "얼음속삭이의 파멸자",
+    "fh-CDSS": "눈속삭이의 파멸자",
+    "fh-CFFK": "물고기 왕의 벗",
+    "fh-CCU": "다시 합쳐진 왕관",
+    "fh-CUA": "자율객체 동맹",
+    "fh-CUD": "자율객체 비활성화",
+    "fh-CITF": "숲속으로",
+    "fh-CFP": "화염고추",
+    "fh-CSS": "조각 탐색자",
+    "fh-CEJ": "빈 병",
+    "fh-CBJ": "병 속의 벌레",
+    "fh-CUC": "충전되지 않은 코어",
+    "fh-CCC": "충전된 코어",
+    "fh-CHF": "수확제",
+    "fh-CBT": "Brummix Tracks",
+    "fh-CBT2": "Brummix Tracks x2",
+    "fh-CBT3": "Brummix Tracks x3",
+    "fh-CBT4": "Brummix Tracks x4",
+    "fh-CBT5": "Brummix Tracks x5",
+    "fh-CCCS": "Coral Crown Shard",
+    "fh-CCCS2": "Coral Crown Shard x2",
+    "fh-CCCS3": "Coral Crown Shard x3",
+    "fh-CCCS4": "Coral Crown Shard x4",
+    "fh-CCCS5": "Coral Crown Shard x5",
+    "fh-CCCS6": "Coral Crown Shard x6",
+    "fh-PHOI": "얼음의 심장",
+    "fh-PHOS": "Heart of Snow",
+    "gh2-G2ATD": "Activating the Device",
+    "gh2-G2AUP": "An Uneasy Peace",
+    "gh2-G2AT": "고대의 기술",
+    "gh2-G2CRD": "도시 통치: 악마",
+    "gh2-G2CRME": "도시 통치: 상인",
+    "gh2-G2CRMI": "도시 규칙: 군사력 중심",
+    "gh2-G2EM": "Elements Mastered",
+    "gh2-G2EOC": "오염 종식",
+    "gh2-G2EOG": "암영의 최후",
+    "gh2-G2HW": "Hallowed Waters",
+    "gh2-G2ITD": "Into the Depths",
+    "gh2-G2PTB": "Peace Through Bloodshed",
+    "gh2-G2TCE": "The Candle Extinguished",
+    "gh2-G2TCK": "The Candle Kept",
+    "gh2-G2TDR": "The Darkness Retreats",
+    "gh2-G2TDA": "드레이크를 돕다",
+    "gh2-G2TDS": "드레이크를 죽이다",
+    "gh2-G2TPE": "강화의 위력",
+    "gh2-G2TVF": "목소리를 풀어주다",
+    "gh2-G2TVS": "목소리를 잠재우다",
+    "gh2-P2R16": "Faction Reputation 16",
+    "gh2-P2R20": "Faction Reputation 20",
+    "gh2-P2RD6": "Demon Reputation 6",
+    "gh2-P2RD12": "Demon Reputation 12",
+    "gh2-P2RME6": "Merchant Reputation 6",
+    "gh2-P2RME12": "Merchant Reputation 12",
+    "gh2-P2RMI6": "Military Reputation 6",
+    "gh2-P2RMI12": "Military Reputation 12"
 }

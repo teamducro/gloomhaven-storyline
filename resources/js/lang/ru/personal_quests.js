@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "The Study of Plants",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Лично соберите пять разных видов трав с помощью жетонов добычи."
         ]
     },
     "fh-2": {
         "name": "Searching for the Oak",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Лично добудьте в сумме восемь карт древесины с помощью жетонов добычи.",
             "Откройте {SCENARIO 69} и доведите его до завершения."
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "Прирождённый торговец",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Владейте 3 предметами {HEAD}.",
             "Владейте 3 предметами {BODY}.",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "Greed is Good",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Имейте при себе 80+20×L золотых, где L — уровень процветания."
         ]
     },
     "fh-5": {
         "name": "Build, not Destroy",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Станьте свидетелем строительства двенадцати разных зданий или улучшений зданий."
         ]
     },
     "fh-6": {
         "name": "Team Building",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "В восьми разных фазах форпоста прочитайте в событии или разделе имя какого-либо человека."
         ]
     },
     "fh-7": {
         "name": "Aesther Outpost",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Немедленно откройте {SCENARIO 65}.",
             "Доведите {SCENARIO 65} до завершения."
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "Dangerous Game",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Убейте двух алгоксов-стражей.",
             "Убейте двух скрытней-клешнедробителей.",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "Life Lessons",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Получите 150 очков опыта от карт способностей."
         ]
     },
     "fh-10": {
         "name": "Explore the Reaches",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Завершите пять разных сценариев, требующих {BOAT}, {CLIMBING_GEAR} или {SLED}."
         ]
     },
     "fh-11": {
         "name": "Refined Tastes",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Владейте предметами, в стоимость создания которых входит в сумме не менее пятнадцати предметов."
         ]
     },
     "fh-12": {
         "name": "Threat from the Deep",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "Немедленно откройте {SCENARIO 71}.",
             "Доведите {SCENARIO 71} до завершения."
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "End the Trickery",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "Убейте пятнадцать бесов."
         ]
     },
     "fh-14": {
         "name": "Вечный странник",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "Завершите сценарий в Whitefire Wood.",
             "Завершите сценарий в Медных хребтах.",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "Continued Prosperity",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "Пожертвуйте 70 золотых в Temple of the Great Oak."
         ]
     },
     "fh-16": {
         "name": "Prepared for the Worst",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "Купите пять улучшений."
         ]
     },
     "fh-17": {
         "name": "Легендарный воитель",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Заработайте 16 {CHECK} за выполненные боевые задания."
         ]
     },
     "fh-18": {
         "name": "Let Them Be",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "Завершите восемь побочных сценариев (с номерами от 65)."
         ]
     },
     "fh-19": {
         "name": "Quiet the Dead Places",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Получите чертёж «Abyss Axe» (Предмет 039) и с его помощью убейте десять монстров Frozen Corpse, Ice Wraith и/или Living Doom."
         ]
     },
     "fh-20": {
         "name": "Return to Simplicity",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "Убейте пятнадцать монстров Ruined Machine."
         ]
     },
     "fh-21": {
         "name": "The Study of Life",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Захватите 8 врагов."
         ]
     },
     "fh-22": {
         "name": "The Greatest Challenge",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "Завершите двенадцать испытаний."
         ]

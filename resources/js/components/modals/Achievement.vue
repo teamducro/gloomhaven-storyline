@@ -36,13 +36,9 @@
                         </h2>
                     </div>
                     <div>
-                        <button v-if="achievement.is_manual && achievement.manual_awarded"
-                                class="mdc-button mdc-button--raised origin-right transform scale-75 my-4"
-                                :disabled="appData.read_only" @click="removeManualAchievement(achievement)">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">delete</i>
-                            <span class="mdc-button__label">{{ $t('Remove') }}</span>
-                        </button>
+                        <mdc-button v-if="achievement.is_manual && achievement.manual_awarded" icon="delete"
+                                    class="mdc-button--raised origin-right transform scale-75 my-4"
+                                    :disabled="appData.read_only" @click="removeManualAchievement(achievement)">{{ $t('Remove') }}</mdc-button>
                         <webp class="w-12 ml-auto"
                               v-if="achievement.isGlobal()"
                               :src="achievement.image"
@@ -63,15 +59,12 @@
 <script>
 import ScenarioRepository from "../../repositories/ScenarioRepository";
 import AchievementRepository from "../../repositories/AchievementRepository";
-import ScenarioNumber from "../elements/ScenarioNumber";
 
 export default {
     inject: ['appData'],
-    components: {ScenarioNumber},
     data() {
         return {
             achievement: null,
-            isNotUnlockedChecked: false,
             scenarioRepository: new ScenarioRepository(),
             achievementRepository: new AchievementRepository()
         }
@@ -98,7 +91,6 @@ export default {
     methods: {
         async open(id) {
             this.achievement = this.achievementRepository.find(id);
-            this.isNotUnlockedChecked = false;
 
             await this.$nextTick();
             this.$refs['modal'].open();
@@ -119,10 +111,3 @@ export default {
     }
 }
 </script>
-
-<style lang="scss">
-.mdc-notched-outline__notch {
-    border-right: none;
-    border-left: none;
-}
-</style>

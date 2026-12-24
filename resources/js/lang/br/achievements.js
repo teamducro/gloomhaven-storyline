@@ -1,470 +1,158 @@
 export default {
-    "gh-PFS": {
-        "name": "Primeiros Passos"
-    },
-    "gh-PJP": {
-        "name": "Planos de Jekserah"
-    },
-    "gh-PDB": {
-        "name": "Recompensa Sombria"
-    },
-    "gh-GTMF": {
-        "name": "O Mercador Foge"
-    },
-    "gh-GTDI": {
-        "name": "Os Mortos Invadem"
-    },
-    "gh-PADE": {
-        "name": "A Tarefa de um Demônio"
-    },
-    "gh-GCRE": {
-        "name": "Governo da Cidade: Econômico"
-    },
-    "gh-GCRM": {
-        "name": "Governo da Cidade: Militar"
-    },
-    "gh-GEOI": {
-        "name": "Fim da Invasão"
-    },
-    "gh-GTPE": {
-        "name": "O Poder do Aprimoramento"
-    },
-    "gh-PSC": {
-        "name": "Incensário do Quebra-Pedras"
-    },
-    "gh-GTRN": {
-        "name": "A Fenda Neutralizada"
-    },
-    "gh-GAR": {
-        "name": "Artefato: Recuperado"
-    },
-    "gh-GAR2": {
-        "name": "Artefato: Recuperado (perdido anteriormente)"
-    },
-    "gh-GAL": {
-        "name": "Artefato: Perdido"
-    },
-    "gh-GAT": {
-        "name": "Tecnologia Antiga"
-    },
-    "gh-GAT2": {
-        "name": "Tecnologia Antiga x2"
-    },
-    "gh-GAT3": {
-        "name": "Tecnologia Antiga x3"
-    },
-    "gh-GAT4": {
-        "name": "Tecnologia Antiga x4"
-    },
-    "gh-GAT5": {
-        "name": "Tecnologia Antiga x5"
-    },
-    "gh-PTR": {
-        "name": "Através das Ruínas"
-    },
-    "gh-PTVC": {
-        "name": "O Comando da Voz"
-    },
-    "gh-PTDC": {
-        "name": "O Comando do Serpe"
-    },
-    "gh-PFC": {
-        "name": "Seguindo Pistas"
-    },
-    "gh-PAI": {
-        "name": "Um Convite"
-    },
-    "gh-GTED": {
-        "name": "O Limiar da Escuridão"
-    },
-    "gh-PTSV": {
-        "name": "O Cetro e a Voz"
-    },
-    "gh-GAC": {
-        "name": "Artefato: Purificado"
-    },
-    "gh-PTVT": {
-        "name": "O Tesouro da Voz"
-    },
-    "gh-PTDT": {
-        "name": "O Tesouro do Serpe"
-    },
-    "gh-GTDS": {
-        "name": "O Serpe Morto"
-    },
-    "gh-GTDA": {
-        "name": "O Serpe Ajudado"
-    },
-    "gh-GCRD": {
-        "name": "Governo da Cidade: Demoníaco"
-    },
-    "gh-PTTT": {
-        "name": "Através da Trincheira"
-    },
-    "gh-PRA": {
-        "name": "Ajuda de Espinho Vermelho"
-    },
-    "gh-PATD": {
-        "name": "Através da Divisão"
-    },
-    "gh-GTVF": {
-        "name": "A Voz Libertada"
-    },
-    "gh-GTVS": {
-        "name": "A Voz Silenciada"
-    },
-    "gh-GWB": {
-        "name": "Respiração Aquática"
-    },
-    "gh-GEOC": {
-        "name": "Fim da Corrupção"
-    },
-    "gh-GEOC2": {
-        "name": "Fim da Corrupção x2"
-    },
-    "gh-GEOC3": {
-        "name": "Fim da Corrupção x3"
-    },
-    "gh-GAOO": {
-        "name": "Aniquilação da Ordem"
-    },
-    "gh-GEOG": {
-        "name": "Fim do Combalimento"
-    },
-    "gh-PTTN": {
-        "name": "Através do Ninho"
-    },
-    "gh-PAMT": {
-        "name": "Um Mapa para o Tesouro"
-    },
-    "gh-PBB": {
-        "name": "Maus Negócios"
-    },
-    "gh-PSOX1": {
-        "name": "Nobles’ Crypt"
-    },
-    "gh-PSOX2": {
-        "name": "Flooded Crypt"
-    },
-    "gh-PSOX3": {
-        "name": "Crypt of the Ancients"
-    },
-    "gh-PTPS": {
-        "name": "A Fonte do Veneno"
-    },
-    "gh-PSB": {
-        "name": "Abençoado pelo Sol"
-    },
-    "gh-PSR": {
-        "name": "Sin-Ra"
-    },
-    "gh-PDC": {
-        "name": "Cobrança de Dívida"
-    },
-    "gh-PWS": {
-        "name": "Cajado da Água"
-    },
-    "gh-PFA": {
-        "name": "Ajuda de Peixe"
-    },
-    "gh-PT": {
-        "name": "Tremores"
-    },
-    "gh-PHSE": {
-        "name": "Escolta em Alto-Mar"
-    },
-    "gh-PGJ": {
-        "name": "Trabalho Macabro"
-    },
-    "gh-PNE": {
-        "name": "Northern Expedition"
-    },
-    "gh-GTTP": {
-        "name": "Through the Portal"
-    },
-    "gh-PO": {
-        "name": "Opportunists"
-    },
-    "gh-PAS": {
-        "name": "A Strongbox"
-    },
-    "gh-GKIP": {
-        "name": "Knowledge is Power"
-    },
-    "gh-GKIP2": {
-        "name": "Knowledge is Power x2"
-    },
-    "gh-GKIP3": {
-        "name": "Knowledge is Power x3"
-    },
-    "gh-GKIP4": {
-        "name": "Knowledge is Power x4"
-    },
-    "gh-PAD": {
-        "name": "Angels of Death"
-    },
-    "gh-PC": {
-        "name": "Custodians"
-    },
-    "gh-PHP": {
-        "name": "Hunted Prey"
-    },
-    "gh-GPOA": {
-        "name": "Pieces of an Artifact"
-    },
-    "gh-GPOA2": {
-        "name": "Pieces of an Artifact x2"
-    },
-    "gh-GPOA3": {
-        "name": "Pieces of an Artifact x3"
-    },
-    "gh-PGD": {
-        "name": "Guard Detail"
-    },
-    "gh-PDE": {
-        "name": "Dimensional Equilibrium"
-    },
-    "gh-PHH": {
-        "name": "Hunting the Hunter"
-    },
-    "gh-PXA": {
-        "name": "Xangroth's Aid"
-    },
-    "gh-PDA": {
-        "name": "Diamara's Aid"
-    },
-    "gh-PBF": {
-        "name": "Beauty in Freedom"
-    },
-    "gh-GPA": {
-        "name": "A Peril Averted"
-    },
-    "gh-GPA2": {
-        "name": "A Peril Averted x2"
-    },
-    "gh-GPA3": {
-        "name": "A Peril Averted x3"
-    },
-    "gh-GPA4": {
-        "name": "A Peril Averted x4"
-    },
-    "gh-GMS": {
-        "name": "Mechanical Splendor"
-    },
-    "gh-GST": {
-        "name": "Severed Ties"
-    },
-    "gh-PA": {
-        "name": "Accomplices"
-    },
-    "gh-PS": {
-        "name": "Saboteurs"
-    },
-    "cs-PCSOD": {
-        "name": "Ooze Destroyed"
-    },
-    "cs-PCSFL": {
-        "name": "Fallen Lava"
-    },
-    "cs-PCSFM": {
-        "name": "Follow the Money"
-    },
-    "cs-PCSFW": {
-        "name": "Frozen Warrior"
-    },
-    "cs-PCSOA": {
-        "name": "Oak Alliance"
-    },
-    "cs-PCSIA": {
-        "name": "Inox Alliance"
-    },
-    "cs-PCSGB": {
-        "name": "Guttermaw's Bounty"
-    },
-    "cs-PCSFR": {
-        "name": "Feirgrin's Request"
-    },
-    "cs-PCSPL": {
-        "name": "A Potion Lost"
-    },
-    "cs-PCSTM": {
-        "name": "Take the Money"
-    },
-    "cs-PCSAM": {
-        "name": "Accomplished Mercenaries"
-    },
-    "fh-CFIS": {
-        "name": "Friend of the Icespeakers"
-    },
-    "fh-CFSS": {
-        "name": "Friend of the Snowspeakers"
-    },
-    "fh-CFFS": {
-        "name": "Friend of the Frostspeakers"
-    },
-    "fh-CDIS": {
-        "name": "Destroyer of the Icespeakers"
-    },
-    "fh-CDSS": {
-        "name": "Destroyer of the Snowspeakers"
-    },
-    "fh-CFFK": {
-        "name": "Friend of the Fish King"
-    },
-    "fh-CCU": {
-        "name": "Crown United"
-    },
-    "fh-CUA": {
-        "name": "Unfettered Allies"
-    },
-    "fh-CUD": {
-        "name": "Unfettered Deactivated"
-    },
-    "fh-CITF": {
-        "name": "Into the Forest"
-    },
-    "fh-CFP": {
-        "name": "Firepepper"
-    },
-    "fh-CSS": {
-        "name": "Shard Seeker"
-    },
-    "fh-CEJ": {
-        "name": "Empty Jar"
-    },
-    "fh-CBJ": {
-        "name": "Bug in a Jar"
-    },
-    "fh-CUC": {
-        "name": "Uncharged Core"
-    },
-    "fh-CCC": {
-        "name": "Charged Core"
-    },
-    "fh-CHF": {
-        "name": "Harvest Festival"
-    },
-    "fh-CBT": {
-        "name": "Brummix Tracks"
-    },
-    "fh-CBT2": {
-        "name": "Brummix Tracks x2"
-    },
-    "fh-CBT3": {
-        "name": "Brummix Tracks x3"
-    },
-    "fh-CBT4": {
-        "name": "Brummix Tracks x4"
-    },
-    "fh-CBT5": {
-        "name": "Brummix Tracks x5"
-    },
-    "fh-CCCS": {
-        "name": "Coral Crown Shard"
-    },
-    "fh-CCCS2": {
-        "name": "Coral Crown Shard x2"
-    },
-    "fh-CCCS3": {
-        "name": "Coral Crown Shard x3"
-    },
-    "fh-CCCS4": {
-        "name": "Coral Crown Shard x4"
-    },
-    "fh-CCCS5": {
-        "name": "Coral Crown Shard x5"
-    },
-    "fh-CCCS6": {
-        "name": "Coral Crown Shard x6"
-    },
-    "fh-PHOI": {
-        "name": "Heart of Ice"
-    },
-    "fh-PHOS": {
-        "name": "Heart of Snow"
-    },
-    "gh2-G2ATD": {
-        "name": "Activating the Device"
-    },
-    "gh2-G2AUP": {
-        "name": "An Uneasy Peace"
-    },
-    "gh2-G2AT": {
-        "name": "Tecnologia Anciã"
-    },
-    "gh2-G2CRD": {
-        "name": "City Rule: Demons"
-    },
-    "gh2-G2CRME": {
-        "name": "City Rule: Merchants"
-    },
-    "gh2-G2CRMI": {
-        "name": "City Rule: Military"
-    },
-    "gh2-G2EM": {
-        "name": "Elements Mastered"
-    },
-    "gh2-G2EOC": {
-        "name": "Fim da Corrupção"
-    },
-    "gh2-G2EOG": {
-        "name": "Fim do Combalimento"
-    },
-    "gh2-G2HW": {
-        "name": "Hallowed Waters"
-    },
-    "gh2-G2ITD": {
-        "name": "Into the Depths"
-    },
-    "gh2-G2PTB": {
-        "name": "Peace Through Bloodshed"
-    },
-    "gh2-G2TCE": {
-        "name": "The Candle Extinguished"
-    },
-    "gh2-G2TCK": {
-        "name": "The Candle Kept"
-    },
-    "gh2-G2TDR": {
-        "name": "The Darkness Retreats"
-    },
-    "gh2-G2TDA": {
-        "name": "O Serpe Ajudado"
-    },
-    "gh2-G2TDS": {
-        "name": "O Serpe Morto"
-    },
-    "gh2-G2TPE": {
-        "name": "O Poder da Melhoria"
-    },
-    "gh2-G2TVF": {
-        "name": "A Voz Libertada"
-    },
-    "gh2-G2TVS": {
-        "name": "A Voz Silenciada"
-    },
-    "gh2-P2R16": {
-        "name": "Faction Reputation 16"
-    },
-    "gh2-P2R20": {
-        "name": "Faction Reputation 20"
-    },
-    "gh2-P2RD6": {
-        "name": "Demon Reputation 6"
-    },
-    "gh2-P2RD12": {
-        "name": "Demon Reputation 12"
-    },
-    "gh2-P2RME6": {
-        "name": "Merchant Reputation 6"
-    },
-    "gh2-P2RME12": {
-        "name": "Merchant Reputation 12"
-    },
-    "gh2-P2RMI6": {
-        "name": "Military Reputation 6"
-    },
-    "gh2-P2RMI12": {
-        "name": "Military Reputation 12"
-    }
+    "gh-PFS": "Primeiros Passos",
+    "gh-PJP": "Planos de Jekserah",
+    "gh-PDB": "Recompensa Sombria",
+    "gh-GTMF": "O Mercador Foge",
+    "gh-GTDI": "Os Mortos Invadem",
+    "gh-PADE": "A Tarefa de um Demônio",
+    "gh-GCRE": "Governo da Cidade: Econômico",
+    "gh-GCRM": "Governo da Cidade: Militar",
+    "gh-GEOI": "Fim da Invasão",
+    "gh-GTPE": "O Poder do Aprimoramento",
+    "gh-PSC": "Incensário do Quebra-Pedras",
+    "gh-GTRN": "A Fenda Neutralizada",
+    "gh-GAR": "Artefato: Recuperado",
+    "gh-GAR2": "Artefato: Recuperado (perdido anteriormente)",
+    "gh-GAL": "Artefato: Perdido",
+    "gh-GAT": "Tecnologia Antiga",
+    "gh-GAT2": "Tecnologia Antiga x2",
+    "gh-GAT3": "Tecnologia Antiga x3",
+    "gh-GAT4": "Tecnologia Antiga x4",
+    "gh-GAT5": "Tecnologia Antiga x5",
+    "gh-PTR": "Através das Ruínas",
+    "gh-PTVC": "O Comando da Voz",
+    "gh-PTDC": "O Comando do Serpe",
+    "gh-PFC": "Seguindo Pistas",
+    "gh-PAI": "Um Convite",
+    "gh-GTED": "O Limiar da Escuridão",
+    "gh-PTSV": "O Cetro e a Voz",
+    "gh-GAC": "Artefato: Purificado",
+    "gh-PTVT": "O Tesouro da Voz",
+    "gh-PTDT": "O Tesouro do Serpe",
+    "gh-GTDS": "O Serpe Morto",
+    "gh-GTDA": "O Serpe Ajudado",
+    "gh-GCRD": "Governo da Cidade: Demoníaco",
+    "gh-PTTT": "Através da Trincheira",
+    "gh-PRA": "Ajuda de Espinho Vermelho",
+    "gh-PATD": "Através da Divisão",
+    "gh-GTVF": "A Voz Libertada",
+    "gh-GTVS": "A Voz Silenciada",
+    "gh-GWB": "Respiração Aquática",
+    "gh-GEOC": "Fim da Corrupção",
+    "gh-GEOC2": "Fim da Corrupção x2",
+    "gh-GEOC3": "Fim da Corrupção x3",
+    "gh-GAOO": "Aniquilação da Ordem",
+    "gh-GEOG": "Fim do Combalimento",
+    "gh-PTTN": "Através do Ninho",
+    "gh-PAMT": "Um Mapa para o Tesouro",
+    "gh-PBB": "Maus Negócios",
+    "gh-PSOX1": "Nobles’ Crypt",
+    "gh-PSOX2": "Flooded Crypt",
+    "gh-PSOX3": "Crypt of the Ancients",
+    "gh-PTPS": "A Fonte do Veneno",
+    "gh-PSB": "Abençoado pelo Sol",
+    "gh-PSR": "Sin-Ra",
+    "gh-PDC": "Cobrança de Dívida",
+    "gh-PWS": "Cajado da Água",
+    "gh-PFA": "Ajuda de Peixe",
+    "gh-PT": "Tremores",
+    "gh-PHSE": "Escolta em Alto-Mar",
+    "gh-PGJ": "Trabalho Macabro",
+    "gh-PNE": "Northern Expedition",
+    "gh-GTTP": "Through the Portal",
+    "gh-PO": "Opportunists",
+    "gh-PAS": "A Strongbox",
+    "gh-GKIP": "Knowledge is Power",
+    "gh-GKIP2": "Knowledge is Power x2",
+    "gh-GKIP3": "Knowledge is Power x3",
+    "gh-GKIP4": "Knowledge is Power x4",
+    "gh-PAD": "Angels of Death",
+    "gh-PC": "Custodians",
+    "gh-PHP": "Hunted Prey",
+    "gh-GPOA": "Pieces of an Artifact",
+    "gh-GPOA2": "Pieces of an Artifact x2",
+    "gh-GPOA3": "Pieces of an Artifact x3",
+    "gh-PGD": "Guard Detail",
+    "gh-PDE": "Dimensional Equilibrium",
+    "gh-PHH": "Hunting the Hunter",
+    "gh-PXA": "Xangroth's Aid",
+    "gh-PDA": "Diamara's Aid",
+    "gh-PBF": "Beauty in Freedom",
+    "gh-GPA": "A Peril Averted",
+    "gh-GPA2": "A Peril Averted x2",
+    "gh-GPA3": "A Peril Averted x3",
+    "gh-GPA4": "A Peril Averted x4",
+    "gh-GMS": "Mechanical Splendor",
+    "gh-GST": "Severed Ties",
+    "gh-PA": "Accomplices",
+    "gh-PS": "Saboteurs",
+    "cs-PCSOD": "Ooze Destroyed",
+    "cs-PCSFL": "Fallen Lava",
+    "cs-PCSFM": "Follow the Money",
+    "cs-PCSFW": "Frozen Warrior",
+    "cs-PCSOA": "Oak Alliance",
+    "cs-PCSIA": "Inox Alliance",
+    "cs-PCSGB": "Guttermaw's Bounty",
+    "cs-PCSFR": "Feirgrin's Request",
+    "cs-PCSPL": "A Potion Lost",
+    "cs-PCSTM": "Take the Money",
+    "cs-PCSAM": "Accomplished Mercenaries",
+    "fh-CFIS": "Friend of the Icespeakers",
+    "fh-CFSS": "Friend of the Snowspeakers",
+    "fh-CFFS": "Friend of the Frostspeakers",
+    "fh-CDIS": "Destroyer of the Icespeakers",
+    "fh-CDSS": "Destroyer of the Snowspeakers",
+    "fh-CFFK": "Friend of the Fish King",
+    "fh-CCU": "Crown United",
+    "fh-CUA": "Unfettered Allies",
+    "fh-CUD": "Unfettered Deactivated",
+    "fh-CITF": "Into the Forest",
+    "fh-CFP": "Firepepper",
+    "fh-CSS": "Shard Seeker",
+    "fh-CEJ": "Empty Jar",
+    "fh-CBJ": "Bug in a Jar",
+    "fh-CUC": "Uncharged Core",
+    "fh-CCC": "Charged Core",
+    "fh-CHF": "Harvest Festival",
+    "fh-CBT": "Brummix Tracks",
+    "fh-CBT2": "Brummix Tracks x2",
+    "fh-CBT3": "Brummix Tracks x3",
+    "fh-CBT4": "Brummix Tracks x4",
+    "fh-CBT5": "Brummix Tracks x5",
+    "fh-CCCS": "Coral Crown Shard",
+    "fh-CCCS2": "Coral Crown Shard x2",
+    "fh-CCCS3": "Coral Crown Shard x3",
+    "fh-CCCS4": "Coral Crown Shard x4",
+    "fh-CCCS5": "Coral Crown Shard x5",
+    "fh-CCCS6": "Coral Crown Shard x6",
+    "fh-PHOI": "Heart of Ice",
+    "fh-PHOS": "Heart of Snow",
+    "gh2-G2ATD": "Activating the Device",
+    "gh2-G2AUP": "An Uneasy Peace",
+    "gh2-G2AT": "Tecnologia Anciã",
+    "gh2-G2CRD": "City Rule: Demons",
+    "gh2-G2CRME": "City Rule: Merchants",
+    "gh2-G2CRMI": "City Rule: Military",
+    "gh2-G2EM": "Elements Mastered",
+    "gh2-G2EOC": "Fim da Corrupção",
+    "gh2-G2EOG": "Fim do Combalimento",
+    "gh2-G2HW": "Hallowed Waters",
+    "gh2-G2ITD": "Into the Depths",
+    "gh2-G2PTB": "Peace Through Bloodshed",
+    "gh2-G2TCE": "The Candle Extinguished",
+    "gh2-G2TCK": "The Candle Kept",
+    "gh2-G2TDR": "The Darkness Retreats",
+    "gh2-G2TDA": "O Serpe Ajudado",
+    "gh2-G2TDS": "O Serpe Morto",
+    "gh2-G2TPE": "O Poder da Melhoria",
+    "gh2-G2TVF": "A Voz Libertada",
+    "gh2-G2TVS": "A Voz Silenciada",
+    "gh2-P2R16": "Faction Reputation 16",
+    "gh2-P2R20": "Faction Reputation 20",
+    "gh2-P2RD6": "Demon Reputation 6",
+    "gh2-P2RD12": "Demon Reputation 12",
+    "gh2-P2RME6": "Merchant Reputation 6",
+    "gh2-P2RME12": "Merchant Reputation 12",
+    "gh2-P2RMI6": "Military Reputation 6",
+    "gh2-P2RMI12": "Military Reputation 12"
 }

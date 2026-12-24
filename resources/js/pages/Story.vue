@@ -119,24 +119,11 @@ export default {
                     }
 
                     if (scenario.is_side) {
-                        if (scenario.isHidden()) {
-                            $node.addClass('opacity-50');
-                        } else {
-                            $node.removeClass('opacity-50');
-                        }
+                        $node.toggleClass('opacity-50', scenario.isHidden());
                     }
 
-                    if (scenario.isBlocked()) {
-                        $node.find('.blocked').show();
-                    } else {
-                        $node.find('.blocked').hide();
-                    }
-
-                    if (scenario.isRequired()) {
-                        $node.find('.required').show();
-                    } else {
-                        $node.find('.required').hide();
-                    }
+                    $node.find('.blocked').toggle(scenario.isBlocked());
+                    $node.find('.required').toggle(scenario.isRequired());
 
                     if (scenario.isComplete()) {
                         if (!scenario.choices && !scenario.treasures_to.isNotEmpty()) {
@@ -192,11 +179,7 @@ export default {
                         .isNotEmpty();
                 }
 
-                if (unlocked) {
-                    c(element).show();
-                } else {
-                    c(element).hide();
-                }
+                c(element).toggle(unlocked);
             });
         },
         orientationChanged(isPortrait) {

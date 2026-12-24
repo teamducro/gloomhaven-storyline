@@ -2,17 +2,11 @@
     <div v-if="sheet" class="pt-12 pb-4 px-2 sm:px-4 md:px-8">
         <div id="party" class="relative bg-dark-gray2-75 p-4 rounded-lg m-auto mt-4 max-w-party">
 
-            <tabs :tabs="[$t('Campaign sheet'), $t('Characters'), $t('Items'), $t('Buildings')]"
-                  :icons="['assignment', 'person', 'style', 'home']"
-                  :urls="['party', 'characters', 'items', 'buildings']"
-                  :active="$t('Campaign sheet')"
-            />
+            <sheet-tabs :game="sheet.game" active="party"/>
             <h1 class="mt-4 text-xl">{{ campaignName }}</h1>
 
             <calendar-section
-                ref="calendar"
                 v-model:calendar="sheet.calendar"
-                :loading="loading"
                 @change="store"
             />
 
@@ -52,7 +46,6 @@
 
                     <alchemy-section
                         class="lg:flex-1 text-white2-87"
-                        ref="alchemy"
                         :sheet="sheet"
                         @change="store"/>
                 </div>
@@ -83,43 +76,27 @@
             />
 
             <div class="lg:flex" v-if="isSummer || showOtherSeasonEvents">
-                <selectable-list
+                <event-deck
                     id="summer-outpost-events"
                     :title="$t('Summer Outpost Event Decks')"
                     :label="$t('Add summer outpost events')"
                     v-model:items="sheet.summerOutpost"
                     @change="store"
                     @view="(item) => openCard(item, 'SO')"
+                    @draw="(items) => draw(items, 'SO')"
                     ref="summer-outpost-events"
-                >
-                    <template #after-field="{checkedItems}">
-                        <button @click="draw(checkedItems, 'SO')" :disabled="appData.read_only || !checkedItems.length"
-                                class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">casino</i>
-                            <span class="mdc-button__label">{{ $t('Draw') }}</span>
-                        </button>
-                    </template>
-                </selectable-list>
-                <selectable-list
+                />
+                <event-deck
                     id="summer-road-events"
                     :title="$t('Summer Road Event Decks')"
                     :label="$t('Add summer road events')"
                     v-model:items="sheet.summerRoad"
                     @change="store"
                     @view="(item) => openCard(item, 'SR')"
+                    @draw="(items) => draw(items, 'SR')"
                     ref="summer-road-events"
-                >
-                    <template #after-field="{checkedItems}">
-                        <button @click="draw(checkedItems, 'SR')" :disabled="appData.read_only || !checkedItems.length"
-                                class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">casino</i>
-                            <span class="mdc-button__label">{{ $t('Draw') }}</span>
-                        </button>
-                    </template>
-                </selectable-list>
-                <selectable-list
+                />
+                <event-deck
                     v-if="boatBuilt && isSummer"
                     id="boat-events"
                     :title="$t('Boat Event Decks')"
@@ -127,57 +104,33 @@
                     v-model:items="sheet.boat"
                     @change="store"
                     @view="(item) => openCard(item, 'B')"
+                    @draw="(items) => draw(items, 'B')"
                     ref="boat-events"
-                >
-                    <template #after-field="{checkedItems}">
-                        <button @click="draw(checkedItems, 'B')" :disabled="appData.read_only || !checkedItems.length"
-                                class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">casino</i>
-                            <span class="mdc-button__label">{{ $t('Draw') }}</span>
-                        </button>
-                    </template>
-                </selectable-list>
+                />
             </div>
 
             <div class="lg:flex" v-if="!isSummer || showOtherSeasonEvents">
-                <selectable-list
+                <event-deck
                     id="winter-outpost-events"
                     :title="$t('Winter Outpost Event Decks')"
                     :label="$t('Add winter outpost events')"
                     v-model:items="sheet.winterOutpost"
                     @change="store"
                     @view="(item) => openCard(item, 'WO')"
+                    @draw="(items) => draw(items, 'WO')"
                     ref="winter-outpost-events"
-                >
-                    <template #after-field="{checkedItems}">
-                        <button @click="draw(checkedItems, 'WO')" :disabled="appData.read_only || !checkedItems.length"
-                                class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">casino</i>
-                            <span class="mdc-button__label">{{ $t('Draw') }}</span>
-                        </button>
-                    </template>
-                </selectable-list>
-                <selectable-list
+                />
+                <event-deck
                     id="winter-road-events"
                     :title="$t('Winter Road Event Decks')"
                     :label="$t('Add winter road events')"
                     v-model:items="sheet.winterRoad"
                     @change="store"
                     @view="(item) => openCard(item, 'WR')"
+                    @draw="(items) => draw(items, 'WR')"
                     ref="winter-road-events"
-                >
-                    <template #after-field="{checkedItems}">
-                        <button @click="draw(checkedItems, 'WR')" :disabled="appData.read_only || !checkedItems.length"
-                                class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">casino</i>
-                            <span class="mdc-button__label">{{ $t('Draw') }}</span>
-                        </button>
-                    </template>
-                </selectable-list>
-                <selectable-list
+                />
+                <event-deck
                     v-if="boatBuilt && !isSummer"
                     id="boat-events"
                     :title="$t('Boat Event Decks')"
@@ -185,34 +138,12 @@
                     v-model:items="sheet.boat"
                     @change="store"
                     @view="(item) => openCard(item, 'B')"
+                    @draw="(items) => draw(items, 'B')"
                     ref="boat-events"
-                >
-                    <template #after-field="{checkedItems}">
-                        <button @click="draw(checkedItems, 'B')" :disabled="appData.read_only || !checkedItems.length"
-                                class="ml-4 mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <i class="material-icons mdc-button__icon">casino</i>
-                            <span class="mdc-button__label">{{ $t('Draw') }}</span>
-                        </button>
-                    </template>
-                </selectable-list>
+                />
             </div>
 
-            <event-history :sheet="sheet" @change="store"/>
-
-            <div class="w-full mt-8">
-                <h2 class="mb-2">{{ $t('Scenario level') }}</h2>
-                <scenario-level v-model:value="sheet.scenarioLevel" id="scenario-level"
-                                @change="store" :characters="sheet.characters"
-                ></scenario-level>
-            </div>
-
-            <div class="w-full mt-8">
-                <h2 class="mb-2">{{ $t('Additional notes') }}</h2>
-                <notes v-model:value="sheet.notes" id="notes" :label="$t('Notes')"
-                       @change="store" :is-local-campaign="isLocalCampaign"
-                ></notes>
-            </div>
+            <sheet-log :sheet="sheet" :is-local-campaign="isLocalCampaign" @change="store"/>
 
             <div class="w-full mt-8">
                 <unlock-characters :sheet="sheet" :key="'b'+renderX"/>
@@ -223,40 +154,16 @@
 </template>
 
 <script>
-import StorySyncer from "../services/StorySyncer";
-import GetCampaignName from "../services/GetCampaignName";
-import SheetCalculations from "../services/SheetCalculations";
-import DrawsEventCards from "../mixins/DrawsEventCards";
-import SheetRepository from "../repositories/SheetRepository";
-import ScenarioRepository from "../repositories/ScenarioRepository";
+import PartyGh from "./PartyGh";
 import OverlayRepository from "../repositories/OverlayRepository";
-import BuildingRepository from "../repositories/BuildingRepository";
 
 export default {
-    mixins: [GetCampaignName, SheetCalculations, DrawsEventCards],
-    inject: ['appData'],
+    extends: PartyGh,
     data() {
         return {
-            sheet: null,
-            prosperity: 1,
-            campaignName: null,
-            loading: true,
-            isLocalCampaign: true,
-            renderX: 0,
             showOtherSeasonEvents: false,
-            alchemist: null,
-            storySyncer: new StorySyncer,
-            sheetRepository: new SheetRepository,
-            scenarioRepository: new ScenarioRepository,
-            buildingRepository: new BuildingRepository,
             overlayRepository: new OverlayRepository,
         }
-    },
-    mounted() {
-        this.render();
-
-        this.$listen('campaigns-changed', this.render);
-        this.$listen('remove-card', this.removeCard);
     },
     computed: {
         isSummer() {
@@ -264,63 +171,6 @@ export default {
         },
         boatBuilt() {
             return this.overlayRepository.find('A')?.present;
-        }
-    },
-    methods: {
-        async render() {
-            this.loading = true;
-
-            this.sheet = this.sheetRepository.make(this.appData.game);
-            this.alchemist = this.buildingRepository.findName('Alchemist');
-            this.campaignName = this.getCampaignName();
-
-            this.isLocalCampaign = app.campaignId === 'local';
-
-            await this.$nextTick();
-
-            this.$refs['resources']?.reset();
-            this.$refs['morale']?.reset();
-            this.$refs['inspiration']?.reset();
-            this.$refs['total-defense']?.reset();
-            this.$refs['soldiers']?.reset();
-            this.$refs['prosperity']?.reset();
-            this.$refs['summer-road-events']?.reset();
-            this.$refs['summer-outpost-events']?.reset();
-            this.$refs['winter-road-events']?.reset();
-            this.$refs['winter-outpost-events']?.reset();
-            this.$refs['boat-events']?.reset();
-
-            this.loading = false;
-        },
-        store() {
-            if (this.loading) {
-                return;
-            }
-
-            this.sheet.store();
-            this.storySyncer.store();
-        },
-        openCard(id, type) {
-            const card = type + '-' + id;
-            this.$bus.$emit('open-event-card', {id: card, game: this.appData.game});
-        },
-        openBuilding(building) {
-            this.$bus.$emit('open-building-card', building);
-        },
-        removeCard(card) {
-            this.sheet[card.folder][card.id] = false;
-            this.store();
-        },
-        async xResultChanged(xResult) {
-            this.sheet.xResult = xResult;
-            this.store();
-            await this.$nextTick();
-            this.sheet.fillCharacterUnlocks();
-            await this.$nextTick();
-            this.rerenderX();
-        },
-        rerenderX() {
-            this.renderX++;
         }
     }
 }

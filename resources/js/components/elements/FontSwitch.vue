@@ -47,9 +47,6 @@ export default {
         },
     },
     methods: {
-        open() {
-            document.querySelector('.font-switch .mdc-select__anchor').click();
-        },
         selectFont(font) {
             // Ignore invalid fonts
             if (!this.validateFont(font)) {

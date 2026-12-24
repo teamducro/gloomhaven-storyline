@@ -353,20 +353,12 @@ export default {
     },
     "fh-1": {
         "name": "L'Étude des Plantes",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Récoltez personnellement cinq types de plantes différents grâce aux pions Butin."
         ]
     },
     "fh-2": {
         "name": "À la Recherche du Chêne",
-        "building_unlocks": [
-            24,
-            42
-        ],
         "progress": [
             "Pillez personnellement huit cartes de bois au total grâce aux pions Butin.",
             "Débloquez {SCENARIO 69} et menez-le jusqu'à sa conclusion."
@@ -374,10 +366,6 @@ export default {
     },
     "fh-3": {
         "name": "Classe Marchande",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Possédez 3 objets {HEAD}.",
             "Possédez 3 objets {BODY}.",
@@ -388,40 +376,24 @@ export default {
     },
     "fh-4": {
         "name": "Le Pouvoir de l'Avarice",
-        "building_unlocks": [
-            37,
-            74
-        ],
         "progress": [
             "Possédez 80+20xN pièces d'or, où N est le niveau de prospérité."
         ]
     },
     "fh-5": {
         "name": "Bâtir, pas Détruire",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Assistez à la construction de douze bâtiments ou améliorations de bâtiments différents."
         ]
     },
     "fh-6": {
         "name": "Esprit d'Équipe",
-        "building_unlocks": [
-            85,
-            21
-        ],
         "progress": [
             "Pendant huit phases d'avant-poste différentes, lisez le nom d'une personne dans un évènement ou une section."
         ]
     },
     "fh-7": {
         "name": "Le Poste Avancé Esther",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Débloquez immédiatement {SCENARIO 65}.",
             "Menez {SCENARIO 65} jusqu'à sa conclusion."
@@ -429,10 +401,6 @@ export default {
     },
     "fh-8": {
         "name": "Dangereuse Proie",
-        "building_unlocks": [
-            44,
-            88
-        ],
         "progress": [
             "Éliminez deux Gardes Algox.",
             "Éliminez deux Brise-Nuque Fouineurs.",
@@ -441,40 +409,24 @@ export default {
     },
     "fh-9": {
         "name": "Leçons de Vie",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Gagnez 150 points d'expérience grâce aux cartes de capacité."
         ]
     },
     "fh-10": {
         "name": "Explorer les Confins",
-        "building_unlocks": [
-            90,
-            83
-        ],
         "progress": [
             "Accomplissez cinq scénarios différents nécessitant {BOAT}, {CLIMBING_GEAR} ou {SLED}."
         ]
     },
     "fh-11": {
         "name": "Refined Tastes",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Possédez des objets dont les coûts de fabrication comptent au total au moins quinze objets."
         ]
     },
     "fh-12": {
         "name": "Threat from the Deep",
-        "building_unlocks": [
-            90,
-            42
-        ],
         "progress": [
             "Débloquez immédiatement {SCENARIO 71}.",
             "Menez {SCENARIO 71} jusqu'à sa conclusion."
@@ -482,20 +434,12 @@ export default {
     },
     "fh-13": {
         "name": "End the Trickery",
-        "building_unlocks": [
-            44,
-            74
-        ],
         "progress": [
             "Éliminez quinze Diablotins."
         ]
     },
     "fh-14": {
         "name": "Eternal Wanderer",
-        "building_unlocks": [
-            37,
-            72
-        ],
         "progress": [
             "Accomplissez un scénario dans le Bois Feublanc.",
             "Accomplissez un scénario dans les Crêtes de Cuivre.",
@@ -506,80 +450,48 @@ export default {
     },
     "fh-15": {
         "name": "Continued Prosperity",
-        "building_unlocks": [
-            65,
-            85
-        ],
         "progress": [
             "Donnez 70 pièces d'or au Temple du Grand Chêne."
         ]
     },
     "fh-16": {
         "name": "Prepared for the Worst",
-        "building_unlocks": [
-            85,
-            88
-        ],
         "progress": [
             "Achetez cinq améliorations."
         ]
     },
     "fh-17": {
         "name": "Battle Legend",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Gagnez 16 {CHECK} grâce aux objectifs de combat accomplis."
         ]
     },
     "fh-18": {
         "name": "Let Them Be",
-        "building_unlocks": [
-            44,
-            67
-        ],
         "progress": [
             "Accomplissez huit scénarios annexes (numérotés 65 ou plus)."
         ]
     },
     "fh-19": {
         "name": "Quiet the Dead Places",
-        "building_unlocks": [
-            81,
-            67
-        ],
         "progress": [
             "Gagnez le plan de « Hache des Abysses » (Objet 039) et utilisez-la pour éliminer dix Cadavres Gelés, Spectres des Glaces et/ou Fléaux Réanimés."
         ]
     },
     "fh-20": {
         "name": "Return to Simplicity",
-        "building_unlocks": [
-            24,
-            21
-        ],
         "progress": [
             "Éliminez quinze Machines Endommagées."
         ]
     },
     "fh-21": {
         "name": "The Study of Life",
-        "building_unlocks": [
-            39,
-            72
-        ],
         "progress": [
             "Capturez 8 adversaires."
         ]
     },
     "fh-22": {
         "name": "The Greatest Challenge",
-        "building_unlocks": [
-            37,
-            83
-        ],
         "progress": [
             "Accomplissez douze défis."
         ]

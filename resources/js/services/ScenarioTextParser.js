@@ -12,8 +12,4 @@ export default class ScenarioTextParser {
 
         return list;
     }
-
-    ids(text) {
-        return this.parse(text).keys().map(parseInt);
-    }
 }

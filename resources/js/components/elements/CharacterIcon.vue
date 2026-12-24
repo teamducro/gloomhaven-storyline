@@ -1,5 +1,5 @@
 <template>
-    <span @click="navigateToPlayer" :class="{'cursor-pointer': player, relative: editionBadge}">
+    <span :class="{relative: editionBadge}">
         <inline-svg v-if="svg"
                     :src="'characters/' + svg"
                     :classes="['h-full', 'w-full']"/>
@@ -11,20 +11,14 @@
 </template>
 
 <script>
-import GameData from "../../services/GameData";
 import Character from "../../models/Character";
 import SheetRepository from "../../repositories/SheetRepository";
 import {Game} from "../../models/Game";
 
 export default {
-    emits: ['click'],
     props: {
         character: {
             type: [Character, String]
-        },
-        player: {
-            type: [Object, String],
-            default: null
         },
         showName: {
             type: Boolean,
@@ -33,7 +27,6 @@ export default {
     },
     data() {
         return {
-            gameData: new GameData,
             svg: null
         }
     },
@@ -60,23 +53,6 @@ export default {
             }
 
             return 'games-enabled.badge-' + game;
-        }
-    },
-    methods: {
-        async navigateToPlayer(e) {
-            if (this.player) {
-                e.preventDefault();
-
-                // Only navigate to characters page if not already there
-                if (!this.$route.path.includes('/characters')) {
-                    await this.$router.push('/characters');
-                }
-                // Open the correct character sheet
-                this.$bus.$emit('select-character', this.player);
-
-                // Pass the click handler to the parent
-                this.$emit('click', e);
-            }
         }
     }
 }

@@ -38,9 +38,6 @@ export default {
             modifierRepository: new AttackModifierRepository
         }
     },
-    mounted() {
-
-    },
     computed: {
         playerNumber() {
             return this.playerIndex % 4 + 1
@@ -48,9 +45,6 @@ export default {
         availableCards() {
             return this.modifierRepository.get(this.character, this.playerNumber)
         }
-    },
-    methods: {
-
     }
 }
 </script>

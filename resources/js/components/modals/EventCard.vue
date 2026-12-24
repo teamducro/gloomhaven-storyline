@@ -7,16 +7,8 @@
                     <!-- on the wrapper, so clicks on the blur overlays flip too -->
                     <div class="relative w-full" style="max-width: 300px;" :class="{'cursor-pointer': fromHistory}"
                          @click="fromHistory && (flipped = !flipped)">
-                        <flip-card :flipped="flipped">
-                            <template v-slot:front>
-                                <webp :src="card.images[0]" :alt="$t(card.translatedType) + ' #' + card.id"
-                                      class="w-full rounded-lg sm:rounded-xl"/>
-                            </template>
-                            <template v-slot:back>
-                                <webp :src="card.images[1]" :alt="$t(card.translatedType) + ' #' + card.id"
-                                      class="w-full rounded-lg sm:rounded-xl"/>
-                            </template>
-                        </flip-card>
+                        <flip-card :flipped="flipped" :front="card.images[0]" :back="card.images[1]"
+                                   :alt="$t(card.translatedType) + ' #' + card.id"/>
 
                         <transition name="fade">
                             <div v-if="blur && flipped && !card.hasOutcomeSections"
@@ -36,11 +28,8 @@
                        href="https://boardgamegeek.com/thread/2220121/seeker-xorn-bonus-content">
                         {{ $t('Fan-made bonus content by {author}', {author: 'Morthai'}) }}</a>
                     <div v-if="!choice" class="mt-4 flex justify-between">
-                        <button v-for="outcome in card.outcomes" :key="outcome" @click="chose(outcome)"
-                                class="mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <span class="mdc-button__label">{{ outcome }}</span>
-                        </button>
+                        <mdc-button v-for="outcome in card.outcomes" :key="outcome" @click="chose(outcome)"
+                                    class="origin-left transform scale-90 mdc-button--raised">{{ outcome }}</mdc-button>
                     </div>
                     <!-- own row: GH2e cards have up to 4 outcomes, and remove is not one of them -->
                     <div v-if="!choice && !appData.read_only && !viaDraw" class="mt-2 flex justify-end">
@@ -51,18 +40,12 @@
                         </button>
                     </div>
                     <div v-if="choice" class="mt-4 flex justify-between">
-                        <button v-if="fromHistory" @click="flipped = !flipped"
-                                class="mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <span class="mdc-button__label">{{ $t('Flip') }}</span>
-                        </button>
-                        <button v-if="flipped && card.outcomes.length > 1" @click="blur = !blur"
-                                class="mdc-button origin-left transform scale-90 mdc-button--raised">
-                            <span class="mdc-button__ripple"></span>
-                            <span class="mdc-button__label">
-                                {{ $t('Toggle') + ' ' + card.outcomes.filter(outcome => outcome !== choice).join('/') }}
-                            </span>
-                        </button>
+                        <mdc-button v-if="fromHistory" @click="flipped = !flipped"
+                                    class="origin-left transform scale-90 mdc-button--raised">{{ $t('Flip') }}</mdc-button>
+                        <mdc-button v-if="flipped && card.outcomes.length > 1" @click="blur = !blur"
+                                    class="origin-left transform scale-90 mdc-button--raised">
+                            {{ $t('Toggle') + ' ' + card.outcomes.filter(outcome => outcome !== choice).join('/') }}
+                        </mdc-button>
 
                         <button v-if="!appData.read_only && !fromHistory" @click="remove"
                                 class="mdc-button origin-left transform scale-90 mdc-button--raised">
@@ -79,13 +62,11 @@
 <script>
 
 import Card from "../../models/Card";
-import FlipCard from "../elements/FlipCard";
 import PreloadImage from "../../services/PreloadImage";
 import Helpers from "../../services/Helpers";
 import BaseUrl from "../../mixins/BaseUrl";
 
 export default {
-    components: {FlipCard},
     mixins: [BaseUrl],
     inject: ['appData'],
     data() {
@@ -113,9 +94,7 @@ export default {
         }
     },
     mounted() {
-        this.$listen('open-event-card', (card) => {
-            this.open(card);
-        });
+        this.$listen('open-event-card', this.open);
     },
     methods: {
         open(card) {

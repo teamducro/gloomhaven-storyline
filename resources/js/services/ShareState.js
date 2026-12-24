@@ -1,6 +1,5 @@
 import {ScenarioState} from "../models/ScenarioState";
 import ScenarioRepository from "../repositories/ScenarioRepository";
-import AchievementRepository from "../repositories/AchievementRepository";
 import AchievementGroup from "../models/AchievementGroup";
 import Helpers from "./Helpers";
 import Reseter from "./Reseter";
@@ -8,10 +7,25 @@ import ChoiceService from "./ChoiceService";
 import LZString from "lz-string";
 import {v4 as uuidv4} from 'uuid';
 import store from "store/dist/store.modern";
+import Sheet from "../models/Sheet";
+import {Game} from "../models/Game";
 import deviceSettings from "./DeviceSettings";
 
 
+// Each old-link query parameter holds `id_value-id_value` pairs; the parser turns what follows an id into its value.
+const oldLinkParsers = {
+    groups: achievements => achievements,
+    states: ([state]) => state.substr(0, 1),
+    choices: ([choice]) => parseInt(choice),
+    promptChoices: ([choice]) => choice,
+    treasures: treasures => treasures,
+};
+
 export default class ShareState {
+    scenarioRepository = new ScenarioRepository();
+    choiceService = new ChoiceService();
+    reseter = new Reseter();
+
     constructor() {
         this.version = 1;
         this.compatibleIds = [
@@ -39,53 +53,60 @@ export default class ShareState {
             && (/^(sheet|campaign-|character-|building-)/.test(key) || value.state === 'complete'));
     }
 
-    loadOldLink() {
-        let result = this.decodeOldLink();
+    // The app made these links when it only had the first edition of Gloomhaven
+    async openGloomhaven() {
+        await app.switchCampaign('local');
+        const sheet = new Sheet({game: Game.gh});
+        sheet.edition = 1;
+        sheet.store();
+        await app.switchGame(Game.gh);
+    }
 
-        if (result.hasOwnProperty('states')) {
-            this.reseter.reset();
-            app.switchLocal();
+    async loadOldLink() {
+        const result = this.decodeOldLink();
 
-            if (result.hasOwnProperty('groups')) {
-                result.groups.each((achievements, id) => {
-                    (new AchievementGroup(id)).achievements = achievements;
-                });
-            }
-
-            result.states.each((state, id) => {
-                this.scenarioRepository.changeState(id, ScenarioState.make(state), false);
-            });
-
-            if (result.hasOwnProperty('choices')) {
-                result.choices.each((choice, id) => {
-                    this.scenarioRepository.find(id).choice = choice;
-                });
-            }
-
-            if (result.hasOwnProperty('promptChoices')) {
-                result.promptChoices.each((choice, id) => {
-                    let scenario = this.scenarioRepository.find(id);
-                    let promptConfig = this.choiceService.getPromptConfig(scenario);
-                    if (typeof promptConfig.callback === 'function') {
-                        promptConfig.callback(choice);
-                    }
-                    scenario.promptChoice = choice;
-                });
-            }
-
-            if (result.hasOwnProperty('treasures')) {
-                result.treasures.each((treasures, id) => {
-                    treasures.forEach((treasure) => {
-                        const scenario = this.scenarioRepository.find(id);
-                        this.scenarioRepository.unlockTreasure(scenario, treasure);
-                    });
-                });
-            }
-
-            alert('This shared link is in the old format, these are deprecated and may be removed in the future. Please share your campaign again to get the new link.');
-
-            location.href = this.url() + '#/story';
+        if (!result.states) {
+            return;
         }
+
+        await this.openGloomhaven();
+        await this.reseter.reset();
+        app.switchLocal();
+
+        result.groups?.each((achievements, id) => {
+            (new AchievementGroup(id)).achievements = achievements;
+        });
+
+        result.states.each((state, id) => {
+            this.scenarioRepository.changeState(id, ScenarioState.make(state), false);
+        });
+
+        // A mistyped link can name a scenario that doesn't exist
+        const eachScenario = (values, callback) => values?.each((value, id) => {
+            const scenario = this.scenarioRepository.find(id);
+            if (scenario) {
+                callback(scenario, value);
+            }
+        });
+
+        eachScenario(result.choices, (scenario, choice) => {
+            scenario.choice = choice;
+        });
+
+        eachScenario(result.promptChoices, (scenario, choice) => {
+            this.choiceService.getPromptConfig(scenario)?.callback(choice);
+            scenario.promptChoice = choice;
+        });
+
+        eachScenario(result.treasures, (scenario, treasures) => {
+            treasures.forEach(treasure => {
+                this.scenarioRepository.unlockTreasure(scenario, treasure);
+            });
+        });
+
+        alert('This shared link is in the old format, these are deprecated and may be removed in the future. Please share your campaign again to get the new link.');
+
+        location.href = this.url() + '#/story';
     }
 
     link(id = 'local', path = 'story', game = 'gh') {
@@ -220,68 +241,18 @@ export default class ShareState {
     }
 
     decodeOldLink() {
-        let parsed = Object.fromEntries(new URLSearchParams(location.search));
-        let result = {};
+        const params = _.pick(Object.fromEntries(new URLSearchParams(location.search)), Object.keys(oldLinkParsers));
 
-        if (typeof parsed.groups !== 'undefined') {
-            result.groups = collect(parsed.groups.split('-')).mapWithKeys((group) => {
-                let parts = group.split('_');
-                let id = parts.shift();
-                return [id, parts];
-            });
-        }
+        return _.mapValues(params, (value, name) => collect(value.split('-')).mapWithKeys(entry => {
+            const [id, ...rest] = entry.split('_');
 
-        if (typeof parsed.states !== 'undefined') {
-            result.states = collect(parsed.states.split('-')).mapWithKeys((state) => {
-                let parts = state.split('_');
-                return [parts[0], parts[1].substr(0, 1)];
-            });
-        }
-
-        if (typeof parsed.choices !== 'undefined') {
-            result.choices = collect(parsed.choices.split('-')).mapWithKeys((choice) => {
-                let parts = choice.split('_');
-                return [parts[0], parseInt(parts[1])];
-            });
-        }
-
-        if (typeof parsed.promptChoices !== 'undefined') {
-            result.promptChoices = collect(parsed.promptChoices.split('-')).mapWithKeys((choice) => {
-                let parts = choice.split('_');
-                return [parts[0], parts[1]];
-            });
-        }
-
-        if (typeof parsed.treasures !== 'undefined') {
-            result.treasures = collect(parsed.treasures.split('-')).mapWithKeys((choice) => {
-                let parts = choice.split('_');
-                let id = parts.shift();
-                return [id, parts];
-            });
-        }
-
-        return result;
+            return [id, oldLinkParsers[name](rest)];
+        }));
     }
 
     url() {
         return Helpers.inProduction()
             ? import.meta.env.MIX_APP_URL
             : location.protocol + '//' + location.host;
-    }
-
-    get scenarioRepository() {
-        return this._scenarioRepository || (this._scenarioRepository = new ScenarioRepository);
-    }
-
-    get achievementRepository() {
-        return this._achievementRepository || (this._achievementRepository = new AchievementRepository);
-    }
-
-    get choiceService() {
-        return this._choiceService || (this._choiceService = new ChoiceService);
-    }
-
-    get reseter() {
-        return this._reseter || (this._reseter = new Reseter);
     }
 }

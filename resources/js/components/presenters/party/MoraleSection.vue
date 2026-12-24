@@ -2,13 +2,11 @@
     <div class="mt-4 col-span-2 flex flex-row">
         <div class="mb-4 xs:mb-0 w-1/2">
             <div class="mb-2 flex items-center">
-                <slot name="title">
-                    <h2>{{ $t('Morale') }}</h2>
-                </slot>
+                <h2>{{ $t('Morale') }}</h2>
                 <rollback :loading="loading" ref="rollback"
                           v-model:value="sheet.morale"/>
             </div>
-            <number-field v-model:value="sheet.morale" :min="min" :max="max" id="morale"
+            <number-field v-model:value="sheet.morale" :min="0" :max="20" id="morale"
                           @change="$emit('change')"/>
         </div>
         <div>
@@ -21,36 +19,23 @@
 
 <script>
 import Sheet from "../../../models/Sheet";
-import ScenarioRepository from "../../../repositories/ScenarioRepository";
 import OverlayRepository from "../../../repositories/OverlayRepository";
 import SheetCalculations from "../../../services/SheetCalculations";
 import CampaignSheet from "../../../models/CampaignSheet";
+import HasRollback from "../../../mixins/HasRollback";
 
 export default {
     emits: ['change'],
-    mixins: [SheetCalculations],
+    mixins: [SheetCalculations, HasRollback],
     props: {
         sheet: {
             type: [Sheet, CampaignSheet],
             required: true
-        },
-        loading: {
-            type: Boolean,
-            default: false
-        },
-        min: {
-            type: Number,
-            default: 0
-        },
-        max: {
-            type: Number,
-            default: 20
         }
     },
     data() {
         return {
             defense: this.calculateDefense(this.sheet.morale),
-            scenarioRepository: new ScenarioRepository,
             overlayRepository: new OverlayRepository,
         }
     },
@@ -62,11 +47,6 @@ export default {
     watch: {
         'sheet.morale': function () {
             this.defense = this.calculateDefense(this.sheet.morale);
-        }
-    },
-    methods: {
-        reset() {
-            this.$refs['rollback']?.reset();
         }
     }
 }

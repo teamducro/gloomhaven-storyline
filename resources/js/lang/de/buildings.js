@@ -3,10 +3,8 @@ export default {
         "name": "Bergbaulager",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Kauft insgesamt bis zu 1 {METAL} für 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -14,7 +12,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 2,
                 "operations": "Kauft insgesamt bis zu 2 {METAL} für je 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -22,7 +19,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 49.2"
             },
             {
-                "level": 3,
                 "operations": "Kauft insgesamt bis zu 3 {METAL} für je 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -30,7 +26,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 4,
                 "operations": "Kauft insgesamt bis zu 4 {METAL} für je 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -43,10 +38,8 @@ export default {
         "name": "Jagdhütte",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Kauft insgesamt bis zu 1 {HIDE} für 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -54,7 +47,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 172.3"
             },
             {
-                "level": 2,
                 "operations": "Kauft insgesamt bis zu 2 {HIDE} für je 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -62,7 +54,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 3,
                 "operations": "Kauft insgesamt bis zu 3 {HIDE} für je 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -70,7 +61,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 4,
                 "operations": "Kauft insgesamt bis zu 4 {HIDE} für je 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -83,10 +73,8 @@ export default {
         "name": "Holzfällerlager",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Kauft insgesamt bis zu 1 {LUMBER} für 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -94,7 +82,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 2,
                 "operations": "Kauft insgesamt bis zu 2 {LUMBER} für je 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -102,7 +89,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 3,
                 "operations": "Kauft insgesamt bis zu 3 {LUMBER} für je 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -110,7 +96,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 4,
                 "operations": "Kauft insgesamt bis zu 4 {LUMBER} für je 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -123,10 +108,8 @@ export default {
         "name": "Gasthof",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Kauft insgesamt 1 Materialressource für 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -134,7 +117,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 151.2"
             },
             {
-                "level": 2,
                 "operations": "Kauft insgesamt bis zu 2 verschiedene Materialressourcen für je 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -142,7 +124,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 3,
                 "operations": "Kauft insgesamt bis zu 3 verschiedene Materialressourcen für je 2 Gold",
                 "downtime": "",
                 "wrecked": "",
@@ -155,10 +136,8 @@ export default {
         "name": "Garten",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Pflanzt Kräuter ODER erhaltet 1 Kraut pro bepflanztem Beet",
                 "downtime": "",
                 "wrecked": "",
@@ -166,7 +145,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 78.4"
             },
             {
-                "level": 2,
                 "operations": "Pflanzt Kräuter ODER erhaltet 1 Kraut pro bepflanztem Beet",
                 "downtime": "",
                 "wrecked": "",
@@ -174,7 +152,6 @@ export default {
                 "rewards": "+1 Wohlstand, +1 Beet"
             },
             {
-                "level": 3,
                 "operations": "Erhaltet insgesamt pro bepflanztem Beet je 1 Kraut und pflanzt dann Kräuter",
                 "downtime": "",
                 "wrecked": "",
@@ -182,7 +159,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 4,
                 "operations": "Erhaltet insgesamt pro bepflanztem Beet je 1 Kraut und pflanzt dann Kräuter",
                 "downtime": "",
                 "wrecked": "",
@@ -195,10 +171,8 @@ export default {
         "name": "Handwerker",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Stellt Gegenstände her",
                 "wrecked": "Verliert insgesamt 1 {HIDE}",
@@ -206,7 +180,6 @@ export default {
                 "rewards": "Fügt dem Laden die Gegenstände 001-010 hinzu"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Stellt Gegenstände her",
                 "wrecked": "Verliert insgesamt 1 {HIDE}",
@@ -214,7 +187,6 @@ export default {
                 "rewards": "+1 Wohlstand, fügt dem Laden die Gegenstände 011-015 hinzu"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Stellt Gegenstände her",
                 "wrecked": "Verliert insgesamt 1 {HIDE}",
@@ -222,7 +194,6 @@ export default {
                 "rewards": "+1 Wohlstand, fügt dem Laden die Gegenstände 016-020 hinzu"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Stellt Gegenstände her",
                 "wrecked": "Verliert insgesamt 2 {HIDE}",
@@ -230,7 +201,6 @@ export default {
                 "rewards": "+1 Wohlstand, fügt dem Laden die Gegenstände 021-025 hinzu"
             },
             {
-                "level": 5,
                 "operations": "",
                 "downtime": "Stellt Gegenstände her",
                 "wrecked": "Verliert insgesamt 2 {HIDE}",
@@ -238,7 +208,6 @@ export default {
                 "rewards": "+1 Wohlstand, fügt dem Laden die Gegenstände 026-030 hinzu"
             },
             {
-                "level": 6,
                 "operations": "",
                 "downtime": "Stellt Gegenstände her",
                 "wrecked": "Verliert insgesamt 2 {HIDE}",
@@ -246,7 +215,6 @@ export default {
                 "rewards": "+1 Wohlstand, fügt dem Laden die Gegenstände 031-035 hinzu"
             },
             {
-                "level": 7,
                 "operations": "",
                 "downtime": "Stellt Gegenstände her",
                 "wrecked": "Verliert insgesamt 3 {HIDE}",
@@ -254,7 +222,6 @@ export default {
                 "rewards": "+1 Wohlstand, fügt dem Laden die Gegenstände 036-040 hinzu"
             },
             {
-                "level": 8,
                 "operations": "",
                 "downtime": "Stellt Gegenstände her",
                 "wrecked": "Verliert insgesamt 3 {HIDE}",
@@ -262,7 +229,6 @@ export default {
                 "rewards": "+1 Wohlstand, fügt dem Laden die Gegenstände 041-045 hinzu"
             },
             {
-                "level": 9,
                 "operations": "",
                 "downtime": "Stellt Gegenstände her",
                 "wrecked": "Verliert insgesamt 3 {HIDE}",
@@ -275,10 +241,8 @@ export default {
         "name": "Alchemist",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Braut 2-Kräuter Tränke",
                 "wrecked": "Charaktere können keine Tränke verwenden",
@@ -286,7 +250,6 @@ export default {
                 "rewards": ""
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Braut und destilliert 2-Kräuter Tränke",
                 "wrecked": "Charaktere können keine Tränke verwenden",
@@ -294,7 +257,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Braut und destilliert 2- und 3-Kräuter Tränke",
                 "wrecked": "Charaktere können keine Tränke verwenden",
@@ -307,10 +269,8 @@ export default {
         "name": "Handelsposten",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Kauft bis zu 1 Gegenstand",
                 "wrecked": "Verliert insgesamt 5 Gold",
@@ -318,7 +278,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 25.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Kauft bis zu 2 Gegenstände",
                 "wrecked": "Verliert insgesamt 10 Gold",
@@ -326,7 +285,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 12.4"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Kauft bis zu 3 Gegenstände",
                 "wrecked": "Verliert insgesamt 15 Gold",
@@ -334,7 +292,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 38.3"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Kauft bis zu 4 Gegenstände",
                 "wrecked": "Verliert insgesamt 20 Gold",
@@ -347,10 +304,8 @@ export default {
         "name": "Juwelier",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Beschädigt ein beliebiges Gebäude",
@@ -358,7 +313,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 31.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Beschädigt ein beliebiges Gebäude",
@@ -366,7 +320,6 @@ export default {
                 "rewards": "+1 Wohlstand, fügt dem Laden die Gegenstände 160-163 hinzu"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Beschädigt ein beliebiges Gebäude",
@@ -379,10 +332,8 @@ export default {
         "name": "Tempel der Großen Eiche",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Jeder Charakter darf 5 Gold bezahlen, um das nächste Szenario mit {BLESS.fh}x2 zu beginnen",
                 "downtime": "",
                 "wrecked": "Jeder Charakter beginnt das nächste Szenario mit {CURSE.fh}",
@@ -390,7 +341,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 192.5"
             },
             {
-                "level": 2,
                 "operations": "Jeder Charakter darf 5 Gold bezahlen, um das nächste Szenario mit {BLESS.fh}x2 zu beginnen",
                 "downtime": "",
                 "wrecked": "Jeder Charakter beginnt das nächste Szenario mit {CURSE.fh}",
@@ -398,7 +348,6 @@ export default {
                 "rewards": "+3 Wohlstand"
             },
             {
-                "level": 3,
                 "operations": "Jeder Charakter darf 5 Gold bezahlen, um das nächste Szenario mit {BLESS.fh}x2 zu beginnen",
                 "downtime": "",
                 "wrecked": "Jeder Charakter beginnt das nächste Szenario mit {CURSE.fh}",
@@ -411,10 +360,8 @@ export default {
         "name": "Verbesserer",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "Kauft Fertigkeitsverbesserungen",
                 "wrecked": "Jeder Charakter beginnt das nächste Szenario mit {DISARM.fh}",
@@ -422,7 +369,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 193.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "Kauft Fertigkeitsverbesserungen",
                 "wrecked": "Jeder Charakter beginnt das nächste Szenario mit {DISARM.fh}",
@@ -430,7 +376,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 157.2"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "Kauft Fertigkeitsverbesserungen",
                 "wrecked": "Jeder Charakter beginnt das nächste Szenario mit {DISARM.fh}",
@@ -438,7 +383,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "Kauft Fertigkeitsverbesserungen",
                 "wrecked": "Jeder Charakter beginnt das nächste Szenario mit {DISARM.fh}",
@@ -451,18 +395,15 @@ export default {
         "name": "Metalldepot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Verkauft insgesamt bis zu 1 {METAL} für 5 Gold",
-                "downtime": "Verliert insgesamt 2 {METAL}",
-                "wrecked": "",
+                "downtime": "",
+                "wrecked": "Verliert insgesamt 2 {METAL}",
                 "passive": "",
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 2,
                 "operations": "Verkauft insgesamt bis zu 2 {METAL} für je 5 Gold",
                 "downtime": "",
                 "wrecked": "Verliert insgesamt 2 {METAL}",
@@ -475,10 +416,8 @@ export default {
         "name": "Holzdepot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Verkauft insgesamt bis zu 1 {LUMBER} für 5 Gold",
                 "downtime": "",
                 "wrecked": "Verliert insgesamt 2 {LUMBER}",
@@ -486,7 +425,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 144.3"
             },
             {
-                "level": 2,
                 "operations": "Verkauft insgesamt bis zu 2 {LUMBER} für je 5 Gold",
                 "downtime": "",
                 "wrecked": "Verliert insgesamt 2 {LUMBER}",
@@ -499,10 +437,8 @@ export default {
         "name": "Lederdepot",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Verkauft insgesamt bis zu 1 {HIDE} für 5 Gold",
                 "downtime": "",
                 "wrecked": "Verliert insgesamt 2 {HIDE}",
@@ -510,7 +446,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 173.1"
             },
             {
-                "level": 2,
                 "operations": "Verkauft insgesamt bis zu 2 {HIDE} für je 5 Gold",
                 "downtime": "",
                 "wrecked": "Verliert insgesamt 2 {HIDE}",
@@ -523,10 +458,8 @@ export default {
         "name": "Schenke",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Verliert 1 Moral",
@@ -534,7 +467,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 160.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Verliert 1 Moral",
@@ -542,7 +474,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 35.3"
             },
             {
-                "level": 3,
                 "requires": "Benötigt 3 Antike Münzen (Gegenstand 245)",
                 "operations": "",
                 "downtime": "",
@@ -556,10 +487,8 @@ export default {
         "name": "Festhalle",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Verliert 1 Moral",
@@ -567,7 +496,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 178.2"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Verliert 1 Moral",
@@ -580,10 +508,8 @@ export default {
         "name": "Bibliothek",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Verliert 1 Inspiration",
@@ -591,7 +517,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 190.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Verliert 1 Inspiration",
@@ -599,7 +524,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 116.3"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Verliert 1 Inspiration",
@@ -612,10 +536,8 @@ export default {
         "name": "Werkstatt",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Verliert insgesamt 1 {LUMBER}",
@@ -628,10 +550,8 @@ export default {
         "name": "Zimmermann",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Verliert insgesamt 1 beliebige Ressource",
@@ -639,7 +559,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 7.3"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Verliert insgesamt 1 beliebige Ressource",
@@ -652,10 +571,8 @@ export default {
         "name": "Stall",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Charaktere können keine Haustiere verwenden",
@@ -663,7 +580,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 3.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Charaktere können keine Haustiere verwenden",
@@ -671,7 +587,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Charaktere können keine Haustiere verwenden",
@@ -679,7 +594,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 4,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Charaktere können keine Haustiere verwenden",
@@ -692,10 +606,8 @@ export default {
         "name": "Rathaus",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Herausforderungen können nicht abgeschlossen werden",
@@ -703,7 +615,6 @@ export default {
                 "rewards": "+1 Wohlstand, lest Abschnitt 189.1"
             },
             {
-                "level": 2,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Herausforderungen können nicht abgeschlossen werden",
@@ -711,7 +622,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 3,
                 "operations": "",
                 "downtime": "",
                 "wrecked": "Herausforderungen können nicht abgeschlossen werden",
@@ -724,10 +634,8 @@ export default {
         "name": "Kaserne",
         "levels": [
             {
-                "level": 0
             },
             {
-                "level": 1,
                 "operations": "Bildet insgesamt bis zu 1 Soldat für 3 Gold und 1 Materialressource aus",
                 "downtime": "",
                 "wrecked": "Nachteil bei der Berechnung aller Bedrohungen. Einsatz von Soldaten nicht möglich.",
@@ -735,7 +643,6 @@ export default {
                 "rewards": "+1 Wohlstand"
             },
             {
-                "level": 2,
                 "operations": "Bildet insgesamt bis zu 1 Soldat für 3 Gold und 1 Materialressource aus",
                 "downtime": "",
                 "wrecked": "Nachteil bei der Berechnung aller Bedrohungen. Einsatz von Soldaten nicht möglich.",
@@ -743,7 +650,6 @@ export default {
                 "rewards": "+1 Wohlstand, +2 Soldaten"
             },
             {
-                "level": 3,
                 "operations": "Bildet insgesamt bis zu 2 Soldaten für je 3 Gold und 1 Materialressource aus",
                 "downtime": "",
                 "wrecked": "Nachteil bei der Berechnung aller Bedrohungen. Einsatz von Soldaten nicht möglich.",
@@ -751,7 +657,6 @@ export default {
                 "rewards": "+1 Wohlstand, +2 Soldaten"
             },
             {
-                "level": 4,
                 "operations": "Bildet insgesamt bis zu 2 Soldaten für je 3 Gold und 1 Materialressource aus",
                 "downtime": "",
                 "wrecked": "Nachteil bei der Berechnung aller Bedrohungen. Einsatz von Soldaten nicht möglich.",

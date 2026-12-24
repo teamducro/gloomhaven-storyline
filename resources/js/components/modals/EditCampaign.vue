@@ -17,6 +17,7 @@
             <div>
                 <text-field class="flex mt-4" :id="'name-label'+story.id" :label="$t('Campaign name')" :auto-disable="false"
                             v-model:value="name" @update:value="changeName"/>
+                <validation-errors class="mt-4" :response="errors"/>
             </div>
         </template>
     </modal>
@@ -38,19 +39,26 @@ export default {
         this.$listen('open-edit-campaign-modal', this.open);
     },
     methods: {
-        changeName: _.debounce(function () {
+        changeName: _.debounce(async function () {
+            const {story, name} = this;
+            // Sent as a copy: the campaign list shows this story, a retry sends the stored name
+            const renamed = this.storyRepository.getStory(story.id);
+            if (!renamed) {
+                return;
+            }
             this.errors = null;
-            this.story.name = this.name;
-            this.storyRepository.update(this.story)
-                .then(story => {
-                    this.$bus.$emit('load-campaign-data');
-                })
-                .catch(e => {
-                    this.errors = e.response.data;
-                });
+            renamed.name = name;
+            if (await this.storyRepository.update(renamed)) {
+                story.name = name;
+                this.$bus.$emit('load-campaign-data');
+            // A later rename shows its own result
+            } else if (story === this.story && name === this.name) {
+                this.errors = {message: window.app.$t('rename-campaign-failed')};
+            }
         }, 500),
         async open(story) {
             this.story = story;
+            this.errors = null;
             this.name = this.story.name;
             this.$refs['modal'].open();
         }

@@ -24,7 +24,8 @@ export default {
             current: null,
             stack: [],
             rollingBack: false,
-            invisible: true
+            // Added after the page has loaded, such as after a character switch: nothing to wait for
+            invisible: this.loading
         }
     },
     watch: {

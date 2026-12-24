@@ -27,14 +27,11 @@
 
 <script>
 
-
 import AchievementRepository from "../../../repositories/AchievementRepository";
 import ScenarioRepository from "../../../repositories/ScenarioRepository";
 import {ScenarioState} from "../../../models/ScenarioState";
-import ScenarioNumber from "../../elements/ScenarioNumber.vue";
 
 export default {
-    components: {ScenarioNumber},
     props: {
         conditions: {
             type: Object
@@ -71,36 +68,12 @@ export default {
     },
     methods: {
         requiredAchievements(condition) {
-            let complete = collect(condition.complete || [])
-                .transform((scenarioOrAchievementId) => {
-                    if (Number.isInteger(scenarioOrAchievementId)) {
-                        return {
-                            "scenario": this.scenarioRepository.find(scenarioOrAchievementId),
-                            "state": ScenarioState.complete
-                        }
-                    } else {
-                        return {
-                            "achievement": this.achievementRepository.find(scenarioOrAchievementId),
-                            "state": ScenarioState.complete
-                        }
-                    }
-                });
-            let incomplete = collect(condition.incomplete || [])
-                .transform((scenarioOrAchievementId) => {
-                    if (Number.isInteger(scenarioOrAchievementId)) {
-                        return {
-                            "scenario": this.scenarioRepository.find(scenarioOrAchievementId),
-                            "state": ScenarioState.incomplete
-                        }
-                    } else {
-                        return {
-                            "achievement": this.achievementRepository.find(scenarioOrAchievementId),
-                            "state": ScenarioState.incomplete
-                        }
-                    }
-                });
-
-            return complete.items.concat(incomplete.items);
+            return [['complete', ScenarioState.complete], ['incomplete', ScenarioState.incomplete]]
+                .flatMap(([key, state]) => (condition[key] || []).map((scenarioOrAchievementId) => (
+                    Number.isInteger(scenarioOrAchievementId)
+                        ? {scenario: this.scenarioRepository.find(scenarioOrAchievementId), state}
+                        : {achievement: this.achievementRepository.find(scenarioOrAchievementId), state}
+                )));
         },
         requirementNotMet(requirement) {
             if (this.scenarioState === ScenarioState.complete) {
@@ -124,14 +97,7 @@ export default {
             }
 
             return false;
-        },
-        openAchievement(id) {
-            this.$bus.$emit('close-scenario', {});
-            this.$bus.$emit('open-achievement', {
-                id: id
-            });
-        },
+        }
     }
-
 }
 </script>

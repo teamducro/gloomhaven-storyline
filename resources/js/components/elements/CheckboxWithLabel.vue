@@ -1,12 +1,13 @@
 <template>
-    <div class="mdc-form-field flex items-center" ref="form-field">
+    <div class="mdc-form-field flex items-center">
         <checkbox
             :id="id"
             :group="group"
-            :checked="isChecked"
+            :checked="checked"
             :disabled="disabled"
             :auto-disable="autoDisable"
-            @change="changed"></checkbox>
+            @update:checked="$emit('update:checked', $event)"
+            @change="(id, checked) => $emit('change', id, checked)"></checkbox>
         <slot>
             <label :for="id" class="font-bold" :class="{'text-white2-25': disabled}">{{ label }}</label>
         </slot>
@@ -14,11 +15,8 @@
 </template>
 
 <script>
-import Checkbox from "./Checkbox";
-
 export default {
     emits: ['change', 'update:checked'],
-    components: {Checkbox},
     props: {
         id: {
             type: String
@@ -42,26 +40,6 @@ export default {
             type: Boolean,
             default: true
         },
-    },
-    data() {
-        return {
-            'isChecked': false
-        }
-    },
-    mounted() {
-        this.isChecked = this.checked;
-    },
-    watch: {
-        checked: function (isChecked) {
-            this.isChecked = isChecked;
-        }
-    },
-    methods: {
-        changed(id, checked) {
-            this.isChecked = checked;
-            this.$emit('update:checked', checked);
-            this.$emit('change', id, checked);
-        }
     }
 }
 </script>

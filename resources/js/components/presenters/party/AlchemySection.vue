@@ -52,15 +52,9 @@
                     </p>
                 </template>
                 <template v-slot:buttons>
-                    <button type="button" class="mdc-button mdc-dialog__button" data-mdc-dialog-action="no">
-                        <span class="mdc-button__ripple"></span>
-                        <span class="mdc-button__label">{{ $t('Cancel') }}</span>
-                    </button>
-                    <button type="button" class="mdc-button mdc-dialog__button mdc-button--raised" data-mdc-dialog-action="yes"
-                            :disabled="appData.read_only" @click="unlock">
-                        <span class="mdc-button__ripple"></span>
-                        <span class="mdc-button__label">{{ $t('Confirm') }}</span>
-                    </button>
+                    <mdc-button type="button" class="mdc-dialog__button" data-mdc-dialog-action="no">{{ $t('Cancel') }}</mdc-button>
+                    <mdc-button type="button" class="mdc-dialog__button mdc-button--raised" data-mdc-dialog-action="yes"
+                                :disabled="appData.read_only" @click="unlock">{{ $t('Confirm') }}</mdc-button>
                 </template>
             </modal>
         </Teleport>
@@ -72,21 +66,15 @@
 import GameData from "../../../services/GameData";
 import BuildingRepository from "../../../repositories/BuildingRepository";
 import ItemRepository from "../../../repositories/ItemRepository";
-import AddLinksAndIcons from "../../elements/AddLinksAndIcons.vue";
 import {shuffle} from "lodash";
 
 export default {
     emits: ['change'],
     inject: ['appData'],
-    components: {AddLinksAndIcons},
     props: {
         sheet: {
             type: Object,
             default: {}
-        },
-        loading: {
-            type: Boolean,
-            default: false
         }
     },
     data() {
@@ -110,9 +98,6 @@ export default {
     },
     unmounted() {
         clearInterval(this.anyIconTimer);
-    },
-    watch: {
-
     },
     methods: {
         render() {
