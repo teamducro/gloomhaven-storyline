@@ -563,14 +563,19 @@ test('every v-for has a key', () => {
 });
 
 test('a ref is used once per template', () => {
+    // Only add a ref here when its elements have v-if conditions that exclude each other, so at most one is rendered at a time.
+    const allowed = [
+        'pages/PartyFh.vue: boat-events', // In the row of the current season: `isSummer` and `!isSummer`
+    ];
     const found = vue.flatMap(file => {
         const refs = templateNodes(file).flatMap(([node]) => (node.props || [])
             .filter(prop => prop.type === ATTRIBUTE && prop.name === 'ref').map(prop => prop.value?.content));
 
         return refs.filter((ref, index) => refs.indexOf(ref) !== index).map(ref => `${file}: ${ref}`);
-    });
+    }).filter(ref => !allowed.includes(ref));
 
-    assert.deepEqual(found, [], 'when both are on the page, $refs only holds the last one: give each its own ref, or remove it when nothing reads it');
+    assert.deepEqual(found, [], 'when both are on the page, $refs only holds the last one: give each its own ref, or remove it when nothing reads it. '
+        + 'Only when their v-if conditions exclude each other, so at most one is rendered at a time, add it to `allowed` in this test with the reason');
 });
 
 test('template text goes through $t', () => {

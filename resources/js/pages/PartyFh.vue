@@ -105,6 +105,7 @@
                     @change="store"
                     @view="(item) => openCard(item, 'B')"
                     @draw="(items) => draw(items, 'B')"
+                    ref="boat-events"
                 />
             </div>
 
@@ -138,6 +139,7 @@
                     @change="store"
                     @view="(item) => openCard(item, 'B')"
                     @draw="(items) => draw(items, 'B')"
+                    ref="boat-events"
                 />
             </div>
 
