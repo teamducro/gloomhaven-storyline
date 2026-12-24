@@ -307,7 +307,7 @@ export default {
     "Reload from server": "Recargar desde el servidor",
     "reload-campaign-confirm": "¿Reemplazar la copia de \"{name}\" de este dispositivo por la del servidor? Los cambios que aún no se hayan sincronizado se perderán.",
     "reload-campaign-failed": "No se pudo cargar la campaña desde el servidor, inténtalo de nuevo más tarde.",
-    "login-link-failed": "Failed to send the email, try again later.",
+    "login-link-failed": "No se pudo enviar el correo electrónico, inténtalo de nuevo más tarde.",
     "rename-campaign-failed": "No se pudo guardar el nombre, inténtalo de nuevo más tarde.",
     "access-revoked": "Tu acceso a esta campaña fue revocado, pide el nuevo enlace al propietario de la campaña.",
     "boot-error": "Esta campaña no se pudo cargar por completo. Ve a Ajustes para restaurarla.",
