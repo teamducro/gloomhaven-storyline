@@ -97,13 +97,14 @@ const cycles = {
 
 test('every game file has the same top-level keys', () => {
     Object.entries(games).forEach(([game, data]) => {
-        assert.deepEqual(Object.keys(data), Object.keys(games.gh), `${game} keys`);
+        assert.deepEqual(Object.keys(data), Object.keys(games.gh),
+            `games/${game}.json: its keys must be those of gh.json, in that order. Add a new key to every game file, empty ([] or {}) where the game has no data`);
     });
 });
 
 test('each standalone game has data where it needs it', () => {
     Object.entries(filled).forEach(([game, keys]) => keys.forEach(key => {
-        assert.notEqual(Object.keys(games[game][key]).length, 0, `${game} ${key} is empty`);
+        assert.notEqual(Object.keys(games[game][key]).length, 0, `games/${game}.json: ${key} is empty; restore its data, or remove the key from \`filled\` in this test when the game no longer has any`);
     }));
 });
 
@@ -146,7 +147,9 @@ test('scenario references resolve', () => {
             check({id: `building ${building.id}`}, 'alternate_sticker.linked_from', level.alternate_sticker?.linked_from, isScenario)));
     });
 
-    assert.deepEqual(broken, []);
+    assert.deepEqual(broken, [], 'an id that does not exist: correct it. A link without its other side: look up in the scenario book which side is right, '
+        + 'then add the missing side (a links_to also needs its edge in resources/svg/storylines/{game}.svg) or remove the wrong one. '
+        + 'Removing a linked_from can hide the scenario in existing campaigns, so ask the user first');
 });
 
 test('ability names are unique per class', () => {
@@ -212,7 +215,8 @@ test('every image the game data points to exists', () => {
         .flatMap(image => [image, image.replace(/\.\w+$/, '.webp')])
         .filter(image => !fs.existsSync(img + image));
 
-    assert.deepEqual(missing, [], 'a missing .webp: `cwebp -q 75 <image> -o <image>.webp`');
+    assert.deepEqual(missing, [], 'the original is missing: the name in the game data must match the file in resources/img, or add the image. '
+        + 'Only the .webp is missing: `cwebp -q 75 <image> -o <image>.webp`');
 });
 
 test('the logos, manifests and html point to images that exist', () => {
@@ -243,12 +247,15 @@ test('every class has a colour and its colour utilities', () => {
     const themed = [...sass('tailwind.css').matchAll(/--color-character-(\w+):/g)].map(match => match[1]);
     const utilities = [...sass('_constants.scss').match(/\$characters: \(([\s\S]*?)\);/)[1].matchAll(/"(\w+)"/g)].map(match => match[1]);
 
-    assert.deepEqual(utilities, themed, 'list the class in $characters in _constants.scss, so border-character-* and the like exist for it');
+    assert.deepEqual(utilities, themed, '$characters in _constants.scss must list the same classes, in the same order, as --color-character-* in tailwind.css, so border-character-* and the like exist');
     const classes = Object.values(games).flatMap(data => Object.keys(data.characters || {})).map(id => id.toLowerCase());
     assert.deepEqual(classes.filter(id => !themed.includes(id)), [], 'give the class a --color-character-* in tailwind.css');
 });
 
 test('the persisted campaign format is unchanged', () => {
+    const gone = Object.keys(storage).filter(model => !sources.includes(`models/${model}.js`) || !read(`models/${model}.js`).includes('this.fieldsToStore ='));
+    assert.deepEqual(gone, [], 'a removed Storable model loses the data of existing campaigns: restore it, or first migrate its keys (see services/app/migrate*.js)');
+
     const current = Object.fromEntries(Object.keys(storage).map(model => {
         const source = read(`models/${model}.js`);
         const fields = source.match(/this\.fieldsToStore = \{([\s\S]*?)\n {8}\};/)[1];
@@ -262,10 +269,12 @@ test('the persisted campaign format is unchanged', () => {
         }];
     }));
 
-    assert.deepEqual(current, storage, 'Keep reading the old format (or migrate it), then update `storage` in this test');
+    Object.keys(storage).forEach(model => assert.deepEqual(current[model], storage[model], `models/${model}.js: a new field: add it to \`storage\` in this test. `
+        + 'A removed or renamed field or key(): existing campaigns still hold the old one, so keep reading it (see services/app/migrate*.js), then update `storage`'));
 
     const storable = sources.filter(file => file.startsWith('models/') && read(file).includes('this.fieldsToStore ='));
-    assert.deepEqual(storable.map(file => path.basename(file, '.js')).sort(), Object.keys(storage).sort());
+    assert.deepEqual(storable.map(file => path.basename(file, '.js')).sort(), Object.keys(storage).sort(),
+        'a new Storable model: add its keys and fields to `storage` in this test');
 });
 
 test('only pages and components import pages and components', () => {
@@ -273,7 +282,7 @@ test('only pages and components import pages and components', () => {
         .filter(file => !/^(components|pages)\//.test(file) && file.includes('/'))
         .filter(file => /(from|import\()\s*['"][^'"]*\/(components|pages)\//.test(read(file)));
 
-    assert.deepEqual(offenders, []);
+    assert.deepEqual(offenders, [], 'move the logic both need to services/ and import it from there in the component too');
 });
 
 test('components subscribe to the bus with $listen', () => {
@@ -293,14 +302,14 @@ test('every bus event has an emitter and a listener', () => {
     const emitted = events(/bus\.\$emit\(\s*'([^']+)'/gi);
     const listened = events(/(?:bus\.\$on|bus\.\$once|\$listen)\(\s*'([^']+)'/gi);
 
-    assert.deepEqual([...emitted].filter(event => !listened.has(event)), [], 'emitted, never listened to');
-    assert.deepEqual([...listened].filter(event => !emitted.has(event)), [], 'listened to, never emitted');
+    assert.deepEqual([...emitted].filter(event => !listened.has(event)), [], 'emitted, never listened to: correct the event name, or remove the $emit');
+    assert.deepEqual([...listened].filter(event => !emitted.has(event)), [], 'listened to, never emitted: correct the event name, or remove the listener');
 });
 
 test('component file names are unique', () => {
     const names = sources.filter(file => file.startsWith('components/') && file.endsWith('.vue')).map(file => path.basename(file));
 
-    assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [], 'components register globally by file name');
+    assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [], 'components register globally by file name, so one replaces the other: rename the newest and its tags');
 });
 
 test('components and pages use global components without importing them', () => {
@@ -310,7 +319,8 @@ test('components and pages use global components without importing them', () => 
         .filter(file => /^(components|pages)\//.test(file) && !allowed.includes(file))
         .filter(file => /from\s+['"][^'"]*components\/[^'"]+\.vue['"]/.test(read(file)));
 
-    assert.deepEqual(offenders, []);
+    assert.deepEqual(offenders, [], 'remove the import and its `components` entry: CheckboxWithLabel.vue is <checkbox-with-label> everywhere, '
+        + 'and <component :is> takes that name as a string');
 });
 
 // UI consistency: the elements are the building blocks, everything else composes them.
@@ -343,7 +353,7 @@ const banned = {
     'game data is read through GameData': [file => file !== 'services/GameData.js', /games\/\w+\.json/,
         'add a method to services/GameData.js'],
     'only services use axios': [file => !file.startsWith('services/'), /\baxios\b/, 'go through services/ApiClient.js'],
-    'storage goes through store': [() => true, /\blocalStorage\./, 'use `store` (store/dist/store.modern), as models/Storable.js does'],
+    'storage goes through store': [() => true, /\blocalStorage\./, 'use `store` (store/dist/store.modern), as models/Storable.js does; in a component or page go through services/DeviceSettings.js'],
     'components and pages leave storage to the services': [inLayer('components', 'pages'), /store\/dist\/store/,
         'read and write it through services/DeviceSettings.js, which names the storage key'],
     'the local and the api layers stay apart': [inLayer('models', 'repositories', 'validators'),
@@ -610,7 +620,7 @@ test('every material icon is in the font subset', () => {
     const subset = fonts.match(/icon_names=([\w,]+)/)[1].split(',');
     const used = new Set(sources.flatMap(file => [...read(file).matchAll(/material-icons[^>]*>\s*(\w+)\s*</g)].map(match => match[1])));
 
-    assert.deepEqual([...used].filter(icon => !subset.includes(icon)), [], 'add it to icon_names in _fonts.scss (see the comment there)');
+    assert.deepEqual([...used].filter(icon => !subset.includes(icon)), [], 'reuse an icon from icon_names in resources/sass/_fonts.scss, or add it there and download the new font file as the comment there says');
 });
 
 // Topic files are plain object literals; `{locale}.js` spreads general and storyline at the top and nests the rest.
@@ -645,7 +655,9 @@ test('every locale has the keys, tokens and plural forms of English', () => {
         });
     });
 
-    assert.deepEqual(broken, []);
+    assert.deepEqual(broken, [], 'missing: add the key at the same place with the English text, and ask the user before translating it. '
+        + 'not in English: a key renamed in lang/en gets the same rename here, keeping its translation; otherwise add it to lang/en, or remove it when nothing uses it. '
+        + 'tokens or plural forms differ: keep every {token} and | of the English text');
 });
 
 test('every ability has a name', () => {
@@ -699,7 +711,7 @@ test('every scenario reward has an English translation of the same shape', () =>
         })
         .map(scenario => `${scenario.game}-${scenario.id}`);
 
-    assert.deepEqual(broken, [], 'add the rewards to lang/en/scenarios.js, or remove them from the game JSON');
+    assert.deepEqual(broken, [], 'copy the rewards of the game JSON to lang/en/scenarios.js in the same shape: flat, or one array per conclusion decision');
 });
 
 // ItemTextParser only unlocks an item written as “Name” (Item N); a bare number after the name unlocks nothing.
@@ -727,7 +739,7 @@ test('every treasure names the same items in every locale', () => {
             .map(key => `${locale} ${key}: ${items(treasures[key]) || '-'} instead of ${items(english[key]) || '-'}`);
     });
 
-    assert.deepEqual(broken, [], 'write the item as “Name” (Item N) in every locale, or in none');
+    assert.deepEqual(broken, [], 'name the same items as lang/en, each written as “Name” (Item N): looting unlocks the ones the English text names');
 });
 
 // The models build these keys from the game data, so a missing one shows as a raw key.
