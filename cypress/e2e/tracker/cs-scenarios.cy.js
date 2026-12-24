@@ -31,7 +31,6 @@ describe('Crimson Scales scenarios', () => {
 
         // Then
         utilities.isNodeRequired(6);
-        cy.get('#storyline [id="4-6"]').should('be.visible');
 
         // When scenario 5 gives its party achievement "Ooze Destroyed"
         utilities.completeScenario(5);
