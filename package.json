@@ -66,7 +66,7 @@
         "@material/typography": "^14.0.0",
         "@sentry/vue": "^7.120.4",
         "animate.css": "^4.1.1",
-        "axios": "^1.7.0",
+        "axios": "^1.22.0",
         "cash-dom": "^8.1.1",
         "collect.js": "^4.31.3",
         "dayjs": "^1.10.8",
