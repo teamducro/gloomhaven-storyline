@@ -158,18 +158,20 @@ export default {
         "following_free": "Les jeux suivants sont inclus gratuitement",
         "expand_title": {
             "gh": "Débloquer Gloomhaven pour une nouvelle aventure",
-            "fh": "Débloquer Frosthaven pour une nouvelle aventure",
-            "gh2": "Débloquer Gloomhaven 2nde édition pour une nouvelle aventure"
+            "fh": "Débloquer Frosthaven pour une nouvelle aventure"
         },
         "expand_text": {
             "gh": "Vous avez sélectionné Gloomhaven mais vous n'y avez pas accès.",
             "fh": "Vous avez sélectionné Frosthaven mais vous n'y avez pas accès.",
-            "gh2": "Vous avez sélectionné Gloomhaven 2nde édition. Elle est incluse avec Gloomhaven, mais vous n'y avez pas encore accès.",
+            "gh2": "Vous n'avez pas encore accès à Gloomhaven. Il inclut la 1re et la 2nde édition.",
             "general": "Prêt pour une nouvelle aventure ? Ajoutez-la à votre licence de campagne partagée existante."
         },
         "local": "Ou vous pouvez choisir de jouer à une campagne locale gratuite.",
         "Go to local": "Passer au local",
-        "per_year": "/ an"
+        "per_year": "/ an",
+        "editions": "(1re et 2nde)",
+        "years": "Années",
+        "total": "Total"
     },
     "share": "partager",
     "share-modal": {

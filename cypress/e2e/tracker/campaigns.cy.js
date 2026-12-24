@@ -300,10 +300,14 @@ describe('Campaigns', () => {
         cy.get('.mdc-dialog--open').contains('You are purchasing a new shared campaign license');
         cy.get('.mdc-dialog--open').within(() => {
             cy.contains('label', 'Frosthaven').click();
+            cy.contains('Total: €4,99');
+            cy.contains('label', 'Gloomhaven (1st & 2nd)').click();
+            cy.get('.number-field-container button').contains('add').click();
+            cy.contains('Total: €19,96');
             cy.contains('button', 'Purchase').click();
         });
 
-        cy.wait('@checkout').its('request.body').should('deep.equal', {games: ['fh']});
+        cy.wait('@checkout').its('request.body').should('deep.equal', {games: ['fh', 'gh'], years: 2});
         cy.contains('Payment Successful!');
     });
 
@@ -338,7 +342,7 @@ describe('Campaigns', () => {
         cy.contains('#campaigns button.mdc-button--raised', 'Buy new shared campaign').click();
         cy.get('.mdc-dialog--open').contains('button', 'Extend').click();
         cy.get('.mdc-dialog--open').contains('button', 'Purchase').click();
-        cy.wait('@renew').its('request.body').should('deep.equal', {games: ['gh']});
+        cy.wait('@renew').its('request.body').should('deep.equal', {games: ['gh'], years: 1});
     });
 
     const ownedStory = {id: 7, name: 'Doomed', data: {}, games: ['gh'], expires_at: '2099-01-01', hash: 'x'};

@@ -158,18 +158,20 @@ export default {
         "following_free": "Os jogos a seguir estão incluídos gratuitamente",
         "expand_title": {
             "gh": "Destrave Gloomhaven para uma Nova Aventura",
-            "fh": "Destrave Frosthaven para uma Nova Aventura",
-            "gh2": "Destrave Gloomhaven 2ª Edição para uma Nova Aventura"
+            "fh": "Destrave Frosthaven para uma Nova Aventura"
         },
         "expand_text": {
             "gh": "Você escolheu Gloomhaven, mas ainda não tem acesso a ele.",
             "fh": "Você escolheu Frosthaven, mas ainda não tem acesso a ele.",
-            "gh2": "Você escolheu Gloomhaven 2ª Edição, que está incluído com Gloomhaven, mas ainda não tem acesso a ele.",
+            "gh2": "Você ainda não tem acesso a Gloomhaven. Ele inclui a 1ª e a 2ª Edição.",
             "general": "Pronto para uma nova aventura? Adicione-a à sua licença de campanha compartilhada existente."
         },
         "local": "Ou use a versão local gratuita.",
         "Go to local": "Ir para a versão local",
-        "per_year": "/ ano"
+        "per_year": "/ ano",
+        "editions": "(1ª e 2ª)",
+        "years": "Anos",
+        "total": "Total"
     },
     "share": "compartilhar",
     "share-modal": {

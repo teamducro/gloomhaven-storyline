@@ -158,18 +158,20 @@ export default {
         "following_free": "Následující hry jsou zahrnuty zdarma",
         "expand_title": {
             "gh": "Odemkněte Gloomhaven pro nové dobrodružství",
-            "fh": "Odemkněte Frosthaven pro nové dobrodružství",
-            "gh2": "Odemkněte Gloomhaven 2. vydání pro nové dobrodružství"
+            "fh": "Odemkněte Frosthaven pro nové dobrodružství"
         },
         "expand_text": {
             "gh": "Vybrali jste Gloomhaven, ale zatím k němu nemáte přístup.",
             "fh": "Vybrali jste Frosthaven, ale zatím k němu nemáte přístup.",
-            "gh2": "Vybrali jste Gloomhaven 2. vydání, je součástí Gloomhavenu, ale zatím k němu nemáte přístup.",
+            "gh2": "Ke Gloomhavenu zatím nemáte přístup. Zahrnuje 1. i 2. vydání.",
             "general": "Jste připraveni na nové dobrodružství? Přidejte jej ke své stávající licenci sdílené kampaně."
         },
         "local": "Nebo místo toho použijte bezplatnou lokální verzi.",
         "Go to local": "Přejít na lokální",
-        "per_year": "/ rok"
+        "per_year": "/ rok",
+        "editions": "(1. a 2.)",
+        "years": "Roky",
+        "total": "Celkem"
     },
     "share": "sdílet",
     "share-modal": {

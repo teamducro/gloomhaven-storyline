@@ -53,8 +53,17 @@ describe('Gloomhaven 2nd Edition', () => {
         cy.get('button').contains('menu').click();
         cy.get('.game-switch .mdc-select__anchor').click();
         cy.get('.gh2').click();
-        cy.get('.mdc-dialog--open').contains('Gloomhaven 2nd Edition');
-        cy.get('.mdc-dialog--open button').contains('Purchase Gloomhaven');
+        cy.get('.mdc-dialog--open').contains('Unlock Gloomhaven for a New Adventure');
+        cy.get('.mdc-dialog--open').contains('It includes both the 1st and 2nd Edition.');
         cy.window().its('app.game').should('not.eq', 'gh2');
+
+        // The added game is bought for the chosen number of years
+        cy.intercept('POST', '**/checkout/1', {
+            body: {session: 'cs_test', url: '/tracker/?payment_success#/campaigns'}
+        }).as('checkout');
+        cy.get('.mdc-dialog--open .number-field-container button').contains('add').click();
+        cy.get('.mdc-dialog--open').contains('Total: €9,98');
+        cy.get('.mdc-dialog--open button').contains('Purchase Gloomhaven').click();
+        cy.wait('@checkout').its('request.body').should('deep.equal', {games: ['gh'], years: 2});
     });
 });

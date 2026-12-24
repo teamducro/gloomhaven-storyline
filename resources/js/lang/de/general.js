@@ -158,18 +158,20 @@ export default {
         "following_free": "Die folgenden Spiele sind kostenlos enthalten",
         "expand_title": {
             "gh": "Schalte Gloomhaven für ein neues Abenteuer frei",
-            "fh": "Schalte Frosthaven für ein neues Abenteuer frei",
-            "gh2": "Schalte Gloomhaven 2. Edition für ein neues Abenteuer frei"
+            "fh": "Schalte Frosthaven für ein neues Abenteuer frei"
         },
         "expand_text": {
             "gh": "Du hast Gloomhaven ausgewählt, hast aber noch keinen Zugriff darauf.",
             "fh": "Du hast Frosthaven ausgewählt, hast aber noch keinen Zugriff darauf.",
-            "gh2": "Du hast Gloomhaven 2. Edition ausgewählt. Es ist in Gloomhaven enthalten, aber du hast noch keinen Zugriff darauf.",
+            "gh2": "Du hast noch keinen Zugriff auf Gloomhaven. Es enthält die 1. und die 2. Edition.",
             "general": "Bereit für ein neues Abenteuer? Füge es deiner bestehenden teilbaren Kampagnenlizenz hinzu."
         },
         "local": "Oder nutze stattdessen die kostenlose lokale Version.",
         "Go to local": "Zur lokalen Version",
-        "per_year": "/ Jahr"
+        "per_year": "/ Jahr",
+        "editions": "(1. & 2.)",
+        "years": "Jahre",
+        "total": "Gesamt"
     },
     "share": "teile",
     "share-modal": {
