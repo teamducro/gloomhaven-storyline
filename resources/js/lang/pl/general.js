@@ -307,6 +307,7 @@ export default {
     "Reload from server": "Wczytaj ponownie z serwera",
     "reload-campaign-confirm": "Zastąpić kopię „{name}” na tym urządzeniu wersją z serwera? Zmiany, które nie zostały jeszcze zsynchronizowane, zostaną utracone.",
     "reload-campaign-failed": "Nie udało się wczytać kampanii z serwera, spróbuj ponownie później.",
+    "login-link-failed": "Failed to send the email, try again later.",
     "rename-campaign-failed": "Nie udało się zapisać nazwy, spróbuj ponownie później.",
     "access-revoked": "Twój dostęp do tej kampanii został odwołany, poproś właściciela kampanii o nowy link.",
     "boot-error": "Nie udało się w pełni wczytać tej kampanii. Możesz ją przywrócić w Ustawieniach.",

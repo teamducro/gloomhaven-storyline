@@ -154,6 +154,7 @@
             ],
             "chapter_id": 2,
             "linked_from": [
+                4,
                 5
             ],
             "rewards": [

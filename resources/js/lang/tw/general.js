@@ -307,6 +307,7 @@ export default {
     "Reload from server": "從伺服器重新載入",
     "reload-campaign-confirm": "要以伺服器上的版本取代此裝置上的「{name}」副本嗎？尚未同步的變更將會遺失。",
     "reload-campaign-failed": "從伺服器載入戰役失敗，請稍後再試。",
+    "login-link-failed": "Failed to send the email, try again later.",
     "rename-campaign-failed": "儲存名稱失敗，請稍後再試。",
     "access-revoked": "你對此戰役的存取權已被撤銷，請向戰役擁有者索取新連結。",
     "boot-error": "此戰役無法完整載入。請前往「設定」還原。",

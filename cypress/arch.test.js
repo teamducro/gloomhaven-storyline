@@ -128,6 +128,12 @@ test('scenario references resolve', () => {
             // Treasure id → the scenarios it reveals.
             check(scenario, 'treasures_to', Object.values(scenario.treasures_to || {}).flat(), isScenario);
             check(scenario, 'chapter_id', scenario.chapter_id, id => chapters.includes(id));
+            // Both directions of a link: links_to shows the next scenarios, linked_from unlocks them.
+            const find = id => data.scenarios.find(other => other.id === id);
+            check(scenario, 'links_to without its linked_from', scenario.links_to,
+                id => find(id)?.linked_from?.includes(scenario.id));
+            check(scenario, 'linked_from without its links_to', scenario.linked_from,
+                id => [find(id)?.links_to, find(id)?.treasures_to].flatMap(to => Object.values(to || {})).flat().includes(scenario.id));
             ['achievements_awarded', 'achievements_lost']
                 .forEach(field => check(scenario, field, scenario[field], isAchievement));
             (scenario.required_by || []).forEach(group => ['complete', 'incomplete'].forEach(state => {
@@ -354,6 +360,12 @@ const banned = {
     'components use the Options API': [file => file.endsWith('.vue'), /<script setup|\bsetup\s*\(|\bprops:\s*\[/,
         'Options API, with props declared as an object'],
     'no debugging leftovers': [() => true, /\bdebugger\b|console\.(log|debug|info)\(/, 'remove it (console.error is fine)'],
+    'a failed request may have no response': [() => true, /\.response\.\w+/,
+        'offline there is no response: read `e.response?.data`, and show a message of your own when it is empty'],
+    'splice says how many to remove': [() => true, /\.splice\((?:[^(),]|\([^()]*\))*\)/,
+        'splice(index) removes everything after the index too: use splice(index, 1), or `length = index` to cut the rest off'],
+    'tooltips are created on elements, not on a selector': [() => true, /(\$tippy|copyTooltip)\(\s*['"`]/,
+        'a selector also matches the elements of other components: put a `ref` on the element and pass this.$refs'],
     'components do not reach into their parent': [() => true, /\$parent\b|\$forceUpdate\b/, 'use props, emits or the bus'],
 };
 
@@ -457,16 +469,14 @@ test('components clean up their timers and listeners', () => {
     assert.deepEqual(leaks, [], 'keep the timer id or the handler on `this` and clear or remove it in unmounted()');
 });
 
-test('components translate with window.app.$t once they await', () => {
-    // vue-i18n deletes these from a component when it unmounts, which can happen while a request is pending.
-    const isComponentI18n = node => node.type === 'MemberExpression' && node.object.type === 'ThisExpression'
-        && /^\$(t|tc|te|tm|rt|d|n)$/.test(node.property.name);
+// `this.<something>` in a component that runs after an await or in a promise or timer callback, when it may have unmounted.
+const usedOnceAwaited = isUse => {
     const isFunction = node => /Function|Method/.test(node.type);
     const isDeferred = node => node.type === 'CallExpression' && (
         ['then', 'catch', 'finally'].includes(node.callee.property?.name)
         || ['setTimeout', 'requestAnimationFrame'].includes(node.callee.name));
 
-    const offenders = vue.flatMap(file => {
+    return vue.flatMap(file => {
         const script = parse(read(file)).descriptor.script;
         if (!script) {
             return [];
@@ -474,7 +484,7 @@ test('components translate with window.app.$t once they await', () => {
         const found = [];
         // `deferred`: inside a promise or timer callback; `fn.awaited`: after an await in the same function.
         const walk = (node, deferred, fn) => {
-            if (isComponentI18n(node) && (deferred || fn.awaited)) {
+            if (isUse(node) && (deferred || fn.awaited)) {
                 found.push(`${file}:${script.loc.start.line + node.loc.start.line - 1}`);
             }
             if (isFunction(node)) {
@@ -499,9 +509,22 @@ test('components translate with window.app.$t once they await', () => {
 
         return found;
     });
+};
+const isOwn = (node, name) => node.type === 'MemberExpression' && node.object.type === 'ThisExpression' && name.test(node.property.name);
 
-    assert.deepEqual(offenders, [], 'vue-i18n removes this.$t (and $tc, $te, $d, …) when the component unmounts, which can happen while it awaits: '
+test('components translate with window.app.$t once they await', () => {
+    // vue-i18n deletes these from a component when it unmounts, which can happen while a request is pending.
+    assert.deepEqual(usedOnceAwaited(node => isOwn(node, /^\$(t|tc|te|tm|rt|d|n)$/)), [], 'vue-i18n removes this.$t (and $tc, $te, $d, …) when the component unmounts, which can happen while it awaits: '
         + 'after an await or in a then/catch/finally/timer callback call window.app.$t (window.app.$tc, …) instead; keep this.$t in sync code');
+});
+
+test('components read a ref with ?. once they await', () => {
+    // `this.$refs[x].y`; with `?.` it is an OptionalMemberExpression.
+    const offenders = usedOnceAwaited(node => node.type === 'MemberExpression' && node.object.type === 'MemberExpression'
+        && isOwn(node.object.object, /^\$refs$/));
+
+    assert.deepEqual(offenders, [], 'the element can be gone after an await or in a then/catch/finally/timer callback (page left, v-if turned false): '
+        + 'use this.$refs[x]?.y. When it should be there, first make the condition around the call match the v-if in the template');
 });
 
 test('v-html stays where its content is trusted', () => {
@@ -537,6 +560,17 @@ test('every v-for has a key', () => {
 
     assert.deepEqual(found, [], 'add :key with what identifies the item (an id, the key of the object); the index only when '
         + 'the list never reorders or the items can repeat. On a <template v-for> the key goes on the template');
+});
+
+test('a ref is used once per template', () => {
+    const found = vue.flatMap(file => {
+        const refs = templateNodes(file).flatMap(([node]) => (node.props || [])
+            .filter(prop => prop.type === ATTRIBUTE && prop.name === 'ref').map(prop => prop.value.content));
+
+        return refs.filter((ref, index) => refs.indexOf(ref) !== index).map(ref => `${file}: ${ref}`);
+    });
+
+    assert.deepEqual(found, [], '$refs only holds the last element with that name: give each its own ref, or remove it when nothing reads it');
 });
 
 test('template text goes through $t', () => {
@@ -576,8 +610,10 @@ test('every material icon is in the font subset', () => {
 
 // Topic files are plain object literals; `{locale}.js` spreads general and storyline at the top and nests the rest.
 const lang = path.join(root, 'lang');
+// Directories only: macOS leaves a .DS_Store
+const locales = fs.readdirSync(lang, {withFileTypes: true}).filter(entry => entry.isDirectory()).map(entry => entry.name);
 const messages = locale => Object.fromEntries(fs.readdirSync(path.join(lang, locale))
-    .filter(file => file !== `${locale}.js`)
+    .filter(file => file.endsWith('.js') && file !== `${locale}.js`)
     .map(file => [path.basename(file, '.js'),
         new Function(`return ${fs.readFileSync(path.join(lang, locale, file), 'utf8').replace('export default', '')}`)()]));
 const flatten = (object, prefix = '') => Object.entries(object).flatMap(([key, value]) => value && typeof value === 'object'
@@ -589,7 +625,7 @@ test('every locale has the keys, tokens and plural forms of English', () => {
     const tokens = text => (String(text).match(/\{\w+\}/g) || []).sort().join();
     const broken = [];
 
-    fs.readdirSync(lang).filter(locale => locale !== 'en').forEach(locale => {
+    locales.filter(locale => locale !== 'en').forEach(locale => {
         const translated = Object.fromEntries(flatten(messages(locale)));
         const keys = new Set([...Object.keys(english), ...Object.keys(translated)]);
 
@@ -620,7 +656,7 @@ test('every ability has a name', () => {
 });
 
 test('every building that has a wrecked effect has it at every built level', () => {
-    const missing = fs.readdirSync(lang).flatMap(locale => Object.entries(messages(locale).buildings)
+    const missing = locales.flatMap(locale => Object.entries(messages(locale).buildings)
         .filter(([, {levels}]) => levels?.some(level => level.wrecked))
         .flatMap(([id, {levels}]) => levels.map((level, index) => index > 0 && !level.wrecked && `${locale} ${id} level ${index}`).filter(Boolean)));
 
@@ -679,7 +715,7 @@ test('every treasure names the same items in every locale', () => {
         .map(String).filter(id => id.length <= 8)
         .sort().join(',');
     const english = messages('en').treasures;
-    const broken = fs.readdirSync(lang).filter(locale => locale !== 'en').flatMap(locale => {
+    const broken = locales.filter(locale => locale !== 'en').flatMap(locale => {
         const treasures = messages(locale).treasures;
         return Object.keys(english)
             .filter(key => items(english[key]) !== items(treasures[key]))

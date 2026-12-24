@@ -24,6 +24,23 @@ describe('Campaigns', () => {
         });
     });
 
+    it('It shows an error when requesting a login link fails without a response', () => {
+        // Given
+        utilities.startServer();
+        cy.intercept('POST', '**/mail-login-link', {forceNetworkError: true}).as('mailLoginLink');
+        cy.visit('/tracker/#/campaigns');
+
+        // When
+        cy.get('#request-login-link').within(() => {
+            cy.get('input[name=email]').type('test@example.com');
+            cy.get('form').submit();
+        });
+
+        // Then
+        cy.wait('@mailLoginLink');
+        cy.get('#request-login-link').contains('Failed to send the email, try again later.');
+    });
+
     it('It submits the campaign code from the url', () => {
         utilities.startServer();
         cy.intercept('POST', '**/login/story-code', {

@@ -307,6 +307,7 @@ export default {
     "Reload from server": "Újratöltés a szerverről",
     "reload-campaign-confirm": "Lecseréled a(z) \"{name}\" kampány ezen az eszközön lévő másolatát a szerveren lévőre? A még nem szinkronizált módosítások elvesznek.",
     "reload-campaign-failed": "A kampány betöltése a szerverről sikertelen, próbáld újra később.",
+    "login-link-failed": "Failed to send the email, try again later.",
     "rename-campaign-failed": "A név mentése sikertelen, próbáld újra később.",
     "access-revoked": "A hozzáférésed ehhez a kampányhoz vissza lett vonva, kérd el az új hivatkozást a kampány tulajdonosától.",
     "boot-error": "Ezt a kampányt nem sikerült teljesen betölteni. A Beállítások oldalon visszaállíthatod.",
