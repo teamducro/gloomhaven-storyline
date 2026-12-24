@@ -7,7 +7,7 @@
             <template v-else-if="links.length">
                 <p>
                     <!-- The non-breaking space keeps the icon on the line of the last word. -->
-                    {{ $t('share-campaign-link.1') }}&nbsp;<span class="share-link-info material-icons outlined align-middle text-base cursor-help" tabindex="0"
+                    {{ $t('share-campaign-link.1') }}&nbsp;<span ref="info" class="share-link-info material-icons outlined align-middle text-base cursor-help" tabindex="0"
                           :aria-label="$t('share-campaign-link.2')">info</span>
                 </p>
 
@@ -31,7 +31,7 @@
                         <div class="w-full sm:w-auto sm:flex-1 min-w-0 mt-3 sm:mt-0 sm:ml-4">
                             <p class="share-link-url truncate mb-2">{{ shownLink.url() }}</p>
                             <div class="flex flex-wrap justify-center sm:justify-start gap-2">
-                                <mdc-button type="button" v-clipboard:copy="shownLink.url()"
+                                <mdc-button ref="copy" type="button" v-clipboard:copy="shownLink.url()"
                                             class="share-link-copy mdc-button--raised" :disabled="busy">{{ $t('share-campaign-link.copy') }}</mdc-button>
                                 <mdc-button type="button" class="share-link-reset" :disabled="busy"
                                             @click="confirmReset(shownLink)">{{ $t('share-campaign-link.reset') }}</mdc-button>
@@ -113,7 +113,7 @@ export default {
                 if (this.story?.id !== story.id) {
                     return;
                 }
-                this.$refs['modal'].close();
+                this.$refs['modal']?.close();
                 this.fail();
             }
         },
@@ -198,7 +198,10 @@ export default {
         },
         addCopyTippies() {
             this.destroyCopyTippies();
-            this.copyTippies = this.copyTooltip('.share-link-copy').concat(this.$tippy('.share-link-info', {content: this.$t('share-campaign-link.2')}));
+            // Without links there is no info icon, and a link that has to be replaced first has no copy button
+            const elements = element => element ? [element] : [];
+            this.copyTippies = this.copyTooltip(elements(this.$refs['copy']?.$el))
+                .concat(this.$tippy(elements(this.$refs['info']), {content: this.$t('share-campaign-link.2')}));
         },
         destroyCopyTippies() {
             this.copyTippies.forEach(instance => instance.destroy());

@@ -1212,7 +1212,8 @@
                 22
             ],
             "linked_from": [
-                18
+                18,
+                23
             ],
             "quests": [
                 17
@@ -4869,6 +4870,10 @@
             "chapter_id": 23,
             "region_ids": [
                 5
+            ],
+            "links_to": [
+                106,
+                107
             ],
             "linked_from": [
                 97

@@ -87,7 +87,7 @@ export default {
             await this.$nextTick();
 
             if (this.canTransfer) {
-                this.$refs['campaign-switch'].applyData();
+                this.$refs['campaign-switch']?.applyData();
             }
         },
         async transfer() {

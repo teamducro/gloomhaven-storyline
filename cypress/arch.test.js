@@ -97,13 +97,14 @@ const cycles = {
 
 test('every game file has the same top-level keys', () => {
     Object.entries(games).forEach(([game, data]) => {
-        assert.deepEqual(Object.keys(data), Object.keys(games.gh), `${game} keys`);
+        assert.deepEqual(Object.keys(data), Object.keys(games.gh),
+            `games/${game}.json: its keys must be those of gh.json, in that order. Add a new key to every game file, empty ([] or {}) where the game has no data`);
     });
 });
 
 test('each standalone game has data where it needs it', () => {
     Object.entries(filled).forEach(([game, keys]) => keys.forEach(key => {
-        assert.notEqual(Object.keys(games[game][key]).length, 0, `${game} ${key} is empty`);
+        assert.notEqual(Object.keys(games[game][key]).length, 0, `games/${game}.json: ${key} is empty; restore its data, or remove the key from \`filled\` in this test when the game no longer has any`);
     }));
 });
 
@@ -128,6 +129,12 @@ test('scenario references resolve', () => {
             // Treasure id → the scenarios it reveals.
             check(scenario, 'treasures_to', Object.values(scenario.treasures_to || {}).flat(), isScenario);
             check(scenario, 'chapter_id', scenario.chapter_id, id => chapters.includes(id));
+            // Both directions of a link: links_to shows the next scenarios, linked_from unlocks them.
+            const find = id => data.scenarios.find(other => other.id === id);
+            check(scenario, 'links_to without its linked_from', scenario.links_to,
+                id => find(id)?.linked_from?.includes(scenario.id));
+            check(scenario, 'linked_from without its links_to', scenario.linked_from,
+                id => [find(id)?.links_to, find(id)?.treasures_to].flatMap(to => Object.values(to || {})).flat().includes(scenario.id));
             ['achievements_awarded', 'achievements_lost']
                 .forEach(field => check(scenario, field, scenario[field], isAchievement));
             (scenario.required_by || []).forEach(group => ['complete', 'incomplete'].forEach(state => {
@@ -140,7 +147,9 @@ test('scenario references resolve', () => {
             check({id: `building ${building.id}`}, 'alternate_sticker.linked_from', level.alternate_sticker?.linked_from, isScenario)));
     });
 
-    assert.deepEqual(broken, []);
+    assert.deepEqual(broken, [], 'an id that does not exist: correct it. A link without its other side: look up in the scenario book which side is right, '
+        + 'then add the missing side (a links_to also needs its edge in resources/svg/storylines/{game}.svg) or remove the wrong one. '
+        + 'Removing a linked_from can hide the scenario in existing campaigns, so ask the user first');
 });
 
 test('ability names are unique per class', () => {
@@ -206,7 +215,8 @@ test('every image the game data points to exists', () => {
         .flatMap(image => [image, image.replace(/\.\w+$/, '.webp')])
         .filter(image => !fs.existsSync(img + image));
 
-    assert.deepEqual(missing, [], 'a missing .webp: `cwebp -q 75 <image> -o <image>.webp`');
+    assert.deepEqual(missing, [], 'the original is missing: the name in the game data must match the file in resources/img, or add the image. '
+        + 'Only the .webp is missing: `cwebp -q 75 <image> -o <image>.webp`');
 });
 
 test('the logos, manifests and html point to images that exist', () => {
@@ -237,12 +247,15 @@ test('every class has a colour and its colour utilities', () => {
     const themed = [...sass('tailwind.css').matchAll(/--color-character-(\w+):/g)].map(match => match[1]);
     const utilities = [...sass('_constants.scss').match(/\$characters: \(([\s\S]*?)\);/)[1].matchAll(/"(\w+)"/g)].map(match => match[1]);
 
-    assert.deepEqual(utilities, themed, 'list the class in $characters in _constants.scss, so border-character-* and the like exist for it');
+    assert.deepEqual(utilities, themed, '$characters in _constants.scss must list the same classes, in the same order, as --color-character-* in tailwind.css, so border-character-* and the like exist');
     const classes = Object.values(games).flatMap(data => Object.keys(data.characters || {})).map(id => id.toLowerCase());
     assert.deepEqual(classes.filter(id => !themed.includes(id)), [], 'give the class a --color-character-* in tailwind.css');
 });
 
 test('the persisted campaign format is unchanged', () => {
+    const gone = Object.keys(storage).filter(model => !sources.includes(`models/${model}.js`) || !read(`models/${model}.js`).includes('this.fieldsToStore ='));
+    assert.deepEqual(gone, [], 'a removed Storable model loses the data of existing campaigns: restore it, or first migrate its keys (see services/app/migrate*.js)');
+
     const current = Object.fromEntries(Object.keys(storage).map(model => {
         const source = read(`models/${model}.js`);
         const fields = source.match(/this\.fieldsToStore = \{([\s\S]*?)\n {8}\};/)[1];
@@ -256,10 +269,12 @@ test('the persisted campaign format is unchanged', () => {
         }];
     }));
 
-    assert.deepEqual(current, storage, 'Keep reading the old format (or migrate it), then update `storage` in this test');
+    Object.keys(storage).forEach(model => assert.deepEqual(current[model], storage[model], `models/${model}.js: a new field: add it to \`storage\` in this test. `
+        + 'A removed or renamed field or key(): existing campaigns still hold the old one, so keep reading it (see services/app/migrate*.js), then update `storage`'));
 
     const storable = sources.filter(file => file.startsWith('models/') && read(file).includes('this.fieldsToStore ='));
-    assert.deepEqual(storable.map(file => path.basename(file, '.js')).sort(), Object.keys(storage).sort());
+    assert.deepEqual(storable.map(file => path.basename(file, '.js')).sort(), Object.keys(storage).sort(),
+        'a new Storable model: add its keys and fields to `storage` in this test');
 });
 
 test('only pages and components import pages and components', () => {
@@ -267,7 +282,7 @@ test('only pages and components import pages and components', () => {
         .filter(file => !/^(components|pages)\//.test(file) && file.includes('/'))
         .filter(file => /(from|import\()\s*['"][^'"]*\/(components|pages)\//.test(read(file)));
 
-    assert.deepEqual(offenders, []);
+    assert.deepEqual(offenders, [], 'move the logic both need to services/ and import it from there in the component too');
 });
 
 test('components subscribe to the bus with $listen', () => {
@@ -287,14 +302,14 @@ test('every bus event has an emitter and a listener', () => {
     const emitted = events(/bus\.\$emit\(\s*'([^']+)'/gi);
     const listened = events(/(?:bus\.\$on|bus\.\$once|\$listen)\(\s*'([^']+)'/gi);
 
-    assert.deepEqual([...emitted].filter(event => !listened.has(event)), [], 'emitted, never listened to');
-    assert.deepEqual([...listened].filter(event => !emitted.has(event)), [], 'listened to, never emitted');
+    assert.deepEqual([...emitted].filter(event => !listened.has(event)), [], 'emitted, never listened to: correct the event name, or remove the $emit');
+    assert.deepEqual([...listened].filter(event => !emitted.has(event)), [], 'listened to, never emitted: correct the event name, or remove the listener');
 });
 
 test('component file names are unique', () => {
     const names = sources.filter(file => file.startsWith('components/') && file.endsWith('.vue')).map(file => path.basename(file));
 
-    assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [], 'components register globally by file name');
+    assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [], 'components register globally by file name, so one replaces the other: rename the newest and its tags');
 });
 
 test('components and pages use global components without importing them', () => {
@@ -304,7 +319,8 @@ test('components and pages use global components without importing them', () => 
         .filter(file => /^(components|pages)\//.test(file) && !allowed.includes(file))
         .filter(file => /from\s+['"][^'"]*components\/[^'"]+\.vue['"]/.test(read(file)));
 
-    assert.deepEqual(offenders, []);
+    assert.deepEqual(offenders, [], 'remove the import and its `components` entry: CheckboxWithLabel.vue is <checkbox-with-label> everywhere, '
+        + 'and <component :is> takes that name as a string');
 });
 
 // UI consistency: the elements are the building blocks, everything else composes them.
@@ -337,7 +353,7 @@ const banned = {
     'game data is read through GameData': [file => file !== 'services/GameData.js', /games\/\w+\.json/,
         'add a method to services/GameData.js'],
     'only services use axios': [file => !file.startsWith('services/'), /\baxios\b/, 'go through services/ApiClient.js'],
-    'storage goes through store': [() => true, /\blocalStorage\./, 'use `store` (store/dist/store.modern), as models/Storable.js does'],
+    'storage goes through store': [() => true, /\blocalStorage\./, 'use `store` (store/dist/store.modern), as models/Storable.js does; in a component or page go through services/DeviceSettings.js'],
     'components and pages leave storage to the services': [inLayer('components', 'pages'), /store\/dist\/store/,
         'read and write it through services/DeviceSettings.js, which names the storage key'],
     'the local and the api layers stay apart': [inLayer('models', 'repositories', 'validators'),
@@ -354,6 +370,12 @@ const banned = {
     'components use the Options API': [file => file.endsWith('.vue'), /<script setup|\bsetup\s*\(|\bprops:\s*\[/,
         'Options API, with props declared as an object'],
     'no debugging leftovers': [() => true, /\bdebugger\b|console\.(log|debug|info)\(/, 'remove it (console.error is fine)'],
+    'a failed request may have no response': [() => true, /\.response\.\w+/,
+        'offline there is no response: read `e.response?.data`, and show a message of your own when it is empty'],
+    'splice says how many to remove': [() => true, /\.splice\((?:[^(),]|\([^()]*\))*\)/,
+        'splice(index) removes everything after the index too: use splice(index, 1), or `length = index` to cut the rest off'],
+    'tooltips are created on elements, not on a selector': [() => true, /(\$tippy|copyTooltip)\(\s*['"`]/,
+        'a selector also matches the elements of other components: put a `ref` on the element and pass this.$refs'],
     'components do not reach into their parent': [() => true, /\$parent\b|\$forceUpdate\b/, 'use props, emits or the bus'],
 };
 
@@ -457,16 +479,14 @@ test('components clean up their timers and listeners', () => {
     assert.deepEqual(leaks, [], 'keep the timer id or the handler on `this` and clear or remove it in unmounted()');
 });
 
-test('components translate with window.app.$t once they await', () => {
-    // vue-i18n deletes these from a component when it unmounts, which can happen while a request is pending.
-    const isComponentI18n = node => node.type === 'MemberExpression' && node.object.type === 'ThisExpression'
-        && /^\$(t|tc|te|tm|rt|d|n)$/.test(node.property.name);
+// `this.<something>` in a component that runs after an await or in a promise or timer callback, when it may have unmounted.
+const usedOnceAwaited = isUse => {
     const isFunction = node => /Function|Method/.test(node.type);
     const isDeferred = node => node.type === 'CallExpression' && (
-        ['then', 'catch', 'finally'].includes(node.callee.property?.name)
+        ['then', 'catch', 'finally', '$nextTick', 'setTimeout', 'requestAnimationFrame'].includes(node.callee.property?.name)
         || ['setTimeout', 'requestAnimationFrame'].includes(node.callee.name));
 
-    const offenders = vue.flatMap(file => {
+    return vue.flatMap(file => {
         const script = parse(read(file)).descriptor.script;
         if (!script) {
             return [];
@@ -474,7 +494,7 @@ test('components translate with window.app.$t once they await', () => {
         const found = [];
         // `deferred`: inside a promise or timer callback; `fn.awaited`: after an await in the same function.
         const walk = (node, deferred, fn) => {
-            if (isComponentI18n(node) && (deferred || fn.awaited)) {
+            if (isUse(node) && (deferred || fn.awaited)) {
                 found.push(`${file}:${script.loc.start.line + node.loc.start.line - 1}`);
             }
             if (isFunction(node)) {
@@ -499,9 +519,22 @@ test('components translate with window.app.$t once they await', () => {
 
         return found;
     });
+};
+const isOwn = (node, name) => node.type === 'MemberExpression' && node.object.type === 'ThisExpression' && name.test(node.property.name);
 
-    assert.deepEqual(offenders, [], 'vue-i18n removes this.$t (and $tc, $te, $d, …) when the component unmounts, which can happen while it awaits: '
+test('components translate with window.app.$t once they await', () => {
+    // vue-i18n deletes these from a component when it unmounts, which can happen while a request is pending.
+    assert.deepEqual(usedOnceAwaited(node => isOwn(node, /^\$(t|tc|te|tm|rt|d|n)$/)), [], 'vue-i18n removes this.$t (and $tc, $te, $d, …) when the component unmounts, which can happen while it awaits: '
         + 'after an await or in a then/catch/finally/timer callback call window.app.$t (window.app.$tc, …) instead; keep this.$t in sync code');
+});
+
+test('components read a ref with ?. once they await', () => {
+    // `this.$refs[x].y`; with `?.` it is an OptionalMemberExpression.
+    const offenders = usedOnceAwaited(node => node.type === 'MemberExpression' && node.object.type === 'MemberExpression'
+        && isOwn(node.object.object, /^\$refs$/));
+
+    assert.deepEqual(offenders, [], 'the element can be gone after an await or in a then/catch/finally/timer callback (page left, v-if turned false): '
+        + 'use this.$refs[x]?.y. When it should be there, first make the condition around the call match the v-if in the template');
 });
 
 test('v-html stays where its content is trusted', () => {
@@ -539,6 +572,22 @@ test('every v-for has a key', () => {
         + 'the list never reorders or the items can repeat. On a <template v-for> the key goes on the template');
 });
 
+test('a ref is used once per template', () => {
+    // Only add a ref here when its elements have v-if conditions that exclude each other, so at most one is rendered at a time.
+    const allowed = [
+        'pages/PartyFh.vue: boat-events', // In the row of the current season: `isSummer` and `!isSummer`
+    ];
+    const found = vue.flatMap(file => {
+        const refs = templateNodes(file).flatMap(([node]) => (node.props || [])
+            .filter(prop => prop.type === ATTRIBUTE && prop.name === 'ref').map(prop => prop.value?.content));
+
+        return refs.filter((ref, index) => refs.indexOf(ref) !== index).map(ref => `${file}: ${ref}`);
+    }).filter(ref => !allowed.includes(ref));
+
+    assert.deepEqual(found, [], 'when both are on the page, $refs only holds the last one: give each its own ref, or remove it when nothing reads it. '
+        + 'Only when their v-if conditions exclude each other, so at most one is rendered at a time, add it to `allowed` in this test with the reason');
+});
+
 test('template text goes through $t', () => {
     // Snapshot: the marketing site and the pages around the purchase are English only.
     const english = /^pages\/(sections\/|(Home|Campaigns|Info)\.vue$)/;
@@ -571,13 +620,15 @@ test('every material icon is in the font subset', () => {
     const subset = fonts.match(/icon_names=([\w,]+)/)[1].split(',');
     const used = new Set(sources.flatMap(file => [...read(file).matchAll(/material-icons[^>]*>\s*(\w+)\s*</g)].map(match => match[1])));
 
-    assert.deepEqual([...used].filter(icon => !subset.includes(icon)), [], 'add it to icon_names in _fonts.scss (see the comment there)');
+    assert.deepEqual([...used].filter(icon => !subset.includes(icon)), [], 'reuse an icon from icon_names in resources/sass/_fonts.scss, or add it there and download the new font file as the comment there says');
 });
 
 // Topic files are plain object literals; `{locale}.js` spreads general and storyline at the top and nests the rest.
 const lang = path.join(root, 'lang');
+// Directories only: macOS leaves a .DS_Store
+const locales = fs.readdirSync(lang, {withFileTypes: true}).filter(entry => entry.isDirectory()).map(entry => entry.name);
 const messages = locale => Object.fromEntries(fs.readdirSync(path.join(lang, locale))
-    .filter(file => file !== `${locale}.js`)
+    .filter(file => file.endsWith('.js') && file !== `${locale}.js`)
     .map(file => [path.basename(file, '.js'),
         new Function(`return ${fs.readFileSync(path.join(lang, locale, file), 'utf8').replace('export default', '')}`)()]));
 const flatten = (object, prefix = '') => Object.entries(object).flatMap(([key, value]) => value && typeof value === 'object'
@@ -589,7 +640,7 @@ test('every locale has the keys, tokens and plural forms of English', () => {
     const tokens = text => (String(text).match(/\{\w+\}/g) || []).sort().join();
     const broken = [];
 
-    fs.readdirSync(lang).filter(locale => locale !== 'en').forEach(locale => {
+    locales.filter(locale => locale !== 'en').forEach(locale => {
         const translated = Object.fromEntries(flatten(messages(locale)));
         const keys = new Set([...Object.keys(english), ...Object.keys(translated)]);
 
@@ -604,7 +655,9 @@ test('every locale has the keys, tokens and plural forms of English', () => {
         });
     });
 
-    assert.deepEqual(broken, []);
+    assert.deepEqual(broken, [], 'missing: add the key at the same place with the English text, and ask the user before translating it. '
+        + 'not in English: a key renamed in lang/en gets the same rename here, keeping its translation; otherwise add it to lang/en, or remove it when nothing uses it. '
+        + 'tokens or plural forms differ: keep every {token} and | of the English text');
 });
 
 test('every ability has a name', () => {
@@ -620,7 +673,7 @@ test('every ability has a name', () => {
 });
 
 test('every building that has a wrecked effect has it at every built level', () => {
-    const missing = fs.readdirSync(lang).flatMap(locale => Object.entries(messages(locale).buildings)
+    const missing = locales.flatMap(locale => Object.entries(messages(locale).buildings)
         .filter(([, {levels}]) => levels?.some(level => level.wrecked))
         .flatMap(([id, {levels}]) => levels.map((level, index) => index > 0 && !level.wrecked && `${locale} ${id} level ${index}`).filter(Boolean)));
 
@@ -658,7 +711,7 @@ test('every scenario reward has an English translation of the same shape', () =>
         })
         .map(scenario => `${scenario.game}-${scenario.id}`);
 
-    assert.deepEqual(broken, [], 'add the rewards to lang/en/scenarios.js, or remove them from the game JSON');
+    assert.deepEqual(broken, [], 'copy the rewards of the game JSON to lang/en/scenarios.js in the same shape: flat, or one array per conclusion decision');
 });
 
 // ItemTextParser only unlocks an item written as “Name” (Item N); a bare number after the name unlocks nothing.
@@ -679,14 +732,14 @@ test('every treasure names the same items in every locale', () => {
         .map(String).filter(id => id.length <= 8)
         .sort().join(',');
     const english = messages('en').treasures;
-    const broken = fs.readdirSync(lang).filter(locale => locale !== 'en').flatMap(locale => {
+    const broken = locales.filter(locale => locale !== 'en').flatMap(locale => {
         const treasures = messages(locale).treasures;
         return Object.keys(english)
             .filter(key => items(english[key]) !== items(treasures[key]))
             .map(key => `${locale} ${key}: ${items(treasures[key]) || '-'} instead of ${items(english[key]) || '-'}`);
     });
 
-    assert.deepEqual(broken, [], 'write the item as “Name” (Item N) in every locale, or in none');
+    assert.deepEqual(broken, [], 'name the same items as lang/en, each written as “Name” (Item N): looting unlocks the ones the English text names');
 });
 
 // The models build these keys from the game data, so a missing one shows as a raw key.

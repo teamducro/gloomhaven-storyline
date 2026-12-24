@@ -311,6 +311,7 @@ export default {
     "Reload from server": "Reload from server",
     "reload-campaign-confirm": "Replace this device's copy of \"{name}\" with the one on the server? Changes that were not synced yet are lost.",
     "reload-campaign-failed": "Failed to load the campaign from the server, try again later.",
+    "login-link-failed": "Failed to send the email, try again later.",
     "rename-campaign-failed": "Failed to save the name, try again later.",
     "access-revoked": "Your access to this campaign was revoked, ask the campaign owner for the new link.",
     "boot-error": "This campaign could not be loaded completely. See Settings to restore it.",

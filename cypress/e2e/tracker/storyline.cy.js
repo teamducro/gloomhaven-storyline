@@ -836,6 +836,8 @@ describe('Storyline', () => {
         cy.get('#scenario-content label').contains('Complete').click();
         cy.get('label[for=shiftingGears2]').click();
         cy.get('.mdc-dialog--open button').contains('Choose').click();
+        // The window links to the scenarios the option unlocked
+        cy.get('.mdc-dialog--open footer').should('contain', '106').and('contain', '107');
         utilities.closeModel();
 
         // When scenario 106 is completed

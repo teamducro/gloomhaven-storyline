@@ -76,6 +76,10 @@
             <path class="line" d="m102.25,70.73l0,13.76"/>
             <path class="arrow" d="m102.25,88.26l-2.52,-5.03l2.52,1.26l2.51,-1.26l-2.51,5.03z"/>
         </g>
+        <g class="edge edge4" id="4-6">
+            <path class="line" d="m112.8,71.2q-30.8,-15.4 -58.6,-1.9"/>
+            <path class="arrow" d="m51.2,70.8l-2.52,-5.03l2.52,1.26l2.51,-1.26l-2.51,5.03z" transform="rotate(64 51.2 70.8)"/>
+        </g>
         <g class="scenario" id="node5">
             <circle class="node" cx="92.95" cy="79.25" r="10.8"/>
             <text x="80" y="74.94">5</text>

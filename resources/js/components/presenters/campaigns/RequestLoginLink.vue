@@ -51,7 +51,8 @@
                     }, 5000);
                 }).catch(e => {
                     this.sending = false;
-                    this.errors = e.response.data;
+                    const data = e.response?.data;
+                    this.errors = data?.message ? data : {message: window.app.$t('login-link-failed')};
                 });
             }
         }
