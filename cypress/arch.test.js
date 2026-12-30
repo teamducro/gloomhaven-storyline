@@ -376,6 +376,8 @@ const banned = {
         'splice(index) removes everything after the index too: use splice(index, 1), or `length = index` to cut the rest off'],
     'tooltips are created on elements, not on a selector': [() => true, /(\$tippy|copyTooltip)\(\s*['"`]/,
         'a selector also matches the elements of other components: put a `ref` on the element and pass this.$refs'],
+    'no Object.hasOwn': [() => true, /\bObject\.hasOwn\(/,
+        'browsers from before 2021-09 lack it and the build adds no polyfill: use Object.prototype.hasOwnProperty.call(object, key)'],
     'components do not reach into their parent': [() => true, /\$parent\b|\$forceUpdate\b/, 'use props, emits or the bus'],
 };
 

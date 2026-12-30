@@ -93,7 +93,7 @@ export default class StorySyncer {
 
             // Only the keys of a model are rebuilt: others (migration flags, achievement groups, floor_version) stay as they are.
             const [type, ...rest] = key.split('-');
-            if (!Object.hasOwn(modelMap, type)) {
+            if (!Object.prototype.hasOwnProperty.call(modelMap, type)) {
                 continue;
             }
 

@@ -16,7 +16,7 @@ export function getInitialLanguage() {
 
     if (!lang) {
         const locale = browserLanguage(navigator.language);
-        if (Object.hasOwn(languages, locale)) {
+        if (Object.prototype.hasOwnProperty.call(languages, locale)) {
             lang = locale;
             deviceSettings.language.set(lang);
         }
