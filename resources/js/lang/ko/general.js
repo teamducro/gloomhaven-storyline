@@ -307,6 +307,7 @@ export default {
     "Reload from server": "서버에서 다시 불러오기",
     "reload-campaign-confirm": "이 기기의 \"{name}\" 사본을 서버의 사본으로 교체하시겠습니까? 아직 동기화되지 않은 변경 사항은 사라집니다.",
     "reload-campaign-failed": "서버에서 캠페인을 불러오지 못했습니다. 나중에 다시 시도해 주세요.",
+    "login-link-failed": "이메일을 보내지 못했습니다. 나중에 다시 시도해 주세요.",
     "rename-campaign-failed": "이름을 저장하지 못했습니다. 나중에 다시 시도해 주세요.",
     "access-revoked": "이 캠페인에 대한 접근 권한이 취소되었습니다. 캠페인 소유자에게 새 링크를 요청하세요.",
     "boot-error": "이 캠페인을 완전히 불러오지 못했습니다. 설정에서 복원하세요.",

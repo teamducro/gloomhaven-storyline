@@ -21,6 +21,24 @@ describe('Crimson Scales scenarios', () => {
         cy.get('#scenario-content').contains('One random “Stone” item (Item 94-100)');
     });
 
+    it('It shows scenario 6 once scenario 4 is complete, required until scenario 5 is', () => {
+        // Given
+        [1, 2, 3].forEach((id) => utilities.completeScenario(id));
+        utilities.isNodeHidden(6);
+
+        // When
+        utilities.completeScenario(4);
+
+        // Then
+        utilities.isNodeRequired(6);
+
+        // When scenario 5 gives its party achievement "Ooze Destroyed"
+        utilities.completeScenario(5);
+
+        // Then
+        utilities.isNodeIncomplete(6);
+    });
+
     it('It unlocks the add-on item design of a completed add-on scenario', () => {
         // Given add-on scenario AA1 is unlocked
         cy.window().then((win) => {

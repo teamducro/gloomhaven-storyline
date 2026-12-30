@@ -93,7 +93,7 @@ export default {
             this.achievement = this.achievementRepository.find(id);
 
             await this.$nextTick();
-            this.$refs['modal'].open();
+            this.$refs['modal']?.open();
         },
         close() {
             this.$refs['modal'].close();

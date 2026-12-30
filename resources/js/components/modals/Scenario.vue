@@ -516,10 +516,10 @@ export default {
             this.rerenderStateSelection();
 
             await this.$nextTick();
-            this.$refs['modal'].open();
+            this.$refs['modal']?.open();
             await this.$nextTick();
 
-            this.$refs['pages'].preload()
+            this.$refs['pages']?.preload()
 
             // Don't display scenario notes for unregistered users
             // This may result in unstable storyline links

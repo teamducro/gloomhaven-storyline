@@ -113,8 +113,9 @@ export default class StoryRepository extends ApiRepository {
 
                 let message = 'Failed to save progress, try again later.';
 
-                if (e.response && e.response.status === 403 && e.response.data.message.includes('expired')) {
-                    message = _.escape(e.response.data.message) + ' <a class="link" href="/tracker/#/campaigns">Click here</a>';
+                const reason = e.response?.data?.message;
+                if (e.response?.status === 403 && reason?.includes('expired')) {
+                    message = _.escape(reason) + ' <a class="link" href="/tracker/#/campaigns">Click here</a>';
                 }
 
                 window.app.$bus.$emit('toast', message, false);
@@ -275,7 +276,7 @@ export default class StoryRepository extends ApiRepository {
     }
 
     isDeleted(e) {
-        return e.response?.status === 404 && /^No query results for model \[App\\Models\\Story\]/.test(e.response.data?.message);
+        return e.response?.status === 404 && /^No query results for model \[App\\Models\\Story\]/.test(e.response?.data?.message);
     }
 
     // The campaign was deleted by its owner on another device. Its data may hold unsynced progress, so offer to keep it as the local campaign.

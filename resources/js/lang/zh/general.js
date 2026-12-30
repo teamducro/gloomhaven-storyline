@@ -307,6 +307,7 @@ export default {
     "Reload from server": "从服务器重新加载",
     "reload-campaign-confirm": "要用服务器上的版本替换此设备上的“{name}”副本吗？尚未同步的更改将会丢失。",
     "reload-campaign-failed": "从服务器加载战役失败，请稍后重试。",
+    "login-link-failed": "发送邮件失败，请稍后重试。",
     "rename-campaign-failed": "保存名称失败，请稍后重试。",
     "access-revoked": "你对此战役的访问权限已被撤销，请向战役所有者索取新链接。",
     "boot-error": "此战役未能完整加载。请前往“设置”进行恢复。",

@@ -307,6 +307,7 @@ export default {
     "Reload from server": "Načíst znovu ze serveru",
     "reload-campaign-confirm": "Nahradit kopii „{name}“ v tomto zařízení verzí ze serveru? Změny, které ještě nebyly synchronizovány, budou ztraceny.",
     "reload-campaign-failed": "Načtení kampaně ze serveru se nezdařilo, zkuste to později.",
+    "login-link-failed": "Odeslání e-mailu se nezdařilo, zkuste to později.",
     "rename-campaign-failed": "Uložení názvu se nezdařilo, zkuste to později.",
     "access-revoked": "Váš přístup k této kampani byl zrušen, požádejte vlastníka kampaně o nový odkaz.",
     "boot-error": "Tuto kampaň se nepodařilo načíst celou. Obnovit ji můžete v Nastavení.",

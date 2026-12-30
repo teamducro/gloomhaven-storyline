@@ -33,7 +33,7 @@ function setI18nLanguage(lang) {
 
 export function loadLanguageAsync(lang) {
     // An unsupported language falls back to the preloaded one
-    if (!Object.hasOwn(languages, lang)) {
+    if (!Object.prototype.hasOwnProperty.call(languages, lang)) {
         lang = i18n.fallbackLocale;
     }
 
