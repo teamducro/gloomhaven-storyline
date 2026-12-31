@@ -56,6 +56,13 @@ describe('Storyline', () => {
             pinch('touchstart', 50);
             pinch('touchmove', 100);
             cy.wrap(null).should(() => expect(viewport.getCTM().a).to.be.closeTo(before * 2, 0.001));
+            pinch('touchend', 100);
+
+            // And a pinch whose first move brings the fingers together still counts from that zoom
+            pinch('touchstart', 50);
+            pinch('touchmove', 0);
+            pinch('touchmove', 75);
+            cy.wrap(null).should(() => expect(viewport.getCTM().a).to.be.closeTo(before * 3, 0.001));
         });
     });
 
