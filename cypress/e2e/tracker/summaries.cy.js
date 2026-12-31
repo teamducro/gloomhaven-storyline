@@ -26,6 +26,34 @@ describe('Story summaries', () => {
         cy.get('.mdc-dialog--open').contains('Black Barrow');
     });
 
+    it('It opens on the diary while the mouse moves before the campaign has loaded', () => {
+        // Given a campaign with scenario 1 completed, whose load is held up by the server
+        cy.visit('/tracker');
+        utilities.completeScenario(1);
+        let release;
+        cy.intercept('GET', '**/user', req => new Promise(resolve => release = resolve).then(() => req.reply({statusCode: 500})));
+        cy.intercept('GET', '**/stories', {body: {data: []}});
+        cy.window().then(win => win.localStorage.setItem('token', '"token"'));
+        cy.visit('/tracker/#/diary');
+        // Only the hash changed, so load the page anew
+        cy.reload();
+        cy.wrap(null).should(() => expect(release).to.be.a('function'));
+        cy.contains('nav a', 'Diary').should('have.class', 'text-white');
+
+        // When the mouse moves
+        cy.window().then(win => {
+            expect(win.app.quests).to.equal(null);
+            cy.spy(win.console, 'error').as('consoleError');
+        });
+        cy.get('body').trigger('mousemove');
+
+        // Then nothing fails, and the arcs show once loaded
+        cy.window().its('app.hasMouse').should('eq', true).then(() => release());
+        cy.get('@consoleError').should('not.have.been.called');
+        cy.window().then(win => win.location.hash = '#/summaries');
+        cy.get('#summaries .arc h2').should('have.text', "The Merchant's Request");
+    });
+
     it('It names Forgotten Circles arcs after their scenario', () => {
         cy.visit('/tracker');
         utilities.switchGame('fc');
