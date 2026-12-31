@@ -311,6 +311,8 @@ export default {
     "rename-campaign-failed": "이름을 저장하지 못했습니다. 나중에 다시 시도해 주세요.",
     "access-revoked": "이 캠페인에 대한 접근 권한이 취소되었습니다. 캠페인 소유자에게 새 링크를 요청하세요.",
     "boot-error": "이 캠페인을 완전히 불러오지 못했습니다. 설정에서 복원하세요.",
+    "page-not-loaded": "이 페이지는 오프라인에서 불러올 수 없습니다. 다시 온라인 상태가 되면 열립니다.",
+    "page-load-failed": "이 페이지를 불러오지 못했습니다. 연결을 확인하고 앱을 새로고침해 주세요.",
     "campaign-deleted": "\"{name}\"이(가) 소유자에 의해 삭제되어 이 기기에서 제거되었습니다.",
     "campaign-deleted-keep": "이 기기에 사본을 로컬 캠페인으로 보관하시겠습니까? 현재 로컬 캠페인이 대체됩니다.",
     "Restore Purchase": "구입 복원",

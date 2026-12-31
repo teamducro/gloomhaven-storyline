@@ -41,6 +41,11 @@ export default async function zoom(selector) {
 
             // Handle pinch
             this.hammer.on('pinchstart pinchmove', function (ev) {
+                // Fingers that start and stay on the same point give a scale of 0/0, which breaks the zoom matrix
+                if (!Number.isFinite(ev.scale)) {
+                    return;
+                }
+
                 // On pinch start remember initial zoom
                 if (ev.type === 'pinchstart') {
                     initialScale = instance.getZoom();
