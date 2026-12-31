@@ -460,23 +460,45 @@ test('no new import cycles', () => {
         + 'An import that left the cycle: remove it from `cycles` in this test');
 });
 
-test('URLs sent to Sentry hold no login or join token', () => {
-    const {default: redactUrl} = require('../resources/js/services/app/redactUrl.js');
+const {default: sentryHooks} = require('../resources/js/services/app/sentryHooks.js');
 
-    assert.equal(redactUrl('/tracker/#/login/12/s3cret'), '/tracker/#/login/12/[token]');
-    assert.equal(redactUrl('https://api.example.com/login/12/s3cret?a=b'), 'https://api.example.com/login/12/[token]');
-    assert.equal(redactUrl('/tracker/?join=s3cret#/campaigns'), '/tracker/#/campaigns');
-    assert.equal(redactUrl('https://api.example.com/login/story-link'), 'https://api.example.com/login/story-link');
-    assert.equal(redactUrl('/tracker/#/LOGIN/12/s3cret'), '/tracker/#/LOGIN/12/[token]');
-    assert.equal(redactUrl('from /tracker/?join=one#/a to /tracker/?join=two#/b'), 'from /tracker/#/a to /tracker/#/b');
+test('Sentry gets no login or join token', () => {
+    assert.match(code('app.js'), /Sentry\.init\(\{[^}]*\.\.\.sentryHooks,\s*\}\)/, 'pass sentryHooks to Sentry.init, last');
+
+    const crumb = {
+        message: 'from /tracker/?join=s3cret#/a to /tracker/?join=s3cret#/b',
+        data: {from: '/tracker/#/login/12/s3cret', to: '/tracker/#/LOGIN/12/s3cret', url: 'https://api.example.com/login/12/s3cret?a=b', arguments: ['/login/12/s3cret']},
+    };
+    assert.deepEqual(sentryHooks.beforeBreadcrumb(crumb), {
+        message: 'from /tracker/#/a to /tracker/#/b',
+        data: {from: '/tracker/#/login/12/[token]', to: '/tracker/#/LOGIN/12/[token]', url: 'https://api.example.com/login/12/[token]'},
+    });
+    assert.deepEqual(sentryHooks.beforeBreadcrumb({data: {url: 'https://api.example.com/login/story-link'}}), {data: {url: 'https://api.example.com/login/story-link'}});
+
+    const event = (page, referrer) => ({
+        request: {url: page, headers: {Referer: referrer}},
+        exception: {values: [{value: 'Oops', stacktrace: {frames: [{filename: page}]}}]},
+    });
+    assert.deepEqual(sentryHooks.beforeSend(event('/tracker/#/login/12/s3cret', '/?join=s3cret'), {}), event('/tracker/#/login/12/[token]', '/'));
+    assert.equal(sentryHooks.attachProps, false);
 });
 
-test('Sentry gets every error of our own', () => {
-    const ignoring = sources.filter(file => /\b(ignoreErrors|ignoreTransactions|inboundFilters\w*)\b/i.test(code(file)));
-    assert.deepEqual(ignoring, [], 'fix the cause instead of ignoring the error; archive an error from outside our code in Sentry');
+test('Sentry gets every error of our own', t => {
+    const isSent = message => sentryHooks.beforeSend({exception: {values: [{value: message}]}}, {originalException: new Error(message)}) !== null;
+    const online = value => Object.defineProperty(navigator, 'onLine', {value, configurable: true});
+    t.after(() => delete navigator.onLine);
 
-    const [, beforeSend] = code('app.js').match(/beforeSend: ([\s\S]*?)\n {8}\},/);
-    assert.equal(beforeSend.match(/return (?!event;)/g).length, 1, 'beforeSend drops only failed requests while offline: fix the cause of other errors');
+    online(true);
+    assert.deepEqual(['Network Error', "Couldn't resolve component"].map(isSent), [true, true]);
+    online(false);
+    assert.deepEqual(['Network Error', "Couldn't resolve component"].map(isSent), [false, true], 'only failed requests while offline are dropped');
+
+    const fix = 'fix the cause instead of ignoring the error; archive an error from outside our code in Sentry';
+    assert.deepEqual(sentryHooks.denyUrls.map(String), ['/^iabjs:\\/\\//', '/^(chrome|moz|safari|safari-web)-extension:\\/\\//'], fix);
+    const filters = /\b(ignoreErrors|ignoreTransactions|inboundFilters\w*|allowUrls|sampleRate|add(Global)?EventProcessor)\b/i;
+    assert.deepEqual(sources.filter(file => filters.test(code(file))), [], fix);
+    const hooks = /\b(beforeSend|beforeBreadcrumb|denyUrls)\b/;
+    assert.deepEqual(sources.filter(file => hooks.test(code(file))), ['services/app/sentryHooks.js'], 'keep these in sentryHooks.js, where this test checks them');
 });
 
 test('no empty catch', () => {
