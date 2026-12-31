@@ -315,6 +315,7 @@ export default {
     "rename-campaign-failed": "Failed to save the name, try again later.",
     "access-revoked": "Your access to this campaign was revoked, ask the campaign owner for the new link.",
     "boot-error": "This campaign could not be loaded completely. See Settings to restore it.",
+    "page-not-loaded": "This page can't be loaded offline. It opens once you're back online.",
     "campaign-deleted": "\"{name}\" was deleted by its owner and has been removed from this device.",
     "campaign-deleted-keep": "Keep a copy as the local campaign on this device? This replaces the current local campaign.",
     "Restore Purchase": "Restore Purchase",

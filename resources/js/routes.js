@@ -1,5 +1,7 @@
-// The import resolves empty when it failed and a reload is coming (reloadForNewBuild): wait for that instead of failing the route.
-const page = load => () => load().then(module => module ?? new Promise(() => {}));
+import PageNotLoaded from "./pages/PageNotLoaded";
+
+// The import resolves empty when it failed and a reload is coming (reloadForNewBuild): stand in for the page until then.
+const page = load => () => load().then(module => module ?? PageNotLoaded);
 
 const Story = page(() => import("./pages/Story"));
 const Scenarios = page(() => import("./pages/Scenarios"));

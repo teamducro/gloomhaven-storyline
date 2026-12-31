@@ -311,6 +311,7 @@ export default {
     "rename-campaign-failed": "A név mentése sikertelen, próbáld újra később.",
     "access-revoked": "A hozzáférésed ehhez a kampányhoz vissza lett vonva, kérd el az új hivatkozást a kampány tulajdonosától.",
     "boot-error": "Ezt a kampányt nem sikerült teljesen betölteni. A Beállítások oldalon visszaállíthatod.",
+    "page-not-loaded": "This page can't be loaded offline. It opens once you're back online.",
     "campaign-deleted": "A(z) \"{name}\" kampányt a tulajdonosa törölte, és eltávolítottuk erről az eszközről.",
     "campaign-deleted-keep": "Megtartasz egy másolatot helyi kampányként ezen az eszközön? Ez felülírja a jelenlegi helyi kampányt.",
     "Restore Purchase": "Vásárlás visszaállítása",

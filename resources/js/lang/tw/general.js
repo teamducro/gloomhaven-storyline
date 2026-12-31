@@ -311,6 +311,7 @@ export default {
     "rename-campaign-failed": "儲存名稱失敗，請稍後再試。",
     "access-revoked": "你對此戰役的存取權已被撤銷，請向戰役擁有者索取新連結。",
     "boot-error": "此戰役無法完整載入。請前往「設定」還原。",
+    "page-not-loaded": "This page can't be loaded offline. It opens once you're back online.",
     "campaign-deleted": "「{name}」已被其擁有者刪除，並已從此裝置移除。",
     "campaign-deleted-keep": "在此裝置上保留一份副本作為本機戰役？這將取代目前的本機戰役。",
     "Restore Purchase": "還原購買",

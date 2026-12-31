@@ -1,5 +1,8 @@
 import utilities from "../utilities";
 
+// Through the menu, like a player: the URL only changes once the page is there. In Cypress the drawer covers the page.
+const openPage = page => cy.get(`.mdc-drawer a[href="#/${page}"]`).first().click({force: true});
+
 describe('Character', () => {
 
     it('It can have one character in a party at the time', () => {
@@ -633,70 +636,79 @@ describe('Character', () => {
         cy.wrap(null).should(() => expect(documents).to.eq(2));
     });
 
-    it('It neither reloads nor reports a class icon that fails offline, and reloads once back online', () => {
-        // Given the tracker without a service worker (it would serve the chunk from its cache) went offline,
-        // with the Brute icon chunk unreachable
-        cy.on('window:before:load', (win) => delete Object.getPrototypeOf(win.navigator).serviceWorker);
-        // Earlier tests leave the chunk in the HTTP cache, which the intercept doesn't see
+    it('It neither reloads nor reports a class icon and a page that fail offline, and loads both once back online', () => {
+        // Given the tracker went offline, with the Brute icon and the items page unreachable
+        // Earlier tests leave the chunks in the HTTP cache, which the intercept doesn't see
         utilities.clearBrowserCache();
         cy.visit('/tracker/#/characters');
         let offline = true;
-        cy.intercept('**/js/BR-*.js', (req) => offline ? req.destroy() : req.continue());
+        cy.intercept('**/js/{BR,Items}-*.js', (req) => offline ? req.destroy() : req.continue());
         cy.window().then((win) => {
             win.sessionStorage.removeItem('reloadedForNewBuild');
             win.notReloaded = true;
             Object.defineProperty(win.navigator, 'onLine', {get: () => !offline});
+            cy.spy(win.console, 'error').as('consoleError');
         });
 
-        // When the Brute icon is shown
+        // When the Brute icon is shown and the items page is opened
         cy.get('.items-to-add-dropdown').click();
         cy.contains('li.add-character', 'Brute').find('svg').should('not.exist');
+        openPage('items');
 
-        // Then the page stays, without an uncaught error
-        cy.wait(1000);
+        // Then the page says why it's missing, without a reload or an error
+        cy.contains("This page can't be loaded offline. It opens once you're back online.");
+        cy.wait(1000); // a reload would follow the failed chunks within this time
         cy.window().its('notReloaded').should('eq', true);
+        cy.get('@consoleError').should('not.have.been.called');
 
-        // And once back online it reloads once and shows the icon
+        // And once back online it reloads once, and shows the page and the icon
         cy.then(() => offline = false);
         cy.window().then((win) => win.dispatchEvent(new win.Event('online')));
         cy.window().its('notReloaded').should('be.undefined');
         cy.window().then((win) => win.notReloaded = true);
+        cy.get('#compare-items').should('exist');
+        cy.window().then((win) => win.location.hash = '#/characters'); // the menu would cover the dropdown
         cy.get('.items-to-add-dropdown').click();
         cy.contains('li.add-character', 'Brute').find('svg').should('exist');
         cy.wait(1000);
         cy.window().its('notReloaded').should('eq', true);
     });
 
-    it('It neither fails nor reloads for a page that fails to load offline, and opens it once back online', () => {
-        // Given the tracker without a service worker (it would serve the chunk from its cache) went offline,
-        // with the items page unreachable
-        cy.on('window:before:load', (win) => delete Object.getPrototypeOf(win.navigator).serviceWorker);
+    it('It opens a page of a removed build after one reload', () => {
+        // Given the items page, whose chunk is gone until the page is reloaded
         utilities.clearBrowserCache();
         cy.visit('/tracker/#/characters');
         cy.get('input[name="name"]').should('exist');
-        let offline = true;
-        cy.intercept('**/js/Items-*.js', (req) => offline ? req.destroy() : req.continue()).as('items');
-        cy.window().then((win) => {
-            win.notReloaded = true;
-            Object.defineProperty(win.navigator, 'onLine', {get: () => !offline});
-            cy.spy(win.console, 'error').as('consoleError');
-        });
+        cy.window().then((win) => win.sessionStorage.removeItem('reloadedForNewBuild'));
+        let documents = 0;
+        cy.then(() => cy.on('window:before:load', () => documents++));
+        cy.intercept('**/js/Items-*.js', (req) => documents ? req.continue() : req.destroy());
 
-        // When the items page is opened
-        cy.window().then((win) => win.location.hash = '#/items');
-        cy.wait('@items');
+        // When it is opened
+        openPage('items');
 
-        // Then the page stays, without an error
-        cy.wait(1000); // a failed route would report within this time
-        cy.window().its('notReloaded').should('eq', true);
-        cy.get('@consoleError').should('not.have.been.called');
-
-        // And once back online it reloads and opens the items page
-        cy.then(() => offline = false);
-        cy.window().then((win) => win.dispatchEvent(new win.Event('online')));
-        cy.window().its('notReloaded').should('be.undefined');
-        cy.location('hash').should('eq', '#/items');
+        // Then it shows after one reload, without an uncaught error (Cypress fails the test on one)
         cy.get('#compare-items').should('exist');
+        cy.location('hash').should('eq', '#/items');
+        cy.wrap(null).should(() => expect(documents).to.eq(1));
+    });
+
+    it('It keeps the links working when the first page fails to load offline', () => {
+        // Given the items page is unreachable
+        utilities.clearBrowserCache();
+        cy.intercept('**/js/Items-*.js', (req) => req.destroy());
+
+        // When the tracker starts offline on that page, and another one is opened
+        cy.visit('/tracker/#/items', {
+            onBeforeLoad: (win) => Object.defineProperty(win.navigator, 'onLine', {get: () => false}),
+        });
+        cy.contains("This page can't be loaded offline. It opens once you're back online.");
+        openPage('characters');
+
+        // Then that page shows, and going back works too
+        cy.get('input[name="name"]').should('have.value', 'Brute');
+        cy.go('back');
+        cy.contains("This page can't be loaded offline. It opens once you're back online.");
     });
 
     it('It keeps rendering when switching game on the characters page', () => {

@@ -40,8 +40,8 @@ import GameData from "./services/GameData";
 import SheetRepository from "./repositories/SheetRepository";
 import enableGame from "./services/app/enableGame";
 import registerServiceWorker from "./services/app/RegisterServiceWorker";
-import redactUrl from "./services/app/redactUrl";
 import reloadForNewBuild from "./services/app/reloadForNewBuild";
+import sentryHooks from "./services/app/sentryHooks";
 import routes from './routes';
 import bus from './services/EventBus';
 import createLegacyI18n from './services/createLegacyI18n';
@@ -368,40 +368,7 @@ if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
         dsn: import.meta.env.MIX_SENTRY_DSN,
         release: 'gloomhaven-storyline@' + __APP_VERSION__,
         logErrors: false,
-        // Component props (JoinSharedCampaign, ShareIcons) carry the token.
-        attachProps: false,
-        // Scripts that in-app browsers and extensions inject. Filter by source, never by message: that hides our own errors too.
-        denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//],
-        beforeBreadcrumb: breadcrumb => {
-            if (typeof breadcrumb.message === 'string') {
-                breadcrumb.message = redactUrl(breadcrumb.message);
-            }
-            for (const key of ['from', 'to', 'url']) {
-                if (typeof breadcrumb.data?.[key] === 'string') {
-                    breadcrumb.data[key] = redactUrl(breadcrumb.data[key]);
-                }
-            }
-            // The raw console arguments: the message has the same text, redacted.
-            delete breadcrumb.data?.arguments;
-            return breadcrumb;
-        },
-        // Offline requests are expected (offline-first, sync retries); online, a Network Error means the API is unreachable.
-        beforeSend: (event, hint) => {
-            if (navigator.onLine === false && hint.originalException?.message === 'Network Error') {
-                return null;
-            }
-            if (event.request?.url) {
-                event.request.url = redactUrl(event.request.url);
-            }
-            if (event.request?.headers?.Referer) {
-                event.request.headers.Referer = redactUrl(event.request.headers.Referer);
-            }
-            // An error without a stack gets the page URL as the file name of its only frame.
-            event.exception?.values?.flatMap(value => value.stacktrace?.frames || [])
-                .filter(frame => frame.filename)
-                .forEach(frame => frame.filename = redactUrl(frame.filename));
-            return event;
-        },
+        ...sentryHooks,
     });
 }
 

@@ -22,6 +22,7 @@ export default function reloadForNewBuild() {
 
     sessionStorage.setItem('reloadedForNewBuild', build);
     reloading = true;
-    reload();
+    // After the navigation that needed the chunk, so the reload opens the page the player went to
+    setTimeout(reload);
     return true;
 }
