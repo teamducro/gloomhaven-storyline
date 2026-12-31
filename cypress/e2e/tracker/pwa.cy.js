@@ -130,7 +130,7 @@ describe('PWA', {env: {serviceWorker: true}}, () => {
         cy.window().then({timeout: 20000}, (win) => win.navigator.serviceWorker.register('/service-worker.js?failed-chunk'));
 
         // Then the new worker still takes over
-        cy.window({timeout: 20000}).its('navigator.serviceWorker.controller.scriptURL').should('include', '?failed-chunk');
+        cy.window().its('navigator.serviceWorker.controller.scriptURL', {timeout: 20000}).should('include', '?failed-chunk');
     });
 
     it('It precaches the stylesheet url the page requests', () => {
