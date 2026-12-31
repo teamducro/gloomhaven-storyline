@@ -311,7 +311,7 @@ export default {
     "rename-campaign-failed": "Der Name konnte nicht gespeichert werden, versuche es später erneut.",
     "access-revoked": "Dein Zugriff auf diese Kampagne wurde widerrufen, frage den Besitzer der Kampagne nach dem neuen Link.",
     "boot-error": "Diese Kampagne konnte nicht vollständig geladen werden. In den Einstellungen kannst du sie wiederherstellen.",
-    "page-not-loaded": "This page can't be loaded offline. It opens once you're back online.",
+    "page-not-loaded": "Diese Seite kann offline nicht geladen werden. Sie öffnet sich, sobald du wieder online bist.",
     "campaign-deleted": "\"{name}\" wurde vom Besitzer gelöscht und von diesem Gerät entfernt.",
     "campaign-deleted-keep": "Eine Kopie als lokale Kampagne auf diesem Gerät behalten? Dies ersetzt die aktuelle lokale Kampagne.",
     "Restore Purchase": "Kauf wiederherstellen",

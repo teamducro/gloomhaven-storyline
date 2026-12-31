@@ -311,7 +311,7 @@ export default {
     "rename-campaign-failed": "No se pudo guardar el nombre, inténtalo de nuevo más tarde.",
     "access-revoked": "Tu acceso a esta campaña fue revocado, pide el nuevo enlace al propietario de la campaña.",
     "boot-error": "Esta campaña no se pudo cargar por completo. Ve a Ajustes para restaurarla.",
-    "page-not-loaded": "This page can't be loaded offline. It opens once you're back online.",
+    "page-not-loaded": "Esta página no se puede cargar sin conexión. Se abrirá en cuanto vuelvas a tener conexión.",
     "campaign-deleted": "\"{name}\" ha sido eliminada por su propietario y se ha quitado de este dispositivo.",
     "campaign-deleted-keep": "¿Conservar una copia como campaña local en este dispositivo? Esto reemplaza la campaña local actual.",
     "Restore Purchase": "Restaurar compra",

@@ -311,7 +311,7 @@ export default {
     "rename-campaign-failed": "Nie udało się zapisać nazwy, spróbuj ponownie później.",
     "access-revoked": "Twój dostęp do tej kampanii został odwołany, poproś właściciela kampanii o nowy link.",
     "boot-error": "Nie udało się w pełni wczytać tej kampanii. Możesz ją przywrócić w Ustawieniach.",
-    "page-not-loaded": "This page can't be loaded offline. It opens once you're back online.",
+    "page-not-loaded": "Tej strony nie można wczytać w trybie offline. Otworzy się, gdy znów będziesz online.",
     "campaign-deleted": "„{name}” została usunięta przez właściciela i usunięta z tego urządzenia.",
     "campaign-deleted-keep": "Zachować kopię jako lokalną kampanię na tym urządzeniu? Zastąpi to obecną lokalną kampanię.",
     "Restore Purchase": "Przywróć zakup",
