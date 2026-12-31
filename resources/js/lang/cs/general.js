@@ -311,6 +311,8 @@ export default {
     "rename-campaign-failed": "Uložení názvu se nezdařilo, zkuste to později.",
     "access-revoked": "Váš přístup k této kampani byl zrušen, požádejte vlastníka kampaně o nový odkaz.",
     "boot-error": "Tuto kampaň se nepodařilo načíst celou. Obnovit ji můžete v Nastavení.",
+    "page-not-loaded": "Tuto stránku nelze načíst offline. Otevře se, jakmile budete znovu online.",
+    "page-load-failed": "Tuto stránku se nepodařilo načíst. Zkontrolujte připojení a načtěte aplikaci znovu.",
     "campaign-deleted": "„{name}“ byla smazána svým vlastníkem a byla odstraněna z tohoto zařízení.",
     "campaign-deleted-keep": "Ponechat kopii jako lokální kampaň v tomto zařízení? Nahradí to současnou lokální kampaň.",
     "Restore Purchase": "Obnovit nákup",

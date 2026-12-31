@@ -3,6 +3,9 @@ export default function checkHasMouse($bus) {
         c('body').off('mousemove.test');
     }).one('mousemove.test', (e) => {
         $bus.$emit('has-mouse', true);
-        $bus.$emit('scenarios-updated');
+        // Listeners expect loaded scenarios; loading them emits this event as well.
+        if (window.app?.scenarios) {
+            $bus.$emit('scenarios-updated');
+        }
     });
 }

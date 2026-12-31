@@ -33,6 +33,39 @@ describe('Storyline', () => {
         });
     });
 
+    it('It survives a pinch that starts with both fingers on the same point, and zooms with the next one', () => {
+        // Given
+        cy.visit('/tracker');
+        cy.get('#storyline .svg-pan-zoom_viewport').should('exist');
+        const pinch = (type, distance) => cy.get('#storyline').then(([target]) => {
+            const touches = [0, 1].map(identifier => ({identifier, target, clientX: 300 + identifier * distance, clientY: 300}));
+            const down = type === 'touchend' ? [] : touches;
+            cy.wrap(target).trigger(type, {touches: down, targetTouches: down, changedTouches: touches, force: true});
+        });
+
+        // When the fingers start together, move apart, meet again and move apart
+        pinch('touchstart', 0);
+        pinch('touchmove', 50);
+        pinch('touchmove', 0);
+        pinch('touchmove', 80);
+        pinch('touchend', 80);
+
+        // Then a normal pinch to twice the distance doubles the zoom (an uncaught error fails the test)
+        cy.get('#storyline .svg-pan-zoom_viewport').then(([viewport]) => {
+            const before = viewport.getCTM().a;
+            pinch('touchstart', 50);
+            pinch('touchmove', 100);
+            cy.wrap(null).should(() => expect(viewport.getCTM().a).to.be.closeTo(before * 2, 0.001));
+            pinch('touchend', 100);
+
+            // And a pinch whose first move brings the fingers together still counts from that zoom
+            pinch('touchstart', 50);
+            pinch('touchmove', 0);
+            pinch('touchmove', 75);
+            cy.wrap(null).should(() => expect(viewport.getCTM().a).to.be.closeTo(before * 3, 0.001));
+        });
+    });
+
     it('It can incomplete a scenario', () => {
         cy.visit('/tracker');
         cy.get('#chapter1').should(($chapter) => {

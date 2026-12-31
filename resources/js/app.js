@@ -41,6 +41,7 @@ import SheetRepository from "./repositories/SheetRepository";
 import enableGame from "./services/app/enableGame";
 import registerServiceWorker from "./services/app/RegisterServiceWorker";
 import reloadForNewBuild from "./services/app/reloadForNewBuild";
+import sentryHooks from "./services/app/sentryHooks";
 import routes from './routes';
 import bus from './services/EventBus';
 import createLegacyI18n from './services/createLegacyI18n';
@@ -55,10 +56,12 @@ const router = createRouter({history: createWebHashHistory(), routes});
 window.addEventListener('vite:preloadError', (event) => reloadForNewBuild() && event.preventDefault());
 // Chrome, Firefox and Safari messages for a lazy route chunk that failed to load.
 router.onError((error) => {
-    if (/dynamically imported module|Importing a module script failed/.test(error?.message)) {
-        reloadForNewBuild();
+    if (/dynamically imported module|Importing a module script failed/.test(error?.message) && reloadForNewBuild()) {
+        return;
     }
-    console.error(error);
+    // vue-router swallows the error of a clicked link, so report it here
+    vueApp.config.errorHandler(error, null, 'router');
+    bus.$emit('toast', window.app.$t('page-load-failed'), false);
 });
 
 // Router 4 ignores URL changes until its first navigation is done, then overwrites them; follow those made while booting.
@@ -361,41 +364,13 @@ Object.entries(components)
 // Before Sentry, which wraps the errorHandler set here.
 registerGlobals(vueApp);
 
-// The ?join= token is a credential; strip the query string from anything Sentry records.
-const stripQuery = url => url.replace(/\?[^#]*/, '');
-
 if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
     Sentry.init({
         app: vueApp,
         dsn: import.meta.env.MIX_SENTRY_DSN,
         release: 'gloomhaven-storyline@' + __APP_VERSION__,
         logErrors: false,
-        // Component props (JoinSharedCampaign, ShareIcons) carry the token.
-        attachProps: false,
-        // Noise from in-app browsers, extensions and the browser's own service worker updates, not from our code.
-        ignoreErrors: ['Java object is gone', 'runtime.sendMessage', 'Failed to update the ServiceWorker'],
-        denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//],
-        beforeBreadcrumb: breadcrumb => {
-            if (typeof breadcrumb.message === 'string') {
-                breadcrumb.message = stripQuery(breadcrumb.message);
-            }
-            for (const key of ['from', 'to', 'url']) {
-                if (typeof breadcrumb.data?.[key] === 'string') {
-                    breadcrumb.data[key] = stripQuery(breadcrumb.data[key]);
-                }
-            }
-            return breadcrumb;
-        },
-        // Offline requests are expected (offline-first, sync retries); online, a Network Error means the API is unreachable.
-        beforeSend: (event, hint) => {
-            if (navigator.onLine === false && hint.originalException?.message === 'Network Error') {
-                return null;
-            }
-            if (event.request?.url) {
-                event.request.url = stripQuery(event.request.url);
-            }
-            return event;
-        },
+        ...sentryHooks,
     });
 }
 
