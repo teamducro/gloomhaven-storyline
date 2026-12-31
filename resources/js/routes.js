@@ -1,17 +1,20 @@
-const Story = () => import("./pages/Story");
-const Scenarios = () => import("./pages/Scenarios");
-const Achievements = () => import("./pages/Achievements");
-const Map = () => import("./pages/Map");
-const Info = () => import("./pages/Info");
-const Campaigns = () => import("./pages/Campaigns");
-const Login = () => import("./pages/Login");
-const Party = () => import("./pages/Party");
-const Characters = () => import("./pages/Characters");
-const Items = () => import("./pages/Items");
-const Buildings = () => import("./pages/Buildings");
-const Shared = () => import("./pages/Shared");
-const Settings = () => import("./pages/Settings");
-const Summaries = () => import("./pages/Summaries");
+// The import resolves empty when it failed and a reload is coming (reloadForNewBuild): wait for that instead of failing the route.
+const page = load => () => load().then(module => module ?? new Promise(() => {}));
+
+const Story = page(() => import("./pages/Story"));
+const Scenarios = page(() => import("./pages/Scenarios"));
+const Achievements = page(() => import("./pages/Achievements"));
+const Map = page(() => import("./pages/Map"));
+const Info = page(() => import("./pages/Info"));
+const Campaigns = page(() => import("./pages/Campaigns"));
+const Login = page(() => import("./pages/Login"));
+const Party = page(() => import("./pages/Party"));
+const Characters = page(() => import("./pages/Characters"));
+const Items = page(() => import("./pages/Items"));
+const Buildings = page(() => import("./pages/Buildings"));
+const Shared = page(() => import("./pages/Shared"));
+const Settings = page(() => import("./pages/Settings"));
+const Summaries = page(() => import("./pages/Summaries"));
 
 export default [
     {path: '/', redirect: '/story'},

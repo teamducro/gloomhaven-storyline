@@ -1,4 +1,4 @@
 // The ?join= token and the token of a /login/<id>/<token> link are credentials; keep them out of anything Sentry records.
 export default function redactUrl(text) {
-    return text.replace(/\?[^#]*/, '').replace(/(\/login\/[^/?#\s]+\/)[^/?#\s"']+/g, '$1[token]');
+    return text.replace(/\?[^#\s]*/g, '').replace(/(\/login\/[^/?#\s]+\/)[^/?#\s"']+/gi, '$1[token]');
 }

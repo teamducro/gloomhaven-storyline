@@ -667,6 +667,38 @@ describe('Character', () => {
         cy.window().its('notReloaded').should('eq', true);
     });
 
+    it('It neither fails nor reloads for a page that fails to load offline, and opens it once back online', () => {
+        // Given the tracker without a service worker (it would serve the chunk from its cache) went offline,
+        // with the items page unreachable
+        cy.on('window:before:load', (win) => delete Object.getPrototypeOf(win.navigator).serviceWorker);
+        utilities.clearBrowserCache();
+        cy.visit('/tracker/#/characters');
+        cy.get('input[name="name"]').should('exist');
+        let offline = true;
+        cy.intercept('**/js/Items-*.js', (req) => offline ? req.destroy() : req.continue()).as('items');
+        cy.window().then((win) => {
+            win.notReloaded = true;
+            Object.defineProperty(win.navigator, 'onLine', {get: () => !offline});
+            cy.spy(win.console, 'error').as('consoleError');
+        });
+
+        // When the items page is opened
+        cy.window().then((win) => win.location.hash = '#/items');
+        cy.wait('@items');
+
+        // Then the page stays, without an error
+        cy.wait(1000); // a failed route would report within this time
+        cy.window().its('notReloaded').should('eq', true);
+        cy.get('@consoleError').should('not.have.been.called');
+
+        // And once back online it reloads and opens the items page
+        cy.then(() => offline = false);
+        cy.window().then((win) => win.dispatchEvent(new win.Event('online')));
+        cy.window().its('notReloaded').should('be.undefined');
+        cy.location('hash').should('eq', '#/items');
+        cy.get('#compare-items').should('exist');
+    });
+
     it('It keeps rendering when switching game on the characters page', () => {
         cy.visit('/tracker/#/characters');
         cy.get('input[name="name"]').should('have.value', 'Brute');

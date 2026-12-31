@@ -467,6 +467,16 @@ test('URLs sent to Sentry hold no login or join token', () => {
     assert.equal(redactUrl('https://api.example.com/login/12/s3cret?a=b'), 'https://api.example.com/login/12/[token]');
     assert.equal(redactUrl('/tracker/?join=s3cret#/campaigns'), '/tracker/#/campaigns');
     assert.equal(redactUrl('https://api.example.com/login/story-link'), 'https://api.example.com/login/story-link');
+    assert.equal(redactUrl('/tracker/#/LOGIN/12/s3cret'), '/tracker/#/LOGIN/12/[token]');
+    assert.equal(redactUrl('from /tracker/?join=one#/a to /tracker/?join=two#/b'), 'from /tracker/#/a to /tracker/#/b');
+});
+
+test('Sentry gets every error of our own', () => {
+    const ignoring = sources.filter(file => /\b(ignoreErrors|ignoreTransactions|inboundFilters\w*)\b/i.test(code(file)));
+    assert.deepEqual(ignoring, [], 'fix the cause instead of ignoring the error; archive an error from outside our code in Sentry');
+
+    const [, beforeSend] = code('app.js').match(/beforeSend: ([\s\S]*?)\n {8}\},/);
+    assert.equal(beforeSend.match(/return (?!event;)/g).length, 1, 'beforeSend drops only failed requests while offline: fix the cause of other errors');
 });
 
 test('no empty catch', () => {

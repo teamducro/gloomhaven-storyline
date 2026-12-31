@@ -370,9 +370,7 @@ if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
         logErrors: false,
         // Component props (JoinSharedCampaign, ShareIcons) carry the token.
         attachProps: false,
-        // Noise from in-app browsers, extensions and the browser's own service worker updates, not from our code.
-        // "Couldn't resolve component": a lazy route whose preload error was cancelled for a reload; if not cancelled, the import error is reported.
-        ignoreErrors: ['Java object is gone', 'runtime.sendMessage', 'Failed to update the ServiceWorker', "Couldn't resolve component"],
+        // Scripts that in-app browsers and extensions inject. Filter by source, never by message: that hides our own errors too.
         denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//],
         beforeBreadcrumb: breadcrumb => {
             if (typeof breadcrumb.message === 'string') {
@@ -383,6 +381,8 @@ if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
                     breadcrumb.data[key] = redactUrl(breadcrumb.data[key]);
                 }
             }
+            // The raw console arguments: the message has the same text, redacted.
+            delete breadcrumb.data?.arguments;
             return breadcrumb;
         },
         // Offline requests are expected (offline-first, sync retries); online, a Network Error means the API is unreachable.
@@ -392,6 +392,9 @@ if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
             }
             if (event.request?.url) {
                 event.request.url = redactUrl(event.request.url);
+            }
+            if (event.request?.headers?.Referer) {
+                event.request.headers.Referer = redactUrl(event.request.headers.Referer);
             }
             // An error without a stack gets the page URL as the file name of its only frame.
             event.exception?.values?.flatMap(value => value.stacktrace?.frames || [])
