@@ -693,6 +693,42 @@ describe('Character', () => {
         cy.wrap(null).should(() => expect(documents).to.eq(1));
     });
 
+    it('It reports a page that still fails after the reload, and opens it once the player reloads', () => {
+        // Given the items page keeps failing while online
+        utilities.clearBrowserCache();
+        cy.visit('/tracker/#/characters');
+        cy.get('input[name="name"]').should('exist');
+        let gone = true;
+        let documents = 0;
+        cy.intercept('**/js/Items-*.js', (req) => gone ? req.destroy() : req.continue());
+        cy.window().then((win) => win.sessionStorage.removeItem('reloadedForNewBuild'));
+        cy.then(() => cy.on('window:before:load', (win) => {
+            documents++;
+            cy.spy(win.console, 'error').as('consoleError');
+        }));
+
+        // When it is opened, and fails again after the reload
+        openPage('items');
+
+        // Then the player is told, and the error goes to the handler that Sentry wraps
+        cy.contains('.toast', "This page couldn't be loaded. Check your connection and reload the app.");
+        const failure = Cypress.sinon.match.has('message', Cypress.sinon.match('dynamically imported module'));
+        cy.get('@consoleError').should('have.been.calledOnceWith', failure, 'router');
+
+        // And a click on its link from another page reports it too, and stays there
+        openPage('characters');
+        cy.get('input[name="name"]').should('have.value', 'Brute');
+        openPage('items');
+        cy.get('@consoleError').should('have.been.calledTwice').and('always.have.been.calledWith', failure, 'router');
+        cy.location('hash').should('eq', '#/characters').then(() => gone = false);
+
+        // And it opens once it can be loaded and the player reloads (the browser remembers the failed import until then)
+        cy.wrap(null).should(() => expect(documents).to.eq(1));
+        cy.reload();
+        openPage('items');
+        cy.get('#compare-items').should('exist');
+    });
+
     it('It keeps the links working when the first page fails to load offline', () => {
         // Given the items page is unreachable
         utilities.clearBrowserCache();

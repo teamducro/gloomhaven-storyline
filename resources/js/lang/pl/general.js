@@ -312,6 +312,7 @@ export default {
     "access-revoked": "Twój dostęp do tej kampanii został odwołany, poproś właściciela kampanii o nowy link.",
     "boot-error": "Nie udało się w pełni wczytać tej kampanii. Możesz ją przywrócić w Ustawieniach.",
     "page-not-loaded": "Tej strony nie można wczytać w trybie offline. Otworzy się, gdy znów będziesz online.",
+    "page-load-failed": "Nie udało się wczytać tej strony. Sprawdź połączenie i odśwież aplikację.",
     "campaign-deleted": "„{name}” została usunięta przez właściciela i usunięta z tego urządzenia.",
     "campaign-deleted-keep": "Zachować kopię jako lokalną kampanię na tym urządzeniu? Zastąpi to obecną lokalną kampanię.",
     "Restore Purchase": "Przywróć zakup",

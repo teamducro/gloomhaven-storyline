@@ -312,6 +312,7 @@ export default {
     "access-revoked": "Tu acceso a esta campaña fue revocado, pide el nuevo enlace al propietario de la campaña.",
     "boot-error": "Esta campaña no se pudo cargar por completo. Ve a Ajustes para restaurarla.",
     "page-not-loaded": "Esta página no se puede cargar sin conexión. Se abrirá en cuanto vuelvas a tener conexión.",
+    "page-load-failed": "No se pudo cargar esta página. Comprueba tu conexión y recarga la app.",
     "campaign-deleted": "\"{name}\" ha sido eliminada por su propietario y se ha quitado de este dispositivo.",
     "campaign-deleted-keep": "¿Conservar una copia como campaña local en este dispositivo? Esto reemplaza la campaña local actual.",
     "Restore Purchase": "Restaurar compra",

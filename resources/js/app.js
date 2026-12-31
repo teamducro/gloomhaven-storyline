@@ -56,10 +56,12 @@ const router = createRouter({history: createWebHashHistory(), routes});
 window.addEventListener('vite:preloadError', (event) => reloadForNewBuild() && event.preventDefault());
 // Chrome, Firefox and Safari messages for a lazy route chunk that failed to load.
 router.onError((error) => {
-    if (/dynamically imported module|Importing a module script failed/.test(error?.message)) {
-        reloadForNewBuild();
+    if (/dynamically imported module|Importing a module script failed/.test(error?.message) && reloadForNewBuild()) {
+        return;
     }
-    console.error(error);
+    // vue-router swallows the error of a clicked link, so report it here
+    vueApp.config.errorHandler(error, null, 'router');
+    bus.$emit('toast', window.app.$t('page-load-failed'), false);
 });
 
 // Router 4 ignores URL changes until its first navigation is done, then overwrites them; follow those made while booting.

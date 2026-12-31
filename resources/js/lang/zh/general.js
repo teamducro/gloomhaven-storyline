@@ -312,6 +312,7 @@ export default {
     "access-revoked": "你对此战役的访问权限已被撤销，请向战役所有者索取新链接。",
     "boot-error": "此战役未能完整加载。请前往“设置”进行恢复。",
     "page-not-loaded": "离线时无法加载此页面。恢复联网后，页面会自动打开。",
+    "page-load-failed": "无法加载此页面。请检查网络连接并重新加载应用。",
     "campaign-deleted": "“{name}”已被其所有者删除，并已从此设备中移除。",
     "campaign-deleted-keep": "在此设备上保留一份副本作为本地战役？这将替换当前的本地战役。",
     "Restore Purchase": "恢复购买",
