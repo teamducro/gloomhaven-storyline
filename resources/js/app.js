@@ -40,6 +40,7 @@ import GameData from "./services/GameData";
 import SheetRepository from "./repositories/SheetRepository";
 import enableGame from "./services/app/enableGame";
 import registerServiceWorker from "./services/app/RegisterServiceWorker";
+import redactUrl from "./services/app/redactUrl";
 import reloadForNewBuild from "./services/app/reloadForNewBuild";
 import routes from './routes';
 import bus from './services/EventBus';
@@ -361,9 +362,6 @@ Object.entries(components)
 // Before Sentry, which wraps the errorHandler set here.
 registerGlobals(vueApp);
 
-// The ?join= token is a credential; strip the query string from anything Sentry records.
-const stripQuery = url => url.replace(/\?[^#]*/, '');
-
 if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
     Sentry.init({
         app: vueApp,
@@ -377,11 +375,11 @@ if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
         denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//],
         beforeBreadcrumb: breadcrumb => {
             if (typeof breadcrumb.message === 'string') {
-                breadcrumb.message = stripQuery(breadcrumb.message);
+                breadcrumb.message = redactUrl(breadcrumb.message);
             }
             for (const key of ['from', 'to', 'url']) {
                 if (typeof breadcrumb.data?.[key] === 'string') {
-                    breadcrumb.data[key] = stripQuery(breadcrumb.data[key]);
+                    breadcrumb.data[key] = redactUrl(breadcrumb.data[key]);
                 }
             }
             return breadcrumb;
@@ -392,8 +390,12 @@ if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
                 return null;
             }
             if (event.request?.url) {
-                event.request.url = stripQuery(event.request.url);
+                event.request.url = redactUrl(event.request.url);
             }
+            // An error without a stack gets the page URL as the file name of its only frame.
+            event.exception?.values?.flatMap(value => value.stacktrace?.frames || [])
+                .filter(frame => frame.filename)
+                .forEach(frame => frame.filename = redactUrl(frame.filename));
             return event;
         },
     });

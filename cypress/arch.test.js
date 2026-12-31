@@ -460,6 +460,15 @@ test('no new import cycles', () => {
         + 'An import that left the cycle: remove it from `cycles` in this test');
 });
 
+test('URLs sent to Sentry hold no login or join token', () => {
+    const {default: redactUrl} = require('../resources/js/services/app/redactUrl.js');
+
+    assert.equal(redactUrl('/tracker/#/login/12/s3cret'), '/tracker/#/login/12/[token]');
+    assert.equal(redactUrl('https://api.example.com/login/12/s3cret?a=b'), 'https://api.example.com/login/12/[token]');
+    assert.equal(redactUrl('/tracker/?join=s3cret#/campaigns'), '/tracker/#/campaigns');
+    assert.equal(redactUrl('https://api.example.com/login/story-link'), 'https://api.example.com/login/story-link');
+});
+
 test('no empty catch', () => {
     // Only the try/catch block: a promise's `.catch(() => {})` has no body to explain itself in.
     const empty = sources.filter(file => /catch\s*(\([^)]*\))?\s*\{\s*\}/.test(read(file)));
