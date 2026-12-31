@@ -371,7 +371,8 @@ if (Helpers.inProduction() && import.meta.env.MIX_SENTRY_DSN) {
         // Component props (JoinSharedCampaign, ShareIcons) carry the token.
         attachProps: false,
         // Noise from in-app browsers, extensions and the browser's own service worker updates, not from our code.
-        ignoreErrors: ['Java object is gone', 'runtime.sendMessage', 'Failed to update the ServiceWorker'],
+        // "Couldn't resolve component": a lazy route whose preload error was cancelled for a reload; if not cancelled, the import error is reported.
+        ignoreErrors: ['Java object is gone', 'runtime.sendMessage', 'Failed to update the ServiceWorker', "Couldn't resolve component"],
         denyUrls: [/^iabjs:\/\//, /^(chrome|moz|safari|safari-web)-extension:\/\//],
         beforeBreadcrumb: breadcrumb => {
             if (typeof breadcrumb.message === 'string') {
